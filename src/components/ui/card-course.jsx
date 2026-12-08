@@ -20,9 +20,9 @@ function MetaItem({ icon, className, children }) {
 }
 
 /**
- * Card / Course z Figmy, stany default i hover (hover to cień shadow/md). Każdy element
+ * Card / Course z Figmy, stany default (cień shadow/sm) i hover (cień shadow/md). Każdy element
  * poza tytułem jest opcjonalny (show icon, badge, description, meta, link w Figmie):
- * - `icon` (adres pliku SVG) w Wrapperze; `category` to jego kolor (grafika-3d, dtp-i-druk,
+ * - `icon` (adres pliku SVG, 32 px) w Wrapperze; `category` to jego kolor (grafika-3d, dtp-i-druk,
  *   web-i-ux, grafika-i-marketing), bez niego ikona jest w kolorze marki;
  * - `badge` to gotowy element w prawym górnym rogu, np.
  *   <Badge variant="default" size="sm" color="dtp-i-druk" className="font-normal">Kurs roczny</Badge>;
@@ -49,7 +49,7 @@ export function CardCourse({
     <article
       data-slot="card-course"
       className={cn(
-        'group relative flex flex-col gap-8 rounded-2xl bg-card p-6 transition-shadow hover:shadow-md',
+        'group relative flex flex-col gap-8 rounded-2xl bg-card p-6 shadow-sm transition-shadow hover:shadow-md',
         'has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-solid has-[a:focus-visible]:outline-ring',
         className,
       )}
@@ -60,7 +60,7 @@ export function CardCourse({
           <div className="flex items-start justify-between">
             {icon && (
               <Wrapper type="soft" color={category} size="md">
-                <Icon src={icon} />
+                <Icon src={icon} size={32} />
               </Wrapper>
             )}
             {badge && <div className="ml-auto flex">{badge}</div>}

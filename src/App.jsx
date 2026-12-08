@@ -10,8 +10,8 @@ function App() {
       <Hero />
       <SocialProof />
       <LongCourses />
-      <ShortCourses />
       <Dofinansowania />
+      <ShortCourses />
     </main>
   )
 }
