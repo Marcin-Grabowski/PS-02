@@ -1,0 +1,152 @@
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import useEmblaCarousel from 'embla-carousel-react'
+import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button.jsx'
+import { Icon } from '@/components/ui/icon.jsx'
+import chevronRightIcon from '@/assets/icons/chevron-right.svg'
+
+const CarouselContext = createContext(null)
+
+function useCarousel() {
+  const context = useContext(CarouselContext)
+  if (!context) throw new Error('Elementy karuzeli muszą być wewnątrz <Carousel />')
+  return context
+}
+
+/**
+ * Carousel z Figmy (Carousel / Review track): shadcn Carousel na embla-carousel-react, tylko poziomy.
+ * Jedno przesunięcie to jeden element (Figma: 6 kart po 3 w widoku = 4 pozycje, licznik „1/4”),
+ * a liczba pozycji zmienia się razem z `basis-*` elementów na kolejnych breakpointach.
+ * Składanie: <Carousel><CarouselContent><CarouselItem /></CarouselContent> oraz
+ * <CarouselPrevious /> <CarouselCounter /> <CarouselNext /> (kontrolki układa rodzic).
+ * Strzałki z klawiatury działają, gdy fokus jest wewnątrz karuzeli.
+ */
+export function Carousel({ opts, className, children, ...props }) {
+  const [viewportRef, api] = useEmblaCarousel({ align: 'start', ...opts })
+  const [state, setState] = useState({ canScrollPrev: false, canScrollNext: false, selected: 0, count: 0 })
+
+  const sync = useCallback((embla) => {
+    setState({
+      canScrollPrev: embla.canScrollPrev(),
+      canScrollNext: embla.canScrollNext(),
+      selected: embla.selectedScrollSnap(),
+      count: embla.scrollSnapList().length,
+    })
+  }, [])
+
+  useEffect(() => {
+    if (!api) return
+    sync(api)
+    api.on('reInit', sync).on('select', sync)
+    return () => {
+      api.off('reInit', sync).off('select', sync)
+    }
+  }, [api, sync])
+
+  const scrollPrev = useCallback(() => api?.scrollPrev(), [api])
+  const scrollNext = useCallback(() => api?.scrollNext(), [api])
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      scrollPrev()
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      scrollNext()
+    }
+  }
+
+  return (
+    <CarouselContext.Provider value={{ viewportRef, scrollPrev, scrollNext, ...state }}>
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        data-slot="carousel"
+        onKeyDownCapture={handleKeyDown}
+        className={cn('relative', className)}
+        {...props}
+      >
+        {children}
+      </div>
+    </CarouselContext.Provider>
+  )
+}
+
+/**
+ * Viewport (overflow hidden) z torem elementów. Pionowy margines i padding o tej samej wartości
+ * nie zmieniają układu, a pozwalają pokazać cień kart (shadow/md sięga ok. 10 px w dół).
+ */
+export function CarouselContent({ className, ...props }) {
+  const { viewportRef } = useCarousel()
+  return (
+    <div ref={viewportRef} data-slot="carousel-viewport" className="-my-3 overflow-hidden py-3">
+      <div data-slot="carousel-content" className={cn('-ml-6 flex', className)} {...props} />
+    </div>
+  )
+}
+
+/** Element toru: odstęp 24 px (gap/6) to lewy padding, szerokość ustawia rodzic przez `basis-*`. */
+export function CarouselItem({ className, ...props }) {
+  return (
+    <div
+      role="group"
+      aria-roledescription="slide"
+      data-slot="carousel-item"
+      className={cn('min-w-0 shrink-0 grow-0 basis-full pl-6', className)}
+      {...props}
+    />
+  )
+}
+
+/**
+ * Figma: Button Icon (primary, 48 × 48 px, ikona 24 px, bez cienia); disabled to opacity/40.
+ * Przycisk to Button z DS (size default, 48 px, pełne zaokrąglenie) bez poziomego paddingu.
+ */
+const CONTROL_CLASS = 'w-12 px-0 disabled:opacity-40'
+
+export function CarouselPrevious({ className, ...props }) {
+  const { scrollPrev, canScrollPrev } = useCarousel()
+  return (
+    <Button
+      data-slot="carousel-previous"
+      aria-label="Poprzedni slajd"
+      disabled={!canScrollPrev}
+      onClick={scrollPrev}
+      className={cn(CONTROL_CLASS, className)}
+      {...props}
+    >
+      <Icon src={chevronRightIcon} className="rotate-180" />
+    </Button>
+  )
+}
+
+export function CarouselNext({ className, ...props }) {
+  const { scrollNext, canScrollNext } = useCarousel()
+  return (
+    <Button
+      data-slot="carousel-next"
+      aria-label="Następny slajd"
+      disabled={!canScrollNext}
+      onClick={scrollNext}
+      className={cn(CONTROL_CLASS, className)}
+      {...props}
+    >
+      <Icon src={chevronRightIcon} />
+    </Button>
+  )
+}
+
+/** Licznik pozycji „1/4” (body/md/regular); czytnik ekranu dostaje zmianę przez aria-live. */
+export function CarouselCounter({ className, ...props }) {
+  const { selected, count } = useCarousel()
+  return (
+    <p
+      aria-live="polite"
+      data-slot="carousel-counter"
+      className={cn('text-body-md text-foreground', className)}
+      {...props}
+    >
+      {count > 0 && `${selected + 1}/${count}`}
+    </p>
+  )
+}

@@ -9,7 +9,9 @@
 @layer base {
   html {
     color: var(--color-foreground);
-    background: var(--color-background);
+    /* Tło strony (Figma: color/bg/background) jest globalne: sekcje nie ustawiają własnego tła.
+       Wyjątki to elementy z gradientem i karty. */
+    background: var(--color-page);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     @apply font-sans;
@@ -18,6 +20,6 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-page text-foreground;
   }
 }

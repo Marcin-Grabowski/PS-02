@@ -1,19 +1,25 @@
-function About() {
+import peopleTeamColorSwatches from '@/assets/images/people-team-color-swatches.png'
+import MediaSplit from '@/site/sections/MediaSplit.jsx'
+
+const ITEMS = [
+  'Uczą doświadczeni praktycy: graficy, programiści, poligrafowie i projektanci.',
+  'Programy uwzględniają wymagania pracodawców.',
+  'Dyplom kursu rocznego jest polsko-angielski, z hologramem, i nie wymaga tłumaczenia przysięgłego.',
+]
+
+/**
+ * Figma: Section / School introduction (Section / Media split, media=left, content=list).
+ * Adres strony o szkole nie jest jeszcze znany, więc `href` to tymczasowo „#”.
+ */
+export default function About() {
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-h1 text-foreground">O nas</h1>
-      <p className="text-body text-foreground">
-        Jesteśmy grupą pasjonatów grafiki komputerowej, którzy od lat zajmują się tworzeniem profesjonalnych projektów graficznych. Nasze doświadczenie obejmuje zarówno pracę w agencjach reklamowych, jak i prowadzenie własnych projektów.
-      </p>
-      <p className="text-body text-foreground">
-        W naszej pracy stawiamy na kreatywność, innowacyjność i dbałość o detale. Wierzymy, że grafika komputerowa to nie tylko narzędzie do komunikacji wizualnej, ale także forma sztuki, która może inspirować i poruszać emocje.
-      </p>
-      <p className="text-body text-foreground">
-        Nasze kursy są skierowane do osób, które chcą rozwijać swoje umiejętności w zakresie grafiki komputerowej, niezależnie od poziomu zaawansowania. Oferujemy zarówno kursy dla początkujących, jak i zaawansowane szkolenia dla profesjonalistów.
-      </p>
-    </div>
+    <MediaSplit
+      image={peopleTeamColorSwatches}
+      badge="Publishing School"
+      title="Uczymy praktycznie, od pierwszych zajęć"
+      description="Od 1998 roku przygotowujemy do pracy w zawodach graficznych. Nie prowadzimy wykładów: na każdych zajęciach pracujesz w programie nad konkretnym projektem."
+      items={ITEMS}
+      cta={{ label: 'Poznaj szkołę', href: '#' }}
+    />
   )
 }
-
-export default About
-

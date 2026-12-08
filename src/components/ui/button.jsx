@@ -16,6 +16,9 @@ const buttonVariants = cva(
         // Figma: button / variant=primary, surface=dark (tylko na ciemnym tle, focus w kolorze ring-inverse)
         inverse:
           "border-0 bg-btn-primary-inverse text-btn-primary-inverse-text hover:bg-btn-primary-inverse-hover active:bg-btn-primary-inverse-active focus-visible:outline-ring-inverse",
+        // Figma: button / variant=secondary, surface=dark (kontur → wypełnienie, tekst zmienia kolor razem z tłem)
+        "outline-inverse":
+          "border-btn-secondary-inverse bg-transparent text-btn-secondary-inverse hover:border-btn-secondary-inverse-hover hover:bg-btn-secondary-inverse-hover hover:text-btn-primary-inverse-text active:border-btn-secondary-inverse-active active:bg-btn-secondary-inverse-active active:text-btn-primary-inverse-text focus-visible:outline-ring-inverse",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:

@@ -11,6 +11,11 @@
   --font-icon: 'Material Symbols Outlined';
 
   --color-rating: #ffb200;
+  /* Gwiazdki w kartach opinii (Rating): component/rating/fill */
+  --color-rating-fill: #b85f02;
+
+  /* color/text/brand: nadtytuł sekcji (tekst w kolorze marki) */
+  --color-brand: #b04090;
 
   --color-badge-important: #e8d4e2;
   --color-badge-important-foreground: #612350;
@@ -31,6 +36,10 @@
   --color-btn-primary-inverse-hover: #e8d4e2;
   --color-btn-primary-inverse-active: #e8d4e2;
   --color-btn-primary-inverse-text: #451c39;
+  /* secondary-inverse: content/default (kontur i tekst), bg/hover, bg/active; tekst na hover to btn-primary-inverse-text */
+  --color-btn-secondary-inverse: #e8d4e2;
+  --color-btn-secondary-inverse-hover: #f9f6f8;
+  --color-btn-secondary-inverse-active: #e8d4e2;
   --color-ring-inverse: #a1ddec;
 
   /* Ikony (Wrapper): color/icon/brand, color/icon/bg-brand */
@@ -51,6 +60,11 @@
 
   /* color/text/link */
   --color-link: #b04090;
+
+  /* Formularze: component/input/border-hover, color/border/error, component/alert/error/border (obwódka pola z błędem) */
+  --color-input-hover: #404040;
+  --color-error-border: #ae2222;
+  --color-error-ring: #f1b4b3;
 
   /* Kategorie kursów: jasne tło + kolor ikony (Wrapper soft), akcent + tekst na akcencie (Badge default) */
   --color-cat-3d: #fed6b8;
@@ -208,9 +222,14 @@
  * Nadpisania shadcn wartościami z Figmy (muszą być na końcu pliku).
  * ring = teal z focusu przycisków; radius/lg, xl, 2xl, 3xl = 8, 12, 16, 24 px
  * (shadcn liczy je z --radius: 10, 14, 18 i 22 px).
+ * Formularze: input = component/input/border (ramka pól i checkboxa), destructive = tekst błędu,
+ * muted-foreground = tekst pomocniczy i placeholder.
  */
 :root {
   --ring: #008493;
+  --input: #737373;
+  --destructive: #811b1d;
+  --muted-foreground: #404040;
 }
 @theme inline {
   --radius-lg: 0.5rem;

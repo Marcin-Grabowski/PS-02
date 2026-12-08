@@ -3,7 +3,7 @@ import deployedCodeIcon from '@/assets/icons/deployed-code.svg'
 import printAddIcon from '@/assets/icons/print-add.svg'
 import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
 import { Badge } from '@/components/ui/badge.jsx'
-import { CardCourse } from '@/components/ui/card-course.jsx'
+import { CardCourse } from '@/components/ui/card/card-course.jsx'
 
 const META = {
   duration: '200 godz. · 2 weekendy w miesiącu',

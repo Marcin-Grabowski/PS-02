@@ -2,7 +2,7 @@ import historyIcon from '@/assets/icons/history.svg'
 import topicIcon from '@/assets/icons/topic.svg'
 import workspacePremiumIcon from '@/assets/icons/workspace-premium.svg'
 import computerIcon from '@/assets/icons/computer.svg'
-import { CardStat } from '@/components/ui/card-stat.jsx'
+import { CardStat } from '@/components/ui/card/card-stat.jsx'
 
 const STATS = [
   { icon: historyIcon, title: '28 lat', description: 'Uczymy grafiki od 1998 roku' },

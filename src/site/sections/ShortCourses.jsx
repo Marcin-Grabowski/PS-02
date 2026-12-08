@@ -1,6 +1,6 @@
 import menuBookIcon from '@/assets/icons/menu-book.svg'
 import { Badge } from '@/components/ui/badge.jsx'
-import { CardCourse } from '@/components/ui/card-course.jsx'
+import { CardCourse } from '@/components/ui/card/card-course.jsx'
 
 /**
  * Figma: Section / Short courses (wariant Section / Cards z 2 kartami: Card / Course + karta

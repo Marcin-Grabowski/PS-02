@@ -4,7 +4,7 @@ import handshakeIcon from '@/assets/icons/handshake.svg'
 import savingsIcon from '@/assets/icons/savings.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
-import { CardInfo } from '@/components/ui/card-info.jsx'
+import { CardInfo } from '@/components/ui/card/card-info.jsx'
 import { cn } from '@/lib/utils'
 
 const SOURCES = [
