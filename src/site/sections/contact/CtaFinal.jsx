@@ -29,18 +29,20 @@ function CtaAction({ label, href, variant }) {
  * na ciemnym gradiencie z nagłówkiem, telefonem i dwoma przyciskami. Wariantu Business banner
  * na razie nie ma. Na mobile tekst jest wyrównany do lewej, a przyciski leżą jeden pod drugim.
  * - `title`, `description`: nagłówek i pierwszy wiersz pod nim (drugi to zawsze telefony szkoły);
- * - `primary`, `secondary`: { label, href }; `href` jest opcjonalny (bez niego przycisk nic nie robi).
+ * - `primary`, `secondary`: { label, href }; `href` jest opcjonalny (bez niego przycisk nic nie robi);
+ * - `className`: zmiana paddingu sekcji, np. `lg:pb-24` na podstronie, gdzie CTA jest ostatnie przed stopką.
  */
 export default function CtaFinal({
   title = DEFAULT_TITLE,
   description = DEFAULT_DESCRIPTION,
   primary = DEFAULT_PRIMARY,
   secondary = DEFAULT_SECONDARY,
+  className,
 }) {
   return (
     <section
       aria-labelledby="cta-final-title"
-      className="section-gutter flex flex-col items-center bg-page py-12"
+      className={cn('section-gutter flex flex-col items-center bg-page py-12', className)}
     >
       <div className="section-container bg-brand-gradient relative overflow-hidden rounded-3xl px-6 py-10 md:px-20 md:py-12 md:shadow-sm">
         <div

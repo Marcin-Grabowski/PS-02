@@ -24,8 +24,21 @@
   --color-badge-important-accent-foreground: #ffffff;
   --color-badge-info: #c2edf2;
   --color-badge-info-foreground: #044d55;
+  --color-badge-info-accent: #00afcb;
+  --color-badge-info-accent-foreground: #053339;
+  /* Badge color=neutral (bg, foreground, accent, accent-foreground, border) i variant=destructive (bg, foreground) */
+  --color-badge-neutral: #e5e5e5;
+  --color-badge-neutral-foreground: #404040;
+  --color-badge-neutral-accent: #737373;
+  --color-badge-neutral-accent-foreground: #ffffff;
+  --color-badge-neutral-border: #737373;
+  --color-badge-destructive: #f9dfdf;
+  --color-badge-destructive-foreground: #811b1d;
   /* Badge color=white: tylko na ciemnym tle */
+  --color-badge-white: #e5e5e5;
   --color-badge-white-foreground: #ffffff;
+  --color-badge-white-accent: #ffffff;
+  --color-badge-white-accent-foreground: #171717;
 
   --color-btn-primary: #b04090;
   --color-btn-primary-hover: #96367b;

@@ -1,0 +1,336 @@
+- generic [ref=f10e2]:
+  - banner [ref=f10e3]:
+    - generic [ref=f10e5]:
+      - link "Publishing School, strona główna" [ref=f10e6] [cursor=pointer]:
+        - /url: /
+      - navigation "Nawigacja główna" [ref=f10e11]:
+        - list [ref=f10e12]:
+          - listitem [ref=f10e13]:
+            - link "Kursy" [ref=f10e14] [cursor=pointer]:
+              - /url: /#kursy-roczne
+          - listitem [ref=f10e15]:
+            - link "Rekrutacja" [ref=f10e16] [cursor=pointer]:
+              - /url: /rekrutacja
+          - listitem [ref=f10e17]:
+            - link "Dla firm" [ref=f10e18] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=f10e19]:
+            - link "O nas" [ref=f10e20] [cursor=pointer]:
+              - /url: /o-szkole
+          - listitem [ref=f10e21]:
+            - link "Blog" [ref=f10e22] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=f10e23]:
+            - link "Kontakt" [ref=f10e24] [cursor=pointer]:
+              - /url: /#kontakt
+        - link "Zapytaj o kurs" [ref=f10e25] [cursor=pointer]:
+          - /url: "#"
+  - main [ref=f10e26]:
+    - navigation "Okruszki" [ref=f10e29]:
+      - list [ref=f10e30]:
+        - listitem [ref=f10e31]:
+          - link "Strona główna" [ref=f10e32] [cursor=pointer]:
+            - /url: /strona-glowna
+        - listitem [ref=f10e35]:
+          - generic [ref=f10e36]: O szkole
+    - region "Uczymy grafiki komputerowej od 1998 roku" [ref=f10e37]:
+      - generic [ref=f10e40]:
+        - generic [ref=f10e41]:
+          - heading "Uczymy grafiki komputerowej od 1998 roku" [level=1] [ref=f10e42]
+          - paragraph [ref=f10e43]: "Jesteśmy szkołą grafiki komputerowej w Krakowie. Uczymy wyłącznie praktycznie, bez wykładów: grafiki 3D, web designu, DTP i grafiki reklamowej."
+        - list [ref=f10e44]:
+          - listitem [ref=f10e45]:
+            - generic [ref=f10e47]: Naukę prowadzą doświadczeni graficy, programiści i poligrafowie
+          - listitem [ref=f10e48]:
+            - generic [ref=f10e50]: Uczysz się w grupie od 10 do 12 osób
+          - listitem [ref=f10e51]:
+            - generic [ref=f10e53]: Wpis do RSPO (nr 277460) i Rejestru Instytucji Szkoleniowych WUP
+    - list [ref=f10e56]:
+      - listitem [ref=f10e57]:
+        - generic [ref=f10e61]:
+          - paragraph [ref=f10e62]: 28 lat
+          - paragraph [ref=f10e63]: doświadczenia w nauczaniu grafiki
+      - listitem [ref=f10e64]:
+        - generic [ref=f10e68]:
+          - paragraph [ref=f10e69]: Orły Edukacji
+          - paragraph [ref=f10e70]: 7 lat z rzędu, od 2019 roku
+      - listitem [ref=f10e71]:
+        - generic [ref=f10e75]:
+          - paragraph [ref=f10e76]: Kraków i online
+          - paragraph [ref=f10e77]: forma zależy od kursu
+      - listitem [ref=f10e78]:
+        - generic [ref=f10e82]:
+          - paragraph [ref=f10e83]: RSPO 277460
+          - paragraph [ref=f10e84]: wpis do Rejestru Szkół i Placówek
+    - region "Uczysz się, pracując nad projektami" [ref=f10e85]:
+      - generic [ref=f10e86]:
+        - generic [ref=f10e87]:
+          - generic [ref=f10e88]: Jak uczymy
+          - heading "Uczysz się, pracując nad projektami" [level=2] [ref=f10e89]
+          - paragraph [ref=f10e90]: Na zajęciach pracujesz w programach graficznych i wykonujesz zadania związane z tematem kursu. W Krakowie zajęcia odbywają się na komputerach Mac, a online uczysz się na własnym komputerze PC lub Mac.
+        - list [ref=f10e91]:
+          - listitem [ref=f10e92]:
+            - generic [ref=f10e96]:
+              - heading "Praca w programie" [level=3] [ref=f10e97]
+              - paragraph [ref=f10e98]: Od pierwszych zajęć ćwiczysz w programie, którego dotyczy kurs, np. w Figmie, Blenderze albo InDesignie.
+          - listitem [ref=f10e99]:
+            - generic [ref=f10e103]:
+              - heading "Zadania projektowe" [level=3] [ref=f10e104]
+              - paragraph [ref=f10e105]: "Każde narzędzie od razu wykorzystujesz w zadaniu: plakacie, stronie www, modelu 3D albo składzie publikacji."
+          - listitem [ref=f10e106]:
+            - generic [ref=f10e110]:
+              - heading "Przykłady z zawodu" [level=3] [ref=f10e111]
+              - paragraph [ref=f10e112]: Prowadzący pokazują na przykładach z pracy, do czego służy to, czego się uczysz.
+    - region "Orły Edukacji siedem lat z rzędu" [ref=f10e113]:
+      - generic [ref=f10e116]:
+        - generic [ref=f10e117]:
+          - generic [ref=f10e118]: Nagrody
+          - heading "Orły Edukacji siedem lat z rzędu" [level=2] [ref=f10e119]
+          - paragraph [ref=f10e120]: Tytuł Orły Edukacji otrzymujemy nieprzerwanie od 2019 roku. Pracę szkoły doceniła też Kancelaria Senatu, która wydała nam rekomendację.
+        - list [ref=f10e121]:
+          - listitem [ref=f10e122]:
+            - generic [ref=f10e125]: "Orły Edukacji: 2019, 2020, 2021, 2022, 2023, 2024 i 2025"
+          - listitem [ref=f10e126]:
+            - generic [ref=f10e129]: Rekomendacja Kancelarii Senatu
+    - region "Poznaj osoby, od których będziesz się uczyć" [ref=f10e130]:
+      - generic [ref=f10e131]:
+        - generic [ref=f10e132]:
+          - generic [ref=f10e133]: Kadra
+          - heading "Poznaj osoby, od których będziesz się uczyć" [level=2] [ref=f10e134]
+          - paragraph [ref=f10e135]: Zajęcia prowadzą graficy, projektanci, programiści i poligrafowie, którzy na co dzień pracują w zawodzie. Zobacz, czego uczą i w jakich programach.
+        - list [ref=f10e136]:
+          - listitem [ref=f10e137]:
+            - article [ref=f10e138]:
+              - generic [ref=f10e139]:
+                - generic [ref=f10e140]:
+                  - heading "Ewa Kowalczyk" [level=3] [ref=f10e141]
+                  - paragraph [ref=f10e142]: Projektantka UX
+                - paragraph [ref=f10e143]: Projektowanie UX i UI
+                - generic [ref=f10e144]: Web design
+          - listitem [ref=f10e145]:
+            - article [ref=f10e146]:
+              - generic [ref=f10e147]:
+                - generic [ref=f10e148]:
+                  - heading "Anna Zielińska" [level=3] [ref=f10e149]
+                  - paragraph [ref=f10e150]: Projektantka grafiki 3D
+                - paragraph [ref=f10e151]: Modelowanie w Blenderze
+                - generic [ref=f10e152]: Grafika 3D
+          - listitem [ref=f10e153]:
+            - article [ref=f10e154]:
+              - generic [ref=f10e155]:
+                - generic [ref=f10e156]:
+                  - heading "Tomasz Kaczmarek" [level=3] [ref=f10e157]
+                  - paragraph [ref=f10e158]: Projektant graficzny
+                - paragraph [ref=f10e159]: Illustrator, Photoshop i Canva
+                - generic [ref=f10e160]: Grafika i marketing
+      - link "Poznaj całą kadrę" [ref=f10e161] [cursor=pointer]:
+        - /url: "#"
+    - region "Zobacz prace absolwentów" [ref=f10e162]:
+      - generic [ref=f10e163]:
+        - generic [ref=f10e164]:
+          - generic [ref=f10e165]: Prace absolwentów
+          - heading "Zobacz prace absolwentów" [level=2] [ref=f10e166]
+          - paragraph [ref=f10e167]: Zobacz projekty graficzne, wizualizacje i strony przygotowane podczas nauki. Galeria pomaga porównać obszary, zanim wybierzesz kurs.
+        - list [ref=f10e168]:
+          - listitem [ref=f10e169]:
+            - figure "Natalia S. Grafika 3D" [ref=f10e170]:
+              - 'img "Wizualizacja 3D: koszyk zakupowy, torby i wykresy na ciemnym podeście." [ref=f10e171]'
+              - generic [ref=f10e172]:
+                - generic [ref=f10e173]: Natalia S.
+                - generic [ref=f10e174]: Grafika 3D
+          - listitem [ref=f10e175]:
+            - figure "Kamil D. Graphic Designer" [ref=f10e176]:
+              - 'img "Ilustracja 3D: okno przeglądarki ze schematem sieci na pomarańczowym tle." [ref=f10e177]'
+              - generic [ref=f10e178]:
+                - generic [ref=f10e179]: Kamil D.
+                - generic [ref=f10e180]: Graphic Designer
+          - listitem [ref=f10e181]:
+            - figure "Zuzanna L. Web Designer UI/UX" [ref=f10e182]:
+              - 'img "Abstrakcyjna grafika: różowe i niebieskie fale." [ref=f10e183]'
+              - generic [ref=f10e184]:
+                - generic [ref=f10e185]: Zuzanna L.
+                - generic [ref=f10e186]: Web Designer UI/UX
+      - link "Zobacz więcej prac" [ref=f10e187] [cursor=pointer]:
+        - /url: "#"
+    - region "Opinie słuchaczy w Google" [ref=f10e188]:
+      - generic [ref=f10e189]:
+        - generic [ref=f10e190]:
+          - paragraph [ref=f10e191]: Opinie
+          - heading "Opinie słuchaczy w Google" [level=2] [ref=f10e192]
+          - paragraph [ref=f10e193]: Tak o zajęciach piszą słuchacze kursów rocznych i krótkich.
+          - generic [ref=f10e194]:
+            - img "Google" [ref=f10e195]
+            - generic [ref=f10e196]:
+              - generic [ref=f10e197]: 5,0
+              - img "Ocena 5,0 na 5" [ref=f10e198]: ★★★★★
+              - generic [ref=f10e199]: 109 opinii
+        - region [ref=f10e200]:
+          - generic [ref=f10e202]:
+            - group [ref=f10e203]:
+              - article [ref=f10e204]:
+                - generic [ref=f10e205]:
+                  - generic [ref=f10e207]: MK
+                  - generic [ref=f10e208]:
+                    - paragraph [ref=f10e209]: Marta K.
+                    - paragraph [ref=f10e210]: Web Designer UI/UX
+                - img "Ocena 5 na 5" [ref=f10e211]
+                - paragraph [ref=f10e217]: Po roku mam portfolio z trzema projektami i pierwsze zlecenia od klientów.
+            - group [ref=f10e218]:
+              - article [ref=f10e219]:
+                - generic [ref=f10e220]:
+                  - generic [ref=f10e222]: TW
+                  - generic [ref=f10e223]:
+                    - paragraph [ref=f10e224]: Tomasz W.
+                    - paragraph [ref=f10e225]: Grafika 3D
+                - img "Ocena 5 na 5" [ref=f10e226]
+                - paragraph [ref=f10e232]: Prowadzący pokazywali, jak pracują w studiu. Wizualizacje z zajęć pokazuję dziś klientom.
+            - group [ref=f10e233]:
+              - article [ref=f10e234]:
+                - generic [ref=f10e235]:
+                  - generic [ref=f10e237]: AP
+                  - generic [ref=f10e238]:
+                    - paragraph [ref=f10e239]: Agnieszka P.
+                    - paragraph [ref=f10e240]: Grafika DTP
+                - img "Ocena 5 na 5" [ref=f10e241]
+                - paragraph [ref=f10e247]: Konkretne zadania na każdych zajęciach. Wiem, jak przygotować plik do drukarni bez poprawek.
+            - group [ref=f10e248]:
+              - article [ref=f10e249]:
+                - generic [ref=f10e250]:
+                  - generic [ref=f10e252]: PS
+                  - generic [ref=f10e253]:
+                    - paragraph [ref=f10e254]: Paweł S.
+                    - paragraph [ref=f10e255]: Blender 3D od podstaw
+                - img "Ocena 5 na 5" [ref=f10e256]
+                - paragraph [ref=f10e262]: Trzy dni i pierwsza scena gotowa. Dobre tempo dla kogoś, kto wcześniej nie otwierał Blendera.
+            - group [ref=f10e263]:
+              - article [ref=f10e264]:
+                - generic [ref=f10e265]:
+                  - generic [ref=f10e267]: KM
+                  - generic [ref=f10e268]:
+                    - paragraph [ref=f10e269]: Karolina M.
+                    - paragraph [ref=f10e270]: Graphic Designer
+                - img "Ocena 5 na 5" [ref=f10e271]
+                - paragraph [ref=f10e277]: Zajęcia w weekendy dało się pogodzić z pracą. Sekretariat pomógł mi z wnioskiem o dofinansowanie.
+            - group [ref=f10e278]:
+              - article [ref=f10e279]:
+                - generic [ref=f10e280]:
+                  - generic [ref=f10e282]: MR
+                  - generic [ref=f10e283]:
+                    - paragraph [ref=f10e284]: Michał R.
+                    - paragraph [ref=f10e285]: Webflow od podstaw
+                - img "Ocena 5 na 5" [ref=f10e286]
+                - paragraph [ref=f10e292]: Przeniosłem projekt z Figmy na działającą stronę jeszcze w trakcie kursu. Bez pisania kodu.
+          - generic [ref=f10e293]:
+            - button "Poprzednie opinie" [disabled]
+            - paragraph [ref=f10e294]: 1/4
+            - button "Następne opinie" [ref=f10e295]
+    - region "Dokumenty i uprawnienia" [ref=f10e297]:
+      - generic [ref=f10e298]:
+        - generic [ref=f10e299]:
+          - generic [ref=f10e300]: Dokumenty
+          - heading "Dokumenty i uprawnienia" [level=2] [ref=f10e301]
+          - paragraph [ref=f10e302]: Szkoła działa na podstawie wpisów do rejestrów oświatowych. Sprawdź, jaki dokument dostajesz po kursie.
+        - list [ref=f10e303]:
+          - listitem [ref=f10e304]:
+            - generic [ref=f10e308]:
+              - heading "Wpis do RSPO" [level=3] [ref=f10e309]
+              - paragraph [ref=f10e310]: Szkoła jest w Rejestrze Szkół i Placówek Oświatowych pod numerem 277460.
+          - listitem [ref=f10e311]:
+            - generic [ref=f10e315]:
+              - heading "Instytucja szkoleniowa" [level=3] [ref=f10e316]
+              - paragraph [ref=f10e317]: Wpis do Rejestru Instytucji Szkoleniowych WUP w Krakowie, nr 2.12/00188/2021.
+          - listitem [ref=f10e318]:
+            - generic [ref=f10e322]:
+              - heading "Po kursie rocznym" [level=3] [ref=f10e323]
+              - paragraph [ref=f10e324]: Dostajesz dwujęzyczny dyplom z hologramem i zaświadczenie MEN.
+          - listitem [ref=f10e325]:
+            - generic [ref=f10e329]:
+              - heading "Po kursie krótkim" [level=3] [ref=f10e330]
+              - paragraph [ref=f10e331]: Dostajesz certyfikat z hologramem szkoły. Wysyłamy go pocztą po kursie.
+  - contentinfo [ref=f10e332]:
+    - generic [ref=f10e333]:
+      - generic [ref=f10e334]:
+        - generic [ref=f10e336]:
+          - generic [ref=f10e337]:
+            - generic [ref=f10e338]:
+              - link "Publishing School, strona główna" [ref=f10e339] [cursor=pointer]:
+                - /url: /
+              - paragraph [ref=f10e344]: Szkoła grafiki komputerowej
+            - paragraph [ref=f10e345]: Od 1998 roku uczymy grafiki praktycznie, na kursach rocznych i krótkich, online i w Krakowie.
+          - list "Media społecznościowe" [ref=f10e346]:
+            - listitem [ref=f10e347]:
+              - link "Publishing School na LinkedIn" [ref=f10e348] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=f10e349]:
+              - link "Publishing School na Facebooku" [ref=f10e350] [cursor=pointer]:
+                - /url: "#"
+          - list [ref=f10e351]:
+            - listitem [ref=f10e352]:
+              - link "sekretariat@publishingschool.pl" [ref=f10e353] [cursor=pointer]:
+                - /url: mailto:sekretariat@publishingschool.pl
+            - listitem [ref=f10e354]:
+              - link "+48 504 068 626" [ref=f10e355] [cursor=pointer]:
+                - /url: tel:+48504068626
+            - listitem [ref=f10e356]:
+              - link "+48 12 411 65 66" [ref=f10e357] [cursor=pointer]:
+                - /url: tel:+48124116566
+        - navigation "Nawigacja w stopce" [ref=f10e358]:
+          - generic [ref=f10e359]:
+            - paragraph [ref=f10e360]: Kursy
+            - list "Kursy" [ref=f10e361]:
+              - listitem [ref=f10e362]:
+                - link "Grafika 3D" [ref=f10e363] [cursor=pointer]:
+                  - /url: /kursy-roczne/grafika-3d
+              - listitem [ref=f10e366]:
+                - link "Web Designer UI/UX" [ref=f10e367] [cursor=pointer]:
+                  - /url: /kursy-roczne/web-designer-ui-ux
+              - listitem [ref=f10e370]:
+                - link "Grafika DTP" [ref=f10e371] [cursor=pointer]:
+                  - /url: /kursy-roczne/grafika-dtp
+              - listitem [ref=f10e374]:
+                - link "Graphic Designer" [ref=f10e375] [cursor=pointer]:
+                  - /url: /kursy-roczne/graphic-designer
+              - listitem [ref=f10e378]:
+                - link "Kursy krótkie" [ref=f10e379] [cursor=pointer]:
+                  - /url: /#short-courses-title
+          - generic [ref=f10e382]:
+            - paragraph [ref=f10e383]: Zapisy
+            - list "Zapisy" [ref=f10e384]:
+              - listitem [ref=f10e385]:
+                - link "Rekrutacja" [ref=f10e386] [cursor=pointer]:
+                  - /url: /rekrutacja
+              - listitem [ref=f10e389]:
+                - link "Dofinansowanie" [ref=f10e390] [cursor=pointer]:
+                  - /url: /#dofinansowanie
+          - generic [ref=f10e393]:
+            - paragraph [ref=f10e394]: Publishing School
+            - list "Publishing School" [ref=f10e395]:
+              - listitem [ref=f10e396]:
+                - link "Dla firm" [ref=f10e397] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f10e400]:
+                - link "O nas" [ref=f10e401] [cursor=pointer]:
+                  - /url: /o-szkole
+              - listitem [ref=f10e404]:
+                - link "Kadra" [ref=f10e405] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f10e408]:
+                - link "Prace absolwentów" [ref=f10e409] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f10e412]:
+                - link "Blog" [ref=f10e413] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f10e416]:
+                - link "Kontakt" [ref=f10e417] [cursor=pointer]:
+                  - /url: /#kontakt
+      - generic [ref=f10e420]:
+        - separator [ref=f10e421]
+        - generic [ref=f10e422]:
+          - paragraph [ref=f10e423]: © 2026 Publishing School · NIP 675-178-63-00 · REGON 388971036 · Rejestr Szkół i Placówek Oświatowych nr 277460
+          - list [ref=f10e424]:
+            - listitem [ref=f10e425]:
+              - link "Polityka prywatności" [ref=f10e426] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=f10e427]:
+              - link "Procedura reklamacyjna" [ref=f10e428] [cursor=pointer]:
+                - /url: "#"

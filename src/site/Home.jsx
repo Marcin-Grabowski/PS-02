@@ -1,7 +1,7 @@
 import Hero from '@/site/sections/hero/Hero.jsx'
 import SocialProof from '@/site/sections/proof/SocialProof.jsx'
 import LongCourses from '@/site/sections/content/LongCourses.jsx'
-import Dofinansowania from '@/site/sections/offer/Dofinansowania.jsx'
+import FundingOptions from '@/site/sections/offer/FundingOptions.jsx'
 import ShortCourses from '@/site/sections/content/ShortCourses.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import About from '@/site/sections/content/About.jsx'
@@ -15,7 +15,7 @@ export default function Home() {
       <Hero />
       <SocialProof />
       <LongCourses />
-      <Dofinansowania />
+      <FundingOptions id="dofinansowanie" />
       <ShortCourses />
       <CtaFinal />
       <About />

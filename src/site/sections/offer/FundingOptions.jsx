@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import accountBalanceIcon from '@/assets/icons/account-balance.svg'
 import businessCenterIcon from '@/assets/icons/business-center.svg'
 import handshakeIcon from '@/assets/icons/handshake.svg'
@@ -34,12 +35,35 @@ const SOURCES = [
   },
 ]
 
-/** Figma: Section / Funding overview (ciemny gradient, nagłówek, cztery karty Card, przycisk primary-inverse). */
-export default function Dofinansowania() {
+// Adres strony z dofinansowaniami nie jest jeszcze znany, więc `href` to tymczasowo „#”.
+const DEFAULT_CTA = { label: 'Sprawdź możliwe dofinansowania', href: '#' }
+
+/**
+ * Figma: Section / Funding overview (ciemny gradient, nagłówek, cztery karty Card, przycisk
+ * primary-inverse). Ten sam układ ma wariant Section / Funding overview — Dokumenty (strona O szkole:
+ * inny tekst, bez przycisku), więc domyślna treść to strona główna, a podstrona podaje własną propsami:
+ * `badge`, `title`, `description`, `items` (`icon`, `title`, `description` dla CardInfo) i `cta`
+ * (`{ label, href }`; `null` pomija przycisk).
+ * Nazwę sekcji dla czytnika (`aria-labelledby`) daje `useId`, więc instancji może być dowolnie wiele.
+ * `id` (opcjonalne) to kotwica, do której prowadzi link z zewnątrz (np. „Dofinansowanie” w stopce);
+ * podaje je strona, która chce być celem linku, a `scroll-mt-20` zostawia miejsce pod przypiętym
+ * nagłówkiem (80 px, WCAG 2.4.11).
+ */
+export default function FundingOptions({
+  id,
+  badge = 'Dofinansowanie',
+  title = 'Nie zawsze płacisz z własnej kieszeni',
+  description = 'Szkoła jest w Rejestrze Instytucji Szkoleniowych WUP w Krakowie, co ułatwia uzyskanie dofinansowania. Kurs roczny możesz też opłacić w 11 ratach 0%.',
+  items = SOURCES,
+  cta = DEFAULT_CTA,
+}) {
+  const titleId = useId()
+
   return (
     <section
-      aria-labelledby="funding-title"
-      className="section-gutter bg-brand-gradient relative flex flex-col items-center overflow-hidden py-12 lg:py-24"
+      id={id}
+      aria-labelledby={titleId}
+      className="section-gutter bg-brand-gradient relative flex scroll-mt-20 flex-col items-center overflow-hidden py-12 lg:py-24"
     >
       <div
         aria-hidden="true"
@@ -48,29 +72,27 @@ export default function Dofinansowania() {
       <div className="section-container relative flex flex-col items-center gap-8">
         <div className="flex max-w-210.5 flex-col items-center gap-4 text-center text-white">
           <Badge variant="ghost" size="sm" color="white">
-            Dofinansowanie
+            {badge}
           </Badge>
-          <h2 id="funding-title" className="text-h2">
-            Nie zawsze płacisz z własnej kieszeni
+          <h2 id={titleId} className="text-h2">
+            {title}
           </h2>
-          <p className="max-w-156 text-body-md">
-            Szkoła jest w Rejestrze Instytucji Szkoleniowych WUP w Krakowie, co ułatwia uzyskanie
-            dofinansowania. Kurs roczny możesz też opłacić w 11 ratach 0%.
-          </p>
+          <p className="max-w-156 text-body-md">{description}</p>
         </div>
 
         <ul className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
-          {SOURCES.map((source) => (
-            <li key={source.title} className="flex">
-              <CardInfo {...source} className="w-full" />
+          {items.map((item) => (
+            <li key={item.title} className="flex">
+              <CardInfo {...item} className="w-full" />
             </li>
           ))}
         </ul>
 
-        {/* Adres strony z dofinansowaniami nie jest jeszcze znany, więc `href` to tymczasowo „#”. */}
-        <a href="#" className={cn(buttonVariants({ variant: 'inverse' }))}>
-          Sprawdź możliwe dofinansowania
-        </a>
+        {cta && (
+          <a href={cta.href} className={cn(buttonVariants({ variant: 'inverse' }))}>
+            {cta.label}
+          </a>
+        )}
       </div>
     </section>
   )

@@ -1,0 +1,398 @@
+- generic [ref=f9e2]:
+  - banner [ref=f9e3]:
+    - generic [ref=f9e5]:
+      - link "Publishing School, strona główna" [ref=f9e6] [cursor=pointer]:
+        - /url: /
+      - navigation "Nawigacja główna" [ref=f9e11]:
+        - list [ref=f9e12]:
+          - listitem [ref=f9e13]:
+            - link "Kursy" [ref=f9e14] [cursor=pointer]:
+              - /url: /#kursy-roczne
+          - listitem [ref=f9e15]:
+            - link "Rekrutacja" [ref=f9e16] [cursor=pointer]:
+              - /url: /rekrutacja
+          - listitem [ref=f9e17]:
+            - link "Dla firm" [ref=f9e18] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=f9e19]:
+            - link "O nas" [ref=f9e20] [cursor=pointer]:
+              - /url: /o-szkole
+          - listitem [ref=f9e21]:
+            - link "Blog" [ref=f9e22] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=f9e23]:
+            - link "Kontakt" [ref=f9e24] [cursor=pointer]:
+              - /url: /#kontakt
+        - link "Zapytaj o kurs" [ref=f9e25] [cursor=pointer]:
+          - /url: "#"
+  - main [ref=f9e26]:
+    - generic [ref=f9e29]:
+      - generic [ref=f9e30]:
+        - generic [ref=f9e31]:
+          - generic [ref=f9e32]: Nabór na kursy roczne 2026/2027 · do 30 września
+          - generic [ref=f9e34]: "Start: koniec września 2026"
+        - heading "Kursy grafiki komputerowej online i w Krakowie" [level=1] [ref=f9e35]:
+          - generic [ref=f9e36]: Kursy grafiki komputerowej
+          - generic [ref=f9e37]: online i w Krakowie
+        - paragraph [ref=f9e38]: Kurs roczny przygotowuje do pracy w grafice 3D, DTP, web designie albo reklamie. Kurs krótki to kilka dni nauki jednego programu, np. Photoshopa albo Blendera. Zajęcia są w weekendy, na żywo, z praktykami z branży.
+      - generic [ref=f9e39]:
+        - generic [ref=f9e40]:
+          - button "Zobacz kursy roczne" [ref=f9e41]
+          - button "Przeglądaj kursy krótkie" [ref=f9e42]
+        - paragraph [ref=f9e43]: „Wahasz się między kierunkami napisz maila lub zadzwoń"
+      - generic [ref=f9e44]:
+        - img "Google" [ref=f9e46]
+        - paragraph [ref=f9e47]:
+          - text: 5,0
+          - img "5 na 5 gwiazdek" [ref=f9e48]: ★★★★★
+          - text: (109 opinii)
+    - list [ref=f9e51]:
+      - listitem [ref=f9e52]:
+        - generic [ref=f9e56]:
+          - paragraph [ref=f9e57]: 28 lat
+          - paragraph [ref=f9e58]: Uczymy grafiki od 1998 roku
+      - listitem [ref=f9e59]:
+        - generic [ref=f9e63]:
+          - paragraph [ref=f9e64]: Orły Edukacji
+          - paragraph [ref=f9e65]: 7 lat z rzędu, od 2019 roku
+      - listitem [ref=f9e66]:
+        - generic [ref=f9e70]:
+          - paragraph [ref=f9e71]: Status słuchacza
+          - paragraph [ref=f9e72]: Honorują go ZUS i urzędy pracy
+      - listitem [ref=f9e73]:
+        - generic [ref=f9e77]:
+          - paragraph [ref=f9e78]: 11 rat 0%
+          - paragraph [ref=f9e79]: Płatność za kurs roczny
+    - region "Kursy roczne" [ref=f9e80]:
+      - generic [ref=f9e81]:
+        - generic [ref=f9e82]:
+          - generic [ref=f9e83]: Kursy roczne
+          - heading "Kursy roczne" [level=2] [ref=f9e84]
+          - paragraph [ref=f9e85]: Kursy roczne przygotowują do pracy w grafice 3D, DTP, web designie albo reklamie.
+        - list [ref=f9e86]:
+          - listitem [ref=f9e87]:
+            - link "Zobacz program kursu Grafika 3D" [ref=f9e88] [cursor=pointer]:
+              - /url: /kursy-roczne/grafika-3d
+              - generic [ref=f9e93]:
+                - generic [ref=f9e94]:
+                  - heading "Grafika 3D" [level=3] [ref=f9e95]
+                  - paragraph [ref=f9e96]: Wizualizacje i animacje do gier, filmu i architektury. Pracujesz w programach Blender, Maya, ZBrush, Unity i After Effects.
+                - list [ref=f9e97]:
+                  - listitem [ref=f9e98]: 200 godz. · 2 weekendy w miesiącu
+                  - listitem [ref=f9e101]: Online na żywo lub Kraków
+              - generic [ref=f9e104]: Zobacz program
+          - listitem [ref=f9e106]:
+            - link "Zobacz program kursu Grafika DTP" [ref=f9e107] [cursor=pointer]:
+              - /url: /kursy-roczne/grafika-dtp
+              - generic [ref=f9e112]:
+                - generic [ref=f9e113]:
+                  - heading "Grafika DTP" [level=3] [ref=f9e114]
+                  - paragraph [ref=f9e115]: Przygotowujesz publikacje do druku w InDesignie, Photoshopie i Illustratorze. Poznajesz techniki drukowania i składasz własny katalog.
+                - list [ref=f9e116]:
+                  - listitem [ref=f9e117]: 200 godz. · 2 weekendy w miesiącu
+                  - listitem [ref=f9e120]: Online na żywo lub Kraków
+              - generic [ref=f9e123]: Zobacz program
+          - listitem [ref=f9e125]:
+            - link "Zobacz program kursu Web Designer UI/UX" [ref=f9e126] [cursor=pointer]:
+              - /url: /kursy-roczne/web-designer-ui-ux
+              - generic [ref=f9e131]:
+                - generic [ref=f9e132]:
+                  - heading "Web Designer UI/UX" [level=3] [ref=f9e133]
+                  - paragraph [ref=f9e134]: Projektujesz interfejsy w Figmie, badasz potrzeby użytkowników i budujesz strony w WordPressie, Webflow oraz HTML i CSS.
+                - list [ref=f9e135]:
+                  - listitem [ref=f9e136]: 200 godz. · 2 weekendy w miesiącu
+                  - listitem [ref=f9e139]: Online na żywo lub Kraków
+              - generic [ref=f9e142]: Zobacz program
+          - listitem [ref=f9e144]:
+            - link "Zobacz program kursu Graphic Designer" [ref=f9e145] [cursor=pointer]:
+              - /url: /kursy-roczne/graphic-designer
+              - generic [ref=f9e150]:
+                - generic [ref=f9e151]:
+                  - heading "Graphic Designer" [level=3] [ref=f9e152]
+                  - paragraph [ref=f9e153]: Reklama do internetu i druku w Photoshopie, Illustratorze i InDesignie. Do tego copywriting z AI, film w After Effects i pakiet do social mediów.
+                - list [ref=f9e154]:
+                  - listitem [ref=f9e155]: 200 godz. · 2 weekendy w miesiącu
+                  - listitem [ref=f9e158]: Online na żywo lub Kraków
+              - generic [ref=f9e161]: Zobacz program
+    - region "Nie zawsze płacisz z własnej kieszeni" [ref=f9e163]:
+      - generic [ref=f9e164]:
+        - generic [ref=f9e165]:
+          - generic [ref=f9e166]: Dofinansowanie
+          - heading "Nie zawsze płacisz z własnej kieszeni" [level=2] [ref=f9e167]
+          - paragraph [ref=f9e168]: Szkoła jest w Rejestrze Instytucji Szkoleniowych WUP w Krakowie, co ułatwia uzyskanie dofinansowania. Kurs roczny możesz też opłacić w 11 ratach 0%.
+        - list [ref=f9e169]:
+          - listitem [ref=f9e170]:
+            - generic [ref=f9e174]:
+              - heading "Urząd pracy" [level=3] [ref=f9e175]
+              - paragraph [ref=f9e176]: Osoby bezrobotne i szukające pracy mogą dostać dofinansowanie albo bon szkoleniowy. O skierowanie zapytaj w swoim urzędzie pracy.
+          - listitem [ref=f9e177]:
+            - generic [ref=f9e181]:
+              - heading "Krajowy Fundusz Szkoleniowy" [level=3] [ref=f9e182]
+              - paragraph [ref=f9e183]: Dofinansowanie dla pracowników. Wniosek o środki z KFS składa pracodawca w urzędzie pracy.
+          - listitem [ref=f9e184]:
+            - generic [ref=f9e188]:
+              - heading "Pożyczka na kształcenie" [level=3] [ref=f9e189]
+              - paragraph [ref=f9e190]: Nieoprocentowana pożyczka na naukę, której część może zostać umorzona. Udzielają jej ARR Starachowice i Fundacja Fundusz Współpracy.
+          - listitem [ref=f9e191]:
+            - generic [ref=f9e195]:
+              - heading "Pracodawca" [level=3] [ref=f9e196]
+              - paragraph [ref=f9e197]: Firma może pokryć cały koszt kursu albo jego część. Jeśli prowadzisz działalność, opłatę za kurs wliczysz w koszty firmy.
+        - link "Sprawdź możliwe dofinansowania" [ref=f9e198] [cursor=pointer]:
+          - /url: "#"
+    - region "Jeden program albo temat, kilka dni nauki" [ref=f9e199]:
+      - generic [ref=f9e200]:
+        - generic [ref=f9e201]:
+          - generic [ref=f9e202]: Kursy krótkie
+          - heading "Jeden program albo temat, kilka dni nauki" [level=2] [ref=f9e203]
+          - paragraph [ref=f9e204]: "Wybierz konkretne narzędzie lub temat: od Photoshopa i Canvy po Blender, UX i przygotowanie do druku."
+        - list [ref=f9e205]:
+          - listitem [ref=f9e206]:
+            - link "Zobacz szczegóły kursu Blender 3D od podstaw" [ref=f9e207] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=f9e208]:
+                - generic [ref=f9e209]: Grafika 3D
+                - generic [ref=f9e214]:
+                  - generic [ref=f9e215]:
+                    - heading "Blender 3D od podstaw" [level=3] [ref=f9e216]
+                    - paragraph [ref=f9e217]: Od pierwszego uruchomienia programu do gotowego renderu własnej sceny 3D.
+                  - list [ref=f9e218]:
+                    - listitem [ref=f9e219]: 18, 19 i 25.07.2026
+                    - listitem [ref=f9e222]: 14 godz.
+                    - listitem [ref=f9e225]: Online na żywo
+              - generic [ref=f9e228]: Zobacz szczegóły
+          - listitem [ref=f9e230]:
+            - link "Sprawdź wszystkie kursy kursu Wszystkie kursy krótkie" [ref=f9e231] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=f9e234]:
+                - heading "Wszystkie kursy krótkie" [level=3] [ref=f9e235]
+                - paragraph [ref=f9e236]: "30 kursów w czterech działach: web design, grafika i marketing, DTP i druk, grafika 3D. Przy każdym sprawdzisz program, terminy i cenę."
+              - generic [ref=f9e237]: Sprawdź wszystkie kursy
+    - region "Kurs w Twoim terminie" [ref=f9e239]:
+      - generic [ref=f9e241]:
+        - generic [ref=f9e242]:
+          - heading "Kurs w Twoim terminie" [level=2] [ref=f9e243]
+          - generic [ref=f9e244]:
+            - paragraph [ref=f9e245]: Ustal harmonogram dla siebie albo zespołu, bez czekania na start grupy.
+            - paragraph [ref=f9e246]:
+              - text: "Zadzwoń:"
+              - link "+48 504 068 626" [ref=f9e247] [cursor=pointer]:
+                - /url: tel:+48504068626
+              - text: lub
+              - link "+48 12 411 65 66" [ref=f9e248] [cursor=pointer]:
+                - /url: tel:+48124116566
+        - generic [ref=f9e249]:
+          - button "Ustal termin kursu" [ref=f9e250]
+          - link "Oferta dla firm" [ref=f9e251] [cursor=pointer]:
+            - /url: "#"
+    - region "Uczymy praktycznie, od pierwszych zajęć" [ref=f9e252]:
+      - generic [ref=f9e255]:
+        - generic [ref=f9e256]:
+          - generic [ref=f9e257]: Publishing School
+          - heading "Uczymy praktycznie, od pierwszych zajęć" [level=2] [ref=f9e258]
+          - paragraph [ref=f9e259]: "Od 1998 roku przygotowujemy do pracy w zawodach graficznych. Nie prowadzimy wykładów: na każdych zajęciach pracujesz w programie nad konkretnym projektem."
+        - list [ref=f9e260]:
+          - listitem [ref=f9e261]:
+            - generic [ref=f9e264]: "Uczą doświadczeni praktycy: graficy, programiści, poligrafowie i projektanci."
+          - listitem [ref=f9e265]:
+            - generic [ref=f9e268]: Programy uwzględniają wymagania pracodawców.
+          - listitem [ref=f9e269]:
+            - generic [ref=f9e272]: Dyplom kursu rocznego jest polsko-angielski, z hologramem, i nie wymaga tłumaczenia przysięgłego.
+        - link "Poznaj szkołę" [ref=f9e273] [cursor=pointer]:
+          - /url: /o-szkole
+    - region "Opinie słuchaczy w Google" [ref=f9e274]:
+      - generic [ref=f9e275]:
+        - generic [ref=f9e276]:
+          - paragraph [ref=f9e277]: Opinie
+          - heading "Opinie słuchaczy w Google" [level=2] [ref=f9e278]
+          - paragraph [ref=f9e279]: Tak o zajęciach piszą słuchacze kursów rocznych i krótkich.
+          - generic [ref=f9e280]:
+            - img "Google" [ref=f9e281]
+            - generic [ref=f9e282]:
+              - generic [ref=f9e283]: 5,0
+              - img "Ocena 5,0 na 5" [ref=f9e284]: ★★★★★
+              - generic [ref=f9e285]: 109 opinii
+        - region [ref=f9e286]:
+          - generic [ref=f9e288]:
+            - group [ref=f9e289]:
+              - article [ref=f9e290]:
+                - generic [ref=f9e291]:
+                  - generic [ref=f9e293]: MK
+                  - generic [ref=f9e294]:
+                    - paragraph [ref=f9e295]: Marta K.
+                    - paragraph [ref=f9e296]: Web Designer UI/UX
+                - img "Ocena 5 na 5" [ref=f9e297]
+                - paragraph [ref=f9e303]: Po roku mam portfolio z trzema projektami i pierwsze zlecenia od klientów.
+            - group [ref=f9e304]:
+              - article [ref=f9e305]:
+                - generic [ref=f9e306]:
+                  - generic [ref=f9e308]: TW
+                  - generic [ref=f9e309]:
+                    - paragraph [ref=f9e310]: Tomasz W.
+                    - paragraph [ref=f9e311]: Grafika 3D
+                - img "Ocena 5 na 5" [ref=f9e312]
+                - paragraph [ref=f9e318]: Prowadzący pokazywali, jak pracują w studiu. Wizualizacje z zajęć pokazuję dziś klientom.
+            - group [ref=f9e319]:
+              - article [ref=f9e320]:
+                - generic [ref=f9e321]:
+                  - generic [ref=f9e323]: AP
+                  - generic [ref=f9e324]:
+                    - paragraph [ref=f9e325]: Agnieszka P.
+                    - paragraph [ref=f9e326]: Grafika DTP
+                - img "Ocena 5 na 5" [ref=f9e327]
+                - paragraph [ref=f9e333]: Konkretne zadania na każdych zajęciach. Wiem, jak przygotować plik do drukarni bez poprawek.
+            - group [ref=f9e334]:
+              - article [ref=f9e335]:
+                - generic [ref=f9e336]:
+                  - generic [ref=f9e338]: PS
+                  - generic [ref=f9e339]:
+                    - paragraph [ref=f9e340]: Paweł S.
+                    - paragraph [ref=f9e341]: Blender 3D od podstaw
+                - img "Ocena 5 na 5" [ref=f9e342]
+                - paragraph [ref=f9e348]: Trzy dni i pierwsza scena gotowa. Dobre tempo dla kogoś, kto wcześniej nie otwierał Blendera.
+            - group [ref=f9e349]:
+              - article [ref=f9e350]:
+                - generic [ref=f9e351]:
+                  - generic [ref=f9e353]: KM
+                  - generic [ref=f9e354]:
+                    - paragraph [ref=f9e355]: Karolina M.
+                    - paragraph [ref=f9e356]: Graphic Designer
+                - img "Ocena 5 na 5" [ref=f9e357]
+                - paragraph [ref=f9e363]: Zajęcia w weekendy dało się pogodzić z pracą. Sekretariat pomógł mi z wnioskiem o dofinansowanie.
+            - group [ref=f9e364]:
+              - article [ref=f9e365]:
+                - generic [ref=f9e366]:
+                  - generic [ref=f9e368]: MR
+                  - generic [ref=f9e369]:
+                    - paragraph [ref=f9e370]: Michał R.
+                    - paragraph [ref=f9e371]: Webflow od podstaw
+                - img "Ocena 5 na 5" [ref=f9e372]
+                - paragraph [ref=f9e378]: Przeniosłem projekt z Figmy na działającą stronę jeszcze w trakcie kursu. Bez pisania kodu.
+          - generic [ref=f9e379]:
+            - button "Poprzednie opinie" [disabled]
+            - paragraph [ref=f9e380]: 1/4
+            - button "Następne opinie" [ref=f9e381]
+    - region "Zapytaj o kurs" [ref=f9e383]:
+      - generic [ref=f9e385]:
+        - generic [ref=f9e386]: Kontakt
+        - heading "Zapytaj o kurs" [level=2] [ref=f9e387]
+        - paragraph [ref=f9e388]: Masz pytanie o termin, program, raty lub dofinansowanie? Napisz albo zadzwoń. Telefon odbieramy codziennie od 9:00 do 20:00.
+      - generic [ref=f9e390]:
+        - generic [ref=f9e391]:
+          - group [ref=f9e392]:
+            - generic [ref=f9e393]: Imię i nazwisko
+            - textbox "Imię i nazwisko" [ref=f9e394]:
+              - /placeholder: np. Anna Nowak
+          - group [ref=f9e395]:
+            - generic [ref=f9e396]: Firma (opcjonalnie)
+            - textbox "Firma (opcjonalnie)" [ref=f9e397]:
+              - /placeholder: np. Przykładowa sp. z o.o.
+            - paragraph [ref=f9e398]: Podaj nazwę firmy, jeśli pytasz o szkolenie zespołu lub potrzebujesz faktury na firmę.
+          - group [ref=f9e399]:
+            - generic [ref=f9e400]: E-mail
+            - textbox "E-mail" [ref=f9e401]:
+              - /placeholder: np. anna@przyklad.pl
+          - group [ref=f9e402]:
+            - generic [ref=f9e403]: Telefon (opcjonalnie)
+            - textbox "Telefon (opcjonalnie)" [ref=f9e404]:
+              - /placeholder: np. 600 100 200
+            - paragraph [ref=f9e405]: Podaj, jeśli wolisz rozmowę telefoniczną.
+          - group [ref=f9e406]:
+            - generic [ref=f9e407]: Wiadomość
+            - textbox "Wiadomość" [ref=f9e408]:
+              - /placeholder: np. Który kurs wybrać na początek?
+          - group [ref=f9e410]:
+            - checkbox "Wyrażam zgodę na przetwarzanie moich danych osobowych przez Publishing School w celu odpowiedzi na wiadomość. Szczegóły w polityce prywatności." [ref=f9e411]
+            - checkbox [aria-hidden] [ref=f9e412]
+            - generic [ref=f9e413]:
+              - text: Wyrażam zgodę na przetwarzanie moich danych osobowych przez Publishing School w celu odpowiedzi na wiadomość. Szczegóły w
+              - link "polityce prywatności" [ref=f9e414] [cursor=pointer]:
+                - /url: "#"
+              - text: .
+        - button "Wyślij wiadomość" [ref=f9e416]
+  - contentinfo [ref=f9e417]:
+    - generic [ref=f9e418]:
+      - generic [ref=f9e419]:
+        - generic [ref=f9e421]:
+          - generic [ref=f9e422]:
+            - generic [ref=f9e423]:
+              - link "Publishing School, strona główna" [ref=f9e424] [cursor=pointer]:
+                - /url: /
+              - paragraph [ref=f9e429]: Szkoła grafiki komputerowej
+            - paragraph [ref=f9e430]: Od 1998 roku uczymy grafiki praktycznie, na kursach rocznych i krótkich, online i w Krakowie.
+          - list "Media społecznościowe" [ref=f9e431]:
+            - listitem [ref=f9e432]:
+              - link "Publishing School na LinkedIn" [ref=f9e433] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=f9e434]:
+              - link "Publishing School na Facebooku" [ref=f9e435] [cursor=pointer]:
+                - /url: "#"
+          - list [ref=f9e436]:
+            - listitem [ref=f9e437]:
+              - link "sekretariat@publishingschool.pl" [ref=f9e438] [cursor=pointer]:
+                - /url: mailto:sekretariat@publishingschool.pl
+            - listitem [ref=f9e439]:
+              - link "+48 504 068 626" [ref=f9e440] [cursor=pointer]:
+                - /url: tel:+48504068626
+            - listitem [ref=f9e441]:
+              - link "+48 12 411 65 66" [ref=f9e442] [cursor=pointer]:
+                - /url: tel:+48124116566
+        - navigation "Nawigacja w stopce" [ref=f9e443]:
+          - generic [ref=f9e444]:
+            - paragraph [ref=f9e445]: Kursy
+            - list "Kursy" [ref=f9e446]:
+              - listitem [ref=f9e447]:
+                - link "Grafika 3D" [ref=f9e448] [cursor=pointer]:
+                  - /url: /kursy-roczne/grafika-3d
+              - listitem [ref=f9e451]:
+                - link "Web Designer UI/UX" [ref=f9e452] [cursor=pointer]:
+                  - /url: /kursy-roczne/web-designer-ui-ux
+              - listitem [ref=f9e455]:
+                - link "Grafika DTP" [ref=f9e456] [cursor=pointer]:
+                  - /url: /kursy-roczne/grafika-dtp
+              - listitem [ref=f9e459]:
+                - link "Graphic Designer" [ref=f9e460] [cursor=pointer]:
+                  - /url: /kursy-roczne/graphic-designer
+              - listitem [ref=f9e463]:
+                - link "Kursy krótkie" [ref=f9e464] [cursor=pointer]:
+                  - /url: /#short-courses-title
+          - generic [ref=f9e467]:
+            - paragraph [ref=f9e468]: Zapisy
+            - list "Zapisy" [ref=f9e469]:
+              - listitem [ref=f9e470]:
+                - link "Rekrutacja" [ref=f9e471] [cursor=pointer]:
+                  - /url: /rekrutacja
+              - listitem [ref=f9e474]:
+                - link "Dofinansowanie" [ref=f9e475] [cursor=pointer]:
+                  - /url: /#dofinansowanie
+          - generic [ref=f9e478]:
+            - paragraph [ref=f9e479]: Publishing School
+            - list "Publishing School" [ref=f9e480]:
+              - listitem [ref=f9e481]:
+                - link "Dla firm" [ref=f9e482] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f9e485]:
+                - link "O nas" [ref=f9e486] [cursor=pointer]:
+                  - /url: /o-szkole
+              - listitem [ref=f9e489]:
+                - link "Kadra" [ref=f9e490] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f9e493]:
+                - link "Prace absolwentów" [ref=f9e494] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f9e497]:
+                - link "Blog" [ref=f9e498] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f9e501]:
+                - link "Kontakt" [ref=f9e502] [cursor=pointer]:
+                  - /url: /#kontakt
+      - generic [ref=f9e505]:
+        - separator [ref=f9e506]
+        - generic [ref=f9e507]:
+          - paragraph [ref=f9e508]: © 2026 Publishing School · NIP 675-178-63-00 · REGON 388971036 · Rejestr Szkół i Placówek Oświatowych nr 277460
+          - list [ref=f9e509]:
+            - listitem [ref=f9e510]:
+              - link "Polityka prywatności" [ref=f9e511] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=f9e512]:
+              - link "Procedura reklamacyjna" [ref=f9e513] [cursor=pointer]:
+                - /url: "#"

@@ -31,7 +31,7 @@ const NAV_GROUPS = [
     className: 'max-lg:w-37',
     links: [
       { label: 'Rekrutacja', href: '/rekrutacja' },
-      { label: 'Dofinansowanie', href: '/#funding-title' },
+      { label: 'Dofinansowanie', href: '/#dofinansowanie' },
     ],
   },
   {
