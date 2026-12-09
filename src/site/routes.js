@@ -3,6 +3,9 @@
 export const HOME_PATH = '/strona-glowna'
 export const ABOUT_PATH = '/o-szkole'
 export const REKRUTACJA_PATH = '/rekrutacja'
+export const SHORT_COURSES_PATH = '/kursy-krotkie'
+// Wzór podstrony kursu krótkiego; na razie jedyny kurs (Blender 3D od podstaw).
+export const SHORT_COURSE_PATH = `${SHORT_COURSES_PATH}/blender-3d-od-podstaw`
 export const longCoursePath = (slug) => `/kursy-roczne/${slug}`
 
 /** Adres bez ukośnika na końcu, żeby `/rekrutacja` i `/rekrutacja/` były tą samą stroną. */

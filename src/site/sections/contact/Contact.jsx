@@ -7,11 +7,12 @@ import PhoneButton from '@/site/sections/contact/PhoneButton.jsx'
 /**
  * Figma: Section / Contact (nadtytuł, nagłówek, lead i karta Contact form type=general).
  * Karta nie ma własnego nagłówka ani notki o godzinach telefonu, bo podaje je lead sekcji.
- * `showCall` (w Figmie warstwy „Reviews / Google rating” i „submit” w nagłówku, domyślnie
- * wyłączone) dodaje pod leadem ocenę Google i przycisk z numerem telefonu, jak na stronie Rekrutacja.
+ * Warstwy nagłówka w Figmie (domyślnie wyłączone) włącza się osobno: `showRating` dodaje pod leadem
+ * ocenę Google („Reviews / Google rating”, np. lista kursów), `showCall` ocenę razem z przyciskiem
+ * z numerem telefonu („submit”, jak na stronie Rekrutacja).
  * id „kontakt” to cel przycisków „Zadaj pytanie”; miejsce pod nagłówkiem strony zostawia scroll-padding z index.css.
  */
-export default function Contact({ showCall = false }) {
+export default function Contact({ showRating = false, showCall = false }) {
   return (
     <section
       id="kontakt"
@@ -31,12 +32,8 @@ export default function Contact({ showCall = false }) {
             codziennie od 9:00 do 20:00.
           </p>
         </div>
-        {showCall && (
-          <>
-            <GoogleRating />
-            <PhoneButton />
-          </>
-        )}
+        {(showRating || showCall) && <GoogleRating />}
+        {showCall && <PhoneButton />}
       </div>
       <ContactForm showHeader={false} showNote={false} onSubmit={submitForm} className="max-w-210.5" />
     </section>

@@ -5,8 +5,10 @@ import workIcon from '@/assets/icons/work.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { CardInfo } from '@/components/ui/card/card-info.jsx'
 
-// Treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero);
-// zmienia się tylko nazwa kursu w nagłówku.
+// Domyślna treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero);
+// zmienia się tylko nazwa kursu w nagłówku. Kurs krótki przekazuje własny lead i karty.
+const LEAD =
+  'Dla osób, które zaczynają projektować strony lub chcą uporządkować samodzielnie zdobytą wiedzę. Kierunkowych programów uczymy od podstaw.'
 const AUDIENCE = [
   {
     icon: rocketLaunchIcon,
@@ -35,10 +37,11 @@ const AUDIENCE = [
  * z tłem white). Padding z Figmy: góra 160 px (padding/section/y-under-nav), dół 48 px. Wersji
  * mobile w Figmie nie ma, więc tam odstępy są jak w innych sekcjach (py-12). Nagłówek ma styl
  * text-4xl/semibold (36/40), a nie h2 (40/48) jak pozostałe sekcje, bo tak jest w Figmie.
- * id „dla-kogo” to cel pierwszego linku w CourseAnchorNav. Od lg padding 160 px zostawia po przewinięciu
- * do sekcji miejsce pod nagłówkiem i paskiem menu (80 + 72 px + 8 px oddechu); na mobile robi to anchor-top.
+ * id „dla-kogo” to cel pierwszego linku w menu kotwic (CourseAnchorNav, ShortCourseAnchorNav). Od lg padding
+ * 160 px zostawia po przewinięciu do sekcji miejsce pod nagłówkiem i paskiem menu (80 + 72 px + 8 px oddechu);
+ * na mobile robi to anchor-top. Ta sama sekcja służy kursom rocznym (domyślny `lead` i `items`) i krótkim.
  */
-export default function CourseAudience({ title }) {
+export default function CourseAudience({ title, lead = LEAD, items = AUDIENCE }) {
   return (
     <section
       id="dla-kogo"
@@ -53,14 +56,11 @@ export default function CourseAudience({ title }) {
           <h2 id="course-audience-title" className="max-w-210.5 text-4xl font-semibold">
             Dla kogo jest kurs {title}?
           </h2>
-          <p className="max-w-156 text-body-md">
-            Dla osób, które zaczynają projektować strony lub chcą uporządkować samodzielnie zdobytą
-            wiedzę. Kierunkowych programów uczymy od podstaw.
-          </p>
+          <p className="max-w-156 text-body-md">{lead}</p>
         </div>
 
         <ul className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {AUDIENCE.map((item) => (
+          {items.map((item) => (
             <li key={item.title} className="flex">
               <CardInfo background="white" {...item} className="w-full" />
             </li>

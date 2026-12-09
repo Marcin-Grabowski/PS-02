@@ -4,14 +4,24 @@ import Home from '@/site/Home.jsx'
 import CoursePage from '@/site/CoursePage.jsx'
 import AboutPage from '@/site/About.jsx'
 import Rekrutacja from '@/site/Rekrutacja.jsx'
+import CourseList from '@/site/CourseList.jsx'
+import ShortCoursePage from '@/site/ShortCoursePage.jsx'
 import { findLongCourse } from '@/site/long-courses.js'
-import { ABOUT_PATH, REKRUTACJA_PATH, normalizePath } from '@/site/routes.js'
+import {
+  ABOUT_PATH,
+  REKRUTACJA_PATH,
+  SHORT_COURSE_PATH,
+  SHORT_COURSES_PATH,
+  normalizePath,
+} from '@/site/routes.js'
 
 // Podstrony statyczne: adres (bez ukośnika na końcu) → strona. Nowa podstrona to wpis w routes.js, jeden tutaj
 // i jeden w vercel.json.
 const STATIC_PAGES = {
   [REKRUTACJA_PATH]: Rekrutacja,
   [ABOUT_PATH]: AboutPage,
+  [SHORT_COURSES_PATH]: CourseList,
+  [SHORT_COURSE_PATH]: ShortCoursePage,
 }
 
 /**

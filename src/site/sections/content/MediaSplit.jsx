@@ -10,10 +10,12 @@ import { cn } from '@/lib/utils'
  * Figma: Section / Media split (zastępuje Section / School intro, Section / Career paths i stary
  * Media split), media = left | right, content = list | cards. Zdjęcie ma 468 px wysokości na
  * desktopie, a na mobile proporcje 3:2 pod tekstem. Kolumna z tekstem ma padding 24 px od strony
- * zdjęcia. Wersja content = list-2col dojdzie razem z sekcją, która jej użyje.
+ * zdjęcia.
  * - `image` to adres pliku; `imageAlt` zostaje pusty, bo zdjęcie jest ozdobne;
  * - `badge`, `description`, `items` (punkty z ptaszkiem), `cards` i `cta` ({ label, href }) są
  *   opcjonalne;
+ * - `itemsColumns` = 2 to wersja content = list-2col: punkty w dwóch kolumnach (odstęp 32 px, kolejność
+ *   wierszami) od `sm`, na wąskim ekranie nadal w jednej;
  * - `cards` to lista { icon, iconSize, title, description } (Card / Highlight w kodzie CardStat,
  *   Background=Grey: biała karta z cieniem, w 2 kolumnach, na mobile w jednej); `cardsCategory` to
  *   kolor ikon (kategoria kursu);
@@ -36,6 +38,7 @@ export default function MediaSplit({
   title,
   description,
   items = [],
+  itemsColumns = 1,
   cards = [],
   cardsCategory,
   cta,
@@ -86,7 +89,12 @@ export default function MediaSplit({
           </div>
 
           {items.length > 0 && (
-            <ul className="flex flex-col text-body-md text-foreground">
+            <ul
+              className={cn(
+                'text-body-md text-foreground',
+                itemsColumns === 2 ? 'grid grid-cols-1 gap-x-8 sm:grid-cols-2' : 'flex flex-col',
+              )}
+            >
               {items.map((item) => (
                 <li key={item} className="flex items-start gap-1 py-1">
                   <span className="flex size-6 shrink-0 items-center justify-center text-icon-brand">

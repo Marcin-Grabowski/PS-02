@@ -1,11 +1,12 @@
 import menuBookIcon from '@/assets/icons/menu-book.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { CardCourse } from '@/components/ui/card/card-course.jsx'
+import { SHORT_COURSE_PATH } from '@/site/routes.js'
 
 /**
  * Figma: Section / Short courses (wariant Section / Cards z 2 kartami: Card / Course + karta
- * „Wszystkie kursy krótkie”). Termin, godziny i adresy są tymczasowe, dopóki nie ma danych kursów;
- * `href` to „#”.
+ * „Wszystkie kursy krótkie”). Termin i godziny są tymczasowe, dopóki nie ma danych kursów. Karta
+ * Blendera prowadzi do jego podstrony; link karty „Wszystkie kursy krótkie” to jeszcze „#”.
  */
 export default function ShortCourses() {
   return (
@@ -43,7 +44,7 @@ export default function ShortCourses() {
               date="18, 19 i 25.07.2026"
               duration="14 godz."
               location="Online na żywo"
-              href="#"
+              href={SHORT_COURSE_PATH}
               linkLabel="Zobacz szczegóły"
               className="w-full"
             />
