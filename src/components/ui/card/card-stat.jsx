@@ -3,12 +3,16 @@ import { cn } from '@/lib/utils'
 import { Icon } from '@/components/ui/icon.jsx'
 import { Wrapper } from '@/components/ui/wrapper.jsx'
 
-/** Tło karty zależy od tła sekcji: grey na białej, white na szarej, on-gradient na ciemnej. */
+/**
+ * Tło karty zależy od tła sekcji (nazwy z Figmy): grey na białej, white na szarej, on-gradient na
+ * ciemnej. Mimo nazw grey to biała karta z cieniem shadow/sm (color/bg/card), a white to
+ * color/bg/background (#fafafa, token page), bez cienia.
+ */
 const cardStatVariants = cva('flex items-center gap-3 rounded-2xl p-3', {
   variants: {
     background: {
-      grey: 'bg-muted text-foreground',
-      white: 'bg-background text-foreground',
+      grey: 'bg-card text-foreground shadow-sm',
+      white: 'bg-page text-foreground',
       'on-gradient': 'bg-on-gradient text-white',
     },
   },

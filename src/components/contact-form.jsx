@@ -2,19 +2,23 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button.jsx'
 import { Checkbox } from '@/components/ui/checkbox.jsx'
+import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field.jsx'
 import { Icon } from '@/components/ui/icon.jsx'
 import { Input } from '@/components/ui/input.jsx'
 import { Textarea } from '@/components/ui/textarea.jsx'
 import { Wrapper } from '@/components/ui/wrapper.jsx'
+import { PHONES } from '@/lib/contact.js'
 import checkCircleIcon from '@/assets/icons/check-circle.svg'
 import errorIcon from '@/assets/icons/error.svg'
 
-const PHONE = '+48 504 068 626'
+const PHONE = PHONES[0]
 
 /**
- * Treści zależne od typu formularza (Figma: Contact form, `type`). Na razie tylko `general`;
- * course-annual, course-short i business dojdą razem ze swoimi stronami.
+ * Treści i reguły pól zależne od typu formularza (Figma: Contact form, `type`). Na razie `general`
+ * i `course-annual`; course-short i business dojdą razem ze swoimi stronami.
+ * - `phone` i `message`: etykieta, podpowiedź lub placeholder i to, czy pole jest wymagane;
+ * - `hasCourse`: pole „Kurs” tylko do odczytu na górze (kurs roczny).
  */
 const COPY = {
   general: {
@@ -25,6 +29,28 @@ const COPY = {
     consentPurpose: 'odpowiedzi na wiadomość',
     consentMissing: 'Zaznacz zgodę. Bez niej nie możemy odpowiedzieć na wiadomość.',
     successTitle: 'Dziękujemy za wiadomość',
+    successBody: (
+      <>
+        Potwierdzenie wysłaliśmy na Twój e-mail. Jeśli sprawa jest pilna, zadzwoń:{' '}
+        <ContactLink href={PHONE.href}>{PHONE.label}</ContactLink>, codziennie od 9:00 do 20:00.
+      </>
+    ),
+    phone: { label: 'Telefon (opcjonalnie)', hint: 'Podaj, jeśli wolisz rozmowę telefoniczną.', required: false },
+    message: { label: 'Wiadomość', placeholder: 'np. Który kurs wybrać na początek?', required: true },
+  },
+  'course-annual': {
+    title: 'Zapisz się na kurs roczny',
+    lead: 'Wyślij zgłoszenie, a sekretariat umówi z Tobą rozmowę wstępną online. Opłatę wnosisz dopiero po przyjęciu.',
+    submit: 'Wyślij zgłoszenie',
+    note: 'Następny krok: 2 zdjęcia legitymacyjne wyślesz mailem.',
+    consentPurpose: 'przeprowadzenia rekrutacji i kontaktu w jej sprawie',
+    consentMissing: 'Zaznacz zgodę. Bez niej nie możemy przyjąć zgłoszenia.',
+    successTitle: 'Dziękujemy za zgłoszenie',
+    successBody:
+      'Potwierdzenie wysłaliśmy na Twój e-mail. Teraz wyślij 2 zdjęcia legitymacyjne na adres z potwierdzenia. Potem sekretariat zadzwoni, żeby umówić rozmowę wstępną online.',
+    hasCourse: true,
+    phone: { label: 'Telefon', hint: 'Zadzwonimy, żeby umówić rozmowę wstępną.', required: true },
+    message: { label: 'Pytanie (opcjonalnie)', placeholder: 'np. Czy mogę płacić w ratach?', required: false },
   },
 }
 
@@ -49,10 +75,11 @@ function validate(values, copy) {
     errors.email = 'Wpisz adres e-mail w formacie nazwa@domena.pl.'
   }
   const phone = values.phone.trim()
-  if (phone && (!PHONE_PATTERN.test(phone) || phone.replace(/\D/g, '').length < 9)) {
+  const phoneInvalid = phone && (!PHONE_PATTERN.test(phone) || phone.replace(/\D/g, '').length < 9)
+  if (phoneInvalid || (copy.phone.required && !phone)) {
     errors.phone = 'Wpisz numer telefonu, np. 600 100 200.'
   }
-  if (!values.message.trim()) errors.message = 'Napisz, w czym możemy pomóc.'
+  if (copy.message.required && !values.message.trim()) errors.message = 'Napisz, w czym możemy pomóc.'
   if (!values.consent) errors.consent = copy.consentMissing
   return errors
 }
@@ -103,13 +130,15 @@ function Notice({ ref, children }) {
 }
 
 /**
- * Figma: Contact form (type=general; state=default | error | sending | failed | success).
+ * Figma: Contact form (type=general | course-annual; state=default | error | sending | failed | success).
  * Stany wynikają z `onSubmit`: obietnica spełniona → success, odrzucona → failed (dane zostają
  * w polach, przycisk „Wyślij ponownie”). Po nieudanej walidacji pokazuje podsumowanie błędów
  * i błędy pod polami. `onSubmit(values)` jest wymagane i musi zwracać obietnicę.
  * `showHeader` i `showNote` wyłączają nagłówek karty i notkę pod przyciskiem (sekcja ma własne).
+ * `course` (tylko course-annual) to nazwa kursu w polu „Kurs” tylko do odczytu; trafia też do
+ * `onSubmit` razem z wartościami pól.
  */
-export function ContactForm({ type = 'general', showHeader = true, showNote = true, onSubmit, className }) {
+export function ContactForm({ type = 'general', course, showHeader = true, showNote = true, onSubmit, className }) {
   const copy = COPY[type]
   const uid = useId()
   const [values, setValues] = useState(INITIAL_VALUES)
@@ -154,7 +183,7 @@ export function ContactForm({ type = 'general', showHeader = true, showNote = tr
     }
     setStatus('sending')
     try {
-      await onSubmit(values)
+      await onSubmit(copy.hasCourse ? { ...values, course } : values)
       setStatus('success')
     } catch {
       setStatus('failed')
@@ -171,7 +200,7 @@ export function ContactForm({ type = 'general', showHeader = true, showNote = tr
       {status === 'failed' && (
         <Notice ref={failedRef}>
           Nie udało się wysłać formularza. Twoje dane zostały w polach. Spróbuj ponownie albo zadzwoń:{' '}
-          {PHONE}.
+          <ContactLink href={PHONE.href}>{PHONE.label}</ContactLink>.
         </Notice>
       )}
 
@@ -193,14 +222,12 @@ export function ContactForm({ type = 'general', showHeader = true, showNote = tr
             <Icon src={checkCircleIcon} />
           </Wrapper>
           <p className="font-semibold">{copy.successTitle}</p>
-          <p>
-            Potwierdzenie wysłaliśmy na Twój e-mail. Jeśli sprawa jest pilna, zadzwoń: {PHONE}, codziennie
-            od 9:00 do 20:00.
-          </p>
+          <p>{copy.successBody}</p>
         </div>
       ) : (
         <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
           <div className="flex flex-col gap-4">
+            {copy.hasCourse && <TextField id={id('course')} label="Kurs" name="course" value={course} readOnly />}
             <TextField label="Imię i nazwisko" placeholder="np. Anna Nowak" autoComplete="name" required {...bind('name')} />
             <TextField
               label="Firma (opcjonalnie)"
@@ -218,18 +245,19 @@ export function ContactForm({ type = 'general', showHeader = true, showNote = tr
               {...bind('email')}
             />
             <TextField
-              label="Telefon (opcjonalnie)"
+              label={copy.phone.label}
               type="tel"
               placeholder="np. 600 100 200"
-              hint="Podaj, jeśli wolisz rozmowę telefoniczną."
+              hint={copy.phone.hint}
               autoComplete="tel"
+              required={copy.phone.required}
               {...bind('phone')}
             />
             <TextField
-              label="Wiadomość"
+              label={copy.message.label}
               control={Textarea}
-              placeholder="np. Który kurs wybrać na początek?"
-              required
+              placeholder={copy.message.placeholder}
+              required={copy.message.required}
               {...bind('message')}
             />
 

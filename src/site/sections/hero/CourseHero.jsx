@@ -2,10 +2,6 @@ import heroMedia from '@/assets/kursroczny/hero-media.jpg'
 import { Badge, BadgeDot } from '@/components/ui/badge.jsx'
 import { Button } from '@/components/ui/button.jsx'
 
-// Wzór podstrony kursu rocznego (tymczasowy), wspólny dla wszystkich czterech kursów: na razie zmienia
-// się tylko nagłówek (prop `title`), a lead, badge'e, cena i raty są takie same. Treść pochodzi z Figmy;
-// dane, które się zmieniają (nabór, cena), są tu na górze pliku. Okruszki ma osobna sekcja PageBreadcrumb.
-
 // Uwaga z audytu UX (R05): badge naboru podaje „do 30 września”, a na dzień audytu (28.11.2026) ten
 // termin jest przeszły. Przed publikacją potwierdzić edycję, rok, status naboru i termin startu oraz
 // przewidzieć wariant po zamknięciu zapisów.
@@ -17,7 +13,7 @@ const PRICE = '739 zł'
 const INSTALMENTS = '11 rat 0% · razem 8 129 zł'
 
 /** Figma: Section / Hero (wariant kursu): treść (badge, nagłówek, lead, cena, przyciski) i zdjęcie. */
-export default function CourseHero({ title }) {
+export default function CourseHero({ title, lead }) {
   return (
     <section
       aria-labelledby="course-hero-title"
@@ -46,10 +42,7 @@ export default function CourseHero({ title }) {
               <h1 id="course-hero-title" className="text-h1 wrap-break-word">
                 {title}
               </h1>
-              <p className="text-body-md">
-                Nauczysz się projektować interfejsy w Figmie i budować strony w WordPressie, Webflow
-                oraz HTML i CSS. Z projektów z zajęć składasz portfolio web designera.
-              </p>
+              <p className="text-body-md">{lead}</p>
             </div>
           </div>
 

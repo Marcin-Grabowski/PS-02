@@ -1,7 +1,8 @@
-import Header from '@/site/sections/Header.jsx'
-import Footer from '@/site/sections/Footer.jsx'
+import Header from '@/site/sections/layout/Header.jsx'
+import Footer from '@/site/sections/layout/Footer.jsx'
 import Home from '@/site/Home.jsx'
 import CoursePage from '@/site/CoursePage.jsx'
+import Rekrutacja, { REKRUTACJA_PATH } from '@/site/Rekrutacja.jsx'
 import { findLongCourse } from '@/site/long-courses.js'
 
 /**
@@ -10,12 +11,16 @@ import { findLongCourse } from '@/site/long-courses.js'
  * bezpośrednim dzieckiem <main>, czego wymaga przypięte menu kotwic (AnchorNav).
  */
 function App() {
-  const course = findLongCourse(window.location.pathname)
+  const { pathname } = window.location
+  const course = findLongCourse(pathname)
+  const isRekrutacja = pathname.replace(/\/$/, '') === REKRUTACJA_PATH
 
   return (
     <>
       <Header />
-      <main>{course ? <CoursePage slug={course.slug} /> : <Home />}</main>
+      <main>
+        {course ? <CoursePage slug={course.slug} /> : isRekrutacja ? <Rekrutacja /> : <Home />}
+      </main>
       <Footer />
     </>
   )

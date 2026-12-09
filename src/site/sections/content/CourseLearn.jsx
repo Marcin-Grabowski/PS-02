@@ -5,7 +5,7 @@ import globeIcon from '@/assets/icons/globe.svg'
 import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
 import videocamIcon from '@/assets/icons/videocam.svg'
 import learnMedia from '@/assets/kursroczny/learn-media.jpg'
-import MediaSplit from '@/site/sections/MediaSplit.jsx'
+import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 
 // Treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero);
 // kolor ikon to kategoria Web i UX, bo to treść kursu Web Designer UI/UX. Globe jest narysowany na 32 px.

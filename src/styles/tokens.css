@@ -49,8 +49,9 @@
   --color-icon-brand: #b04090;
   --color-icon-brand-bg: #e8d4e2;
 
-  /* Karty na ciemnym tle: color/bg/on-gradient */
+  /* Karty na ciemnym tle: color/bg/on-gradient i on-gradient-hover (najechany Accordion / Item theme=dark) */
   --color-on-gradient: #ffffff26;
+  --color-on-gradient-hover: #ffffff40;
 
   /* Sekcje z gradientem: color/gradient/*, component/decoration/primary */
   --color-gradient-start: #7c2d65;

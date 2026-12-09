@@ -1,6 +1,6 @@
 import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
 import careerMedia from '@/assets/kursroczny/career-media.jpg'
-import MediaSplit from '@/site/sections/MediaSplit.jsx'
+import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 
 // Treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero);
 // kolor ikon to kategoria Web i UX, bo to treść kursu Web Designer UI/UX. W Figmie wszystkie cztery

@@ -1,5 +1,5 @@
 import peopleTeamColorSwatches from '@/assets/images/people-team-color-swatches.png'
-import MediaSplit from '@/site/sections/MediaSplit.jsx'
+import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 
 const ITEMS = [
   'Uczą doświadczeni praktycy: graficy, programiści, poligrafowie i projektanci.',

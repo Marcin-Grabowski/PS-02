@@ -3,6 +3,7 @@ import { Icon } from '@/components/ui/icon.jsx'
 import { Logo } from '@/components/ui/logo.jsx'
 import { Separator } from '@/components/ui/separator.jsx'
 import { cn } from '@/lib/utils'
+import { EMAIL, PHONES } from '@/lib/contact.js'
 import { longCoursePath } from '@/site/long-courses.js'
 import arrowRightAltIcon from '@/assets/icons/arrow-right-alt.svg'
 import chevronRightIcon from '@/assets/icons/chevron-right.svg'
@@ -55,12 +56,6 @@ const TEXT_LINK_CLASS =
 
 // Figma: Link variant=tertiary (kolor tekstu, na hover i active kolor link-hover z linią pod tekstem).
 const FOOTER_LINK_CLASS = cn(buttonVariants({ variant: 'tertiary', size: 'link' }), 'justify-start')
-
-const EMAIL = 'sekretariat@publishingschool.pl'
-const PHONES = [
-  { label: '+48 504 068 626', href: 'tel:+48504068626' },
-  { label: '+48 12 411 65 66', href: 'tel:+48124116566' },
-]
 
 /** LinkedIn i Facebook (Figma: soclal icon). Na desktopie stoją pod opisem szkoły, na mobile nad notką prawną. */
 function SocialLinks({ className }) {

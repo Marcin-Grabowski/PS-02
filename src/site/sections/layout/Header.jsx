@@ -5,15 +5,16 @@ import { Logo } from '@/components/ui/logo.jsx'
 import { Separator } from '@/components/ui/separator.jsx'
 import { Wrapper } from '@/components/ui/wrapper.jsx'
 import { cn } from '@/lib/utils'
+import { REKRUTACJA_PATH } from '@/site/Rekrutacja.jsx'
 import closeIcon from '@/assets/icons/close.svg'
 import dehazeIcon from '@/assets/icons/dehaze.svg'
 import globeIcon from '@/assets/icons/globe.svg'
 
-// Adresy podstron nie są jeszcze znane, więc linki wskazują na „#” (jak w stopce).
+// Adresy pozostałych podstron nie są jeszcze znane, więc te linki wskazują na „#” (jak w stopce).
 // Kursy i Rekrutacja są w Figmie linkami z rozwijanym menu (mega menu, dropdown); tu są zwykłymi linkami bez strzałek.
 const NAV_LINKS = [
   { label: 'Kursy', href: '#' },
-  { label: 'Rekrutacja', href: '#' },
+  { label: 'Rekrutacja', href: REKRUTACJA_PATH },
   { label: 'Dla firm', href: '#' },
   { label: 'O nas', href: '#' },
   { label: 'Blog', href: '#' },

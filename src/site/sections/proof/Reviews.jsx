@@ -1,5 +1,4 @@
 import { useId } from 'react'
-import googleRatingLogo from '@/assets/images/google-logo-rating.svg'
 import { CardReview } from '@/components/ui/card/card-review.jsx'
 import {
   Carousel,
@@ -9,6 +8,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel.jsx'
+import { GoogleRating } from '@/components/ui/google-rating.jsx'
 
 /**
  * Tymczasowe opinie z Figmy, dopóki nie ma pobierania z Google Maps. Kształt wpisu (`id`, `name`,
@@ -60,8 +60,6 @@ const PLACEHOLDER_REVIEWS = [
   },
 ]
 
-const OPINION_FORMS = { one: 'opinia', few: 'opinie', many: 'opinii', other: 'opinii' }
-
 /**
  * Figma: Carousel / Reviews (nadtytuł, nagłówek, lead, Reviews / Google rating i Carousel / Review
  * track z kartami Card / Review). Tło strony jest globalne, więc sekcja nie ma własnego.
@@ -72,8 +70,6 @@ const OPINION_FORMS = { one: 'opinia', few: 'opinie', many: 'opinii', other: 'op
  */
 export default function Reviews({ reviews = PLACEHOLDER_REVIEWS, rating = 5, reviewCount = 109 }) {
   const titleId = useId()
-  const ratingLabel = rating.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
-  const opinionForm = OPINION_FORMS[new Intl.PluralRules('pl').select(reviewCount)]
 
   return (
     <section
@@ -88,28 +84,7 @@ export default function Reviews({ reviews = PLACEHOLDER_REVIEWS, rating = 5, rev
           </h2>
           <p className="text-body-md">Tak o zajęciach piszą słuchacze kursów rocznych i krótkich.</p>
 
-          <div className="flex items-center gap-2">
-            <img
-              src={googleRatingLogo}
-              alt="Google"
-              width="74"
-              height="24"
-              className="h-6 w-18.5 shrink-0"
-            />
-            <div className="flex items-center gap-2">
-              <span className="text-body-md font-semibold">{ratingLabel}</span>
-              <span
-                role="img"
-                aria-label={`Ocena ${ratingLabel} na 5`}
-                className="text-xs font-normal text-rating"
-              >
-                ★★★★★
-              </span>
-              <span className="text-xs">
-                {reviewCount} {opinionForm}
-              </span>
-            </div>
-          </div>
+          <GoogleRating rating={rating} reviewCount={reviewCount} />
         </div>
 
         <Carousel className="flex w-full flex-col gap-4">

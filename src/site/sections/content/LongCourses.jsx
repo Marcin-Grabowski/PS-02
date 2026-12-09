@@ -4,6 +4,7 @@ import printAddIcon from '@/assets/icons/print-add.svg'
 import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { CardCourse } from '@/components/ui/card/card-course.jsx'
+import { cn } from '@/lib/utils'
 import { longCoursePath } from '@/site/long-courses.js'
 
 const META = {
@@ -46,24 +47,34 @@ const COURSES = [
   },
 ]
 
-/** Figma: Section / long_courses (nagłówek sekcji i siatka 2 × Card / Course, cards=course, columns=2). */
-export default function LongCourses() {
+/**
+ * Figma: Section / long_courses (nagłówek sekcji i siatka 2 × Card / Course, cards=course, columns=2);
+ * na podstronie Rekrutacja to ta sama siatka jako Section / Annual courses z innym tekstem.
+ * Domyślna treść i odstępy (py-24 od `lg`) to strona główna; podstrona podaje własne przez propsy:
+ * `title`, `description`, `className` (np. `lg:py-12` zmniejsza padding) i `titleClassName`.
+ * id „kursy-roczne” to cel linków do listy kursów rocznych; scroll-mt-20 zostawia miejsce pod przypiętym nagłówkiem.
+ */
+export default function LongCourses({
+  title = 'Kursy roczne',
+  description = 'Kursy roczne przygotowują do pracy w grafice 3D, DTP, web designie albo reklamie.',
+  className,
+  titleClassName,
+}) {
   return (
     <section
+      id="kursy-roczne"
       aria-labelledby="long-courses-title"
-      className="section-gutter flex flex-col items-center bg-page py-12 lg:py-24"
+      className={cn('section-gutter flex scroll-mt-20 flex-col items-center bg-page py-12 lg:py-24', className)}
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center text-foreground">
           <Badge variant="ghost" size="sm" color="important">
             Kursy roczne
           </Badge>
-          <h2 id="long-courses-title" className="max-w-210.5 text-h2">
-            Kursy roczne
+          <h2 id="long-courses-title" className={cn('max-w-210.5 text-h2', titleClassName)}>
+            {title}
           </h2>
-          <p className="max-w-156 text-subtitle">
-            Kursy roczne przygotowują do pracy w grafice 3D, DTP, web designie albo reklamie.
-          </p>
+          <p className="max-w-156 text-subtitle">{description}</p>
         </div>
 
         <ul className="grid w-full grid-cols-1 gap-8 md:grid-cols-2">

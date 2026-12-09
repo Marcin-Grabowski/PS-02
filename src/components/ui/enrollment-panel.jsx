@@ -1,0 +1,63 @@
+import { Icon } from '@/components/ui/icon.jsx'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs.jsx'
+import { cn } from '@/lib/utils'
+import checkIcon from '@/assets/icons/check.svg'
+
+/**
+ * Figma: Enrollment / Panel (path=roczne | krotkie) na ciemnym tle. Zakładki przełączają ścieżkę zapisu:
+ * po lewej tytuł, opis i lista kroków z ptaszkami, po prawej zdjęcie 4:3 (w Figmie 624 × 468 px).
+ * Od `lg` dwie kolumny, na mobile tekst, a pod nim zdjęcie. Tytuł ścieżki to h3, więc komponent
+ * wchodzi do sekcji z nagłówkiem h2. Kroki mają numer w treści („01. …”), dlatego to lista nieuporządkowana
+ * (jak w Figmie), a nie <ol>: czytnik nie odczytuje numeru dwa razy.
+ * - `paths`: lista { value, tab, title, description, steps, image }; `steps` to teksty albo elementy
+ *   (np. z ContactLink do e-maila; lista jest stała, więc kluczem jest indeks), a `image`
+ *   to { src, width, height } (zdjęcie ozdobne, alt pusty).
+ */
+export function EnrollmentPanel({ paths, tabsLabel = 'Ścieżka zapisu', className }) {
+  return (
+    <Tabs
+      data-slot="enrollment-panel"
+      surface="dark"
+      defaultValue={paths[0].value}
+      className={cn('w-full items-center gap-8', className)}
+    >
+      <TabsList aria-label={tabsLabel}>
+        {paths.map(({ value, tab }) => (
+          <TabsTrigger key={value} value={value}>
+            {tab}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+
+      {paths.map(({ value, title, description, steps, image }) => (
+        <TabsContent key={value} value={value} className="grid w-full grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="flex flex-col justify-center gap-4 self-center text-white">
+            <div className="flex flex-col gap-4">
+              <h3 className="text-h4">{title}</h3>
+              <p className="text-body-md">{description}</p>
+            </div>
+            <ul className="flex flex-col">
+              {steps.map((step, index) => (
+                <li key={index} className="flex items-start gap-1 py-1">
+                  <Icon src={checkIcon} className="text-icon-brand" />
+                  <span className="min-w-0 flex-1 text-body-md">{step}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="relative aspect-4/3 overflow-hidden rounded-3xl">
+            <img
+              src={image.src}
+              alt=""
+              width={image.width}
+              height={image.height}
+              loading="lazy"
+              className="absolute inset-0 size-full object-cover"
+            />
+          </div>
+        </TabsContent>
+      ))}
+    </Tabs>
+  )
+}

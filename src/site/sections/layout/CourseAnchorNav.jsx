@@ -1,4 +1,4 @@
-import AnchorNav from '@/site/sections/AnchorNav.jsx'
+import AnchorNav from '@/site/sections/layout/AnchorNav.jsx'
 
 // Menu podstrony kursu rocznego z Figmy. Na razie jest tylko sekcja „Dla kogo” (id ustawia CourseAudience);
 // pozostałe linki zaczną działać, gdy dojdą sekcje z takimi id.

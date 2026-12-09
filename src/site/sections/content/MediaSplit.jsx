@@ -14,8 +14,9 @@ import { cn } from '@/lib/utils'
  * - `image` to adres pliku; `imageAlt` zostaje pusty, bo zdjęcie jest ozdobne;
  * - `badge`, `description`, `items` (punkty z ptaszkiem), `cards` i `cta` ({ label, href }) są
  *   opcjonalne;
- * - `cards` to lista { icon, iconSize, title, description } (Card / Highlight w kodzie CardStat na
- *   białym tle, w 2 kolumnach, na mobile w jednej); `cardsCategory` to kolor ikon (kategoria kursu);
+ * - `cards` to lista { icon, iconSize, title, description } (Card / Highlight w kodzie CardStat,
+ *   Background=Grey: biała karta z cieniem, w 2 kolumnach, na mobile w jednej); `cardsCategory` to
+ *   kolor ikon (kategoria kursu);
  * - `id` i `className` pozwalają zrobić z sekcji cel kotwicy i nadpisać odstępy (Figma: padding
  *   sekcji zależy od sąsiada, domyślnie 48 px góra i dół).
  */
@@ -88,7 +89,7 @@ export default function MediaSplit({
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {cards.map((card) => (
                 <li key={card.title} className="flex">
-                  <CardStat background="white" category={cardsCategory} className="w-full" {...card} />
+                  <CardStat background="grey" category={cardsCategory} className="w-full" {...card} />
                 </li>
               ))}
             </ul>

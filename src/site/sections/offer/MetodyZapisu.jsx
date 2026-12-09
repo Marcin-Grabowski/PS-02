@@ -1,0 +1,78 @@
+import { Badge } from '@/components/ui/badge.jsx'
+import { ContactLink } from '@/components/ui/contact-link.jsx'
+import { EnrollmentPanel } from '@/components/ui/enrollment-panel.jsx'
+import { EMAIL } from '@/lib/contact.js'
+import reviewingImage from '@/assets/rekrutacja/people-reviewing-study-materials.jpg'
+import lectureImage from '@/assets/rekrutacja/people-classroom-lecture.jpg'
+
+// Treść pochodzi z Figmy (Enrollment / Panel, path=roczne i krotkie). Zdjęcie ścieżki rocznej to
+// „people-reviewing-study-materials”, a krótkiej „people-classroom-lecture” (domyślne w komponencie).
+const PATHS = [
+  {
+    value: 'roczne',
+    tab: 'Kursy roczne',
+    title: 'Zapis na kurs roczny w 4 krokach',
+    description:
+      'Formularz wypełniasz na stronie kierunku, zdjęcia wysyłasz mailem, a rozmowa odbywa się online. Opłatę wnosisz dopiero na pierwszych zajęciach, po przyjęciu.',
+    steps: [
+      '01. Wypełnij formularz. Formularz zgłoszeniowy znajdziesz na dole strony wybranego kierunku.',
+      <>
+        02. Wyślij 2 zdjęcia. Prześlij dwie fotografie legitymacyjne na{' '}
+        <ContactLink inverse href={`mailto:${EMAIL}`}>
+          {EMAIL}
+        </ContactLink>
+        .
+      </>,
+      '03. Porozmawiaj z nami online. Ustal mailowo albo telefonicznie termin krótkiej rozmowy przez Jitsi. Nie musisz zakładać konta.',
+      '04. Przyjdź na pierwsze zajęcia. Podpisujesz umowę o naukę i wnosisz opłatę startową. Płacisz dopiero wtedy, gdy wiesz, że jesteś na liście przyjętych.',
+    ],
+    image: { src: reviewingImage, width: 1439, height: 963 },
+  },
+  {
+    value: 'krotkie',
+    tab: 'Kursy krótkie',
+    title: 'Zapis na kurs krótki w 3 krokach',
+    description: 'Bez zdjęć i bez rozmowy. Miejsce jest Twoje, gdy opłacisz kurs.',
+    steps: [
+      '01. Wybierz termin. Na stronie kursu wybierz termin i wypełnij formularz. Zajmie Ci to ok. 2 minut.',
+      '02. Opłać kurs. Wpłać całą kwotę przed startem, w terminie podanym przy kursie. Dopiero wtedy miejsce jest Twoje.',
+      '03. Sprawdź skrzynkę. Dostajesz e-mail z potwierdzeniem, harmonogramem i linkiem do zajęć online.',
+    ],
+    image: { src: lectureImage, width: 1440, height: 960 },
+  },
+]
+
+/**
+ * Figma: Section / Enrollment paths („Kroki zapisu”, ciemny gradient): nagłówek i komponent Enrollment / Panel
+ * z zakładkami „Kursy roczne” i „Kursy krótkie”. Ukryta w Figmie ramka „panel / krotkie” (starsze zakładki
+ * „Kurs roczny · 4 kroki”, przycisk „Zobacz kursy krótkie”) nie jest wdrożona. Układ jak w CoursePricing,
+ * tło i dekoracja jak w Dofinansowania.
+ */
+export default function MetodyZapisu() {
+  return (
+    <section
+      aria-labelledby="metody-zapisu-title"
+      className="section-gutter bg-brand-gradient relative flex flex-col items-center overflow-hidden py-12 lg:py-24"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[-64.87px] -left-11.75 size-55.5 rounded-full bg-decoration-primary opacity-20 blur-2xl"
+      />
+      <div className="section-container relative flex flex-col items-center gap-8 lg:gap-12">
+        <div className="flex max-w-210.5 flex-col items-center gap-4 text-center text-white">
+          <Badge variant="ghost" size="sm" color="white">
+            Zapisy
+          </Badge>
+          <h2 id="metody-zapisu-title" className="text-h2 text-balance">
+            Jak się zapisać na kurs
+          </h2>
+          <p className="max-w-156 text-body-md">
+            Na kurs roczny zapisujesz się w 4 krokach, a płacisz dopiero po przyjęciu, na pierwszych zajęciach. Na
+            kurs krótki wystarczy formularz i opłata przed startem.
+          </p>
+        </div>
+        <EnrollmentPanel paths={PATHS} />
+      </div>
+    </section>
+  )
+}

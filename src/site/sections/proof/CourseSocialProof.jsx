@@ -2,7 +2,7 @@ import alarmIcon from '@/assets/icons/alarm-24.svg'
 import rocketLaunchIcon from '@/assets/icons/rocket-launch.svg'
 import videocamIcon from '@/assets/icons/videocam.svg'
 import workspacePremiumIcon from '@/assets/icons/workspace-premium.svg'
-import SocialProof from '@/site/sections/SocialProof.jsx'
+import SocialProof from '@/site/sections/proof/SocialProof.jsx'
 
 // Treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero).
 const ITEMS = [
