@@ -15,8 +15,11 @@ const STATS = [
   { icon: computerIcon, title: '11 rat 0%', description: 'Płatność za kurs roczny' },
 ]
 
-/** Figma: Section / Social proof (ciemny gradient, cztery karty Card / Highlight, w kodzie CardStat). */
-export default function SocialProof() {
+/**
+ * Figma: Section / Social proof (ciemny gradient, cztery karty Card / Highlight, w kodzie CardStat).
+ * `items` to lista { icon, title, description }; bez niej sekcja pokazuje treść ze strony głównej.
+ */
+export default function SocialProof({ items = STATS }) {
   return (
     <section className="section-gutter bg-brand-gradient relative flex flex-col items-center gap-6 overflow-hidden py-16">
       <div
@@ -24,7 +27,7 @@ export default function SocialProof() {
         className="pointer-events-none absolute top-[-64.73px] -left-11.75 size-55.5 rounded-full bg-decoration-primary opacity-20 blur-2xl"
       />
       <ul className="section-container relative grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-        {STATS.map(({ icon, title, description }) => (
+        {items.map(({ icon, title, description }) => (
           <li key={title} className="flex">
             <CardStat
               background="on-gradient"

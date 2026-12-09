@@ -3,17 +3,25 @@ import checkIcon from '@/assets/icons/check.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { Icon } from '@/components/ui/icon.jsx'
+import { CardStat } from '@/components/ui/card/card-stat.jsx'
 import { cn } from '@/lib/utils'
 
 /**
  * Figma: Section / Media split (zastępuje Section / School intro, Section / Career paths i stary
- * Media split), media = left | right, content = list. Zdjęcie ma 468 px wysokości na desktopie, a
- * na mobile proporcje 3:2 pod tekstem. Wersje content = list-2col i cards dojdą razem z sekcją,
- * która ich użyje.
+ * Media split), media = left | right, content = list | cards. Zdjęcie ma 468 px wysokości na
+ * desktopie, a na mobile proporcje 3:2 pod tekstem. Kolumna z tekstem ma padding 24 px od strony
+ * zdjęcia. Wersja content = list-2col dojdzie razem z sekcją, która jej użyje.
  * - `image` to adres pliku; `imageAlt` zostaje pusty, bo zdjęcie jest ozdobne;
- * - `badge`, `description`, `items` (punkty z ptaszkiem) i `cta` ({ label, href }) są opcjonalne.
+ * - `badge`, `description`, `items` (punkty z ptaszkiem), `cards` i `cta` ({ label, href }) są
+ *   opcjonalne;
+ * - `cards` to lista { icon, iconSize, title, description } (Card / Highlight w kodzie CardStat na
+ *   białym tle, w 2 kolumnach, na mobile w jednej); `cardsCategory` to kolor ikon (kategoria kursu);
+ * - `id` i `className` pozwalają zrobić z sekcji cel kotwicy i nadpisać odstępy (Figma: padding
+ *   sekcji zależy od sąsiada, domyślnie 48 px góra i dół).
  */
 export default function MediaSplit({
+  id,
+  className,
   mediaSide = 'left',
   image,
   imageAlt = '',
@@ -21,6 +29,8 @@ export default function MediaSplit({
   title,
   description,
   items = [],
+  cards = [],
+  cardsCategory,
   cta,
 }) {
   const titleId = useId()
@@ -28,8 +38,9 @@ export default function MediaSplit({
 
   return (
     <section
+      id={id}
       aria-labelledby={titleId}
-      className="section-gutter flex flex-col items-center bg-page py-12"
+      className={cn('section-gutter flex flex-col items-center bg-page py-12', className)}
     >
       <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div
@@ -47,7 +58,7 @@ export default function MediaSplit({
           />
         </div>
 
-        <div className={cn('flex flex-col justify-center gap-6', mediaLeft ? 'lg:pl-8' : 'lg:pr-8')}>
+        <div className={cn('flex flex-col justify-center gap-6', mediaLeft ? 'lg:pl-6' : 'lg:pr-6')}>
           <div className="flex flex-col gap-4 text-foreground">
             {badge && (
               <Badge variant="ghost" size="sm" color="important" className="self-start font-normal">
@@ -68,6 +79,16 @@ export default function MediaSplit({
                     <Icon src={checkIcon} />
                   </span>
                   <span className="min-w-0 flex-1">{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {cards.length > 0 && (
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {cards.map((card) => (
+                <li key={card.title} className="flex">
+                  <CardStat background="white" category={cardsCategory} className="w-full" {...card} />
                 </li>
               ))}
             </ul>

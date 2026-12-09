@@ -20,15 +20,26 @@ const cardStatVariants = cva('flex items-center gap-3 rounded-2xl p-3', {
 /**
  * Karta z jednym faktem o szkole (np. „28 lat” + „Uczymy grafiki od 1998 roku”). W Figmie ten
  * komponent nazywa się Card / Highlight: ikona w Wrapperze (soft, brand, md) i dwa wiersze tekstu
- * (body/md/semibold + caption/regular). `icon` to adres pliku SVG; bez niego karta nie ma ikony.
- * Szerokość wyznacza rodzic (w Figmie karta ma domyślnie 240 px).
+ * (body/md/semibold + caption/regular). `icon` to adres pliku SVG (`iconSize` w px, domyślnie 24, np.
+ * 32 dla ikon narysowanych na 32 px, jak globe); bez niego karta nie ma ikony. `category` to kolor
+ * Wrappera: brand (domyślnie) albo kategoria kursu (grafika-3d, dtp-i-druk, web-i-ux,
+ * grafika-i-marketing). Szerokość wyznacza rodzic (w Figmie karta ma domyślnie 240 px).
  */
-export function CardStat({ background, icon, title, description, className, ...props }) {
+export function CardStat({
+  background,
+  category = 'brand',
+  icon,
+  iconSize = 24,
+  title,
+  description,
+  className,
+  ...props
+}) {
   return (
     <div data-slot="card-stat" className={cn(cardStatVariants({ background }), className)} {...props}>
       {icon && (
-        <Wrapper type="soft" color="brand" size="md">
-          <Icon src={icon} />
+        <Wrapper type="soft" color={category} size="md">
+          <Icon src={icon} size={iconSize} />
         </Wrapper>
       )}
       <div className="flex min-w-px flex-1 flex-col gap-0.5 wrap-break-word">

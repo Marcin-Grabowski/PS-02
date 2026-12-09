@@ -27,8 +27,7 @@ function MetaItem({ icon, className, children }) {
  * - `badge` to gotowy element w prawym górnym rogu, np.
  *   <Badge variant="default" size="sm" color="dtp-i-druk" className="font-normal">Kurs roczny</Badge>;
  * - `date` (termin, body/md), `duration` i `location` (body/sm) to wiersze meta;
- * - `href` włącza link „Zobacz program”: cała karta jest klikalna przez jeden link
- *   (rozciągnięty `after:`), bez zagnieżdżonych linków, a nazwa linku zawiera tytuł kursu.
+ * - Gdy podano `href`, cała karta jest linkiem z nazwą zawierającą tytuł kursu.
  * Poziom nagłówka (h3) zakłada umieszczenie karty w sekcji z nagłówkiem h2.
  */
 export function CardCourse({
@@ -45,12 +44,16 @@ export function CardCourse({
   className,
   ...props
 }) {
+  const Card = href ? 'a' : 'article'
+
   return (
-    <article
+    <Card
+      href={href || undefined}
+      aria-label={href ? `${linkLabel} kursu ${title}` : undefined}
       data-slot="card-course"
       className={cn(
         'group relative flex flex-col gap-8 rounded-2xl bg-card p-6 shadow-sm transition-shadow hover:shadow-md',
-        'has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-solid has-[a:focus-visible]:outline-ring',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring',
         className,
       )}
       {...props}
@@ -85,20 +88,16 @@ export function CardCourse({
         </div>
       </div>
       {href && (
-        <a
-          href={href}
+        <span
           className={cn(
             buttonVariants({ variant: 'link', size: 'link' }),
-            'self-start hover:no-underline focus-visible:outline-none after:absolute after:inset-0 after:rounded-2xl',
+            'self-start hover:no-underline',
           )}
         >
-          <span>
-            {linkLabel}
-            <span className="sr-only"> kursu {title}</span>
-          </span>
+          {linkLabel}
           <Icon src={chevronRightIcon} />
-        </a>
+        </span>
       )}
-    </article>
+    </Card>
   )
 }

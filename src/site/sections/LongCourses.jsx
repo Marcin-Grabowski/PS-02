@@ -4,13 +4,13 @@ import printAddIcon from '@/assets/icons/print-add.svg'
 import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { CardCourse } from '@/components/ui/card/card-course.jsx'
+import { longCoursePath } from '@/site/long-courses.js'
 
 const META = {
   duration: '200 godz. · 2 weekendy w miesiącu',
   location: 'Online na żywo lub Kraków',
 }
 
-// Adresy kursów nie są jeszcze znane, więc `href` to tymczasowo „#”.
 const COURSES = [
   {
     category: 'grafika-3d',
@@ -18,7 +18,7 @@ const COURSES = [
     title: 'Grafika 3D',
     description:
       'Wizualizacje i animacje do gier, filmu i architektury. Pracujesz w programach Blender, Maya, ZBrush, Unity i After Effects.',
-    href: '#',
+    href: longCoursePath('grafika-3d'),
   },
   {
     category: 'dtp-i-druk',
@@ -26,7 +26,7 @@ const COURSES = [
     title: 'Grafika DTP',
     description:
       'Przygotowujesz publikacje do druku w InDesignie, Photoshopie i Illustratorze. Poznajesz techniki drukowania i składasz własny katalog.',
-    href: '#',
+    href: longCoursePath('grafika-dtp'),
   },
   {
     category: 'web-i-ux',
@@ -34,7 +34,7 @@ const COURSES = [
     title: 'Web Designer UI/UX',
     description:
       'Projektujesz interfejsy w Figmie, badasz potrzeby użytkowników i budujesz strony w WordPressie, Webflow oraz HTML i CSS.',
-    href: '#',
+    href: longCoursePath('web-designer-ui-ux'),
   },
   {
     category: 'grafika-i-marketing',
@@ -42,7 +42,7 @@ const COURSES = [
     title: 'Graphic Designer',
     description:
       'Reklama do internetu i druku w Photoshopie, Illustratorze i InDesignie. Do tego copywriting z AI, film w After Effects i pakiet do social mediów.',
-    href: '#',
+    href: longCoursePath('graphic-designer'),
   },
 ]
 

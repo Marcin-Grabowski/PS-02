@@ -9,7 +9,7 @@ export function BadgeDot() {
 }
 
 /**
- * Badge z Figmy: variant default (pełne tło, na razie tylko z kolorami kategorii), secondary
+ * Badge z Figmy: variant default (pełne tło, na razie z kolorami kategorii i important), secondary
  * (jasne tło) lub ghost (sam tekst, np. nadtytuł sekcji), size default (24 px, py-1) lub
  * sm (20 px, py-0.5), tekst text-xs/medium. Kolor white (biały tekst) jest tylko na ciemne tło
  * i na razie tylko dla ghost.
@@ -45,6 +45,11 @@ const badgeVariants = cva(
         variant: 'default',
         color: 'grafika-i-marketing',
         className: 'bg-cat-marketing-accent text-cat-marketing-accent-foreground',
+      },
+      {
+        variant: 'default',
+        color: 'important',
+        className: 'bg-badge-important-accent text-badge-important-accent-foreground',
       },
       { variant: 'secondary', color: 'important', className: 'bg-badge-important' },
       { variant: 'secondary', color: 'info', className: 'bg-badge-info' },

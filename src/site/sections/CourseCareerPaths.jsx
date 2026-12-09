@@ -1,0 +1,45 @@
+import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
+import careerMedia from '@/assets/kursroczny/career-media.jpg'
+import MediaSplit from '@/site/sections/MediaSplit.jsx'
+
+// Treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero);
+// kolor ikon to kategoria Web i UX, bo to treść kursu Web Designer UI/UX. W Figmie wszystkie cztery
+// karty mają tę samą ikonę screenshot_monitor, więc tu też; własne ikony dojdą, gdy projekt je poda.
+const CARDS = [
+  { icon: screenshotMonitorIcon, title: 'Web designer', description: 'Strony i wdrożenia CMS' },
+  { icon: screenshotMonitorIcon, title: 'Projektant UI', description: 'Interfejsy i prototypy' },
+  {
+    icon: screenshotMonitorIcon,
+    title: 'Grafik do internetu',
+    description: 'Grafika i krótkie animacje',
+  },
+  {
+    icon: screenshotMonitorIcon,
+    title: 'Freelancer',
+    description: 'Projekty stron dla klientów',
+  },
+]
+
+/**
+ * Figma: „career-paths”, czyli Section / Media split (media=left, content=cards), jak CourseLearn.
+ * W Figmie plakietka ma tekst zastępczy „Default”, więc jako etykieta jest nazwa linku z menu kotwic.
+ * id „sciezki-zawodowe” to cel czwartego linku w CourseAnchorNav. Padding: 96 px u góry od lg
+ * (padding/section/y), 48 px na dole. Scroll-mt ustawia treść ok. 160 px pod górą okna (pod
+ * nagłówkiem i paskiem menu): 112 + 48 px paddingu na mobile, 64 + 96 px od lg.
+ * Audyt R07 (P2): sekcja nie pokazuje konkretnych projektów ani prowadzących; rozważyć podpisany
+ * przykład projektu lub kadrę. Zastrzeżenie o portfolio i doświadczeniu jest już w opisie.
+ */
+export default function CourseCareerPaths() {
+  return (
+    <MediaSplit
+      id="sciezki-zawodowe"
+      className="scroll-mt-28 lg:scroll-mt-16 lg:pt-24"
+      image={careerMedia}
+      badge="Ścieżki zawodowe"
+      title="Gdzie możesz pracować po kursie?"
+      description="Umiejętności z programu odpowiadają zadaniom web designera, projektanta UI i grafika tworzącego materiały do internetu. Zatrudnienie zależy także od portfolio i doświadczenia."
+      cards={CARDS}
+      cardsCategory="web-i-ux"
+    />
+  )
+}

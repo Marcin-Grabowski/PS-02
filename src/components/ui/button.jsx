@@ -10,9 +10,9 @@ const buttonVariants = cva(
         // Figma: button / variant=primary (bez cienia)
         default:
           "border-0 bg-btn-primary text-btn-primary-text hover:bg-btn-primary-hover active:bg-btn-primary-active",
-        // Figma: button / variant=secondary (kontur → wypełnienie, bez cienia)
+        // Figma: button / variant=secondary (kontur → wypełnienie, bez cienia; w default bez tła)
         outline:
-          "border-btn-secondary bg-background text-btn-secondary hover:bg-btn-secondary hover:text-white active:border-btn-secondary-active active:bg-btn-secondary-active active:text-white",
+          "border-btn-secondary bg-transparent text-btn-secondary hover:bg-btn-secondary hover:text-white active:border-btn-secondary-active active:bg-btn-secondary-active active:text-white",
         // Figma: button / variant=primary, surface=dark (tylko na ciemnym tle, focus w kolorze ring-inverse)
         inverse:
           "border-0 bg-btn-primary-inverse text-btn-primary-inverse-text hover:bg-btn-primary-inverse-hover active:bg-btn-primary-inverse-active focus-visible:outline-ring-inverse",
@@ -27,6 +27,10 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         // Figma: link / variant=primary (magenta, akcja w treści)
         link: "border-0 text-link underline-offset-4 hover:underline",
+        // Figma: link / variant=tertiary (kolor tekstu; hover i active: kolor link-hover z linią 2 px pod tekstem;
+        // disabled: kolor disabled, linia zostaje). Strzałka zmienia się na hover razem z kolorem, patrz stopka.
+        tertiary:
+          "border-0 pb-0.5 text-foreground decoration-2 underline-offset-[6px] hover:text-link-hover hover:underline active:text-link-hover active:underline disabled:text-disabled disabled:underline disabled:opacity-100 aria-disabled:pointer-events-none aria-disabled:text-disabled aria-disabled:underline",
       },
       size: {
         // Figma: 48 px, pełne zaokrąglenie, body/md/regular (16/24)

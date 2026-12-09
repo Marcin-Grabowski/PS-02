@@ -19,6 +19,9 @@
 
   --color-badge-important: #e8d4e2;
   --color-badge-important-foreground: #612350;
+  /* Badge default + important (pełne tło): badge/important/accent i accent-foreground */
+  --color-badge-important-accent: #b04090;
+  --color-badge-important-accent-foreground: #ffffff;
   --color-badge-info: #c2edf2;
   --color-badge-info-foreground: #044d55;
   /* Badge color=white: tylko na ciemnym tle */
@@ -60,6 +63,10 @@
 
   /* color/text/link */
   --color-link: #b04090;
+  /* color/text/link-hover: najechany link (Breadcrumb / Item) */
+  --color-link-hover: #96367b;
+  /* color/text/disabled: wyłączony element (Breadcrumb / Item) */
+  --color-disabled: #a3a3a3;
 
   /* Formularze: component/input/border-hover, color/border/error, component/alert/error/border (obwódka pola z błędem) */
   --color-input-hover: #404040;
@@ -92,6 +99,10 @@
   --text-h2--line-height: 48px;
   --text-h2--letter-spacing: -0.9px;
   --text-h2--font-weight: 600;
+  --text-h3: 30px;
+  --text-h3--line-height: 36px;
+  --text-h3--letter-spacing: -0.6px;
+  --text-h3--font-weight: 600;
   --text-h4: 24px;
   --text-h4--line-height: 32px;
   --text-h4--letter-spacing: -0.5px;
