@@ -20,7 +20,7 @@ const NAV_GROUPS = [
       { label: 'Web Designer UI/UX', href: longCoursePath('web-designer-ui-ux') },
       { label: 'Grafika DTP', href: longCoursePath('grafika-dtp') },
       { label: 'Graphic Designer', href: longCoursePath('graphic-designer') },
-      { label: 'Kursy krótkie', href: '#' },
+      { label: 'Kursy krótkie', href: '/#short-courses-title' },
     ],
   },
   {
@@ -29,8 +29,8 @@ const NAV_GROUPS = [
     // Figma (mobile): ta kolumna ma stałą szerokość 148 px.
     className: 'max-lg:w-37',
     links: [
-      { label: 'Rekrutacja', href: '#' },
-      { label: 'Dofinansowanie', href: '#' },
+      { label: 'Rekrutacja', href: '/rekrutacja' },
+      { label: 'Dofinansowanie', href: '/#funding-title' },
     ],
   },
   {
@@ -38,11 +38,11 @@ const NAV_GROUPS = [
     title: 'Publishing School',
     links: [
       { label: 'Dla firm', href: '#' },
-      { label: 'O nas', href: '#' },
+      { label: 'O nas', href: '/#o-nas' },
       { label: 'Kadra', href: '#' },
       { label: 'Prace absolwentów', href: '#' },
       { label: 'Blog', href: '#' },
-      { label: 'Kontakt', href: '#' },
+      { label: 'Kontakt', href: '/#kontakt' },
     ],
   },
 ]

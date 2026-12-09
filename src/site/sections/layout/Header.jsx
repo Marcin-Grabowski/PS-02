@@ -13,12 +13,12 @@ import globeIcon from '@/assets/icons/globe.svg'
 // Adresy pozostałych podstron nie są jeszcze znane, więc te linki wskazują na „#” (jak w stopce).
 // Kursy i Rekrutacja są w Figmie linkami z rozwijanym menu (mega menu, dropdown); tu są zwykłymi linkami bez strzałek.
 const NAV_LINKS = [
-  { label: 'Kursy', href: '#' },
+  { label: 'Kursy', href: '/#kursy-roczne' },
   { label: 'Rekrutacja', href: REKRUTACJA_PATH },
   { label: 'Dla firm', href: '#' },
-  { label: 'O nas', href: '#' },
+  { label: 'O nas', href: '/#o-nas' },
   { label: 'Blog', href: '#' },
-  { label: 'Kontakt', href: '#' },
+  { label: 'Kontakt', href: '/#kontakt' },
 ]
 
 const MENU_ID = 'site-menu'

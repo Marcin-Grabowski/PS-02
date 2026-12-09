@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/kursy-roczne/:slug", "destination": "/index.html" },
+    { "source": "/rekrutacja", "destination": "/index.html" },
+    { "source": "/strona-glowna", "destination": "/index.html" }
+  ]
+}
