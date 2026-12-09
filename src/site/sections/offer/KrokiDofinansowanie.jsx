@@ -30,7 +30,7 @@ const STEPS = [
  * Figma: Section / Enrollment steps (wariant Section / Cards: basic, 4 kolumny, Card w kodzie to CardInfo
  * z tłem white i numerem). Padding z Figmy: góra 96 px (padding/section/y), dół 48 px. Wersji mobile
  * w Figmie nie ma, więc tam odstępy są jak w innych sekcjach (py-12). Struktura jak w CourseAudience,
- * ale nagłówek ma styl h2 (40/48), bo tak jest w Figmie, a cztery kolumny są od `xl` (jak w Dofinansowania),
+ * ale nagłówek ma styl h2 (40/48), bo tak jest w Figmie, a cztery kolumny są od `xl` (jak w FundingOptions),
  * bo na 1024 px karty miałyby tylko 192 px.
  */
 export default function KrokiDofinansowanie() {

@@ -27,7 +27,9 @@ function MetaItem({ icon, className, children }) {
  * - `badge` to gotowy element w prawym górnym rogu, np.
  *   <Badge variant="default" size="sm" color="dtp-i-druk" className="font-normal">Kurs roczny</Badge>;
  * - `date` (termin, body/md), `duration` i `location` (body/sm) to wiersze meta;
- * - Gdy podano `href`, cała karta jest linkiem z nazwą zawierającą tytuł kursu.
+ * - Gdy podano `href`, cała karta jest linkiem z nazwą zawierającą tytuł kursu, a napis „Zobacz program”
+ *   ma styl Link z Figmy (variant link): magenta, a po najechaniu na sam napis linia 2 px pod tekstem
+ *   (najechanie na resztę karty zmienia tylko cień).
  * Poziom nagłówka (h3) zakłada umieszczenie karty w sekcji z nagłówkiem h2.
  */
 export function CardCourse({
@@ -91,7 +93,7 @@ export function CardCourse({
         <span
           className={cn(
             buttonVariants({ variant: 'link', size: 'link' }),
-            'self-start hover:no-underline',
+            'self-start decoration-2',
           )}
         >
           {linkLabel}

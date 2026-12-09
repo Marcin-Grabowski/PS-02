@@ -10,6 +10,7 @@ import { CardCourse } from '@/components/ui/card/card-course.jsx'
 export default function ShortCourses() {
   return (
     <section
+      id="kursy-krotkie"
       aria-labelledby="short-courses-title"
       className="section-gutter flex flex-col items-center bg-page pt-12 pb-12 lg:pt-24"
     >

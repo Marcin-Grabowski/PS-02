@@ -6,6 +6,7 @@ import savingsIcon from '@/assets/icons/savings.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { CardInfo } from '@/components/ui/card/card-info.jsx'
+import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
 
 const SOURCES = [
@@ -35,19 +36,19 @@ const SOURCES = [
   },
 ]
 
-// Adres strony z dofinansowaniami nie jest jeszcze znany, więc `href` to tymczasowo „#”.
-const DEFAULT_CTA = { label: 'Sprawdź możliwe dofinansowania', href: '#' }
+// Strona z dofinansowaniami jeszcze nie istnieje, więc przycisk nie ma `href` i jest wyłączony (linkProps).
+const DEFAULT_CTA = { label: 'Sprawdź możliwe dofinansowania' }
 
 /**
  * Figma: Section / Funding overview (ciemny gradient, nagłówek, cztery karty Card, przycisk
  * primary-inverse). Ten sam układ ma wariant Section / Funding overview — Dokumenty (strona O szkole:
  * inny tekst, bez przycisku), więc domyślna treść to strona główna, a podstrona podaje własną propsami:
  * `badge`, `title`, `description`, `items` (`icon`, `title`, `description` dla CardInfo) i `cta`
- * (`{ label, href }`; `null` pomija przycisk).
+ * (`{ label, href }`; bez `href` przycisk jest wyłączony; `null` pomija przycisk).
  * Nazwę sekcji dla czytnika (`aria-labelledby`) daje `useId`, więc instancji może być dowolnie wiele.
  * `id` (opcjonalne) to kotwica, do której prowadzi link z zewnątrz (np. „Dofinansowanie” w stopce);
- * podaje je strona, która chce być celem linku, a `scroll-mt-20` zostawia miejsce pod przypiętym
- * nagłówkiem (80 px, WCAG 2.4.11).
+ * podaje je strona, która chce być celem linku; miejsce pod przypiętym nagłówkiem (80 px, WCAG 2.4.11)
+ * zostawia scroll-padding z index.css.
  */
 export default function FundingOptions({
   id,
@@ -63,7 +64,7 @@ export default function FundingOptions({
     <section
       id={id}
       aria-labelledby={titleId}
-      className="section-gutter bg-brand-gradient relative flex scroll-mt-20 flex-col items-center overflow-hidden py-12 lg:py-24"
+      className="section-gutter bg-brand-gradient relative flex flex-col items-center overflow-hidden py-12 lg:py-24"
     >
       <div
         aria-hidden="true"
@@ -89,7 +90,7 @@ export default function FundingOptions({
         </ul>
 
         {cta && (
-          <a href={cta.href} className={cn(buttonVariants({ variant: 'inverse' }))}>
+          <a {...linkProps(cta.href)} className={cn(buttonVariants({ variant: 'inverse' }))}>
             {cta.label}
           </a>
         )}

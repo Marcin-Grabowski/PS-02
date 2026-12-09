@@ -46,7 +46,7 @@ const PATHS = [
  * Figma: Section / Enrollment paths („Kroki zapisu”, ciemny gradient): nagłówek i komponent Enrollment / Panel
  * z zakładkami „Kursy roczne” i „Kursy krótkie”. Ukryta w Figmie ramka „panel / krotkie” (starsze zakładki
  * „Kurs roczny · 4 kroki”, przycisk „Zobacz kursy krótkie”) nie jest wdrożona. Układ jak w CoursePricing,
- * tło i dekoracja jak w Dofinansowania.
+ * tło i dekoracja jak w FundingOptions.
  */
 export default function MetodyZapisu() {
   return (

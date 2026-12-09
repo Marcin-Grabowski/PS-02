@@ -33,7 +33,7 @@ export default function CourseCareerPaths() {
   return (
     <MediaSplit
       id="sciezki-zawodowe"
-      className="scroll-mt-28 lg:scroll-mt-16 lg:pt-24"
+      className="anchor-top-28 lg:anchor-top-16 lg:pt-24"
       image={careerMedia}
       badge="Ścieżki zawodowe"
       title="Gdzie możesz pracować po kursie?"

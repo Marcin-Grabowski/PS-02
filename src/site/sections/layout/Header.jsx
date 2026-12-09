@@ -1,24 +1,24 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { Icon } from '@/components/ui/icon.jsx'
 import { Logo } from '@/components/ui/logo.jsx'
 import { Separator } from '@/components/ui/separator.jsx'
 import { Wrapper } from '@/components/ui/wrapper.jsx'
+import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
-import { ABOUT_PATH } from '@/site/About.jsx'
-import { REKRUTACJA_PATH } from '@/site/Rekrutacja.jsx'
+import { ABOUT_PATH, REKRUTACJA_PATH } from '@/site/routes.js'
 import closeIcon from '@/assets/icons/close.svg'
 import dehazeIcon from '@/assets/icons/dehaze.svg'
 import globeIcon from '@/assets/icons/globe.svg'
 
-// Adresy pozostałych podstron nie są jeszcze znane, więc te linki wskazują na „#” (jak w stopce).
+// Strony „Dla firm” i „Blog” jeszcze nie istnieją, więc nie mają `href`: link jest wyłączony (linkProps).
 // Kursy i Rekrutacja są w Figmie linkami z rozwijanym menu (mega menu, dropdown); tu są zwykłymi linkami bez strzałek.
 const NAV_LINKS = [
   { label: 'Kursy', href: '/#kursy-roczne' },
   { label: 'Rekrutacja', href: REKRUTACJA_PATH },
-  { label: 'Dla firm', href: '#' },
+  { label: 'Dla firm' },
   { label: 'O nas', href: ABOUT_PATH },
-  { label: 'Blog', href: '#' },
+  { label: 'Blog' },
   { label: 'Kontakt', href: '/#kontakt' },
 ]
 
@@ -29,12 +29,14 @@ const FOCUS_CLASS =
 
 // Figma: Header / Navigation link (default → hover w kolorze color/text/link-hover, focus: obwódka 2 px color/ring).
 const NAV_LINK_CLASS = cn(
-  'flex items-center rounded-sm py-3 text-body-md transition-colors hover:text-link-hover',
+  'flex items-center rounded-sm py-3 text-body-md transition-colors hover:text-link-hover aria-disabled:pointer-events-none aria-disabled:text-disabled',
   FOCUS_CLASS,
 )
 
 // Figma: CTA w nagłówku to Button primary z cieniem shadow/sm (sam komponent Button jest bez cienia).
+// Prowadzi do formularza na stronie głównej, jak link „Kontakt”.
 const CTA_CLASS = cn(buttonVariants(), 'shadow-sm')
+const CTA_HREF = '/#kontakt'
 
 /**
  * Figma: Header (viewport=desktop 1480 i mobile 360, menu=closed oraz mobile menu=list).
@@ -42,21 +44,46 @@ const CTA_CLASS = cn(buttonVariants(), 'shadow-sm')
  * na całym ekranie. Widoków z rozwijanym menu (desktop menu=mega, mobile mega i group) nie ma.
  * Nagłówek jest przypięty do góry (fixed), bo sekcje mają już zarezerwowane 80 px pod nim
  * (np. pt-20 w PageBreadcrumb, pt-40 w Hero). Tło jak strony: color/bg/background.
+ * Otwarte menu zasłania cały ekran, więc reszta strony (rodzeństwo nagłówka: <main> i <footer>) jest wtedy
+ * nieaktywna (`inert`) i się nie przewija, żeby fokus nie uciekał za menu (WCAG 2.4.3 A). Escape zamyka menu
+ * i oddaje fokus przyciskowi; menu zamyka się też po poszerzeniu okna do `lg`, gdzie jest pasek linków.
  */
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const headerRef = useRef(null)
+  const toggleRef = useRef(null)
 
   useEffect(() => {
     if (!open) return undefined
+    const header = headerRef.current
+    const rest = [...header.parentElement.children].filter((element) => element !== header)
+    for (const element of rest) element.inert = true
+    document.body.style.overflow = 'hidden'
+
     const closeOnEscape = (event) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      toggleRef.current.focus()
+    }
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    const closeOnDesktop = (event) => {
+      if (event.matches) setOpen(false)
     }
     document.addEventListener('keydown', closeOnEscape)
-    return () => document.removeEventListener('keydown', closeOnEscape)
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => {
+      for (const element of rest) element.inert = false
+      document.body.style.overflow = ''
+      document.removeEventListener('keydown', closeOnEscape)
+      desktop.removeEventListener('change', closeOnDesktop)
+    }
   }, [open])
 
   return (
-    <header className={cn('fixed inset-x-0 top-0 z-50 bg-page', open && 'max-lg:flex max-lg:h-dvh max-lg:flex-col')}>
+    <header
+      ref={headerRef}
+      className={cn('fixed inset-x-0 top-0 z-50 bg-page', open && 'max-lg:flex max-lg:h-dvh max-lg:flex-col')}
+    >
       <div className="section-gutter flex shrink-0 flex-col items-center py-4">
         <div className="section-container flex items-center justify-between lg:gap-12">
           <Logo className="h-12 w-[160.8px]" />
@@ -65,23 +92,24 @@ export default function Header() {
             <ul className="flex items-center gap-6">
               {NAV_LINKS.map(({ label, href }) => (
                 <li key={label}>
-                  <a href={href} className={NAV_LINK_CLASS}>
+                  <a {...linkProps(href)} className={NAV_LINK_CLASS}>
                     {label}
                   </a>
                 </li>
               ))}
             </ul>
-            <a href="#" className={CTA_CLASS}>
+            <a href={CTA_HREF} className={CTA_CLASS}>
               Zapytaj o kurs
             </a>
           </nav>
 
-          {/* Figma: Header / Menu toggle (48 px, ikona dehaze, po otwarciu close). */}
+          {/* Figma: Header / Menu toggle (48 px, ikona dehaze, po otwarciu close). Nazwa jest stała, stan niesie aria-expanded. */}
           <button
+            ref={toggleRef}
             type="button"
             aria-expanded={open}
             aria-controls={MENU_ID}
-            aria-label={open ? 'Zamknij menu' : 'Otwórz menu'}
+            aria-label="Menu"
             onClick={() => setOpen((value) => !value)}
             className={cn('flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-sm lg:hidden', FOCUS_CLASS)}
           >
@@ -98,7 +126,7 @@ export default function Header() {
               {NAV_LINKS.map(({ label, href }) => (
                 <li key={label}>
                   {/* Figma: Header / Submenu link mobile (body/md/semibold, wiersz 48 px). */}
-                  <a href={href} onClick={() => setOpen(false)} className={cn(NAV_LINK_CLASS, 'font-semibold')}>
+                  <a {...linkProps(href)} onClick={() => setOpen(false)} className={cn(NAV_LINK_CLASS, 'font-semibold')}>
                     {label}
                   </a>
                 </li>
@@ -120,7 +148,7 @@ export default function Header() {
                   </p>
                 </div>
               </div>
-              <a href="#" onClick={() => setOpen(false)} className={cn(CTA_CLASS, 'w-full')}>
+              <a href={CTA_HREF} onClick={() => setOpen(false)} className={cn(CTA_CLASS, 'w-full')}>
                 Zapytaj o kurs
               </a>
             </div>

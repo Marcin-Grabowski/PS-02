@@ -4,24 +4,25 @@ import { Logo } from '@/components/ui/logo.jsx'
 import { Separator } from '@/components/ui/separator.jsx'
 import { cn } from '@/lib/utils'
 import { EMAIL, PHONES } from '@/lib/contact.js'
-import { ABOUT_PATH } from '@/site/About.jsx'
-import { longCoursePath } from '@/site/long-courses.js'
+import { linkProps } from '@/lib/link-props.js'
+import { getLongCourse } from '@/site/long-courses.js'
+import { ABOUT_PATH, REKRUTACJA_PATH, longCoursePath } from '@/site/routes.js'
 import arrowRightAltIcon from '@/assets/icons/arrow-right-alt.svg'
 import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 import facebookIcon from '@/assets/images/facebook.svg'
 import linkedinGlyph from '@/assets/images/linkedin-glyph.svg'
 
-// Adresy podstron i profili społecznościowych nie są jeszcze znane, więc linki wskazują na „#”.
+// Strony i profile, których jeszcze nie ma, nie mają `href`: link jest wyłączony (linkProps).
+// Kolejność kursów w stopce różni się od kolejności kart (Web Designer przed Grafiką DTP), jak w Figmie.
+const FOOTER_COURSE_SLUGS = ['grafika-3d', 'web-designer-ui-ux', 'grafika-dtp', 'graphic-designer']
+
 const NAV_GROUPS = [
   {
     id: 'footer-courses',
     title: 'Kursy',
     links: [
-      { label: 'Grafika 3D', href: longCoursePath('grafika-3d') },
-      { label: 'Web Designer UI/UX', href: longCoursePath('web-designer-ui-ux') },
-      { label: 'Grafika DTP', href: longCoursePath('grafika-dtp') },
-      { label: 'Graphic Designer', href: longCoursePath('graphic-designer') },
-      { label: 'Kursy krótkie', href: '/#short-courses-title' },
+      ...FOOTER_COURSE_SLUGS.map((slug) => ({ label: getLongCourse(slug).title, href: longCoursePath(slug) })),
+      { label: 'Kursy krótkie', href: '/#kursy-krotkie' },
     ],
   },
   {
@@ -30,7 +31,7 @@ const NAV_GROUPS = [
     // Figma (mobile): ta kolumna ma stałą szerokość 148 px.
     className: 'max-lg:w-37',
     links: [
-      { label: 'Rekrutacja', href: '/rekrutacja' },
+      { label: 'Rekrutacja', href: REKRUTACJA_PATH },
       { label: 'Dofinansowanie', href: '/#dofinansowanie' },
     ],
   },
@@ -38,22 +39,22 @@ const NAV_GROUPS = [
     id: 'footer-school',
     title: 'Publishing School',
     links: [
-      { label: 'Dla firm', href: '#' },
+      { label: 'Dla firm' },
       { label: 'O nas', href: ABOUT_PATH },
-      { label: 'Kadra', href: '#' },
-      { label: 'Prace absolwentów', href: '#' },
-      { label: 'Blog', href: '#' },
+      { label: 'Kadra' },
+      { label: 'Prace absolwentów' },
+      { label: 'Blog' },
       { label: 'Kontakt', href: '/#kontakt' },
     ],
   },
 ]
 
 const SOCIAL_LINK_CLASS =
-  'flex size-8 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring'
+  'flex size-8 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-50'
 
 // Linki prawne (caption): linia pod tekstem po najechaniu.
 const TEXT_LINK_CLASS =
-  'rounded-sm underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring'
+  'rounded-sm underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:text-disabled'
 
 // Figma: Link variant=tertiary (kolor tekstu, na hover i active kolor link-hover z linią pod tekstem).
 const FOOTER_LINK_CLASS = cn(buttonVariants({ variant: 'tertiary', size: 'link' }), 'justify-start')
@@ -63,12 +64,12 @@ function SocialLinks({ className }) {
   return (
     <ul aria-label="Media społecznościowe" className={cn('flex items-start gap-4', className)}>
       <li>
-        <a href="#" aria-label="Publishing School na LinkedIn" className={cn(SOCIAL_LINK_CLASS, 'bg-icon-brand')}>
+        <a {...linkProps()} aria-label="Publishing School na LinkedIn" className={cn(SOCIAL_LINK_CLASS, 'bg-icon-brand')}>
           <img src={linkedinGlyph} alt="" className="block h-5 w-[20.054px] max-w-none" />
         </a>
       </li>
       <li>
-        <a href="#" aria-label="Publishing School na Facebooku" className={SOCIAL_LINK_CLASS}>
+        <a {...linkProps()} aria-label="Publishing School na Facebooku" className={SOCIAL_LINK_CLASS}>
           <img src={facebookIcon} alt="" className="block size-8 max-w-none" />
         </a>
       </li>
@@ -89,7 +90,7 @@ function NavGroup({ id, title, links, className }) {
       <ul aria-labelledby={id}>
         {links.map(({ label, href }) => (
           <li key={label} className="flex">
-            <a href={href} className={cn(FOOTER_LINK_CLASS, 'text-sm lg:text-base')}>
+            <a {...linkProps(href)} className={cn(FOOTER_LINK_CLASS, 'text-sm lg:text-base')}>
               {label}
               <span className="hidden lg:inline-flex">
                 <Icon src={chevronRightIcon} className="group-hover/button:hidden group-active/button:hidden" />
@@ -174,12 +175,12 @@ export default function Footer() {
             <p>© 2026 Publishing School · NIP 675-178-63-00 · REGON 388971036 · Rejestr Szkół i Placówek Oświatowych nr 277460</p>
             <ul className="flex w-full flex-wrap justify-between gap-x-6 gap-y-4 lg:w-auto lg:shrink-0 lg:justify-center">
               <li>
-                <a href="#" className={TEXT_LINK_CLASS}>
+                <a {...linkProps()} className={TEXT_LINK_CLASS}>
                   Polityka prywatności
                 </a>
               </li>
               <li>
-                <a href="#" className={TEXT_LINK_CLASS}>
+                <a {...linkProps()} className={TEXT_LINK_CLASS}>
                   Procedura reklamacyjna
                 </a>
               </li>

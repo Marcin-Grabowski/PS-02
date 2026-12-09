@@ -2,11 +2,12 @@ import Header from '@/site/sections/layout/Header.jsx'
 import Footer from '@/site/sections/layout/Footer.jsx'
 import Home from '@/site/Home.jsx'
 import CoursePage from '@/site/CoursePage.jsx'
-import AboutPage, { ABOUT_PATH } from '@/site/About.jsx'
-import Rekrutacja, { REKRUTACJA_PATH } from '@/site/Rekrutacja.jsx'
+import AboutPage from '@/site/About.jsx'
+import Rekrutacja from '@/site/Rekrutacja.jsx'
 import { findLongCourse } from '@/site/long-courses.js'
+import { ABOUT_PATH, REKRUTACJA_PATH, normalizePath } from '@/site/routes.js'
 
-// Podstrony statyczne: adres (bez ukośnika na końcu) → strona. Nowa podstrona to jeden wpis tutaj
+// Podstrony statyczne: adres (bez ukośnika na końcu) → strona. Nowa podstrona to wpis w routes.js, jeden tutaj
 // i jeden w vercel.json.
 const STATIC_PAGES = {
   [REKRUTACJA_PATH]: Rekrutacja,
@@ -21,7 +22,7 @@ const STATIC_PAGES = {
 function App() {
   const { pathname } = window.location
   const course = findLongCourse(pathname)
-  const StaticPage = STATIC_PAGES[pathname.replace(/\/$/, '')]
+  const StaticPage = STATIC_PAGES[normalizePath(pathname)]
 
   return (
     <>

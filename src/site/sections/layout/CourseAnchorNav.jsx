@@ -1,7 +1,7 @@
 import AnchorNav from '@/site/sections/layout/AnchorNav.jsx'
 
-// Menu podstrony kursu rocznego z Figmy. Na razie jest tylko sekcja „Dla kogo” (id ustawia CourseAudience);
-// pozostałe linki zaczną działać, gdy dojdą sekcje z takimi id.
+// Menu podstrony kursu rocznego z Figmy. Każdy link prowadzi do sekcji z takim samym id (CourseContent i CourseOffer),
+// w tej samej kolejności.
 const ITEMS = [
   { id: 'dla-kogo', label: 'Dla kogo' },
   { id: 'czego-sie-nauczysz', label: 'Czego się nauczysz' },

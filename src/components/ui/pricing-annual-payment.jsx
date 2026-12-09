@@ -2,6 +2,7 @@ import { useId } from 'react'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { Icon } from '@/components/ui/icon.jsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs.jsx'
+import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
 import checkIcon from '@/assets/icons/check-list-20.svg'
 
@@ -50,7 +51,7 @@ function PricingCard({ action, note, children }) {
  * - `includes`: { title, items }, lista „Cena obejmuje” wspólna dla obu stanów;
  * - `enroll`: { label, href, note }, przycisk primary pod kartą z ceną;
  * - `funding`: { title, description, listTitle, items, label, href, note }, karta z dofinansowaniem
- *   i przyciskiem secondary;
+ *   i przyciskiem secondary (bez `href` wyłączonym);
  * - `note` (podpis pod przyciskiem) to tekst albo element, np. z ContactLink do telefonu.
  */
 export function PricingAnnualPayment({
@@ -108,7 +109,7 @@ export function PricingAnnualPayment({
           <PricingCard
             note={funding.note}
             action={
-              <a href={funding.href} className={cn(buttonVariants({ variant: 'outline' }), 'w-full')}>
+              <a {...linkProps(funding.href)} className={cn(buttonVariants({ variant: 'outline' }), 'w-full')}>
                 {funding.label}
               </a>
             }

@@ -9,6 +9,7 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel.jsx'
 import { GoogleRating } from '@/components/ui/google-rating.jsx'
+import { GOOGLE_RATING } from '@/lib/google-rating.js'
 
 /**
  * Tymczasowe opinie z Figmy, dopóki nie ma pobierania z Google Maps. Kształt wpisu (`id`, `name`,
@@ -68,7 +69,11 @@ const PLACEHOLDER_REVIEWS = [
  * Lead („Tak o zajęciach piszą…”) jest w Figmie oznaczony jako tekst roboczy do zatwierdzenia.
  * Figma pokazuje trzy karty w widoku; na węższych ekranach są dwie (md) i jedna.
  */
-export default function Reviews({ reviews = PLACEHOLDER_REVIEWS, rating = 5, reviewCount = 109 }) {
+export default function Reviews({
+  reviews = PLACEHOLDER_REVIEWS,
+  rating = GOOGLE_RATING.rating,
+  reviewCount = GOOGLE_RATING.reviewCount,
+}) {
   const titleId = useId()
 
   return (
@@ -87,10 +92,14 @@ export default function Reviews({ reviews = PLACEHOLDER_REVIEWS, rating = 5, rev
           <GoogleRating rating={rating} reviewCount={reviewCount} />
         </div>
 
-        <Carousel className="flex w-full flex-col gap-4">
+        <Carousel aria-label="Opinie słuchaczy" className="flex w-full flex-col gap-4">
           <CarouselContent className="min-h-60">
-            {reviews.map(({ id, ...review }) => (
-              <CarouselItem key={id} className="md:basis-1/2 lg:basis-1/3">
+            {reviews.map(({ id, ...review }, index) => (
+              <CarouselItem
+                key={id}
+                aria-label={`${index + 1} z ${reviews.length}`}
+                className="md:basis-1/2 lg:basis-1/3"
+              >
                 <CardReview {...review} />
               </CarouselItem>
             ))}

@@ -26,14 +26,14 @@ const CARDS = [
  * Figma: Section / Media split (media=left, content=cards). W Figmie plakietka ma tekst zastępczy
  * „Default”, więc jako etykieta jest nazwa linku z menu kotwic (jak „Dla kogo” w CourseAudience).
  * id „czego-sie-nauczysz” to cel drugiego linku w CourseAnchorNav. Sekcja ma tylko 48 px paddingu
- * u góry, więc scroll-mt zostawia po przewinięciu miejsce pod nagłówkiem i paskiem menu (80 + 72 px
+ * u góry, więc anchor-top zostawia po przewinięciu miejsce pod nagłówkiem i paskiem menu (80 + 72 px
  * + 8 px oddechu). Padding dolny to 96 px od lg (padding/section/y).
  */
 export default function CourseLearn() {
   return (
     <MediaSplit
       id="czego-sie-nauczysz"
-      className="scroll-mt-28 lg:pb-24"
+      className="anchor-top-28 lg:pb-24"
       image={learnMedia}
       badge="Czego się nauczysz"
       title="Czego nauczysz się na kursie?"

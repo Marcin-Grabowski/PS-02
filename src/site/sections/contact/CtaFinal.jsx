@@ -1,24 +1,24 @@
-import { Button, buttonVariants } from '@/components/ui/button.jsx'
+import { buttonVariants } from '@/components/ui/button.jsx'
 import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { PHONES } from '@/lib/contact.js'
+import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
 
 // Domyślna treść to strona główna; podstrony (np. Rekrutacja) podają własną przez propsy.
 const DEFAULT_TITLE = 'Kurs w Twoim terminie'
 const DEFAULT_DESCRIPTION = 'Ustal harmonogram dla siebie albo zespołu, bez czekania na start grupy.'
-// Akcje nie są jeszcze podpięte, a adres oferty dla firm nie jest znany, więc `href` to tymczasowo „#”.
-const DEFAULT_PRIMARY = { label: 'Ustal termin kursu' }
-const DEFAULT_SECONDARY = { label: 'Oferta dla firm', href: '#' }
+// Strona oferty dla firm jeszcze nie istnieje, więc ten przycisk nie ma `href` i jest wyłączony (linkProps).
+const DEFAULT_PRIMARY = { label: 'Ustal termin kursu', href: '#kontakt' }
+const DEFAULT_SECONDARY = { label: 'Oferta dla firm' }
 
 /**
- * Przycisk z linkiem (gdy jest `href`) albo zwykły <button>, gdy akcja nie jest jeszcze podpięta.
+ * Przycisk z linkiem; bez `href` jest wyłączony (strona docelowa jeszcze nie istnieje).
  * `cn` jest konieczne: scala sprzeczne klasy z buttonVariants (np. border-transparent i kolor ramki),
  * tak jak robi to komponent Button.
  */
 function CtaAction({ label, href, variant }) {
-  if (!href) return <Button variant={variant}>{label}</Button>
   return (
-    <a href={href} className={cn(buttonVariants({ variant }))}>
+    <a {...linkProps(href)} className={cn(buttonVariants({ variant }))}>
       {label}
     </a>
   )
@@ -29,7 +29,7 @@ function CtaAction({ label, href, variant }) {
  * na ciemnym gradiencie z nagłówkiem, telefonem i dwoma przyciskami. Wariantu Business banner
  * na razie nie ma. Na mobile tekst jest wyrównany do lewej, a przyciski leżą jeden pod drugim.
  * - `title`, `description`: nagłówek i pierwszy wiersz pod nim (drugi to zawsze telefony szkoły);
- * - `primary`, `secondary`: { label, href }; `href` jest opcjonalny (bez niego przycisk nic nie robi);
+ * - `primary`, `secondary`: { label, href }; `href` jest opcjonalny (bez niego przycisk jest wyłączony);
  * - `className`: zmiana paddingu sekcji, np. `lg:pb-24` na podstronie, gdzie CTA jest ostatnie przed stopką.
  */
 export default function CtaFinal({

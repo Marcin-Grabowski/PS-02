@@ -35,7 +35,8 @@ const INCLUDES = {
   ],
 }
 
-// Zapis prowadzi do formularza z menu kotwic („Formularz”); strona dofinansowania jeszcze nie istnieje (href „#”).
+// Zapis prowadzi do formularza z menu kotwic („Formularz”); strona dofinansowania jeszcze nie istnieje, więc
+// przycisk dofinansowania nie ma `href` i jest wyłączony.
 const ENROLL = {
   label: 'Zapisz się na kurs',
   href: '#formularz',
@@ -54,7 +55,6 @@ const FUNDING = {
     'Ustal zasady płatności przed rozpoczęciem zajęć.',
   ],
   label: 'Sprawdź możliwości dofinansowania',
-  href: '#',
   note: (
     <>
       Zapytaj sekretariat: <ContactLink href={PHONES[0].href}>{PHONES[0].label}</ContactLink>
@@ -65,7 +65,7 @@ const FUNDING = {
 /**
  * Figma: Section / Pricing (course=roczne) z komponentem Pricing / Annual payment. Kurs krótki ma
  * w Figmie tylko płatność za całość i dojdzie z własną sekcją. id „cena” to cel linku „Cena”
- * w CourseAnchorNav. Padding 48 px u góry i na dole, a scroll-mt ustawia treść ok. 160 px pod górą
+ * w CourseAnchorNav. Padding 48 px u góry i na dole, a anchor-top ustawia treść ok. 160 px pod górą
  * okna (pod nagłówkiem i paskiem menu): 112 + 48 px paddingu.
  */
 export default function CoursePricing() {
@@ -73,7 +73,7 @@ export default function CoursePricing() {
     <section
       id="cena"
       aria-labelledby="cena-title"
-      className="section-gutter flex scroll-mt-28 flex-col items-center bg-page py-12"
+      className="section-gutter flex anchor-top-28 flex-col items-center bg-page py-12"
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex max-w-210.5 flex-col items-center gap-4 text-center text-foreground">

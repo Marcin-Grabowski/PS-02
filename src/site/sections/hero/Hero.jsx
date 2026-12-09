@@ -1,10 +1,13 @@
 import heroMedia from '@/assets/images/hero-media.jpg'
 import googleLogo from '@/assets/images/google-logo.svg'
 import { Badge, BadgeDot } from '@/components/ui/badge.jsx'
-import { Button } from '@/components/ui/button.jsx'
+import { buttonVariants } from '@/components/ui/button.jsx'
+import { cn } from '@/lib/utils'
+import { GOOGLE_RATING, formatRating, formatReviewCount } from '@/lib/google-rating.js'
 
 /** Logo Google (90×24, logo wystaje poza ramkę jak w Figmie) i ocena z liczbą opinii. */
-function GoogleRating() {
+function HeroRating() {
+  const { rating, reviewCount } = GOOGLE_RATING
   return (
     <div className="flex items-center gap-4">
       <div className="relative h-6 w-22.5 shrink-0">
@@ -18,12 +21,12 @@ function GoogleRating() {
       </div>
       {/* text-[0px] zeruje „strut” akapitu: wysokość wierszy wynika tylko z rozmiarów span-ów. */}
       <p className="w-26 text-[0px]">
-        <span className="text-body-sm text-foreground">5,0 </span>
-        <span role="img" aria-label="5 na 5 gwiazdek" className="text-xs font-normal text-rating">
+        <span className="text-body-sm text-foreground">{formatRating(rating)} </span>
+        <span role="img" aria-label={`${rating} na 5 gwiazdek`} className="text-xs font-normal text-rating">
           ★★★★★
         </span>
         <br />
-        <span className="text-[8px] leading-3 font-normal text-foreground">(109 opinii)</span>
+        <span className="text-[8px] leading-3 font-normal text-foreground">({formatReviewCount(reviewCount)})</span>
       </p>
     </div>
   )
@@ -60,15 +63,19 @@ export default function Hero() {
 
           <div className="flex w-full flex-col items-start gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Button>Zobacz kursy roczne</Button>
-              <Button variant="outline">Przeglądaj kursy krótkie</Button>
+              <a href="#kursy-roczne" className={cn(buttonVariants())}>
+                Zobacz kursy roczne
+              </a>
+              <a href="#kursy-krotkie" className={cn(buttonVariants({ variant: 'outline' }))}>
+                Przeglądaj kursy krótkie
+              </a>
             </div>
             <p className="max-w-148 text-body-md text-foreground">
               „Wahasz się między kierunkami napisz maila lub zadzwoń&quot;
             </p>
           </div>
 
-          <GoogleRating />
+          <HeroRating />
         </div>
 
         <div className="relative aspect-4/3 overflow-hidden rounded-3xl lg:aspect-auto">

@@ -1,34 +1,56 @@
-// Podstrony kursów rocznych: jedno źródło adresów dla kart, stopki i routingu w App.jsx, żeby link
-// nigdy nie wskazywał adresu, którego App nie rozpoznaje.
+import campaignIcon from '@/assets/icons/campaign.svg'
+import deployedCodeIcon from '@/assets/icons/deployed-code.svg'
+import printAddIcon from '@/assets/icons/print-add.svg'
+import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
+import { longCoursePath, normalizePath } from '@/site/routes.js'
+
+// Kursy roczne: jedno źródło tytułów, adresów i opisów dla kart (LongCourses, AnnualCourses), stopki
+// i routingu w App.jsx, żeby link nigdy nie wskazywał adresu, którego App nie rozpoznaje.
+// - `lead`: wprowadzenie na podstronie kursu (CourseHero);
+// - `cardDescription`, `category`, `icon`: karta kursu (CardCourse).
 export const LONG_COURSE_PAGES = [
   {
     slug: 'grafika-3d',
     title: 'Grafika 3D',
     lead: 'Zbudujesz trójwymiarową scenę i pokażesz ją w ruchu. Podczas pracy w Blenderze i Mayi poznasz techniki modelowania i animacji wykorzystywane w grach, filmie i wizualizacjach architektonicznych.',
+    category: 'grafika-3d',
+    icon: deployedCodeIcon,
+    cardDescription:
+      'Wizualizacje i animacje do gier, filmu i architektury. Pracujesz w programach Blender, Maya, ZBrush, Unity i After Effects.',
   },
   {
     slug: 'grafika-dtp',
     title: 'Grafika DTP',
     lead: 'Złożysz własny katalog w InDesignie i przygotujesz go do druku. Połączysz tekst, zdjęcia opracowane w Photoshopie i ilustracje z Illustratora w spójną publikację.',
+    category: 'dtp-i-druk',
+    icon: printAddIcon,
+    cardDescription:
+      'Przygotowujesz publikacje do druku w InDesignie, Photoshopie i Illustratorze. Poznajesz techniki drukowania i składasz własny katalog.',
   },
   {
     slug: 'web-designer-ui-ux',
     title: 'Web Designer UI/UX',
     lead: 'Zbadasz potrzeby użytkowników i na tej podstawie zaprojektujesz interfejs w Figmie. Nauczysz się budować strony w Webflow i WordPressie oraz pisać HTML i CSS. Gotowe projekty wykorzystasz w portfolio.',
+    category: 'web-i-ux',
+    icon: screenshotMonitorIcon,
+    cardDescription:
+      'Projektujesz interfejsy w Figmie, badasz potrzeby użytkowników i budujesz strony w WordPressie, Webflow oraz HTML i CSS.',
   },
   {
     slug: 'graphic-designer',
     title: 'Graphic Designer',
     lead: 'Zaprojektujesz serię reklam do internetu i druku. Przygotujesz grafiki w Photoshopie i Illustratorze, napiszesz do nich teksty i dodasz ruch w After Effects. Z tych materiałów złożysz zestaw do mediów społecznościowych.',
+    category: 'grafika-i-marketing',
+    icon: campaignIcon,
+    cardDescription:
+      'Reklama do internetu i druku w Photoshopie, Illustratorze i InDesignie. Do tego copywriting z AI, film w After Effects i pakiet do social mediów.',
   },
 ]
-
-export const longCoursePath = (slug) => `/kursy-roczne/${slug}`
 
 export const getLongCourse = (slug) => LONG_COURSE_PAGES.find((course) => course.slug === slug)
 
 /** Kurs, którego podstroną jest `pathname` (z ukośnikiem na końcu lub bez), albo undefined. */
 export function findLongCourse(pathname) {
-  const path = pathname.replace(/\/$/, '')
+  const path = normalizePath(pathname)
   return LONG_COURSE_PAGES.find(({ slug }) => path === longCoursePath(slug))
 }

@@ -2,6 +2,7 @@ import teacherPlaceholder from '@/assets/o-szkole/teacher-placeholder.jpg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { CardTeacher } from '@/components/ui/card/card-teacher.jsx'
+import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
 
 // UWAGA: treść zastępcza z Figmy. To fikcyjne osoby i jeden portret stockowy (opis komponentu w Figmie:
@@ -38,7 +39,7 @@ const TEACHERS = [
  * Figma: Section / Teachers (Section / Cards: cards=teacher, 3 kolumny): plakietka, nagłówek, lead,
  * trzy karty Card / Teacher (w kodzie CardTeacher) i przycisk secondary pod spodem. Padding z Figmy:
  * 48 px góra i dół. Wersji mobile w Figmie nie ma, więc karty od lg stoją w trzech kolumnach, a niżej
- * jedna pod drugą. Przycisk na razie prowadzi donikąd: strona Kadra (Figma: Page / Kadra) nie jest
+ * jedna pod drugą. Przycisk jest wyłączony (bez `href`): strona Kadra (Figma: Page / Kadra) nie jest
  * jeszcze zbudowana, tak samo jak link „Kadra” w stopce.
  */
 export default function Teachers() {
@@ -70,7 +71,7 @@ export default function Teachers() {
         </ul>
       </div>
 
-      <a href="#" className={cn(buttonVariants({ variant: 'outline' }))}>
+      <a {...linkProps()} className={cn(buttonVariants({ variant: 'outline' }))}>
         Poznaj całą kadrę
       </a>
     </section>

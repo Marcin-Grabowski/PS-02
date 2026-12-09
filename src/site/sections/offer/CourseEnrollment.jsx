@@ -37,7 +37,7 @@ const STEPS = [
  * Figma: Section / Enrollment steps (wariant Section / Cards: basic, 4 kolumny, jak CourseAudience;
  * Card w kodzie to CardInfo z numerem zamiast ikony). Padding góra i dół 48 px. Wersji mobile w
  * Figmie nie ma, więc tam karty układają się w 1 kolumnę (od sm w 2). id „jak-sie-zapisac” to cel
- * siódmego linku w CourseAnchorNav; scroll-mt zostawia po przewinięciu miejsce pod nagłówkiem
+ * siódmego linku w CourseAnchorNav; anchor-top zostawia po przewinięciu miejsce pod nagłówkiem
  * strony i paskiem menu (112 + 48 px paddingu).
  */
 export default function CourseEnrollment() {
@@ -45,7 +45,7 @@ export default function CourseEnrollment() {
     <section
       id="jak-sie-zapisac"
       aria-labelledby="course-enrollment-title"
-      className="section-gutter flex flex-col items-center py-12 scroll-mt-28"
+      className="section-gutter flex flex-col items-center py-12 anchor-top-28"
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center text-foreground">

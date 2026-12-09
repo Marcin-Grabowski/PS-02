@@ -1,26 +1,22 @@
 import { ContactForm } from '@/components/contact-form.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
-import { buttonVariants } from '@/components/ui/button.jsx'
 import { GoogleRating } from '@/components/ui/google-rating.jsx'
-import { PHONES } from '@/lib/contact.js'
-import { cn } from '@/lib/utils'
-
-// Tymczasowo: adres wysyłki formularza nie jest znany, więc „wysyłka” tylko czeka sekundę (jak prototyp w Figmie).
-const sendMessage = () => new Promise((resolve) => setTimeout(resolve, 1000))
+import { submitForm } from '@/lib/submit-form.js'
+import PhoneButton from '@/site/sections/contact/PhoneButton.jsx'
 
 /**
  * Figma: Section / Contact (nadtytuł, nagłówek, lead i karta Contact form type=general).
  * Karta nie ma własnego nagłówka ani notki o godzinach telefonu, bo podaje je lead sekcji.
  * `showCall` (w Figmie warstwy „Reviews / Google rating” i „submit” w nagłówku, domyślnie
  * wyłączone) dodaje pod leadem ocenę Google i przycisk z numerem telefonu, jak na stronie Rekrutacja.
- * id „kontakt” to cel przycisków „Zadaj pytanie”; scroll-mt zostawia miejsce pod nagłówkiem strony.
+ * id „kontakt” to cel przycisków „Zadaj pytanie”; miejsce pod nagłówkiem strony zostawia scroll-padding z index.css.
  */
 export default function Contact({ showCall = false }) {
   return (
     <section
       id="kontakt"
       aria-labelledby="contact-title"
-      className="section-gutter flex scroll-mt-20 flex-col items-center gap-12 pt-12 pb-12 lg:pb-24"
+      className="section-gutter flex flex-col items-center gap-12 pt-12 pb-12 lg:pb-24"
     >
       <div className="flex w-full max-w-210.5 flex-col items-center gap-6 text-center">
         <div className="flex flex-col items-center gap-4">
@@ -38,13 +34,11 @@ export default function Contact({ showCall = false }) {
         {showCall && (
           <>
             <GoogleRating />
-            <a href={PHONES[0].href} className={cn(buttonVariants({ variant: 'outline' }))}>
-              Zadzwoń: {PHONES[0].label}
-            </a>
+            <PhoneButton />
           </>
         )}
       </div>
-      <ContactForm showHeader={false} showNote={false} onSubmit={sendMessage} className="max-w-210.5" />
+      <ContactForm showHeader={false} showNote={false} onSubmit={submitForm} className="max-w-210.5" />
     </section>
   )
 }

@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import businessCenterIcon from '@/assets/icons/business-center.svg'
 import historyIcon from '@/assets/icons/history.svg'
 import locationOn24Icon from '@/assets/icons/location-on-24.svg'
@@ -16,13 +15,13 @@ import Reviews from '@/site/sections/proof/Reviews.jsx'
 import FundingOptions from '@/site/sections/offer/FundingOptions.jsx'
 import AnnualCourses from '@/site/sections/content/AnnualCourses.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
+import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { PHONES } from '@/lib/contact.js'
+import { ABOUT_PATH, HOME_PATH } from '@/site/routes.js'
 
-// Adres z okruszków w Figmie („Strona główna › O szkole”).
-export const ABOUT_PATH = '/o-szkole'
-
+// Okruszki z Figmy („Strona główna › O szkole”).
 const BREADCRUMB = [
-  { label: 'Strona główna', href: '/strona-glowna' },
+  { label: 'Strona główna', href: HOME_PATH },
   { label: 'O szkole', href: ABOUT_PATH },
 ]
 
@@ -81,12 +80,10 @@ const CTA = {
  * Podstrona O szkole (Figma: Page / O nas), wszystkie sekcje w kolejności z Figmy: okruszki, Hero,
  * SocialProof, HowLearn, Awards, Teachers, Gallery, Reviews (na razie ta sama treść i opinie zastępcze
  * co na stronie głównej), Dokumenty (FundingOptions), AnnualCourses i CtaFinal (bez Contact, którego
- * strona nie ma). Tytuł karty (WCAG 2.4.2 A) ustawia efekt, jak w Rekrutacja.
+ * strona nie ma). Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function AboutPage() {
-  useEffect(() => {
-    document.title = 'O szkole | Publishing School'
-  }, [])
+  usePageTitle('O szkole | Publishing School')
 
   return (
     <>

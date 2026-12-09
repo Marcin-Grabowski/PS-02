@@ -53,6 +53,7 @@ export default function AnchorNav({ items }) {
   return (
     <nav
       aria-label="Sekcje strony"
+      data-slot="anchor-nav"
       className="sticky top-20 z-40 bg-page shadow-sm after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border lg:-mb-18"
     >
       <div className="overflow-x-auto scrollbar-none">

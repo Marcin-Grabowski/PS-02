@@ -4,7 +4,7 @@ import LongCourses from '@/site/sections/content/LongCourses.jsx'
 import FundingOptions from '@/site/sections/offer/FundingOptions.jsx'
 import ShortCourses from '@/site/sections/content/ShortCourses.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
-import About from '@/site/sections/content/About.jsx'
+import SchoolIntro from '@/site/sections/content/SchoolIntro.jsx'
 import Reviews from '@/site/sections/proof/Reviews.jsx'
 import Contact from '@/site/sections/contact/Contact.jsx'
 
@@ -18,7 +18,7 @@ export default function Home() {
       <FundingOptions id="dofinansowanie" />
       <ShortCourses />
       <CtaFinal />
-      <About />
+      <SchoolIntro />
       <Reviews />
       <Contact />
     </>

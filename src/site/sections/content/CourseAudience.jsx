@@ -36,14 +36,14 @@ const AUDIENCE = [
  * mobile w Figmie nie ma, więc tam odstępy są jak w innych sekcjach (py-12). Nagłówek ma styl
  * text-4xl/semibold (36/40), a nie h2 (40/48) jak pozostałe sekcje, bo tak jest w Figmie.
  * id „dla-kogo” to cel pierwszego linku w CourseAnchorNav. Od lg padding 160 px zostawia po przewinięciu
- * do sekcji miejsce pod nagłówkiem i paskiem menu (80 + 72 px + 8 px oddechu); na mobile robi to scroll-mt.
+ * do sekcji miejsce pod nagłówkiem i paskiem menu (80 + 72 px + 8 px oddechu); na mobile robi to anchor-top.
  */
 export default function CourseAudience({ title }) {
   return (
     <section
       id="dla-kogo"
       aria-labelledby="course-audience-title"
-      className="section-gutter flex flex-col items-center pt-12 pb-12 max-lg:scroll-mt-28 lg:pt-40"
+      className="section-gutter flex flex-col items-center pt-12 pb-12 anchor-top-28 lg:anchor-top-0 lg:pt-40"
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center text-foreground">

@@ -1,6 +1,6 @@
 import peopleTeamColorSwatches from '@/assets/images/people-team-color-swatches.png'
-import { ABOUT_PATH } from '@/site/About.jsx'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
+import { ABOUT_PATH } from '@/site/routes.js'
 
 const ITEMS = [
   'Uczą doświadczeni praktycy: graficy, programiści, poligrafowie i projektanci.',
@@ -12,7 +12,7 @@ const ITEMS = [
  * Figma: Section / School introduction (Section / Media split, media=left, content=list).
  * Przycisk „Poznaj szkołę” prowadzi na podstronę O szkole (ABOUT_PATH).
  */
-export default function About() {
+export default function SchoolIntro() {
   return (
     <MediaSplit
       id="o-nas"

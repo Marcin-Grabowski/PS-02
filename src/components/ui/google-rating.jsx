@@ -1,16 +1,14 @@
 import googleRatingLogo from '@/assets/images/google-logo-rating.svg'
+import { GOOGLE_RATING, formatRating, formatReviewCount } from '@/lib/google-rating.js'
 import { cn } from '@/lib/utils'
-
-const OPINION_FORMS = { one: 'opinia', few: 'opinie', many: 'opinii', other: 'opinii' }
 
 /**
  * Figma: Reviews / Google rating: logo Google, ocena średnia, gwiazdki i liczba opinii w jednym
  * wierszu (nagłówek sekcji Opinie i sekcji Kontakt). `rating` i `reviewCount` pochodzą z Google;
  * liczba opinii odmienia się po polsku („109 opinii”). Kolor tekstu dziedziczy po rodzicu.
  */
-export function GoogleRating({ rating = 5, reviewCount = 109, className }) {
-  const ratingLabel = rating.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
-  const opinionForm = OPINION_FORMS[new Intl.PluralRules('pl').select(reviewCount)]
+export function GoogleRating({ rating = GOOGLE_RATING.rating, reviewCount = GOOGLE_RATING.reviewCount, className }) {
+  const ratingLabel = formatRating(rating)
 
   return (
     <div data-slot="google-rating" className={cn('flex items-center gap-2', className)}>
@@ -20,9 +18,7 @@ export function GoogleRating({ rating = 5, reviewCount = 109, className }) {
         <span role="img" aria-label={`Ocena ${ratingLabel} na 5`} className="text-xs font-normal text-rating">
           ★★★★★
         </span>
-        <span className="text-xs">
-          {reviewCount} {opinionForm}
-        </span>
+        <span className="text-xs">{formatReviewCount(reviewCount)}</span>
       </div>
     </div>
   )

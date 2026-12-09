@@ -1,6 +1,7 @@
 import heroMedia from '@/assets/kursroczny/hero-media.jpg'
 import { Badge, BadgeDot } from '@/components/ui/badge.jsx'
-import { Button } from '@/components/ui/button.jsx'
+import { buttonVariants } from '@/components/ui/button.jsx'
+import { cn } from '@/lib/utils'
 
 // Uwaga z audytu UX (R05): badge naboru podaje „do 30 września”, a na dzień audytu (28.11.2026) ten
 // termin jest przeszły. Przed publikacją potwierdzić edycję, rok, status naboru i termin startu oraz
@@ -57,8 +58,12 @@ export default function CourseHero({ title, lead }) {
 
           <div className="flex w-full flex-col items-start gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Button>Zapisz się na kurs</Button>
-              <Button variant="outline">Zobacz program</Button>
+              <a href="#formularz" className={cn(buttonVariants())}>
+                Zapisz się na kurs
+              </a>
+              <a href="#program" className={cn(buttonVariants({ variant: 'outline' }))}>
+                Zobacz program
+              </a>
             </div>
             <p className="text-body-md text-foreground">
               Opłatę wnosisz dopiero po przyjęciu, na pierwszych zajęciach.

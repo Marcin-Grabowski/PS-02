@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
  * 32 px (nadtytuł, nagłówek i lead po lewej, Accordion po prawej), niżej jedna kolumna. Padding
  * pionowy 48 px. Pierwsze pytanie jest otwarte, jak w makiecie. To wzór FAQ dla całego serwisu
  * (Rekrutacja, strony kursów rocznych), więc zmieniają się tylko treść i `id`.
- * `items`: [{ question, answer }]; `id` (np. „faq”, cel linku w menu kotwic) i `className` (np. scroll-mt)
+ * `items`: [{ question, answer }]; `id` (np. „faq”, cel linku w menu kotwic) i `className` (np. anchor-top)
  * trafiają na <section>. Wariantu dark (karta z gradientem) i kafelków z Panel / Text + accordion
  * ten wzór nie ma; ciemny akordeon na gradiencie jest tylko na stronach kursów (CourseProgram).
  */

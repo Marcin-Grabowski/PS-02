@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import RekrutacjaHero from '@/site/sections/hero/RekrutacjaHero.jsx'
 import MetodyZapisu from '@/site/sections/offer/MetodyZapisu.jsx'
@@ -7,11 +6,11 @@ import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import LongCourses from '@/site/sections/content/LongCourses.jsx'
 import Faq from '@/site/sections/content/Faq.jsx'
 import Contact from '@/site/sections/contact/Contact.jsx'
-
-export const REKRUTACJA_PATH = '/rekrutacja'
+import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { HOME_PATH, REKRUTACJA_PATH } from '@/site/routes.js'
 
 const BREADCRUMB = [
-  { label: 'Strona główna', href: '/strona-glowna' },
+  { label: 'Strona główna', href: HOME_PATH },
   { label: 'Rekrutacja', href: REKRUTACJA_PATH },
 ]
 
@@ -63,12 +62,10 @@ const FAQ = {
 /**
  * Podstrona Rekrutacja (Figma), wszystkie sekcje ze szkicu: okruszki, Hero, MetodyZapisu,
  * KrokiDofinansowanie, CtaFinal, LongCourses, Faq i Contact (z oceną Google i przyciskiem telefonu).
- * Tytuł karty (WCAG 2.4.2 A) ustawia efekt, tak jak w CoursePage.
+ * Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function Rekrutacja() {
-  useEffect(() => {
-    document.title = 'Rekrutacja | Publishing School'
-  }, [])
+  usePageTitle('Rekrutacja | Publishing School')
 
   return (
     <>

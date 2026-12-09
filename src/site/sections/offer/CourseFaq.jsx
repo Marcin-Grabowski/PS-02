@@ -34,9 +34,9 @@ const FAQ = {
 
 /**
  * Sekcja FAQ strony kursu rocznego: globalny wzór Faq (Figma: Section / Text + accordion) z treścią
- * kursu. id „faq” to cel szóstego linku w CourseAnchorNav; padding 48 px, więc scroll-mt (112 px)
+ * kursu. id „faq” to cel szóstego linku w CourseAnchorNav; padding 48 px, więc anchor-top (112 px)
  * ustawia nagłówek ok. 160 px pod górą okna (pod nagłówkiem strony i paskiem menu).
  */
 export default function CourseFaq() {
-  return <Faq id="faq" className="scroll-mt-28" {...FAQ} />
+  return <Faq id="faq" className="anchor-top-28" {...FAQ} />
 }

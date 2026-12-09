@@ -15,6 +15,13 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     @apply font-sans;
+    /* Przypięty nagłówek (80 px) zasłania górę okna, więc przewijanie do elementu z fokusem (Tab, Shift+Tab)
+       i do kotwic zostawia pod nim tyle miejsca (WCAG 2.4.11). Strona z paskiem kotwic zasłania dodatkowe 72 px. */
+    --chrome-top: 5rem;
+    scroll-padding-top: var(--chrome-top);
+  }
+  html:has([data-slot='anchor-nav']) {
+    --chrome-top: 9.5rem;
   }
   * {
     @apply border-border outline-ring/50;
@@ -22,4 +29,10 @@
   body {
     @apply bg-page text-foreground;
   }
+}
+
+/* Miejsce sekcji w oknie po skoku do kotwicy, liczone od górnej krawędzi okna: `anchor-top-28` to 112 px.
+   Odejmuje scroll-padding z html, więc sekcje lądują tam, gdzie je zaprojektowano (treść tuż pod paskiem). */
+@utility anchor-top-* {
+  scroll-margin-top: calc(var(--spacing) * --value(integer) - var(--chrome-top));
 }

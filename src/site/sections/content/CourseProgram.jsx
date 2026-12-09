@@ -30,7 +30,7 @@ const MODULES = [
  * Od lg dwie kolumny po 1fr z odstępem 32 px (nadtytuł, nagłówek i lead po lewej, Accordion po prawej),
  * niżej jedna kolumna. Padding pionowy 48 px, od lg 96 px (padding/section/y), gradient marki z jasną
  * plamą w lewym górnym rogu, jak w CtaFinal i Dofinansowania. Pierwszy moduł jest otwarty, jak w makiecie.
- * Nadtytuł to nazwa kursu. id „program” to cel trzeciego linku w CourseAnchorNav; scroll-mt ustawia
+ * Nadtytuł to nazwa kursu. id „program” to cel trzeciego linku w CourseAnchorNav; anchor-top ustawia
  * nagłówek ok. 160 px pod górą okna (pod nagłówkiem strony i paskiem menu): 112 + 48 px paddingu
  * na mobile, 64 + 96 px od lg.
  */
@@ -39,7 +39,7 @@ export default function CourseProgram({ title }) {
     <section
       id="program"
       aria-labelledby="program-title"
-      className="section-gutter bg-brand-gradient relative flex scroll-mt-28 flex-col items-center overflow-hidden py-12 lg:scroll-mt-16 lg:py-24"
+      className="section-gutter bg-brand-gradient relative flex anchor-top-28 flex-col items-center overflow-hidden py-12 lg:anchor-top-16 lg:py-24"
     >
       <div
         aria-hidden="true"
