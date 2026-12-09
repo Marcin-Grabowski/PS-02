@@ -4,6 +4,7 @@ import { Logo } from '@/components/ui/logo.jsx'
 import { Separator } from '@/components/ui/separator.jsx'
 import { cn } from '@/lib/utils'
 import { EMAIL, PHONES } from '@/lib/contact.js'
+import { ABOUT_PATH } from '@/site/About.jsx'
 import { longCoursePath } from '@/site/long-courses.js'
 import arrowRightAltIcon from '@/assets/icons/arrow-right-alt.svg'
 import chevronRightIcon from '@/assets/icons/chevron-right.svg'
@@ -38,7 +39,7 @@ const NAV_GROUPS = [
     title: 'Publishing School',
     links: [
       { label: 'Dla firm', href: '#' },
-      { label: 'O nas', href: '/#o-nas' },
+      { label: 'O nas', href: ABOUT_PATH },
       { label: 'Kadra', href: '#' },
       { label: 'Prace absolwentów', href: '#' },
       { label: 'Blog', href: '#' },

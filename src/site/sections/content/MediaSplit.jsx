@@ -18,11 +18,17 @@ import { cn } from '@/lib/utils'
  *   Background=Grey: biała karta z cieniem, w 2 kolumnach, na mobile w jednej); `cardsCategory` to
  *   kolor ikon (kategoria kursu);
  * - `id` i `className` pozwalają zrobić z sekcji cel kotwicy i nadpisać odstępy (Figma: padding
- *   sekcji zależy od sąsiada, domyślnie 48 px góra i dół).
+ *   sekcji zależy od sąsiada, domyślnie 48 px góra i dół);
+ * - `mediaClassName`, `imageClassName` i `contentClassName` (opcjonalne) nadpisują ramkę zdjęcia, samo
+ *   zdjęcie i kolumnę z tekstem, gdy instancja w Figmie odbiega od domyślnej (np. Awards: logo
+ *   na ciemnym tle zamiast zdjęcia, tekst odsunięty o 32 px zamiast 24).
  */
 export default function MediaSplit({
   id,
   className,
+  mediaClassName,
+  imageClassName,
+  contentClassName,
   mediaSide = 'left',
   image,
   imageAlt = '',
@@ -48,6 +54,7 @@ export default function MediaSplit({
           className={cn(
             'relative aspect-3/2 overflow-hidden rounded-3xl lg:aspect-auto lg:h-117',
             !mediaLeft && 'lg:order-last',
+            mediaClassName,
           )}
         >
           <img
@@ -55,11 +62,17 @@ export default function MediaSplit({
             alt={imageAlt}
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 size-full object-cover"
+            className={cn('absolute inset-0 size-full object-cover', imageClassName)}
           />
         </div>
 
-        <div className={cn('flex flex-col justify-center gap-6', mediaLeft ? 'lg:pl-6' : 'lg:pr-6')}>
+        <div
+          className={cn(
+            'flex flex-col justify-center gap-6',
+            mediaLeft ? 'lg:pl-6' : 'lg:pr-6',
+            contentClassName,
+          )}
+        >
           <div className="flex flex-col gap-4 text-foreground">
             {badge && (
               <Badge variant="ghost" size="sm" color="important" className="self-start font-normal">

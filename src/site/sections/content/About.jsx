@@ -1,4 +1,5 @@
 import peopleTeamColorSwatches from '@/assets/images/people-team-color-swatches.png'
+import { ABOUT_PATH } from '@/site/About.jsx'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 
 const ITEMS = [
@@ -9,7 +10,7 @@ const ITEMS = [
 
 /**
  * Figma: Section / School introduction (Section / Media split, media=left, content=list).
- * Adres strony o szkole nie jest jeszcze znany, więc `href` to tymczasowo „#”.
+ * Przycisk „Poznaj szkołę” prowadzi na podstronę O szkole (ABOUT_PATH).
  */
 export default function About() {
   return (
@@ -20,7 +21,7 @@ export default function About() {
       title="Uczymy praktycznie, od pierwszych zajęć"
       description="Od 1998 roku przygotowujemy do pracy w zawodach graficznych. Nie prowadzimy wykładów: na każdych zajęciach pracujesz w programie nad konkretnym projektem."
       items={ITEMS}
-      cta={{ label: 'Poznaj szkołę', href: '#' }}
+      cta={{ label: 'Poznaj szkołę', href: ABOUT_PATH }}
     />
   )
 }
