@@ -42,13 +42,26 @@ const PATHS = [
   },
 ]
 
+const DESCRIPTION =
+  'Na kurs roczny zapisujesz się w 4 krokach, a płacisz dopiero po przyjęciu, na pierwszych zajęciach. Na kurs krótki wystarczy formularz i opłata przed startem.'
+
 /**
  * Figma: Section / Enrollment paths („Kroki zapisu”, ciemny gradient): nagłówek i komponent Enrollment / Panel
  * z zakładkami „Kursy roczne” i „Kursy krótkie”. Ukryta w Figmie ramka „panel / krotkie” (starsze zakładki
  * „Kurs roczny · 4 kroki”, przycisk „Zobacz kursy krótkie”) nie jest wdrożona. Układ jak w CoursePricing,
  * tło i dekoracja jak w FundingOptions.
+ *
+ * Ten sam układ ma Section / Funding paths (SciezkiFinansowania), więc domyślna treść to zapisy, a druga
+ * sekcja podaje własną propsami: `badge`, `title`, `description`, `paths` i `tabsLabel` (EnrollmentPanel).
+ * `id` nagłówka jest stały, więc na jednej stronie ta sekcja może być tylko raz.
  */
-export default function MetodyZapisu() {
+export default function MetodyZapisu({
+  badge = 'Zapisy',
+  title = 'Jak się zapisać na kurs',
+  description = DESCRIPTION,
+  paths = PATHS,
+  tabsLabel,
+}) {
   return (
     <section
       aria-labelledby="metody-zapisu-title"
@@ -61,17 +74,14 @@ export default function MetodyZapisu() {
       <div className="section-container relative flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex max-w-210.5 flex-col items-center gap-4 text-center text-white">
           <Badge variant="ghost" size="sm" color="white">
-            Zapisy
+            {badge}
           </Badge>
           <h2 id="metody-zapisu-title" className="text-h2 text-balance">
-            Jak się zapisać na kurs
+            {title}
           </h2>
-          <p className="max-w-156 text-body-md">
-            Na kurs roczny zapisujesz się w 4 krokach, a płacisz dopiero po przyjęciu, na pierwszych zajęciach. Na
-            kurs krótki wystarczy formularz i opłata przed startem.
-          </p>
+          <p className="max-w-156 text-body-md">{description}</p>
         </div>
-        <EnrollmentPanel paths={PATHS} />
+        <EnrollmentPanel paths={paths} tabsLabel={tabsLabel} />
       </div>
     </section>
   )

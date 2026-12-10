@@ -7,9 +7,9 @@ import paymentsIcon from '@/assets/icons/payments.svg'
 // Uwaga z audytu UX (R05) dotyczy też tego nagłówka: „do 30 września” bywa już przeszłe, więc przed
 // publikacją potwierdzić termin naboru i przewidzieć wariant po zamknięciu zapisów.
 // Spacja niełamliwa (kod \u00A0): „30 września” zostaje w jednym wierszu, jak w Figmie.
-const HEADING = 'Nabór na kursy roczne trwa do 30\u00A0września'
-const LEAD = 'Na kursy krótkie zapisujesz się na wybrany termin.'
-const SUMMARY = [
+export const HEADING = 'Nabór na kursy roczne trwa do 30\u00A0września'
+export const LEAD = 'Na kursy krótkie zapisujesz się na wybrany termin. Informacje na temat zapisów, widoczne poniżej'
+export const SUMMARY = [
   { icon: schoolIcon, label: 'Bez doświadczenia w grafice' },
   { icon: paymentsIcon, label: 'Kurs roczny w 11 ratach 0%' },
 ]
@@ -38,9 +38,9 @@ export default function RekrutacjaHero() {
         </div>
 
         <div className="flex flex-col items-center gap-4 pt-12">
-          <p id="rekrutacja-summary-title" className="text-body-sm text-muted-foreground">
+          {/* <p id="rekrutacja-summary-title" className="text-body-sm text-muted-foreground">
             Zapisy w skrócie
-          </p>
+          </p> */}
           {/* Figma ma stałą wysokość 24 px z overflow-clip; tu jej nie ma, żeby zawinięty wiersz się nie ucinał. */}
           <ul
             aria-labelledby="rekrutacja-summary-title"

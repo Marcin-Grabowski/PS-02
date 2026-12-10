@@ -1,5 +1,6 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
+import { buttonVariants } from '@/components/ui/button.jsx'
 import { cn } from '@/lib/utils'
 
 /**
@@ -10,8 +11,10 @@ import { cn } from '@/lib/utils'
  * `items`: [{ question, answer }]; `id` (np. „faq”, cel linku w menu kotwic) i `className` (np. anchor-top)
  * trafiają na <section>. Wariantu dark (karta z gradientem) i kafelków z Panel / Text + accordion
  * ten wzór nie ma; ciemny akordeon na gradiencie jest tylko na stronach kursów (CourseProgram).
+ * `cta` ({ label, href }, przycisk obrysowany) i `note` (dopisek pod nim) są opcjonalne: ma je FAQ
+ * na podstronie Dofinansowanie (6673:96174).
  */
-export default function Faq({ id, className, title, description, items }) {
+export default function Faq({ id, className, title, description, items, cta, note }) {
   return (
     <section
       id={id}
@@ -27,6 +30,13 @@ export default function Faq({ id, className, title, description, items }) {
             {title}
           </h2>
           <p className="text-body-md text-muted-foreground">{description}</p>
+          {cta && (
+            // cn: bez scalenia klas `border-transparent` z bazy wygrywa z kolorem obramowania wariantu.
+            <a href={cta.href} className={cn(buttonVariants({ variant: 'outline' }))}>
+              {cta.label}
+            </a>
+          )}
+          {note && <p className="text-xs text-foreground">{note}</p>}
         </div>
         <Accordion defaultValue={[0]}>
           {items.map(({ question, answer }, index) => (

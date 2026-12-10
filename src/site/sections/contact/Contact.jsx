@@ -4,15 +4,28 @@ import { GoogleRating } from '@/components/ui/google-rating.jsx'
 import { submitForm } from '@/lib/submit-form.js'
 import PhoneButton from '@/site/sections/contact/PhoneButton.jsx'
 
+const DESCRIPTION =
+  'Masz pytanie o termin, program, raty lub dofinansowanie? Napisz albo zadzwoń. Telefon odbieramy codziennie od 9:00 do 20:00.'
+
 /**
  * Figma: Section / Contact (nadtytuł, nagłówek, lead i karta Contact form type=general).
  * Karta nie ma własnego nagłówka ani notki o godzinach telefonu, bo podaje je lead sekcji.
  * Warstwy nagłówka w Figmie (domyślnie wyłączone) włącza się osobno: `showRating` dodaje pod leadem
  * ocenę Google („Reviews / Google rating”, np. lista kursów), `showCall` ocenę razem z przyciskiem
  * z numerem telefonu („submit”, jak na stronie Rekrutacja).
+ * Domyślne teksty i typ formularza to zapytanie o kurs; „Dla firm” podaje własne (`badge`, `title`,
+ * `description`, `formType="business"`) i włącza notkę pod przyciskiem (`showNote`).
  * id „kontakt” to cel przycisków „Zadaj pytanie”; miejsce pod nagłówkiem strony zostawia scroll-padding z index.css.
  */
-export default function Contact({ showRating = false, showCall = false }) {
+export default function Contact({
+  badge = 'Kontakt',
+  title = 'Zapytaj o kurs',
+  description = DESCRIPTION,
+  formType = 'general',
+  showRating = false,
+  showCall = false,
+  showNote = false,
+}) {
   return (
     <section
       id="kontakt"
@@ -22,20 +35,23 @@ export default function Contact({ showRating = false, showCall = false }) {
       <div className="flex w-full max-w-210.5 flex-col items-center gap-6 text-center">
         <div className="flex flex-col items-center gap-4">
           <Badge variant="ghost" size="sm" color="important">
-            Kontakt
+            {badge}
           </Badge>
           <h2 id="contact-title" className="text-h2">
-            Zapytaj o kurs
+            {title}
           </h2>
-          <p className="text-body-md text-muted-foreground">
-            Masz pytanie o termin, program, raty lub dofinansowanie? Napisz albo zadzwoń. Telefon odbieramy
-            codziennie od 9:00 do 20:00.
-          </p>
+          <p className="text-body-md text-muted-foreground">{description}</p>
         </div>
         {(showRating || showCall) && <GoogleRating />}
         {showCall && <PhoneButton />}
       </div>
-      <ContactForm showHeader={false} showNote={false} onSubmit={submitForm} className="max-w-210.5" />
+      <ContactForm
+        type={formType}
+        showHeader={false}
+        showNote={showNote}
+        onSubmit={submitForm}
+        className="max-w-210.5"
+      />
     </section>
   )
 }

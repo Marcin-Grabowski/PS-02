@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 import { EMAIL, PHONES } from '@/lib/contact.js'
 import { linkProps } from '@/lib/link-props.js'
 import { getLongCourse } from '@/site/long-courses.js'
-import { ABOUT_PATH, REKRUTACJA_PATH, longCoursePath } from '@/site/routes.js'
+import { ABOUT_PATH, REKRUTACJA_PATH, DOFINANSOWANIE_PATH, DLA_FIRM_PATH, longCoursePath } from '@/site/routes.js'
 import arrowRightAltIcon from '@/assets/icons/arrow-right-alt.svg'
 import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 import facebookIcon from '@/assets/images/facebook.svg'
@@ -32,14 +32,14 @@ const NAV_GROUPS = [
     className: 'max-lg:w-37',
     links: [
       { label: 'Rekrutacja', href: REKRUTACJA_PATH },
-      { label: 'Dofinansowanie', href: '/#dofinansowanie' },
+      { label: 'Dofinansowanie', href: DOFINANSOWANIE_PATH },
     ],
   },
   {
     id: 'footer-school',
     title: 'Publishing School',
     links: [
-      { label: 'Dla firm' },
+      { label: 'Dla firm', href: DLA_FIRM_PATH },
       { label: 'O nas', href: ABOUT_PATH },
       { label: 'Kadra' },
       { label: 'Prace absolwentów' },

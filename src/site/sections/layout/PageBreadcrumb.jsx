@@ -6,16 +6,18 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb.jsx'
+import { cn } from '@/lib/utils'
 
 /**
  * Pasek okruszków nad treścią podstrony (każda podstrona poza stroną główną). `items` to lista
  * { label, href, disabled }; ostatni element to bieżąca strona (bez linku), a `disabled` (bez `href`)
  * oznacza stronę, której jeszcze nie ma. Odstępy (pt-20 nad paskiem, 32 / 56 px pod nim) są stąd, więc
- * pierwsza sekcja pod nim nie ma już górnego paddingu (pt-0).
+ * pierwsza sekcja pod nim nie ma już górnego paddingu (pt-0). `className` nadpisuje odstępy, gdy hero w
+ * Figmie ma inne (lista kursów: 96 px nad okruszkami).
  */
-export default function PageBreadcrumb({ items }) {
+export default function PageBreadcrumb({ items, className }) {
   return (
-    <div className="section-gutter flex flex-col items-center pt-20 pb-8 lg:pb-14">
+    <div className={cn('section-gutter flex flex-col items-center pt-20 pb-8 lg:pb-14', className)}>
       <div className="section-container">
         <Breadcrumb>
           <BreadcrumbList>

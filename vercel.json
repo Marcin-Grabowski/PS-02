@@ -2,6 +2,8 @@
   "rewrites": [
     { "source": "/kursy-roczne/:slug", "destination": "/index.html" },
     { "source": "/rekrutacja", "destination": "/index.html" },
+    { "source": "/dofinansowanie", "destination": "/index.html" },
+    { "source": "/dla-firm", "destination": "/index.html" },
     { "source": "/o-szkole", "destination": "/index.html" },
     { "source": "/kursy-krotkie", "destination": "/index.html" },
     { "source": "/kursy-krotkie/blender-3d-od-podstaw", "destination": "/index.html" },

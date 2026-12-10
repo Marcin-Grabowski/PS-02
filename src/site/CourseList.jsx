@@ -2,7 +2,6 @@
 // Źródło zdjęcia: pixabay-2587219 (media/ui-website-gallery w Figmie).
 import websiteGalleryMonitor from '@/assets/kursy-krotkie/website-gallery-monitor.jpg'
 import workspaceTabletDrawing from '@/assets/kursy-krotkie/workspace-tablet-drawing.png'
-import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import CourseListHero from '@/site/sections/hero/CourseListHero.jsx'
 import CourseListSection from '@/site/sections/content/CourseListSection.jsx'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
@@ -70,15 +69,14 @@ export default function CourseList() {
 
   return (
     <>
-      <PageBreadcrumb items={BREADCRUMB} />
-      <CourseListHero />
+      <CourseListHero breadcrumb={BREADCRUMB} />
       <CourseListSection />
       {/* Figma: padding góra 48 px, dół 96 px (padding/section/y); domyślne py-12 MediaSplit daje 48 na dole. */}
-      <MediaSplit {...INTRO} className="lg:pb-24" />
       <CtaFinal {...CTA} />
-      <CtaBanner />
+      <MediaSplit {...INTRO} className="lg:pb-24" />
       {/* Figma: pod banerem padding góra 96 px (padding/section/y), dół 48 px (domyślny py-12). */}
       <MediaSplit {...ANNUAL} className="lg:pt-24" />
+      <CtaBanner />
       {/* Globalna sekcja Contact (Figma: type=general, z oceną Google pod leadem), ostatnia przed stopką. */}
       <Contact showRating />
     </>

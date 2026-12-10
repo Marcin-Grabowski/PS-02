@@ -1,7 +1,7 @@
 import menuBookIcon from '@/assets/icons/menu-book.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { CardCourse } from '@/components/ui/card/card-course.jsx'
-import { SHORT_COURSE_PATH } from '@/site/routes.js'
+import { SHORT_COURSE_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
 
 /**
  * Figma: Section / Short courses (wariant Section / Cards z 2 kartami: Card / Course + karta
@@ -53,7 +53,7 @@ export default function ShortCourses() {
             <CardCourse
               title="Wszystkie kursy krótkie"
               description="30 kursów w czterech działach: web design, grafika i marketing, DTP i druk, grafika 3D. Przy każdym sprawdzisz program, terminy i cenę."
-              href="#"
+              href={SHORT_COURSES_PATH}
               linkLabel="Sprawdź wszystkie kursy"
               className="w-full"
             />

@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 
 /**
- * Telefon (`tel:`) albo e-mail (`mailto:`) w ciągłym tekście. Ma kolor tekstu rodzica, więc działa
+ * Telefon (`tel:`), e-mail (`mailto:`) albo adres strony w ciągłym tekście. Ma kolor tekstu rodzica, więc działa
  * na jasnym i ciemnym tle, a od zwykłego tekstu odróżnia go podkreślenie (WCAG 1.4.1); na hover
  * podkreślenie znika. Numer telefonu się nie łamie, a długi adres e-mail może się złamać na wąskim
  * ekranie (reflow 320 px). `inverse` zmienia kolor fokusa na ciemnym tle.

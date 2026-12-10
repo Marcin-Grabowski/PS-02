@@ -1,5 +1,6 @@
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import RekrutacjaHero from '@/site/sections/hero/RekrutacjaHero.jsx'
+import RekrutacjaHeroShadcn from '@/site/sections/hero/RekrutacjaHeroShadcn.jsx'
 import MetodyZapisu from '@/site/sections/offer/MetodyZapisu.jsx'
 import KrokiDofinansowanie from '@/site/sections/offer/KrokiDofinansowanie.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
@@ -8,6 +9,10 @@ import Faq from '@/site/sections/content/Faq.jsx'
 import Contact from '@/site/sections/contact/Contact.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { HOME_PATH, REKRUTACJA_PATH } from '@/site/routes.js'
+
+// Nowa wersja hero (Figma: Centered trust, wzorzec shadcnblocks hero7). `false` przywraca poprzednią;
+// oba pliki zostają.
+const SHADCN_HERO = true
 
 const BREADCRUMB = [
   { label: 'Strona główna', href: HOME_PATH },
@@ -69,8 +74,15 @@ export default function Rekrutacja() {
 
   return (
     <>
-      <PageBreadcrumb items={BREADCRUMB} />
-      <RekrutacjaHero />
+      {/* Nowe hero ma okruszki w środku (i wypełnia cały ekran), poprzednie dostaje je osobno. */}
+      {SHADCN_HERO ? (
+      <RekrutacjaHeroShadcn breadcrumb={BREADCRUMB} />
+      ) : (
+        <>
+          <PageBreadcrumb items={BREADCRUMB} />
+          <RekrutacjaHero />
+        </>
+      )}
       <MetodyZapisu />
       <KrokiDofinansowanie />
       <CtaFinal {...CTA} />
