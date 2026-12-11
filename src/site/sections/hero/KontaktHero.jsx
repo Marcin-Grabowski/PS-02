@@ -1,42 +1,47 @@
 import callIcon from '@/assets/icons/call.svg'
 import locationOnIcon from '@/assets/icons/location-on-24.svg'
-import mailIcon from '@/assets/icons/mail.svg'
+import personIcon from '@/assets/icons/person.svg'
 import { ContactForm } from '@/components/contact-form.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { Icon } from '@/components/ui/icon.jsx'
-import { Wrapper } from '@/components/ui/wrapper.jsx'
-import { ADDRESS, SEKRETARIAT_EMAIL, DIRECTOR_EMAIL, PHONE_HOURS, PHONES, SECRETARIAT_HOURS } from '@/lib/contact.js'
+import { ADDRESS, DIRECTOR_EMAIL, MAPS_URL, PHONES, SEKRETARIAT_EMAIL } from '@/lib/contact.js'
 import { submitForm } from '@/lib/submit-form.js'
 import { cn } from '@/lib/utils'
 
 // Treść z Figmy.
-const BADGE = 'Odpowiadamy codziennie od 9:00 do 18:00'
+const BADGE = 'Odpowiadamy codziennie od 9:00 do 20:00'
 const LEAD = 'Zadzwoń, napisz albo przyjdź do szkoły w Krakowie. Wybierz sposób, który Ci odpowiada.'
 
-// Figma pokazuje najpierw telefon stacjonarny, inaczej niż kolejność w PHONES.
-const [MOBILE, LANDLINE] = PHONES
+const LANDLINE = PHONES[1]
 
-// Figma: contact-list. Wiersz to tekst albo link: { label, href?, prefix? }.
+// Figma: contact-list, grupy z ikoną (dobrana do treści) i nazwą. Wiersz to tekst albo link:
+// { label, href?, external? }; `muted` to szary tekst wierszy (grupa z adresem).
 const CONTACTS = [
-  { icon: callIcon, lines: [LANDLINE, { label: PHONE_HOURS }] },
-  { icon: callIcon, lines: [MOBILE, { label: PHONE_HOURS }] },
-  { icon: locationOnIcon, lines: [{ label: ADDRESS }, { label: SECRETARIAT_HOURS }] },
   {
-    icon: mailIcon,
-    lines: [
-      { label: SEKRETARIAT_EMAIL, href: `mailto:${SEKRETARIAT_EMAIL}` },
-      { prefix: 'Dyrekcja: ', label: DIRECTOR_EMAIL, href: `mailto:${DIRECTOR_EMAIL}` },
-    ],
+    icon: callIcon,
+    title: 'Sekretariat',
+    lines: [LANDLINE, { label: SEKRETARIAT_EMAIL, href: `mailto:${SEKRETARIAT_EMAIL}` }],
+  },
+  {
+    icon: personIcon,
+    title: 'Dyrektor',
+    lines: [{ label: DIRECTOR_EMAIL, href: `mailto:${DIRECTOR_EMAIL}` }],
+  },
+  {
+    icon: locationOnIcon,
+    title: 'Adres',
+    muted: true,
+    lines: [{ label: 'Publishing School' }, { label: ADDRESS, href: MAPS_URL, external: true }],
   },
 ]
 
-// Link tertiary (jak w stopce) w kolorze tekstu listy. Wiersz ma 24 px, więc dwa linki jeden pod drugim mają
+// Link tertiary (jak w stopce) w kolorze tekstu wiersza. Wiersz ma 24 px, więc dwa linki jeden pod drugim mają
 // wystarczający cel (WCAG 2.5.8), a długi adres łamie się na wąskim ekranie (1.4.10). select-text znosi
 // select-none z Button, żeby numer i adres dało się zaznaczyć i skopiować.
 const LINK_CLASS = cn(
   buttonVariants({ variant: 'tertiary', size: 'link' }),
-  'h-auto min-h-6 pb-0 text-left whitespace-normal wrap-anywhere text-muted-foreground select-text',
+  'h-auto min-h-6 pb-0 text-left whitespace-normal wrap-anywhere text-inherit select-text',
 )
 
 /** Na wąskim ekranie adres e-mail łamie się po „@”, a nie w środku domeny. */
@@ -51,21 +56,28 @@ function breakAfterAt(text) {
   )
 }
 
-function ContactItem({ icon, lines }) {
+function ContactItem({ icon, title, lines, muted = false }) {
   return (
-    <li className="flex items-center gap-4">
-      <Wrapper type="soft" color="brand" size="sm">
-        <Icon src={icon} />
-      </Wrapper>
-      <div className="min-w-0 flex-1 wrap-break-word">
-        {lines.map(({ prefix, label, href }) => (
+    <li className="flex flex-col gap-2">
+      {/* Figma: Art-icon type=base (sama ikona 32 px w kolorze marki) i nazwa grupy. */}
+      <p className="flex items-center gap-2 text-foreground">
+        <Icon src={icon} size={32} className="text-icon-brand" />
+        {title}
+      </p>
+      <div className={cn('flex min-w-0 flex-col gap-0.5 wrap-break-word', muted ? 'text-muted-foreground' : 'text-foreground')}>
+        {lines.map(({ label, href, external }) => (
           <p key={label}>
-            {prefix}
             {href ? (
-              <a href={href} className={LINK_CLASS}>
-                {/* span: link jest inline-flex, więc bez niego części adresu byłyby osobnymi kolumnami. Rozmiar
-                    tekstu jest tutaj, bo text-base z buttonVariants wygrywa z klasą na samym linku. */}
-                <span className="text-body-sm">{breakAfterAt(label)}</span>
+              <a
+                href={href}
+                className={LINK_CLASS}
+                {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+              >
+                {/* span: link jest inline-flex, więc bez niego części adresu byłyby osobnymi kolumnami. */}
+                <span>
+                  {breakAfterAt(label)}
+                  {external && <span className="sr-only"> (Mapy Google, nowa karta)</span>}
+                </span>
               </a>
             ) : (
               label
@@ -101,9 +113,9 @@ export default function KontaktHero() {
           </div>
 
           <address className="not-italic">
-            <ul className="flex flex-col gap-6 text-body-sm text-muted-foreground">
+            <ul className="flex flex-col gap-6 text-body-md">
               {CONTACTS.map((contact) => (
-                <ContactItem key={contact.lines[0].label} {...contact} />
+                <ContactItem key={contact.title} {...contact} />
               ))}
             </ul>
           </address>

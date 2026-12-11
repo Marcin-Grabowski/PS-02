@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge.jsx'
 import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { EnrollmentPanel } from '@/components/ui/enrollment-panel.jsx'
-import { EMAIL } from '@/lib/contact.js'
+import { SEKRETARIAT_EMAIL } from '@/lib/contact.js'
 import reviewingImage from '@/assets/rekrutacja/people-reviewing-study-materials.jpg'
 import lectureImage from '@/assets/rekrutacja/people-classroom-lecture.jpg'
 
@@ -18,8 +18,8 @@ const PATHS = [
       '01. Wypełnij formularz. Formularz zgłoszeniowy znajdziesz na dole strony wybranego kierunku.',
       <>
         02. Wyślij 2 zdjęcia. Prześlij dwie fotografie legitymacyjne na{' '}
-        <ContactLink inverse href={`mailto:${EMAIL}`}>
-          {EMAIL}
+        <ContactLink inverse href={`mailto:${SEKRETARIAT_EMAIL}`}>
+          {SEKRETARIAT_EMAIL}
         </ContactLink>
         .
       </>,

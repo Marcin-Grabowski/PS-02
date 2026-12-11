@@ -20,8 +20,8 @@ const HERO = {
 }
 
 /**
- * Podstrona Kadra: okruszki, hero w układzie hero kursu (bez plakietek, ceny i przycisków) i pusta sekcja
- * na listę prowadzących. Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
+ * Podstrona Kadra: okruszki, hero w układzie hero kursu (bez plakietek, ceny i przycisków) i sekcja
+ * na listę prowadzących (na razie kopia listy kursów krótkich). Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function Kadra() {
   usePageTitle('Kadra | Publishing School')

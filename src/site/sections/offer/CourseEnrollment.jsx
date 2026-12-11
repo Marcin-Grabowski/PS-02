@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge.jsx'
 import { CardInfo } from '@/components/ui/card/card-info.jsx'
 import { ContactLink } from '@/components/ui/contact-link.jsx'
-import { EMAIL } from '@/lib/contact.js'
+import { SEKRETARIAT_EMAIL } from '@/lib/contact.js'
 
 // Kroki są wspólne dla wszystkich czterech kursów rocznych. Adres e-mail jest linkiem (zasada z
 // lib/contact.js), choć w Figmie to zwykły tekst; może się łamać w środku, bo w wąskiej karcie
@@ -14,8 +14,8 @@ const STEPS = [
     description: (
       <>
         Wysyłasz mailem 2 zdjęcia legitymacyjne na{' '}
-        <ContactLink href={`mailto:${EMAIL}`} className="whitespace-normal [overflow-wrap:anywhere]">
-          {EMAIL}
+        <ContactLink href={`mailto:${SEKRETARIAT_EMAIL}`} className="whitespace-normal [overflow-wrap:anywhere]">
+          {SEKRETARIAT_EMAIL}
         </ContactLink>
         .
       </>

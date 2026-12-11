@@ -18,7 +18,7 @@ const HERO = {
 }
 
 /**
- * Podstrona Prace absolwentów: hero (z okruszkami) i pusta sekcja na galerię prac.
+ * Podstrona Prace absolwentów: hero (z okruszkami) i sekcja na galerię prac (na razie kopia listy kursów krótkich).
  * Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function PraceAbsolwentow() {

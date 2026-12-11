@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils'
  * - `mediaHref` (opcjonalny) robi z obrazka link otwierany w nowej karcie, np. mapę do Map Google;
  *   wtedy `imageAlt` jest nazwą linku i musi mówić, dokąd prowadzi (WCAG 2.4.4);
  * - `badge`, `description`, `items` (punkty z ptaszkiem), `cards` i `cta` ({ label, href }) są
- *   opcjonalne;
+ *   opcjonalne; punkt to tekst albo element JSX z `key` (np. z linkiem tel:);
  * - `itemsColumns` = 2 to wersja content = list-2col: punkty w dwóch kolumnach (odstęp 32 px, kolejność
  *   wierszami) od `sm`, na wąskim ekranie nadal w jednej;
  * - `cards` to lista { icon, iconSize, title, description } (Card / Highlight w kodzie CardStat,
@@ -111,7 +111,7 @@ export default function MediaSplit({
               )}
             >
               {items.map((item) => (
-                <li key={item} className="flex items-start gap-1 py-1">
+                <li key={item.key ?? item} className="flex items-start gap-1 py-1">
                   <span className="flex size-6 shrink-0 items-center justify-center text-icon-brand">
                     <Icon src={checkIcon} />
                   </span>

@@ -3,7 +3,7 @@ import { Icon } from '@/components/ui/icon.jsx'
 import { Logo } from '@/components/ui/logo.jsx'
 import { Separator } from '@/components/ui/separator.jsx'
 import { cn } from '@/lib/utils'
-import { EMAIL, PHONES } from '@/lib/contact.js'
+import { PHONES, SEKRETARIAT_EMAIL } from '@/lib/contact.js'
 import { linkProps } from '@/lib/link-props.js'
 import { getLongCourse } from '@/site/long-courses.js'
 import {
@@ -152,8 +152,8 @@ export default function Footer() {
               {/* Figma: link-2 (pierwszy telefon) ma body/sm, pozostałe body/md. Tu wszystkie mają body/md. */}
               <ul>
                 <li className="flex">
-                  <a href={`mailto:${EMAIL}`} className={FOOTER_LINK_CLASS}>
-                    {EMAIL}
+                  <a href={`mailto:${SEKRETARIAT_EMAIL}`} className={FOOTER_LINK_CLASS}>
+                    {SEKRETARIAT_EMAIL}
                   </a>
                 </li>
                 {PHONES.map(({ label, href }) => (

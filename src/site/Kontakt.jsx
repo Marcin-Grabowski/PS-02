@@ -1,4 +1,6 @@
+import { Fragment } from 'react'
 import mapImage from '@/assets/kontakt/map-krakow-kosynierow.png'
+import { ContactLink } from '@/components/ui/contact-link.jsx'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import KontaktHero from '@/site/sections/hero/KontaktHero.jsx'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
@@ -11,7 +13,13 @@ const BREADCRUMB = [
   { label: 'Kontakt', href: KONTAKT_PATH },
 ]
 
-const PLACE_ITEMS = [ADDRESS, SECRETARIAT_HOURS, `Telefon: ${PHONES[0].label}`]
+const PLACE_ITEMS = [
+  ADDRESS,
+  SECRETARIAT_HOURS,
+  <Fragment key="phone">
+    Telefon: <ContactLink href={PHONES[0].href}>{PHONES[0].label}</ContactLink>
+  </Fragment>,
+]
 
 /**
  * Podstrona Kontakt (Figma: Page / Kontakt / Desktop 1440, 6023:35282), od góry:
