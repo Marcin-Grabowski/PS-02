@@ -7,6 +7,14 @@ import calendarMonthIcon from '@/assets/icons/calendar-month.svg'
 import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 import locationOnIcon from '@/assets/icons/location-on.svg'
 
+// Figma: wersj=important to `row` (wiersze meta obok siebie, z zawijaniem), a wersj=dwa to `stacked` (jeden pod
+// drugim). Klasy tekstu są wpisane w całości, bo `cn` traktuje `text-body-sm` i `text-foreground` jak jedną grupę
+// i usunąłby rozmiar. Link na kartach ma zawsze 400, także gdy makieta nadpisuje go na medium.
+const META_CLASS = {
+  row: 'flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-body-sm text-foreground',
+  stacked: 'flex flex-col items-start gap-2 text-body-sm text-foreground',
+}
+
 /** Wiersz z ikoną 20 px w ramce 24 px (Figma: marker + body/sm/regular; termin ma body/md). */
 function MetaItem({ icon, className, children }) {
   return (
@@ -27,6 +35,7 @@ function MetaItem({ icon, className, children }) {
  * - `badge` to gotowy element w prawym górnym rogu, np.
  *   <Badge variant="default" size="sm" color="dtp-i-druk" className="font-normal">Kurs roczny</Badge>;
  * - `date` (termin, body/md), `duration` i `location` (body/sm) to wiersze meta;
+ * - `variant` to układ meta: `row` (domyślnie) albo `stacked` (lista kursów krótkich);
  * - Gdy podano `href`, cała karta jest linkiem z nazwą zawierającą tytuł kursu, a napis „Zobacz program”
  *   ma styl Link z Figmy (variant link): magenta, a po najechaniu na sam napis linia 2 px pod tekstem
  *   (najechanie na resztę karty zmienia tylko cień).
@@ -43,6 +52,7 @@ export function CardCourse({
   location,
   href,
   linkLabel = 'Zobacz program',
+  variant = 'row',
   className,
   ...props
 }) {
@@ -77,7 +87,7 @@ export function CardCourse({
             {description && <p className="text-body-md">{description}</p>}
           </div>
           {(date || duration || location) && (
-            <ul className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-body-sm text-foreground">
+            <ul className={META_CLASS[variant]}>
               {date && (
                 <MetaItem icon={calendarMonthIcon} className="text-body-md">
                   {date}

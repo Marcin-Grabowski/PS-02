@@ -60,7 +60,7 @@ const CTA = {
 }
 
 /**
- * Podstrona Lista kursów krótkich (Figma: Section / Hero): okruszki, Hero, pusta sekcja na listę kursów,
+ * Podstrona Lista kursów krótkich (Figma: Section / Hero): okruszki, Hero, lista kursów z filtrami,
  * MediaSplit, CtaFinal, CtaBanner (oferta dla firm, domyślna treść) i MediaSplit o kursach rocznych
  * (zdjęcie po prawej, lista w 2 kolumnach) oraz Contact z formularzem. Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */

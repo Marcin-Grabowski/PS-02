@@ -142,7 +142,8 @@ export function ContactForm({ type = 'general', course, showHeader = true, showN
 
       {showHeader && (
         <div className="flex flex-col gap-2">
-          <h3 className="text-h4">{copy.title}</h3>
+          {/* h2: nagłówek karty pokazuje tylko podstrona Kontakt, tuż pod h1 (inne sekcje mają własny). */}
+          <h2 className="text-h4">{copy.title}</h2>
           <p className="text-body-md text-muted-foreground">{copy.lead}</p>
         </div>
       )}

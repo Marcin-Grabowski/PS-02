@@ -17,7 +17,7 @@ import AnnualCourses from '@/site/sections/content/AnnualCourses.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { PHONES } from '@/lib/contact.js'
-import { ABOUT_PATH, HOME_PATH } from '@/site/routes.js'
+import { ABOUT_PATH, HOME_PATH, KONTAKT_PATH } from '@/site/routes.js'
 
 // Okruszki z Figmy („Strona główna › O szkole”).
 const BREADCRUMB = [
@@ -68,11 +68,11 @@ const DOCUMENTS = {
 
 // Figma: Section / CTA final — Pomoc w wyborze kursu (ta sama sekcja co CtaFinal na stronie głównej).
 // Figma nie podaje adresu przycisku „Zadaj pytanie”, a ta strona nie ma formularza, więc prowadzi do
-// formularza na stronie głównej, jak „Kontakt” w stopce. „Zadzwoń” to pierwszy telefon szkoły (jak w makiecie).
+// podstrony Kontakt, jak „Kontakt” w stopce. „Zadzwoń” to pierwszy telefon szkoły (jak w makiecie).
 const CTA = {
   title: 'Pomożemy wybrać kurs',
   description: 'Sekretariat pomoże wybrać kurs, sprawdzić najbliższy termin i możliwości finansowania.',
-  primary: { label: 'Zadaj pytanie', href: '/#kontakt' },
+  primary: { label: 'Zadaj pytanie', href: KONTAKT_PATH },
   secondary: { label: 'Zadzwoń', href: PHONES[0].href },
 }
 

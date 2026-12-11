@@ -41,7 +41,7 @@ export default function ShortCourses() {
               }
               title="Blender 3D od podstaw"
               description="Od pierwszego uruchomienia programu do gotowego renderu własnej sceny 3D."
-              date="18, 19 i 25.07.2026"
+              date="15, 16 i 17 stycznia"
               duration="14 godz."
               location="Online na żywo"
               href={SHORT_COURSE_PATH}

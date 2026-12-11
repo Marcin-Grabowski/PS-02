@@ -1,6 +1,10 @@
 // Dane kontaktowe szkoły w jednym miejscu (stopka, cennik, CTA i formularz). Telefon i e-mail w treści
 // zawsze jako linki tel: i mailto:, np. przez ContactLink.
-export const EMAIL = 'sekretariat@publishingschool.pl'
+export const SEKRETARIAT_EMAIL = 'sekretariat@publishingschool.pl'
+export const DIRECTOR_EMAIL = 'krystyna@publishingschool.pl'
+export const ADDRESS = 'ul. Kosynierów 15B, II piętro, 31-572 Kraków'
+export const PHONE_HOURS = 'Codziennie 9:00–20:00'
+export const SECRETARIAT_HOURS = 'Sekretariat: pon–pt, 12:30–18:30'
 
 export const PHONES = [
   { label: '+48 504 068 626', href: 'tel:+48504068626' },

@@ -11,12 +11,14 @@ import CourseList from '@/site/CourseList.jsx'
 import ShortCoursePage from '@/site/ShortCoursePage.jsx'
 import Kadra from '@/site/Kadra.jsx'
 import PraceAbsolwentow from '@/site/PraceAbsolwentow.jsx'
+import Kontakt from '@/site/Kontakt.jsx'
 import { findLongCourse } from '@/site/long-courses.js'
 import {
   ABOUT_PATH,
   DLA_FIRM_PATH,
   DOFINANSOWANIE_PATH,
   KADRA_PATH,
+  KONTAKT_PATH,
   PRACE_ABSOLWENTOW_PATH,
   REKRUTACJA_PATH,
   SHORT_COURSE_PATH,
@@ -35,6 +37,7 @@ const STATIC_PAGES = {
   [SHORT_COURSE_PATH]: ShortCoursePage,
   [KADRA_PATH]: Kadra,
   [PRACE_ABSOLWENTOW_PATH]: PraceAbsolwentow,
+  [KONTAKT_PATH]: Kontakt,
 }
 
 /**

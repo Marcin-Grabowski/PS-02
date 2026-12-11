@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 
 // Terminy i cena są tymczasowe, dopóki kursy krótkie nie mają własnych danych (jak badge w CourseHero).
 // Spacja niełamliwa, żeby „zł” nie zostawało samo w osobnym wierszu.
-const DATES_BADGE = 'Zajęcia 18, 19 i 25.07.2026'
+const DATES_BADGE = 'Zajęcia 15, 16 i 17 stycznia'
 const DEADLINE_BADGE = 'Zgłoszenia i wpłaty do 7.07.2026'
 const PRICE = '880 zł'
 const PRICE_NOTE = 'brutto, za cały kurs'

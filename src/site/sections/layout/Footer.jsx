@@ -13,6 +13,7 @@ import {
   DLA_FIRM_PATH,
   KADRA_PATH,
   PRACE_ABSOLWENTOW_PATH,
+  KONTAKT_PATH,
   longCoursePath,
 } from '@/site/routes.js'
 import arrowRightAltIcon from '@/assets/icons/arrow-right-alt.svg'
@@ -52,7 +53,7 @@ const NAV_GROUPS = [
       { label: 'Kadra', href: KADRA_PATH },
       { label: 'Prace absolwentów', href: PRACE_ABSOLWENTOW_PATH },
       { label: 'Blog' },
-      { label: 'Kontakt', href: '/#kontakt' },
+      { label: 'Kontakt', href: KONTAKT_PATH },
     ],
   },
 ]

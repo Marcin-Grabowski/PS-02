@@ -6,7 +6,7 @@ import { Separator } from '@/components/ui/separator.jsx'
 import { Wrapper } from '@/components/ui/wrapper.jsx'
 import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
-import { ABOUT_PATH, REKRUTACJA_PATH, DLA_FIRM_PATH } from '@/site/routes.js'
+import { ABOUT_PATH, REKRUTACJA_PATH, DLA_FIRM_PATH, KONTAKT_PATH } from '@/site/routes.js'
 import closeIcon from '@/assets/icons/close.svg'
 import dehazeIcon from '@/assets/icons/dehaze.svg'
 import globeIcon from '@/assets/icons/globe.svg'
@@ -19,7 +19,7 @@ const NAV_LINKS = [
   { label: 'Dla firm', href: DLA_FIRM_PATH },
   { label: 'O nas', href: ABOUT_PATH },
   { label: 'Blog' },
-  { label: 'Kontakt', href: '/#kontakt' },
+  { label: 'Kontakt', href: KONTAKT_PATH },
 ]
 
 const MENU_ID = 'site-menu'
@@ -34,9 +34,9 @@ const NAV_LINK_CLASS = cn(
 )
 
 // Figma: CTA w nagłówku to Button primary z cieniem shadow/sm (sam komponent Button jest bez cienia).
-// Prowadzi do formularza na stronie głównej, jak link „Kontakt”.
+// Prowadzi do podstrony Kontakt (formularz), jak link „Kontakt”.
 const CTA_CLASS = cn(buttonVariants(), 'shadow-sm')
-const CTA_HREF = '/#kontakt'
+const CTA_HREF = KONTAKT_PATH
 
 /**
  * Figma: Header (viewport=desktop 1480 i mobile 360, menu=closed oraz mobile menu=list).
