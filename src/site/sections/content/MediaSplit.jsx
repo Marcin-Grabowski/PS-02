@@ -12,6 +12,8 @@ import { cn } from '@/lib/utils'
  * desktopie, a na mobile proporcje 3:2 pod tekstem. Kolumna z tekstem ma padding 24 px od strony
  * zdjęcia.
  * - `image` to adres pliku; `imageAlt` zostaje pusty, bo zdjęcie jest ozdobne;
+ * - `mediaHref` (opcjonalny) robi z obrazka link otwierany w nowej karcie, np. mapę do Map Google;
+ *   wtedy `imageAlt` jest nazwą linku i musi mówić, dokąd prowadzi (WCAG 2.4.4);
  * - `badge`, `description`, `items` (punkty z ptaszkiem), `cards` i `cta` ({ label, href }) są
  *   opcjonalne;
  * - `itemsColumns` = 2 to wersja content = list-2col: punkty w dwóch kolumnach (odstęp 32 px, kolejność
@@ -34,6 +36,7 @@ export default function MediaSplit({
   mediaSide = 'left',
   image,
   imageAlt = '',
+  mediaHref,
   badge,
   title,
   description,
@@ -45,6 +48,15 @@ export default function MediaSplit({
 }) {
   const titleId = useId()
   const mediaLeft = mediaSide === 'left'
+  const img = (
+    <img
+      src={image}
+      alt={imageAlt}
+      loading="lazy"
+      decoding="async"
+      className={cn('absolute inset-0 size-full object-cover', imageClassName)}
+    />
+  )
 
   return (
     <section
@@ -56,17 +68,20 @@ export default function MediaSplit({
         <div
           className={cn(
             'relative aspect-3/2 overflow-hidden rounded-3xl lg:aspect-auto lg:h-117',
+            // Ramka z overflow-hidden ucięłaby obrys linku, więc fokus (WCAG 2.4.7) rysuje ramka.
+            mediaHref &&
+              'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-focus-visible:outline-solid',
             !mediaLeft && 'lg:order-last',
             mediaClassName,
           )}
         >
-          <img
-            src={image}
-            alt={imageAlt}
-            loading="lazy"
-            decoding="async"
-            className={cn('absolute inset-0 size-full object-cover', imageClassName)}
-          />
+          {mediaHref ? (
+            <a href={mediaHref} target="_blank" rel="noopener noreferrer" className="absolute inset-0 outline-none">
+              {img}
+            </a>
+          ) : (
+            img
+          )}
         </div>
 
         <div

@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { Icon } from '@/components/ui/icon.jsx'
 import { Wrapper } from '@/components/ui/wrapper.jsx'
-import { ADDRESS, SEKRETARIAT_EMAIL, DIRECTOR_EMAIL, EMAIL, PHONE_HOURS, PHONES, SECRETARIAT_HOURS } from '@/lib/contact.js'
+import { ADDRESS, SEKRETARIAT_EMAIL, DIRECTOR_EMAIL, PHONE_HOURS, PHONES, SECRETARIAT_HOURS } from '@/lib/contact.js'
 import { submitForm } from '@/lib/submit-form.js'
 import { cn } from '@/lib/utils'
 
