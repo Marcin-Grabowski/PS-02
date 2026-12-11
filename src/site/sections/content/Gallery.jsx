@@ -6,6 +6,7 @@ import { buttonVariants } from '@/components/ui/button.jsx'
 import { CardGallery } from '@/components/ui/card/card-gallery.jsx'
 import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
+import { PRACE_ABSOLWENTOW_PATH } from '@/site/routes.js'
 
 // UWAGA: treść zastępcza z Figmy. To grafiki stockowe i inicjały wymyślone na potrzeby makiety, nie
 // prawdziwe prace absolwentów. Przed publikacją podmienić każdą pozycję na realną pracę: obraz,
@@ -35,8 +36,8 @@ const WORKS = [
  * Figma: Section / Gallery (Section / Cards: cards=gallery, 3 kolumny): plakietka, nagłówek, lead,
  * trzy karty Card / Gallery (w kodzie CardGallery) i przycisk secondary pod spodem; ta sama budowa
  * co Teachers. Padding z Figmy: 48 px góra i dół. Wersji mobile w Figmie nie ma, więc karty od lg
- * stoją w trzech kolumnach, a niżej jedna pod drugą. Przycisk jest wyłączony (bez `href`): strona
- * Galeria (Figma: Page / Galeria) nie jest jeszcze zbudowana, tak samo jak link w stopce.
+ * stoją w trzech kolumnach, a niżej jedna pod drugą. Przycisk prowadzi na podstronę Prace absolwentów
+ * (Figma: Page / Galeria).
  */
 export default function Gallery() {
   return (
@@ -67,7 +68,7 @@ export default function Gallery() {
         </ul>
       </div>
 
-      <a {...linkProps()} className={cn(buttonVariants({ variant: 'outline' }))}>
+      <a {...linkProps(PRACE_ABSOLWENTOW_PATH)} className={cn(buttonVariants({ variant: 'outline' }))}>
         Zobacz więcej prac
       </a>
     </section>

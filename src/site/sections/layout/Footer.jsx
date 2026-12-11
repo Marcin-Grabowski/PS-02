@@ -6,7 +6,15 @@ import { cn } from '@/lib/utils'
 import { EMAIL, PHONES } from '@/lib/contact.js'
 import { linkProps } from '@/lib/link-props.js'
 import { getLongCourse } from '@/site/long-courses.js'
-import { ABOUT_PATH, REKRUTACJA_PATH, DOFINANSOWANIE_PATH, DLA_FIRM_PATH, longCoursePath } from '@/site/routes.js'
+import {
+  ABOUT_PATH,
+  REKRUTACJA_PATH,
+  DOFINANSOWANIE_PATH,
+  DLA_FIRM_PATH,
+  KADRA_PATH,
+  PRACE_ABSOLWENTOW_PATH,
+  longCoursePath,
+} from '@/site/routes.js'
 import arrowRightAltIcon from '@/assets/icons/arrow-right-alt.svg'
 import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 import facebookIcon from '@/assets/images/facebook.svg'
@@ -41,8 +49,8 @@ const NAV_GROUPS = [
     links: [
       { label: 'Dla firm', href: DLA_FIRM_PATH },
       { label: 'O nas', href: ABOUT_PATH },
-      { label: 'Kadra' },
-      { label: 'Prace absolwentów' },
+      { label: 'Kadra', href: KADRA_PATH },
+      { label: 'Prace absolwentów', href: PRACE_ABSOLWENTOW_PATH },
       { label: 'Blog' },
       { label: 'Kontakt', href: '/#kontakt' },
     ],

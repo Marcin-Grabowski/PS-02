@@ -4,6 +4,7 @@ import { buttonVariants } from '@/components/ui/button.jsx'
 import { CardTeacher } from '@/components/ui/card/card-teacher.jsx'
 import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
+import { KADRA_PATH } from '@/site/routes.js'
 
 // UWAGA: treść zastępcza z Figmy. To fikcyjne osoby i jeden portret stockowy (opis komponentu w Figmie:
 // „Fikcyjne nazwiska i portrety stockowe nie przedstawiają kadry szkoły”). Przed publikacją podmienić
@@ -39,8 +40,7 @@ const TEACHERS = [
  * Figma: Section / Teachers (Section / Cards: cards=teacher, 3 kolumny): plakietka, nagłówek, lead,
  * trzy karty Card / Teacher (w kodzie CardTeacher) i przycisk secondary pod spodem. Padding z Figmy:
  * 48 px góra i dół. Wersji mobile w Figmie nie ma, więc karty od lg stoją w trzech kolumnach, a niżej
- * jedna pod drugą. Przycisk jest wyłączony (bez `href`): strona Kadra (Figma: Page / Kadra) nie jest
- * jeszcze zbudowana, tak samo jak link „Kadra” w stopce.
+ * jedna pod drugą. Przycisk prowadzi na podstronę Kadra.
  */
 export default function Teachers() {
   return (
@@ -71,7 +71,7 @@ export default function Teachers() {
         </ul>
       </div>
 
-      <a {...linkProps()} className={cn(buttonVariants({ variant: 'outline' }))}>
+      <a {...linkProps(KADRA_PATH)} className={cn(buttonVariants({ variant: 'outline' }))}>
         Poznaj całą kadrę
       </a>
     </section>
