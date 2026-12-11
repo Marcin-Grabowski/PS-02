@@ -27,13 +27,16 @@ import {
 } from '@/site/routes.js'
 import { SHORT_COURSES } from '@/site/short-courses.js'
 import alarmIcon from '@/assets/icons/alarm-24.svg'
+import chevronLeftIcon from '@/assets/icons/chevron-left.svg'
+import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 import closeIcon from '@/assets/icons/close.svg'
 import dehazeIcon from '@/assets/icons/dehaze.svg'
 import globeIcon from '@/assets/icons/globe.svg'
 
 // Blog nie ma jeszcze adresu, więc linkProps wyłącza ten link.
 // Na desktopie Kursy otwierają mega menu (`mega`), a Rekrutacja dropdown z linkami (`items`), jak Header / Menu panel
-// kind=megas i kind=kind4 w Figmie. W menu mobilnym to na razie zwykłe linki bez strzałek.
+// kind=megas i kind=kind4 w Figmie. W menu mobilnym te pozycje są przyciskami ze strzałką, które otwierają widok
+// podmenu (mobile menu=mega i menu=group).
 const NAV_LINKS = [
   { label: 'Kursy', href: '/#kursy-roczne', mega: true },
   {
@@ -83,16 +86,25 @@ const SHORT_MENU = [
   { title: 'Blender 3D od podstaw', description: 'Najbliższy kurs, start 18.07.2026', href: SHORT_COURSE_PATH },
 ].map((item) => ({ ...item, color: 'brand', icon: globeIcon, iconSize: 32 }))
 
+const COURSE_GROUPS = [
+  { label: 'Kursy roczne', items: ANNUAL_MENU },
+  { label: 'Kursy krótkie', items: SHORT_MENU },
+]
+
 // Położenie panelu (Figma: oba 8 px pod nagłówkiem): mega menu od lewej krawędzi kontenera, dropdown 10 px w lewo
 // od przycisku Rekrutacja.
 const panelPosition = (containerRef) => (value) =>
   value === 'Kursy' ? { anchor: containerRef } : { alignOffset: -10 }
 
-/** Figma: Header / Menu item (button=false, desktop): Art-icon md, tytuł body/md/semibold, opis body/sm; hover color/bg/muted. */
-function MenuItem({ title, description, href, color, icon, iconSize }) {
+/**
+ * Figma: Header / Menu item (button=false): Art-icon md, tytuł body/md/semibold, opis body/sm; hover color/bg/muted.
+ * `as`: NavigationMenuLink w panelu desktop, zwykłe `a` w menu mobilnym (tam nie ma NavigationMenu).
+ */
+function MenuItem({ title, description, href, color, icon, iconSize, as: Link = NavigationMenuLink, onClick }) {
   return (
-    <NavigationMenuLink
+    <Link
       href={href}
+      onClick={onClick}
       className={cn('flex items-start gap-3 rounded-2xl px-3 py-4 transition-colors hover:bg-muted', FOCUS_CLASS)}
     >
       <Wrapper type="soft" color={color} size="md">
@@ -102,7 +114,7 @@ function MenuItem({ title, description, href, color, icon, iconSize }) {
         <span className="text-body-md font-semibold">{title}</span>
         <span className="text-body-sm text-muted-foreground">{description}</span>
       </span>
-    </NavigationMenuLink>
+    </Link>
   )
 }
 
@@ -159,8 +171,10 @@ function CoursesMenu() {
 /**
  * Figma: Header (viewport=desktop 1480 i mobile 360, menu=closed oraz mobile menu=list).
  * Od `lg` pasek z linkami i przyciskiem „Zapytaj o kurs”, poniżej logo i przycisk menu, który otwiera listę linków
- * na całym ekranie. Na desktopie Kursy i Rekrutacja otwierają panele (menu=megamenu i menu=dropdown, NavigationMenu);
- * widoków mobile mega i group jeszcze nie ma.
+ * na całym ekranie. Na desktopie Kursy i Rekrutacja otwierają panele (menu=megamenu i menu=dropdown, NavigationMenu).
+ * W menu mobilnym (menu=list) Kursy i Rekrutacja otwierają widoki podmenu (menu=mega i menu=group) z przyciskiem
+ * „Wstecz” (wraca do listy) i tytułem w pasku; zaproszenie z przyciskiem „Zapytaj o kurs” jest przypięte do dołu
+ * ekranu, a przewija się tylko lista nad nim.
  * Nagłówek jest przypięty do góry (fixed), bo sekcje mają już zarezerwowane 80 px pod nim
  * (np. pt-20 w PageBreadcrumb, pt-40 w Hero). Tło jak strony: color/bg/background.
  * Otwarte menu zasłania cały ekran, więc reszta strony (rodzeństwo nagłówka: <main> i <footer>) jest wtedy
@@ -169,9 +183,32 @@ function CoursesMenu() {
  */
 export default function Header() {
   const [open, setOpen] = useState(false)
+  // Otwarty widok podmenu w menu mobilnym: etykieta pozycji z NAV_LINKS albo null (lista).
+  const [submenu, setSubmenu] = useState(null)
   const headerRef = useRef(null)
   const toggleRef = useRef(null)
+  const backRef = useRef(null)
   const containerRef = useRef(null)
+  const returnFocusTo = useRef(null)
+
+  const closeMenu = () => {
+    setOpen(false)
+    setSubmenu(null)
+  }
+  const openSubmenu = (label) => {
+    returnFocusTo.current = label
+    setSubmenu(label)
+  }
+  const submenuLink = NAV_LINKS.find(({ label }) => label === submenu)
+
+  // Fokus idzie za widokiem: po wejściu w podmenu na „Wstecz”, po powrocie na pozycję, która je otworzyła.
+  useEffect(() => {
+    if (submenu) backRef.current?.focus()
+    else if (returnFocusTo.current) {
+      headerRef.current.querySelector(`[data-submenu="${returnFocusTo.current}"]`)?.focus()
+      returnFocusTo.current = null
+    }
+  }, [submenu])
 
   useEffect(() => {
     if (!open) return undefined
@@ -183,11 +220,15 @@ export default function Header() {
     const closeOnEscape = (event) => {
       if (event.key !== 'Escape') return
       setOpen(false)
+      setSubmenu(null)
+      returnFocusTo.current = null
       toggleRef.current.focus()
     }
     const desktop = window.matchMedia('(min-width: 64rem)')
     const closeOnDesktop = (event) => {
-      if (event.matches) setOpen(false)
+      if (!event.matches) return
+      setOpen(false)
+      setSubmenu(null)
     }
     document.addEventListener('keydown', closeOnEscape)
     desktop.addEventListener('change', closeOnDesktop)
@@ -206,7 +247,22 @@ export default function Header() {
     >
       <div className="section-gutter flex shrink-0 flex-col items-center py-4">
         <div ref={containerRef} className="section-container flex items-center justify-between lg:gap-12">
-          <Logo className="h-12 w-[160.8px]" />
+          {/* Figma: mobile menu=mega i menu=group: w pasku zamiast logo „Wstecz” (chevron_left) i tytuł podmenu. */}
+          {submenu && (
+            <>
+              <button
+                ref={backRef}
+                type="button"
+                aria-label="Wstecz"
+                onClick={() => setSubmenu(null)}
+                className={cn('flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-sm lg:hidden', FOCUS_CLASS)}
+              >
+                <Icon src={chevronLeftIcon} />
+              </button>
+              <p className="text-body-md font-semibold lg:hidden">{submenu}</p>
+            </>
+          )}
+          <Logo className={cn('h-12 w-[160.8px]', submenu && 'max-lg:hidden')} />
 
           <NavigationMenu
             aria-label="Nawigacja główna"
@@ -257,7 +313,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls={MENU_ID}
             aria-label="Menu"
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => (open ? closeMenu() : setOpen(true))}
             className={cn('flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-sm lg:hidden', FOCUS_CLASS)}
           >
             <Icon src={open ? closeIcon : dehazeIcon} />
@@ -266,39 +322,88 @@ export default function Header() {
       </div>
 
       {open && (
-        <div id={MENU_ID} className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain lg:hidden">
+        <div id={MENU_ID} className="flex min-h-0 flex-1 flex-col lg:hidden">
           <Separator />
-          <nav aria-label="Nawigacja główna" className="px-5 py-3">
-            <ul>
-              {NAV_LINKS.map(({ label, href }) => (
-                <li key={label}>
-                  {/* Figma: Header / Submenu link mobile (body/md/semibold, wiersz 48 px). */}
-                  <a {...linkProps(href)} onClick={() => setOpen(false)} className={cn(NAV_LINK_CLASS, 'font-semibold')}>
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <Separator />
-          {/* Figma: Header / Menu item (zaproszenie do rekrutacji z przyciskiem). */}
-          <div className="px-1">
-            <div className="flex flex-col gap-4 px-3 py-4">
-              <div className="flex items-start gap-3">
-                <Wrapper type="soft" color="brand" size="md">
-                  <Icon src={globeIcon} size={32} />
-                </Wrapper>
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <p className="text-body-md font-semibold">Rekrutacja trwa</p>
-                  <p className="text-body-sm text-muted-foreground">
-                    Nabór na kursy roczne 2026/2027 trwa. Nie wiesz, który kierunek wybrać? Zapytaj sekretariat.
-                  </p>
-                </div>
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            {submenuLink?.mega ? (
+              // Figma: mobile menu=mega: grupy Kursy roczne i Kursy krótkie, pozycje jak w mega menu desktop.
+              <>
+                <nav aria-label={submenu} className="flex flex-col gap-3 px-2 py-3">
+                  {COURSE_GROUPS.map((group) => (
+                    <div key={group.label} className="flex flex-col gap-2">
+                      <p className="pl-3 text-xs font-medium">{group.label}</p>
+                      <ul>
+                        {group.items.map((item) => (
+                          <li key={item.title}>
+                            <MenuItem {...item} as="a" onClick={closeMenu} />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </nav>
+                <Separator />
+              </>
+            ) : submenuLink ? (
+              // Figma: mobile menu=group: linki podmenu (body/md/semibold, wiersz 48 px).
+              <>
+                <nav aria-label={submenu} className="px-5 py-4">
+                  <ul>
+                    {submenuLink.items.map((item) => (
+                      <li key={item.label}>
+                        <a href={item.href} onClick={closeMenu} className={cn(NAV_LINK_CLASS, 'font-semibold')}>
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+                <Separator />
+              </>
+            ) : (
+              <nav aria-label="Nawigacja główna" className="px-5 py-3">
+                <ul>
+                  {NAV_LINKS.map(({ label, href, items, mega }) => (
+                    <li key={label}>
+                      {/* Figma: Header / Navigation link mobile (body/md/semibold, wiersz 48 px). Pozycja z podmenu
+                          jest przyciskiem ze strzałką chevron_right, który otwiera widok podmenu. */}
+                      {items || mega ? (
+                        <button
+                          type="button"
+                          data-submenu={label}
+                          onClick={() => openSubmenu(label)}
+                          className={cn(NAV_LINK_CLASS, 'w-full cursor-pointer gap-1 font-semibold')}
+                        >
+                          {label}
+                          <Icon src={chevronRightIcon} />
+                        </button>
+                      ) : (
+                        <a {...linkProps(href)} onClick={closeMenu} className={cn(NAV_LINK_CLASS, 'font-semibold')}>
+                          {label}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
+          {/* Figma: Header / Menu item button=true, viewport=mobile (zaproszenie z przyciskiem), przypięte do dołu. */}
+          <div className="flex shrink-0 flex-col gap-4 px-5 py-4">
+            <div className="flex items-start gap-3">
+              <Wrapper type="soft" color="brand" size="md">
+                <Icon src={globeIcon} size={32} />
+              </Wrapper>
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <p className="text-body-md font-semibold">Rekrutacja trwa</p>
+                <p className="text-body-sm text-muted-foreground">
+                  Nabór na kursy roczne 2026/2027 trwa. Nie wiesz, który kierunek wybrać? Zapytaj sekretariat.
+                </p>
               </div>
-              <a href={CTA_HREF} onClick={() => setOpen(false)} className={cn(CTA_CLASS, 'w-full')}>
-                Zapytaj o kurs
-              </a>
             </div>
+            <a href={CTA_HREF} onClick={closeMenu} className={cn(CTA_CLASS, 'w-full')}>
+              Zapytaj o kurs
+            </a>
           </div>
         </div>
       )}
