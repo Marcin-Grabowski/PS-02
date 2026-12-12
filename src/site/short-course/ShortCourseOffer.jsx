@@ -1,17 +1,17 @@
 import ShortCoursePricing from '@/site/sections/offer/ShortCoursePricing.jsx'
 import ShortCourseFaq from '@/site/sections/offer/ShortCourseFaq.jsx'
-import ShortCourseEnrollmentForm from '@/site/sections/content/ShortCourseEnrollmentForm.jsx'
+import ShortCourseContact from '@/site/sections/contact/ShortCourseContact.jsx'
 
 /**
- * Blok „Oferta i zapisy”: cena, FAQ i formularz (na razie pusty). Zwraca fragment (bez własnego elementu),
+ * Blok „Oferta i zapisy”: cena, FAQ i sekcja kontaktu z formularzem zapisu (`title` kursu i `terms` do wyboru). Zwraca fragment (bez własnego elementu),
  * a kolejność sekcji jest ta sama co linków w ShortCourseAnchorNav.
  */
-export default function ShortCourseOffer() {
+export default function ShortCourseOffer({ title, terms }) {
   return (
     <>
       <ShortCoursePricing />
       <ShortCourseFaq />
-      <ShortCourseEnrollmentForm />
+      <ShortCourseContact title={title} terms={terms} />
     </>
   )
 }

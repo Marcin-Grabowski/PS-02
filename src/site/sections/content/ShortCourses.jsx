@@ -1,12 +1,15 @@
+import deployedCodeIcon from '@/assets/icons/deployed-code.svg'
 import menuBookIcon from '@/assets/icons/menu-book.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { CardCourse } from '@/components/ui/card/card-course.jsx'
 import { SHORT_COURSE_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
 
 /**
- * Figma: Section / Short courses (wariant Section / Cards z 2 kartami: Card / Course + karta
- * „Wszystkie kursy krótkie”). Termin i godziny są tymczasowe, dopóki nie ma danych kursów. Karta
- * Blendera prowadzi do jego podstrony; link karty „Wszystkie kursy krótkie” to jeszcze „#”.
+ * Figma: Section / Cards (9075:306667; wariant cards=course z 2 kartami: Card / Course + karta
+ * „Wszystkie kursy krótkie” z plakietką „Katalog”). Termin i godziny są tymczasowe, dopóki nie ma danych
+ * kursów. Karta Blendera prowadzi do jego podstrony, a karta katalogu na listę kursów krótkich.
+ * Lead jest w makiecie body/md w kolorze tekstu; nagłówek ma tam styl text-4xl (36/40), a nie h2 (40/48)
+ * jak pozostałe sekcje, więc zostaje h2 do potwierdzenia z projektantem.
  */
 export default function ShortCourses() {
   return (
@@ -23,9 +26,8 @@ export default function ShortCourses() {
           <h2 id="short-courses-title" className="max-w-210.5 text-h2">
             Jeden program albo temat, kilka dni nauki
           </h2>
-          <p className="max-w-156 text-subtitle">
-            Wybierz konkretne narzędzie lub temat: od Photoshopa i Canvy po Blender, UX i
-            przygotowanie do druku.
+          <p className="max-w-156 text-body-md">
+            Nie musisz zapisywać się na cały rok. Wybierz program albo narzędzie i zacznij w najbliższy weekend.
           </p>
         </div>
 
@@ -33,7 +35,8 @@ export default function ShortCourses() {
           <li className="flex">
             <CardCourse
               category="grafika-3d"
-              icon={menuBookIcon}
+              icon={deployedCodeIcon}
+              variant="stacked"
               badge={
                 <Badge variant="default" size="sm" color="grafika-3d" className="font-normal">
                   Grafika 3D
@@ -41,20 +44,26 @@ export default function ShortCourses() {
               }
               title="Blender 3D od podstaw"
               description="Od pierwszego uruchomienia programu do gotowego renderu własnej sceny 3D."
-              date="15, 16 i 17 stycznia"
+              date="18, 19 i 25.07.2026"
               duration="14 godz."
               location="Online na żywo"
               href={SHORT_COURSE_PATH}
-              linkLabel="Zobacz szczegóły"
+              linkLabel="Zobacz kurs"
               className="w-full"
             />
           </li>
           <li className="flex">
             <CardCourse
+              icon={menuBookIcon}
+              badge={
+                <Badge variant="default" size="sm" color="neutral" className="font-normal">
+                  Katalog
+                </Badge>
+              }
               title="Wszystkie kursy krótkie"
               description="30 kursów w czterech działach: web design, grafika i marketing, DTP i druk, grafika 3D. Przy każdym sprawdzisz program, terminy i cenę."
               href={SHORT_COURSES_PATH}
-              linkLabel="Sprawdź wszystkie kursy"
+              linkLabel="Zobacz katalog"
               className="w-full"
             />
           </li>

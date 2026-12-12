@@ -8,6 +8,7 @@ export const FOR_COMPANIES_PATH = '/dla-firm'
 export const FACULTY_PATH = '/kadra'
 export const GRADUATE_WORK_PATH = '/prace-absolwentow'
 export const CONTACT_PATH = '/kontakt'
+export const BLOG_PATH = '/blog'
 export const SHORT_COURSES_PATH = '/kursy-krotkie'
 // Wzór podstrony kursu krótkiego; na razie jedyny kurs (Blender 3D od podstaw).
 export const SHORT_COURSE_PATH = `${SHORT_COURSES_PATH}/blender-3d-od-podstaw`

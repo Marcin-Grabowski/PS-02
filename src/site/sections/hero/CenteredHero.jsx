@@ -13,6 +13,10 @@ import { ENROLLMENT_BADGE } from '@/site/enrollment.js'
  * krótkie, Dofinansowanie i Galeria: okruszki, plakietka, nagłówek, lead, przyciski, blok dowodu,
  * rejestry i ocena Google. Jak ramka Viewport w makiecie, wypełnia cały ekran.
  *
+ * `fitContent` (Lista kursów) nie wypełnia całego ekranu i nie ma oceny Google (nie ma jej w makiecie). Od `lg`
+ * hero ma tyle wysokości, żeby zakładki listy (48 px + padding sekcji 2 × 32 px = 112 px) stały przy dolnej
+ * krawędzi pierwszego ekranu, a karty zaczynały się pod nim.
+ *
  * `actions` (show-buttons) to przyciski, `proof` (show-proof) to blok nad rejestrami, np. kafelki programów.
  * `contentClassName` (plakietka z tekstem), `proofClassName` i `ratingClassName` nadpisują to, czym dana
  * strona różni się od pozostałych.
@@ -28,6 +32,7 @@ export default function CenteredHero({
   contentClassName,
   proofClassName,
   ratingClassName,
+  fitContent = false,
 }) {
   const trustItems = [
     { icon: accountBalanceIcon, label: 'Rejestr MEN nr 277460' },
@@ -36,10 +41,13 @@ export default function CenteredHero({
   ]
 
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className={cn('flex flex-col', fitContent ? 'lg:min-h-[calc(100svh-7rem)]' : 'min-h-svh')}>
       {/* Figma: 96 px nad okruszkami. */}
-      <PageBreadcrumb items={breadcrumb} className="lg:pt-24" />
-      <section aria-labelledby={id} className="section-gutter flex flex-1 flex-col items-center pb-16 lg:pb-24">
+      <PageBreadcrumb items={breadcrumb} className={fitContent ? 'lg:pt-24 lg:pb-3' : 'lg:pt-24'} />
+      <section
+        aria-labelledby={id}
+        className={cn('section-gutter flex flex-1 flex-col items-center pb-16', !fitContent && 'lg:pb-24')}
+      >
         <div className="section-container flex flex-col items-center gap-8">
           {/* Figma: 24 px nad plakietką; na mobile zostaje sam odstęp pod okruszkami. */}
           <div
@@ -60,7 +68,7 @@ export default function CenteredHero({
 
           {actions && <div className="flex flex-wrap items-center justify-center gap-4">{actions}</div>}
 
-          <div className={cn('flex w-full flex-col items-center gap-6 pt-8 lg:pt-16', proofClassName)}>
+          <div className={cn('flex w-full flex-col items-center gap-6 pt-8', !fitContent && 'lg:pt-16', proofClassName)}>
             {proof}
             {/* Figma ma stałą wysokość 24 px z overflow-clip; tu jej nie ma, żeby zawinięty wiersz się nie ucinał. */}
             <ul aria-label="Uprawnienia szkoły" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
@@ -71,7 +79,7 @@ export default function CenteredHero({
                 </li>
               ))}
             </ul>
-            <GoogleRating className={cn('text-foreground', ratingClassName)} />
+            {!fitContent && <GoogleRating className={cn('text-foreground', ratingClassName)} />}
           </div>
         </div>
       </section>

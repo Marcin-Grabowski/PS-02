@@ -1,0 +1,66 @@
+import { ContactForm } from '@/components/contact-form.jsx'
+import { Badge } from '@/components/ui/badge.jsx'
+import { GoogleRating } from '@/components/ui/google-rating.jsx'
+import { submitForm } from '@/lib/submit-form.js'
+import PhoneButton from '@/site/sections/contact/PhoneButton.jsx'
+
+const STEPS = ['Wyślij zgłoszenie', 'Opłać kurs przed startem', 'Odbierz harmonogram e-mailem']
+
+/**
+ * Figma: Section / Contact, type=course, z włączonym „show steps” (nadtytuł, nagłówek z nazwą kursu,
+ * lead, Reviews / Google rating, trzy kroki zapisu, przycisk z telefonem i karta Contact form
+ * type=course-short bez własnego nagłówka). `terms` to terminy do wyboru w polu „Termin”.
+ * id „enrollment-form” to cel linków „Formularz” i „Zapisz się”; anchor-top zostawia miejsce pod
+ * nagłówkiem strony i paskiem menu.
+ */
+export default function ShortCourseContact({ title, terms }) {
+  return (
+    <section
+      id="enrollment-form"
+      aria-labelledby="short-course-contact-title"
+      className="section-gutter flex flex-col items-center gap-12 pt-12 pb-12 anchor-top-28 lg:pb-24"
+    >
+      <div className="flex w-full max-w-210.5 flex-col items-center gap-4 text-center">
+        <div className="flex w-full flex-col items-center gap-6">
+          <div className="flex flex-col items-center gap-4">
+            <Badge variant="ghost" size="sm" color="important">
+              Kontakt
+            </Badge>
+            <h2 id="short-course-contact-title" className="text-h2">
+              Zapisz się: {title}
+            </h2>
+            <p className="text-body-md text-muted-foreground">
+              Po wysłaniu dostaniesz e-mail z potwierdzeniem i informacją o wpłacie.
+            </p>
+          </div>
+          <GoogleRating />
+        </div>
+        <div className="flex flex-col items-center gap-4 pt-12">
+          <p className="text-body-sm text-muted-foreground">Zapis na kurs krótki w 3 krokach</p>
+          <ol className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            {STEPS.map((step, index) => (
+              <li key={step} className="flex items-center gap-2 text-body-md">
+                <span
+                  aria-hidden="true"
+                  className="flex size-6 items-center justify-center rounded-md bg-icon-brand-bg font-medium text-brand"
+                >
+                  {index + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
+        </div>
+        <PhoneButton />
+      </div>
+      <ContactForm
+        type="course-short"
+        course={title}
+        terms={terms}
+        showHeader={false}
+        onSubmit={submitForm}
+        className="max-w-210.5"
+      />
+    </section>
+  )
+}

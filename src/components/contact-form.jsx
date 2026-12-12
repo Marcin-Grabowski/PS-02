@@ -61,16 +61,16 @@ function Notice({ ref, children }) {
 }
 
 /**
- * Figma: Contact form (type=general | course-annual | business; state=default | error | sending | failed |
+ * Figma: Contact form (type=general | course-annual | course-short | business; state=default | error | sending | failed |
  * success).
  * Stany wynikają z `onSubmit`: obietnica spełniona → success, odrzucona → failed (dane zostają
  * w polach, przycisk „Wyślij ponownie”). Po nieudanej walidacji pokazuje podsumowanie błędów
  * i błędy pod polami. `onSubmit(values)` jest wymagane i musi zwracać obietnicę.
  * `showHeader` i `showNote` wyłączają nagłówek karty i notkę pod przyciskiem (sekcja ma własne).
- * `course` (tylko course-annual) to nazwa kursu w polu „Kurs” tylko do odczytu; trafia też do
- * `onSubmit` razem z wartościami pól.
+ * `course` (course-annual i course-short) to nazwa kursu w polu „Kurs” tylko do odczytu; trafia też do
+ * `onSubmit` razem z wartościami pól. `terms` (course-short) to lista terminów w polu „Termin”.
  */
-export function ContactForm({ type = 'general', course, showHeader = true, showNote = true, onSubmit, className }) {
+export function ContactForm({ type = 'general', course, showHeader = true, showNote = true, terms, onSubmit, className }) {
   const copy = COPY[type]
   const summaryLabel = (field) =>
     field === 'consent' ? 'Zgoda' : fieldProps(field, copy).label.replace(' (opcjonalnie)', '')
@@ -166,7 +166,12 @@ export function ContactForm({ type = 'general', course, showHeader = true, showN
           <div className="flex flex-col gap-4">
             {copy.hasCourse && <FormField id={id('course')} label="Kurs" name="course" value={course} readOnly />}
             {copy.fields.map((field) => (
-              <FormField key={field} {...fieldProps(field, copy)} {...bind(field)} />
+              <FormField
+                key={field}
+                {...fieldProps(field, copy)}
+                {...(field === 'term' && { options: terms })}
+                {...bind(field)}
+              />
             ))}
 
             <div className="flex flex-col gap-2">

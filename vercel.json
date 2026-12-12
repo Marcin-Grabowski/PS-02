@@ -8,6 +8,7 @@
     { "source": "/kadra", "destination": "/index.html" },
     { "source": "/prace-absolwentow", "destination": "/index.html" },
     { "source": "/kontakt", "destination": "/index.html" },
+    { "source": "/blog", "destination": "/index.html" },
     { "source": "/kursy-krotkie", "destination": "/index.html" },
     { "source": "/kursy-krotkie/blender-3d-od-podstaw", "destination": "/index.html" },
     { "source": "/strona-glowna", "destination": "/index.html" }

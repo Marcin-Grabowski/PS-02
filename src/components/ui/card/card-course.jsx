@@ -28,7 +28,7 @@ function MetaItem({ icon, className, children }) {
 }
 
 /**
- * Card / Course z Figmy, stany default (cień shadow/sm) i hover (cień shadow/md). Każdy element
+ * Card / Course z Figmy, stany default (cień shadow/sm) i hover (karta 4 px wyżej, cień shadow/lg; tylko gdy podano `href`). Każdy element
  * poza tytułem jest opcjonalny (show icon, badge, description, meta, link w Figmie):
  * - `icon` (adres pliku SVG, 32 px) w Wrapperze; `category` to jego kolor (grafika-3d, dtp-i-druk,
  *   web-i-ux, grafika-i-marketing), bez niego ikona jest w kolorze marki;
@@ -64,7 +64,9 @@ export function CardCourse({
       aria-label={href ? `${linkLabel} kursu ${title}` : undefined}
       data-slot="card-course"
       className={cn(
-        'group relative flex flex-col gap-8 rounded-2xl bg-card p-6 shadow-sm transition-shadow hover:shadow-md',
+        'group relative flex flex-col gap-8 rounded-2xl bg-card p-6 shadow-sm',
+        // Figma: state=hover to karta 4 px wyżej (y 4 → 0) z cieniem shadow/lg; tylko karta-link.
+        href && 'transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring',
         className,
       )}

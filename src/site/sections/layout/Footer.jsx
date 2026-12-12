@@ -13,6 +13,7 @@ import {
   FOR_COMPANIES_PATH,
   FACULTY_PATH,
   GRADUATE_WORK_PATH,
+  BLOG_PATH,
   CONTACT_PATH,
   SHORT_COURSES_PATH,
   longCoursePath,
@@ -53,7 +54,7 @@ const NAV_GROUPS = [
       { label: 'O nas', href: ABOUT_PATH },
       { label: 'Kadra', href: FACULTY_PATH },
       { label: 'Prace absolwentów', href: GRADUATE_WORK_PATH },
-      { label: 'Blog' },
+      { label: 'Blog', href: BLOG_PATH },
       { label: 'Kontakt', href: CONTACT_PATH },
     ],
   },
@@ -69,17 +70,22 @@ const TEXT_LINK_CLASS =
 // Figma: Link variant=tertiary (kolor tekstu, na hover i active kolor link-hover z linią pod tekstem).
 const FOOTER_LINK_CLASS = cn(buttonVariants({ variant: 'tertiary', size: 'link' }), 'justify-start')
 
+// Profil na LinkedIn po identyfikatorze organizacji (z wyszukiwania), bez parametrów śledzących.
+const LINKEDIN_URL = 'https://www.linkedin.com/company/9482298'
+const FACEBOOK_URL = 'https://www.facebook.com/publishingschoolpl'
+const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' }
+
 /** LinkedIn i Facebook (Figma: soclal icon). Na desktopie stoją pod opisem szkoły, na mobile nad notką prawną. */
 function SocialLinks({ className }) {
   return (
     <ul aria-label="Media społecznościowe" className={cn('flex items-start gap-4', className)}>
       <li>
-        <a {...linkProps()} aria-label="Publishing School na LinkedIn" className={cn(SOCIAL_LINK_CLASS, 'bg-icon-brand')}>
+        <a href={LINKEDIN_URL} {...EXTERNAL} aria-label="Publishing School na LinkedIn (nowa karta)" className={cn(SOCIAL_LINK_CLASS, 'bg-icon-brand')}>
           <img src={linkedinGlyph} alt="" className="block h-5 w-[20.054px] max-w-none" />
         </a>
       </li>
       <li>
-        <a {...linkProps()} aria-label="Publishing School na Facebooku" className={SOCIAL_LINK_CLASS}>
+        <a href={FACEBOOK_URL} {...EXTERNAL} aria-label="Publishing School na Facebooku (nowa karta)" className={SOCIAL_LINK_CLASS}>
           <img src={facebookIcon} alt="" className="block size-8 max-w-none" />
         </a>
       </li>

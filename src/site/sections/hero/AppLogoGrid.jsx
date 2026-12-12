@@ -38,7 +38,7 @@ export default function AppLogoGrid() {
   const captionId = useId()
 
   return (
-    <div className="flex w-full flex-col items-center gap-6">
+    <div className="flex w-full flex-col items-center gap-2">
       <p id={captionId} className="text-center text-body-md text-muted-foreground">
         Pracujesz w programach, których używa branża
       </p>

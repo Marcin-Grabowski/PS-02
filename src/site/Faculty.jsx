@@ -1,4 +1,7 @@
-import heroMedia from '@/assets/long-course/hero-media.jpg'
+import directorPhoto from '@/assets/faculty/director.jpg'
+import editDocumentIcon from '@/assets/icons/edit-document.svg'
+import schoolIcon from '@/assets/icons/school.svg'
+import { CardStat } from '@/components/ui/card/card-stat.jsx'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import SplitHero from '@/site/sections/hero/SplitHero.jsx'
 import FacultySection from '@/site/sections/content/FacultySection.jsx'
@@ -10,14 +13,21 @@ const BREADCRUMB = [
   { label: 'Kadra', href: FACULTY_PATH },
 ]
 
-// Treść z Figmy (Page / Kadra). Zdjęcie jest tymczasowe, to samo co w hero kursu: w makiecie stoi portret
-// stockowy, który obok prawdziwego nazwiska udawałby tę osobę. Przed publikacją podmienić na prawdziwe zdjęcie.
+// Treść z Figmy (Page / Kadra, Section / Hero 8489:1634). W makiecie nagłówek to niewypełniony „mgr Imię
+// nazwisko”, więc zostaje nazwisko dyrektorki. Zdjęcie jest z makiety (portret stockowy 1440 × 960): przed
+// publikacją podmienić na prawdziwe zdjęcie dyrektorki.
 const HERO = {
   id: 'faculty-hero-title',
   title: 'mgr Krystyna Nowak-Wawszczak',
   lead: 'Dyrektor Publishing School od początku istnienia szkoły. Poligraf i ekonomistka. Uczy redakcji technicznej, materiałoznawstwa poligraficznego, marketingu małej firmy oraz copywritingu i korekty publikacji.',
-  image: { src: heroMedia, width: '2500', height: '1875' },
+  image: { src: directorPhoto, width: '1440', height: '960' },
 }
+
+// Figma: Feature list, dwie Card / Highlight (Background bez wypełnienia, padding 8 px, ikona soft brand md).
+const HIGHLIGHTS = [
+  { icon: schoolIcon, title: 'Dyrektor szkoły', description: 'Publishing School' },
+  { icon: editDocumentIcon, title: 'Poligraf i ekonomistka', description: 'copywriting i redakcja' },
+]
 
 // Figma: Section / CTA final (6673:94153), treść z makiety. Ta strona nie ma sekcji Contact, więc
 // „Zadaj pytanie” prowadzi na podstronę Kontakt.
@@ -29,8 +39,9 @@ const CTA = {
 }
 
 /**
- * Podstrona Kadra: okruszki, hero w układzie hero kursu (bez plakietek, ceny i przycisków) i lista prowadzących
- * z kartami CardTeacher (FacultySection) i CtaFinal. Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
+ * Podstrona Kadra: okruszki, hero w układzie hero kursu (bez plakietek, ceny i przycisków; prezentacja dyrektora) i osobna
+ * sekcja z listą prowadzących, która ma własny nagłówek i opis (wyjątek od wzorca Hero + lista kart),
+ * z kartami CardTeacher (FacultySection), oraz CtaFinal. Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function Faculty() {
   usePageTitle('Kadra')
@@ -38,7 +49,16 @@ export default function Faculty() {
   return (
     <>
       <PageBreadcrumb items={BREADCRUMB} />
-      <SplitHero {...HERO} />
+      {/* Figma: Section / Hero na Kadrze ma padding dół 48 px (spacing/12), nie 96 px jak hero kursu. */}
+      <SplitHero {...HERO} className="lg:pb-12">
+        <ul className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
+          {HIGHLIGHTS.map((card) => (
+            <li key={card.title} className="flex">
+              <CardStat className="w-full bg-transparent p-2 shadow-none" {...card} />
+            </li>
+          ))}
+        </ul>
+      </SplitHero>
       <FacultySection />
       {/* Figma: padding góra 48 px, dół 96 px (padding/section/y), CTA jest ostatnie przed stopką. */}
       <CtaFinal {...CTA} className="lg:pb-24" />

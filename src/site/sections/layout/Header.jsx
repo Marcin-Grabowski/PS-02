@@ -21,6 +21,7 @@ import {
   ADMISSIONS_PATH,
   FUNDING_PATH,
   FOR_COMPANIES_PATH,
+  BLOG_PATH,
   CONTACT_PATH,
   SHORT_COURSES_PATH,
   SHORT_COURSE_PATH,
@@ -34,7 +35,6 @@ import closeIcon from '@/assets/icons/close.svg'
 import dehazeIcon from '@/assets/icons/dehaze.svg'
 import menuBookIcon from '@/assets/icons/menu-book.svg'
 
-// Blog nie ma jeszcze adresu, więc linkProps wyłącza ten link.
 // Na desktopie Kursy otwierają mega menu (`mega`), a Rekrutacja dropdown z linkami (`items`), jak Header / Menu panel
 // kind=megas i kind=kind4 w Figmie. W menu mobilnym te pozycje są przyciskami ze strzałką, które otwierają widok
 // podmenu (mobile menu=mega i menu=group).
@@ -50,7 +50,7 @@ const NAV_LINKS = [
   },
   { label: 'Dla firm', href: FOR_COMPANIES_PATH },
   { label: 'O nas', href: ABOUT_PATH },
-  { label: 'Blog' },
+  { label: 'Blog', href: BLOG_PATH },
   { label: 'Kontakt', href: CONTACT_PATH },
 ]
 

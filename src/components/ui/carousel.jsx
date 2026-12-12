@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button.jsx'
@@ -20,9 +20,22 @@ function useCarousel() {
  * Składanie: <Carousel><CarouselContent><CarouselItem /></CarouselContent> oraz
  * <CarouselPrevious /> <CarouselCounter /> <CarouselNext /> (kontrolki układa rodzic).
  * Strzałki z klawiatury działają, gdy fokus jest wewnątrz karuzeli.
+ * `bleed` (Figma: track wychodzi poza kontener): tor sięga obu krawędzi ekranu, a aktywna karta zawsze
+ * staje przy lewej krawędzi kontenera, więc poprzednia widać z lewej, a następna z prawej. Każda karta
+ * to osobna pozycja (licznik „2/6”), także ostatnia.
  */
-export function Carousel({ opts, className, children, ...props }) {
-  const [viewportRef, api] = useEmblaCarousel({ align: 'start', ...opts })
+export function Carousel({ opts, bleed = false, className, children, ...props }) {
+  const rootRef = useRef(null)
+  // Odsunięcie aktywnej karty od lewej krawędzi ekranu to połowa różnicy szerokości ekranu i kontenera.
+  // Funkcja jest stabilna, żeby Embla nie inicjowała się ponownie przy każdym renderze.
+  const bleedOpts = useMemo(
+    () => ({
+      align: (viewSize) => (viewSize - (rootRef.current?.offsetWidth ?? viewSize)) / 2,
+      containScroll: false,
+    }),
+    [],
+  )
+  const [viewportRef, api] = useEmblaCarousel({ align: 'start', ...(bleed && bleedOpts), ...opts })
   const [state, setState] = useState({ canScrollPrev: false, canScrollNext: false, selected: 0, count: 0 })
 
   const sync = useCallback((embla) => {
@@ -57,8 +70,9 @@ export function Carousel({ opts, className, children, ...props }) {
   }
 
   return (
-    <CarouselContext.Provider value={{ viewportRef, scrollPrev, scrollNext, ...state }}>
+    <CarouselContext.Provider value={{ viewportRef, scrollPrev, scrollNext, bleed, ...state }}>
       <div
+        ref={rootRef}
         role="region"
         aria-roledescription="carousel"
         data-slot="carousel"
@@ -77,9 +91,9 @@ export function Carousel({ opts, className, children, ...props }) {
  * nie zmieniają układu, a pozwalają pokazać cień kart (shadow/md sięga ok. 10 px w dół).
  */
 export function CarouselContent({ className, ...props }) {
-  const { viewportRef } = useCarousel()
+  const { viewportRef, bleed } = useCarousel()
   return (
-    <div ref={viewportRef} data-slot="carousel-viewport" className="-my-3 overflow-hidden py-3">
+    <div ref={viewportRef} data-slot="carousel-viewport" className={cn('-my-3 overflow-hidden py-3', bleed && 'mx-[calc(50%-50vw)]')}>
       <div data-slot="carousel-content" className={cn('-ml-6 flex', className)} {...props} />
     </div>
   )

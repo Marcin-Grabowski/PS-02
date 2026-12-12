@@ -46,6 +46,11 @@ const FIELDS = {
     props: { control: Textarea },
     check: (value, { required }, copy) => (required && !value ? copy.messageMissing : null),
   },
+  // Termin kursu krótkiego; listę terminów podaje strona (prop `terms` formularza).
+  term: {
+    props: { label: 'Termin', placeholder: 'Wybierz termin', control: Select, options: [], required: true },
+    check: (value) => (value ? null : 'Wybierz termin kursu.'),
+  },
   // Te same tematy co karty na /dla-firm, i „Inny”.
   topic: {
     props: {
@@ -65,10 +70,10 @@ const FIELDS = {
 
 /**
  * Treści i reguły zależne od typu formularza (Figma: Contact form, `type`). Na razie `general`,
- * `course-annual` i `business` (wycena dla firm); course-short dojdzie razem ze swoją stroną.
+ * `course-annual`, `course-short` (kurs + termin, telefon opcjonalny) i `business` (wycena dla firm).
  * - `fields`: pola w kolejności na ekranie; checkbox zgody jest zawsze na końcu;
  * - `phone`, `message`, `email` i inne klucze o nazwie pola nadpisują propsy z FIELDS;
- * - `hasCourse`: pole „Kurs” tylko do odczytu na górze (kurs roczny).
+ * - `hasCourse`: pole „Kurs” tylko do odczytu na górze (kurs roczny i krótki).
  */
 export const COPY = {
   general: {
@@ -105,6 +110,21 @@ export const COPY = {
     phone: { label: 'Telefon', hint: 'Zadzwonimy, żeby umówić rozmowę wstępną.', required: true },
     message: { label: 'Pytanie (opcjonalnie)', placeholder: 'np. Czy mogę płacić w ratach?', required: false },
   },
+  'course-short': {
+    title: 'Zapisz się na kurs krótki',
+    lead: 'Wyślij zgłoszenie, a w e-mailu dostaniesz potwierdzenie i informację o wpłacie.',
+    submit: 'Wyślij zgłoszenie',
+    note: 'Miejsce jest Twoje, gdy opłacisz kurs.',
+    consentPurpose: 'obsługi zgłoszenia na kurs',
+    consentMissing: 'Zaznacz zgodę. Bez niej nie możemy przyjąć zgłoszenia.',
+    successTitle: 'Dziękujemy za zgłoszenie',
+    successBody:
+      'Potwierdzenie wysłaliśmy na Twój e-mail razem z informacją o wpłacie. Miejsce jest Twoje, gdy opłacisz kurs.',
+    hasCourse: true,
+    fields: ['term', 'name', 'company', 'email', 'phone', 'message'],
+    phone: { label: 'Telefon (opcjonalnie)', hint: 'Podaj, jeśli wolisz rozmowę telefoniczną.', required: false },
+    message: { label: 'Dodatkowe informacje (opcjonalnie)', placeholder: 'np. Proszę o fakturę na firmę.', required: false },
+  },
   business: {
     title: 'Zamów wycenę szkolenia dla zespołu',
     lead: 'Opisz krótko, czego ma się nauczyć zespół. Na tej podstawie ustalimy szczegóły potrzebne do przygotowania programu i wyceny.',
@@ -134,6 +154,7 @@ export const INITIAL_VALUES = {
   phone: '',
   message: '',
   topic: '',
+  term: '',
   participants: '',
   consent: false,
 }

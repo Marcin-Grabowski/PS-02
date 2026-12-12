@@ -47,7 +47,7 @@ export default function CourseListSection() {
     <section
       id="course-list"
       aria-labelledby={titleId}
-      className="section-gutter flex flex-col items-center bg-page py-12"
+      className="section-gutter flex flex-col items-center bg-page py-8"
     >
       <h2 id={titleId} className="sr-only">
         Lista kursów krótkich

@@ -122,7 +122,7 @@ export default function SchoolDetails() {
                 <span className="py-1 md:py-0">
                   <CopyAccountButton value={ACCOUNT_NUMBER} />
                 </span>
-                <p className="min-w-0 text-lg leading-7 font-semibold text-brand wrap-anywhere md:text-subtitle">
+                <p className="min-w-0 text-lg leading-7 font-semibold text-brand wrap-anywhere md:text-h4">
                   {ACCOUNT_NUMBER}
                 </p>
               </div>

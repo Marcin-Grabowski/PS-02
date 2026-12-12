@@ -16,6 +16,7 @@ export default function CourseListHero({ breadcrumb }) {
       title={HEADING}
       lead={LEAD}
       proof={<AppLogoGrid />}
+      fitContent
       certificateLabel="Certyfikat z hologramem"
     />
   )

@@ -46,7 +46,8 @@ function renderTeacher({ name, role, category, subjects, software, experience })
 /**
  * Figma: Section / List / Teachers (6747:47760) na podstronie Kadra: lista prowadzących z filtrami po
  * kierunku, po 6 kart Card/Default (7433:59419, w kodzie CardTeacher z wierszami `items`). Układ jak
- * CourseListSection (FilteredList). Nagłówek widzi tylko czytnik ekranu (WCAG 1.3.1 A; karty mają h3).
+ * CourseListSection (FilteredList), ale z widocznym nagłówkiem i opisem (wyjątek od wzorca Hero + lista kart,
+ * bo hero to prezentacja dyrektora). Padding sekcji 48 px góra i dół (`py-12`, jak w makiecie).
  * `id` pozwala linkować do sekcji.
  */
 export default function FacultySection() {
@@ -58,10 +59,15 @@ export default function FacultySection() {
       aria-labelledby={titleId}
       className="section-gutter flex flex-col items-center bg-page py-12"
     >
-      <h2 id={titleId} className="sr-only">
-        Prowadzący
-      </h2>
-      <div className="section-container">
+      {/* Figma: nagłówek i opis (842 / 624 px, wyśrodkowane), 48 px nad listą. Ta lista ma własny nagłówek,
+          bo prezentacja dyrektora w hero to odrębny blok treści. */}
+      <div className="section-container flex flex-col items-center gap-12">
+        <div className="flex w-full max-w-210.5 flex-col items-center gap-4 text-center text-foreground">
+          <h2 id={titleId} className="text-h2 text-balance">
+            Nasi wykładowcy
+          </h2>
+          <p className="max-w-156 text-body-md">Poznaj osoby prowadzące zajęcia w wybranym obszarze.</p>
+        </div>
         <FilteredList
           label="Filtruj prowadzących"
           filters={FILTERS}

@@ -7,8 +7,8 @@ import { cn } from '@/lib/utils'
  * - `author` (np. „Natalia S.”) i `course` to podpis. Figma ucina je wielokropkiem, tutaj podpis
  *   zawija się do drugiego wiersza, żeby nic nie znikało przy wąskim ekranie.
  * Figma ma dwa warianty (Property 1=Course i Variant2, bez nazw stanów): w Course karta ma cień
- * shadow/sm i 4 px odstępu u góry (`mt-1`), w Variant2 cień shadow/md i jest o 4 px wyżej (`pt-0`,
- * `pb-1`). Czytam to jako stan hover (`hover:shadow-md hover:-translate-y-1`), jak w CardCourse
+ * shadow/sm i 4 px odstępu u góry (`mt-1`), w Variant2 cień shadow/md (w kodzie shadow/lg) i jest o 4 px wyżej (`pt-0`,
+ * `pb-1`). Czytam to jako stan hover (`hover:shadow-lg hover:-translate-y-1`), jak w CardCourse
  * i CardReview; nazwy stanu w Figmie brak, więc do potwierdzenia z projektantem. Cień podpisu
  * z Figmy obcina overflow karty, więc w kodzie go nie ma. Karta nie jest linkiem (Figma nie
  * definiuje akcji), więc to `figure` z `figcaption`.
@@ -18,7 +18,7 @@ export function CardGallery({ image, alt, author, course, className, ...props })
     <figure
       data-slot="card-gallery"
       className={cn(
-        'mt-1 flex flex-col overflow-clip rounded-3xl bg-card text-foreground shadow-sm transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none',
+        'mt-1 flex flex-col overflow-clip rounded-3xl bg-card text-foreground shadow-sm transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none',
         className,
       )}
       {...props}

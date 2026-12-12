@@ -27,7 +27,7 @@ const CTA = {
 }
 
 /**
- * Podstrona Prace absolwentów: hero (z okruszkami) i sekcja na galerię prac (na razie kopia listy kursów krótkich) i CtaFinal.
+ * Podstrona Prace absolwentów: hero (z okruszkami, jak na liście kursów: bez wysokości ekranu i oceny Google, zakładki przy dolnej krawędzi pierwszego ekranu) i sekcja na galerię prac (na razie kopia listy kursów krótkich) i CtaFinal.
  * Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function GraduateWork() {
@@ -35,7 +35,7 @@ export default function GraduateWork() {
 
   return (
     <>
-      <CenteredHero {...HERO} breadcrumb={BREADCRUMB} proof={<AppLogoGrid />} />
+      <CenteredHero {...HERO} breadcrumb={BREADCRUMB} proof={<AppLogoGrid />} fitContent />
       <GraduateWorkSection />
       {/* Figma: padding góra 48 px, dół 96 px (padding/section/y), CTA jest ostatnie przed stopką. */}
       <CtaFinal {...CTA} className="lg:pb-24" />

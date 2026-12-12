@@ -12,7 +12,7 @@ import { GoogleRating } from '@/components/ui/google-rating.jsx'
 import { GOOGLE_RATING } from '@/lib/google-rating.js'
 
 /**
- * Tymczasowe opinie z Figmy, dopóki nie ma pobierania z Google Maps. Kształt wpisu (`id`, `name`,
+ * Tymczasowe opinie z Figmy (osiem kart: sześć różnych i dwie powtórzone, tak jak w tracku), dopóki nie ma pobierania z Google Maps. Kształt wpisu (`id`, `name`,
  * `meta` opcjonalne, `rating`, `text`) to to, czego potrzebuje <CardReview />, więc dane z Google
  * wystarczy zmapować do tej postaci i podać w propsie `reviews`.
  */
@@ -59,6 +59,20 @@ const PLACEHOLDER_REVIEWS = [
     rating: 5,
     text: 'Przeniosłem projekt z Figmy na działającą stronę jeszcze w trakcie kursu. Bez pisania kodu.',
   },
+  {
+    id: 'review-7',
+    name: 'Marta K.',
+    meta: 'Web Designer UI/UX',
+    rating: 5,
+    text: 'Po roku mam portfolio z trzema projektami i pierwsze zlecenia od klientów.',
+  },
+  {
+    id: 'review-8',
+    name: 'Tomasz W.',
+    meta: 'Grafika 3D',
+    rating: 5,
+    text: 'Prowadzący pokazywali, jak pracują w studiu. Wizualizacje z zajęć pokazuję dziś klientom.',
+  },
 ]
 
 /**
@@ -67,7 +81,8 @@ const PLACEHOLDER_REVIEWS = [
  * - `reviews` to opinie z Google (domyślnie tymczasowe z Figmy);
  * - `rating` i `reviewCount` to ocena średnia i liczba opinii w nagłówku (też z Google).
  * Lead („Tak o zajęciach piszą…”) jest w Figmie oznaczony jako tekst roboczy do zatwierdzenia.
- * Figma pokazuje trzy karty w widoku; na węższych ekranach są dwie (md) i jedna.
+ * Tor kart wychodzi poza kontener do obu krawędzi ekranu (`bleed`): w Figmie widać część poprzedniej
+ * i następnej karty. Figma pokazuje trzy pełne karty w widoku; na węższych ekranach są dwie (md) i jedna.
  */
 export default function Reviews({
   reviews = PLACEHOLDER_REVIEWS,
@@ -79,7 +94,7 @@ export default function Reviews({
   return (
     <section
       aria-labelledby={titleId}
-      className="section-gutter flex flex-col items-center py-12"
+      className="section-gutter flex flex-col items-center overflow-x-clip py-12"
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex w-full max-w-156 flex-col items-center gap-4 text-center text-foreground">
@@ -92,7 +107,7 @@ export default function Reviews({
           <GoogleRating rating={rating} reviewCount={reviewCount} />
         </div>
 
-        <Carousel aria-label="Opinie słuchaczy" className="flex w-full flex-col gap-4">
+        <Carousel bleed aria-label="Opinie słuchaczy" className="flex w-full flex-col gap-4">
           <CarouselContent className="min-h-60">
             {reviews.map(({ id, ...review }, index) => (
               <CarouselItem

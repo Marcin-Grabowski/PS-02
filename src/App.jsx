@@ -12,9 +12,11 @@ import ShortCoursePage from '@/site/ShortCoursePage.jsx'
 import Faculty from '@/site/Faculty.jsx'
 import GraduateWork from '@/site/GraduateWork.jsx'
 import ContactPage from '@/site/ContactPage.jsx'
+import Blog from '@/site/Blog.jsx'
 import { findLongCourse } from '@/site/long-courses.js'
 import {
   ABOUT_PATH,
+  BLOG_PATH,
   FOR_COMPANIES_PATH,
   FUNDING_PATH,
   FACULTY_PATH,
@@ -38,6 +40,7 @@ const STATIC_PAGES = {
   [FACULTY_PATH]: Faculty,
   [GRADUATE_WORK_PATH]: GraduateWork,
   [CONTACT_PATH]: ContactPage,
+  [BLOG_PATH]: Blog,
 }
 
 /**
