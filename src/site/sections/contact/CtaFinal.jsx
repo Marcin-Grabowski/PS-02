@@ -1,14 +1,14 @@
 import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { PHONES } from '@/lib/contact.js'
+import { FOR_COMPANIES_PATH } from '@/site/routes.js'
 import { CtaAction, CtaGlow } from '@/site/sections/contact/CtaParts.jsx'
 import { cn } from '@/lib/utils'
 
 // Domyślna treść to strona główna; podstrony (np. Rekrutacja) podają własną przez propsy.
 const DEFAULT_TITLE = 'Kurs w Twoim terminie'
 const DEFAULT_DESCRIPTION = 'Ustal harmonogram dla siebie albo zespołu, bez czekania na start grupy.'
-// Strona oferty dla firm jeszcze nie istnieje, więc ten przycisk nie ma `href` i jest wyłączony (linkProps).
-const DEFAULT_PRIMARY = { label: 'Ustal termin kursu', href: '#kontakt' }
-const DEFAULT_SECONDARY = { label: 'Oferta dla firm' }
+const DEFAULT_PRIMARY = { label: 'Ustal termin kursu', href: '#contact' }
+const DEFAULT_SECONDARY = { label: 'Oferta dla firm', href: FOR_COMPANIES_PATH }
 
 /**
  * Figma: Section / CTA final, type=Dark (grupa „07 Conversion” w indeksie sekcji): duże pudełko

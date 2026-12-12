@@ -16,10 +16,10 @@ const HEADING = (
 )
 
 /** Hero strony Dofinansowanie: treść i odstęp nad plakietką. Układ jest w CenteredHero. */
-export default function DofinansowanieHero({ breadcrumb }) {
+export default function FundingHero({ breadcrumb }) {
   return (
     <CenteredHero
-      id="dofinansowanie-hero-title"
+      id="funding-hero-title"
       breadcrumb={breadcrumb}
       title={HEADING}
       lead={LEAD}

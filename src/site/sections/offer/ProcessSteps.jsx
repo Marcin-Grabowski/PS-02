@@ -14,7 +14,7 @@ const COLUMNS = {
 /**
  * Figma: Section / Cards (basic) z krokami: nadtytuł, nagłówek h2 (40/48), lead, karty CardInfo z tłem
  * white i opcjonalny przycisk primary. Używają go kroki zapisu z dofinansowaniem (Section / Enrollment
- * steps, KrokiDofinansowanie) i kroki współpracy dla firm (Section / Cooperation steps, 8476:17192).
+ * steps, FundingSteps) i kroki współpracy dla firm (Section / Cooperation steps, 8476:17192).
  * - `steps` to propsy CardInfo (`number` albo `icon`, `title`, `description`), 3 lub 4 kroki;
  * - `cta` to opcjonalne `{ label, href }`;
  * - padding bazowy to 48 px góra i dół; większy (zależy od sąsiada w Figmie) podaje `className`.

@@ -1,13 +1,12 @@
-import heroMedia from '@/assets/kursroczny/hero-media.jpg'
+import heroMedia from '@/assets/long-course/hero-media.jpg'
 import { Badge, BadgeDot } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import SplitHero from '@/site/sections/hero/SplitHero.jsx'
 import { cn } from '@/lib/utils'
+import { ENROLLMENT_DEADLINE, ENROLLMENT_SEASON } from '@/site/enrollment.js'
 
-// Uwaga z audytu UX (R05): badge naboru podaje „do 30 września”, a na dzień audytu (28.11.2026) ten
-// termin jest przeszły. Przed publikacją potwierdzić edycję, rok, status naboru i termin startu oraz
-// przewidzieć wariant po zamknięciu zapisów.
-const ENROLLMENT_BADGE = 'Nabór 2026/2027 · do 30 września'
+// Krótsza plakietka niż ENROLLMENT_BADGE: hero kursu ma też plakietkę z grupą.
+const ENROLLMENT_BADGE = `Nabór ${ENROLLMENT_SEASON} · do ${ENROLLMENT_DEADLINE}`
 const GROUP_BADGE = 'Grupy od 10 do 12 osób'
 
 // Spacje niełamliwe, żeby „zł” nie zostawało samo w osobnym wierszu.
@@ -52,7 +51,7 @@ export default function CourseHero({ title, lead }) {
 
       <div className="flex w-full flex-col items-start gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <a href="#formularz" className={cn(buttonVariants())}>
+          <a href="#enrollment-form" className={cn(buttonVariants())}>
             Zapisz się na kurs
           </a>
           <a href="#program" className={cn(buttonVariants({ variant: 'outline' }))}>

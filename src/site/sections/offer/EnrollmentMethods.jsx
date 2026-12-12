@@ -2,8 +2,8 @@ import { Badge } from '@/components/ui/badge.jsx'
 import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { EnrollmentPanel } from '@/components/ui/enrollment-panel.jsx'
 import { SEKRETARIAT_EMAIL } from '@/lib/contact.js'
-import reviewingImage from '@/assets/rekrutacja/people-reviewing-study-materials.jpg'
-import lectureImage from '@/assets/rekrutacja/people-classroom-lecture.jpg'
+import reviewingImage from '@/assets/admissions/people-reviewing-study-materials.jpg'
+import lectureImage from '@/assets/admissions/people-classroom-lecture.jpg'
 
 // Treść pochodzi z Figmy (Enrollment / Panel, path=roczne i krotkie). Zdjęcie ścieżki rocznej to
 // „people-reviewing-study-materials”, a krótkiej „people-classroom-lecture” (domyślne w komponencie).
@@ -51,11 +51,11 @@ const DESCRIPTION =
  * „Kurs roczny · 4 kroki”, przycisk „Zobacz kursy krótkie”) nie jest wdrożona. Układ jak w CoursePricing,
  * tło i dekoracja jak w FundingOptions.
  *
- * Ten sam układ ma Section / Funding paths (SciezkiFinansowania), więc domyślna treść to zapisy, a druga
+ * Ten sam układ ma Section / Funding paths (FundingPaths), więc domyślna treść to zapisy, a druga
  * sekcja podaje własną propsami: `badge`, `title`, `description`, `paths` i `tabsLabel` (EnrollmentPanel).
  * `id` nagłówka jest stały, więc na jednej stronie ta sekcja może być tylko raz.
  */
-export default function MetodyZapisu({
+export default function EnrollmentMethods({
   badge = 'Zapisy',
   title = 'Jak się zapisać na kurs',
   description = DESCRIPTION,
@@ -64,7 +64,7 @@ export default function MetodyZapisu({
 }) {
   return (
     <section
-      aria-labelledby="metody-zapisu-title"
+      aria-labelledby="enrollment-methods-title"
       className="section-gutter bg-brand-gradient relative flex flex-col items-center overflow-hidden py-12 lg:py-24"
     >
       <div
@@ -76,7 +76,7 @@ export default function MetodyZapisu({
           <Badge variant="ghost" size="sm" color="white">
             {badge}
           </Badge>
-          <h2 id="metody-zapisu-title" className="text-h2 text-balance">
+          <h2 id="enrollment-methods-title" className="text-h2 text-balance">
             {title}
           </h2>
           <p className="max-w-156 text-body-md">{description}</p>

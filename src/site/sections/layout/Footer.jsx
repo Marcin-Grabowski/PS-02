@@ -8,12 +8,13 @@ import { linkProps } from '@/lib/link-props.js'
 import { getLongCourse } from '@/site/long-courses.js'
 import {
   ABOUT_PATH,
-  REKRUTACJA_PATH,
-  DOFINANSOWANIE_PATH,
-  DLA_FIRM_PATH,
-  KADRA_PATH,
-  PRACE_ABSOLWENTOW_PATH,
-  KONTAKT_PATH,
+  ADMISSIONS_PATH,
+  FUNDING_PATH,
+  FOR_COMPANIES_PATH,
+  FACULTY_PATH,
+  GRADUATE_WORK_PATH,
+  CONTACT_PATH,
+  SHORT_COURSES_PATH,
   longCoursePath,
 } from '@/site/routes.js'
 import arrowRightAltIcon from '@/assets/icons/arrow-right-alt.svg'
@@ -31,7 +32,7 @@ const NAV_GROUPS = [
     title: 'Kursy',
     links: [
       ...FOOTER_COURSE_SLUGS.map((slug) => ({ label: getLongCourse(slug).title, href: longCoursePath(slug) })),
-      { label: 'Kursy krótkie', href: '/#kursy-krotkie' },
+      { label: 'Kursy krótkie', href: SHORT_COURSES_PATH },
     ],
   },
   {
@@ -40,20 +41,20 @@ const NAV_GROUPS = [
     // Figma (mobile): ta kolumna ma stałą szerokość 148 px.
     className: 'max-lg:w-37',
     links: [
-      { label: 'Rekrutacja', href: REKRUTACJA_PATH },
-      { label: 'Dofinansowanie', href: DOFINANSOWANIE_PATH },
+      { label: 'Rekrutacja', href: ADMISSIONS_PATH },
+      { label: 'Dofinansowanie', href: FUNDING_PATH },
     ],
   },
   {
     id: 'footer-school',
     title: 'Publishing School',
     links: [
-      { label: 'Dla firm', href: DLA_FIRM_PATH },
+      { label: 'Dla firm', href: FOR_COMPANIES_PATH },
       { label: 'O nas', href: ABOUT_PATH },
-      { label: 'Kadra', href: KADRA_PATH },
-      { label: 'Prace absolwentów', href: PRACE_ABSOLWENTOW_PATH },
+      { label: 'Kadra', href: FACULTY_PATH },
+      { label: 'Prace absolwentów', href: GRADUATE_WORK_PATH },
       { label: 'Blog' },
-      { label: 'Kontakt', href: KONTAKT_PATH },
+      { label: 'Kontakt', href: CONTACT_PATH },
     ],
   },
 ]

@@ -14,13 +14,14 @@ import { Separator } from '@/components/ui/separator.jsx'
 import { Wrapper } from '@/components/ui/wrapper.jsx'
 import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
+import { ENROLLMENT_DEADLINE, ENROLLMENT_SEASON } from '@/site/enrollment.js'
 import { getLongCourse } from '@/site/long-courses.js'
 import {
   ABOUT_PATH,
-  REKRUTACJA_PATH,
-  DOFINANSOWANIE_PATH,
-  DLA_FIRM_PATH,
-  KONTAKT_PATH,
+  ADMISSIONS_PATH,
+  FUNDING_PATH,
+  FOR_COMPANIES_PATH,
+  CONTACT_PATH,
   SHORT_COURSES_PATH,
   SHORT_COURSE_PATH,
   longCoursePath,
@@ -31,26 +32,26 @@ import chevronLeftIcon from '@/assets/icons/chevron-left.svg'
 import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 import closeIcon from '@/assets/icons/close.svg'
 import dehazeIcon from '@/assets/icons/dehaze.svg'
-import globeIcon from '@/assets/icons/globe.svg'
+import menuBookIcon from '@/assets/icons/menu-book.svg'
 
 // Blog nie ma jeszcze adresu, więc linkProps wyłącza ten link.
 // Na desktopie Kursy otwierają mega menu (`mega`), a Rekrutacja dropdown z linkami (`items`), jak Header / Menu panel
 // kind=megas i kind=kind4 w Figmie. W menu mobilnym te pozycje są przyciskami ze strzałką, które otwierają widok
 // podmenu (mobile menu=mega i menu=group).
 const NAV_LINKS = [
-  { label: 'Kursy', href: '/#kursy-roczne', mega: true },
+  { label: 'Kursy', href: '/#long-courses', mega: true },
   {
     label: 'Rekrutacja',
-    href: REKRUTACJA_PATH,
+    href: ADMISSIONS_PATH,
     items: [
-      { label: 'Rekrutacja', href: REKRUTACJA_PATH },
-      { label: 'Dofinansowanie', href: DOFINANSOWANIE_PATH },
+      { label: 'Rekrutacja', href: ADMISSIONS_PATH },
+      { label: 'Dofinansowanie', href: FUNDING_PATH },
     ],
   },
-  { label: 'Dla firm', href: DLA_FIRM_PATH },
+  { label: 'Dla firm', href: FOR_COMPANIES_PATH },
   { label: 'O nas', href: ABOUT_PATH },
   { label: 'Blog' },
-  { label: 'Kontakt', href: KONTAKT_PATH },
+  { label: 'Kontakt', href: CONTACT_PATH },
 ]
 
 const MENU_ID = 'site-menu'
@@ -67,10 +68,10 @@ const NAV_LINK_CLASS = cn(
 // Figma: CTA w nagłówku to Button primary z cieniem shadow/sm (sam komponent Button jest bez cienia).
 // Prowadzi do podstrony Kontakt (formularz), jak link „Kontakt”.
 const CTA_CLASS = cn(buttonVariants(), 'shadow-sm')
-const CTA_HREF = KONTAKT_PATH
+const CTA_HREF = CONTACT_PATH
 
 // Figma: Header / Menu panel kind=megas. Kursy roczne w kolejności z makiety (siatka 2 × 2, wierszami); tytuł,
-// kolor kategorii i adres z long-courses.js, krótkie opisy i ikona alarm z makiety.
+// kolor kategorii, ikona kierunku i adres z long-courses.js (jak na kartach kursów), krótkie opisy z makiety.
 const ANNUAL_MENU = [
   { slug: 'grafika-3d', description: 'Modelowanie, animacja, wizualizacje' },
   { slug: 'web-designer-ui-ux', description: 'Badania UX, Figma, strony www' },
@@ -78,13 +79,27 @@ const ANNUAL_MENU = [
   { slug: 'graphic-designer', description: 'Identyfikacja i reklama' },
 ].map(({ slug, description }) => {
   const course = getLongCourse(slug)
-  return { title: course.title, description, href: longCoursePath(slug), color: course.category, icon: alarmIcon }
+  return { title: course.title, description, href: longCoursePath(slug), color: course.category, icon: course.icon }
 })
 
+// Katalog: kolor brand, ikona menu_book. Blender 3D należy do kierunku Grafika 3D, więc ma jego kolor i ikonę.
+const course3d = getLongCourse('grafika-3d')
 const SHORT_MENU = [
-  { title: 'Katalog kursów', description: `${SHORT_COURSES.length} kursów`, href: SHORT_COURSES_PATH },
-  { title: 'Blender 3D od podstaw', description: 'Najbliższy kurs, start 18.07.2026', href: SHORT_COURSE_PATH },
-].map((item) => ({ ...item, color: 'brand', icon: globeIcon, iconSize: 32 }))
+  {
+    title: 'Katalog kursów',
+    description: `${SHORT_COURSES.length} kursów`,
+    href: SHORT_COURSES_PATH,
+    color: 'brand',
+    icon: menuBookIcon,
+  },
+  {
+    title: 'Blender 3D od podstaw',
+    description: 'Najbliższy kurs, start 18.07.2026',
+    href: SHORT_COURSE_PATH,
+    color: course3d.category,
+    icon: course3d.icon,
+  },
+]
 
 const COURSE_GROUPS = [
   { label: 'Kursy roczne', items: ANNUAL_MENU },
@@ -149,12 +164,12 @@ function CoursesMenu() {
       <div className="p-6">
         <div className="flex items-start gap-2 px-3 py-4">
           <div className="flex min-w-0 flex-1 items-center gap-3">
-            <Wrapper type="soft" color="grafika-i-marketing" size="md">
+            <Wrapper type="soft" color="brand" size="md">
               <Icon src={alarmIcon} />
             </Wrapper>
             <div className="flex min-w-0 flex-col gap-1">
               <p className="text-body-md font-semibold">
-                Nabór na kursy roczne 2026/2027 trwa. Nie wiesz, który kierunek wybrać? Zapytaj sekretariat.
+                Nabór na kursy roczne {ENROLLMENT_SEASON} trwa. Nie wiesz, który kierunek wybrać? Zapytaj sekretariat.
               </p>
               <p className="text-body-sm text-muted-foreground">Identyfikacja i reklama</p>
             </div>
@@ -311,7 +326,7 @@ export default function Header() {
             ref={toggleRef}
             type="button"
             aria-expanded={open}
-            aria-controls={MENU_ID}
+            aria-controls={open ? MENU_ID : undefined}
             aria-label="Menu"
             onClick={() => (open ? closeMenu() : setOpen(true))}
             className={cn('flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-sm lg:hidden', FOCUS_CLASS)}
@@ -388,18 +403,13 @@ export default function Header() {
               </nav>
             )}
           </div>
-          {/* Figma: Header / Menu item button=true, viewport=mobile (zaproszenie z przyciskiem), przypięte do dołu. */}
+          {/* Figma: Header / Menu item button=true, viewport=mobile, bez ikony (zaproszenie z przyciskiem), przypięte
+              do dołu. Tytuł subtitle/semibold i podpis caption/medium na środku; w makiecie teksty to szablon
+              („Title”, „<termin>”), termin jak w nagłówku strony Rekrutacja. */}
           <div className="flex shrink-0 flex-col gap-4 px-5 py-4">
-            <div className="flex items-start gap-3">
-              <Wrapper type="soft" color="brand" size="md">
-                <Icon src={globeIcon} size={32} />
-              </Wrapper>
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <p className="text-body-md font-semibold">Rekrutacja trwa</p>
-                <p className="text-body-sm text-muted-foreground">
-                  Nabór na kursy roczne 2026/2027 trwa. Nie wiesz, który kierunek wybrać? Zapytaj sekretariat.
-                </p>
-              </div>
+            <div className="flex flex-col items-center gap-1 text-center">
+              <p className="text-subtitle font-semibold">Rekrutacja trwa</p>
+              <p className="text-xs font-medium text-muted-foreground">Nabór na kursy trwa do {ENROLLMENT_DEADLINE}</p>
             </div>
             <a href={CTA_HREF} onClick={closeMenu} className={cn(CTA_CLASS, 'w-full')}>
               Zapytaj o kurs

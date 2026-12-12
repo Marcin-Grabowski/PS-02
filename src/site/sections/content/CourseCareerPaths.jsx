@@ -1,5 +1,5 @@
 import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
-import careerMedia from '@/assets/kursroczny/career-media.jpg'
+import careerMedia from '@/assets/long-course/career-media.jpg'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 
 // Treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero);
@@ -32,7 +32,7 @@ const CARDS = [
 export default function CourseCareerPaths() {
   return (
     <MediaSplit
-      id="sciezki-zawodowe"
+      id="career-paths"
       className="anchor-top-28 lg:anchor-top-16 lg:pt-24"
       image={careerMedia}
       badge="Ścieżki zawodowe"

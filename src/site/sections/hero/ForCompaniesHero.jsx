@@ -1,5 +1,5 @@
 // Źródło: unsplash:Zcp8xN9DnjM (Figma: media/team-wireframes-sticky-notes).
-import teamImage from '@/assets/dla-firm/team-wireframes-sticky-notes.jpg'
+import teamImage from '@/assets/for-companies/team-wireframes-sticky-notes.jpg'
 import { Badge, BadgeDot } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { PHONES } from '@/lib/contact.js'
@@ -16,12 +16,12 @@ const LEAD =
  * od `lg` nadwyżkę wysokości bierze zdjęcie, a tekst stoi w pionie na środku.
  * `quoteHref` to cel przycisku „Zamów wycenę” (ten sam co w sekcji kroków).
  */
-export default function DlaFirmHero({ breadcrumb, quoteHref }) {
+export default function ForCompaniesHero({ breadcrumb, quoteHref }) {
   return (
     <div className="flex min-h-svh flex-col">
       <PageBreadcrumb items={breadcrumb} />
       <section
-        aria-labelledby="dla-firm-hero-title"
+        aria-labelledby="for-companies-hero-title"
         className="section-gutter flex flex-1 flex-col items-center pb-12"
       >
         <div className="section-container grid grid-cols-1 gap-8 lg:flex-1 lg:grid-cols-2">
@@ -46,7 +46,7 @@ export default function DlaFirmHero({ breadcrumb, quoteHref }) {
               <div className="flex flex-col gap-4 text-foreground">
                 {/* max-sm:hyphens-auto: na wąskim ekranie długi wyraz się dzieli (WCAG 1.4.10), a od sm
                     wiersze łamią się jak w Figmie. */}
-                <h1 id="dla-firm-hero-title" className="text-h1 wrap-break-word max-sm:hyphens-auto">
+                <h1 id="for-companies-hero-title" className="text-h1 wrap-break-word max-sm:hyphens-auto">
                   Szkolenia dopasowane do pracy Twojego zespołu
                 </h1>
                 <p className="text-body-md">{LEAD}</p>

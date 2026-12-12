@@ -8,24 +8,23 @@ import savingsIcon from '@/assets/icons/savings.svg'
 import workIcon from '@/assets/icons/work.svg'
 // Zdjęcie tymczasowe: w Figmie (media/team-color-wheel-desk) ma znak wodny „Unsplash+”, więc na razie jest
 // czyste zdjęcie z kursów krótkich. Po wyborze właściwego podmień ten import (plan, „Do decyzji” 1).
-import matchingImage from '@/assets/kursy-krotkie/workspace-tablet-drawing.png'
+import matchingImage from '@/assets/short-courses/workspace-tablet-drawing.png'
 import Faq from '@/site/sections/content/Faq.jsx'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 import TrainingTopics from '@/site/sections/content/TrainingTopics.jsx'
 import Contact from '@/site/sections/contact/Contact.jsx'
-import DlaFirmHero from '@/site/sections/hero/DlaFirmHero.jsx'
+import ForCompaniesHero from '@/site/sections/hero/ForCompaniesHero.jsx'
 import FundingOptions from '@/site/sections/offer/FundingOptions.jsx'
 import ProcessSteps from '@/site/sections/offer/ProcessSteps.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
-import { DLA_FIRM_PATH, DOFINANSOWANIE_PATH, HOME_PATH } from '@/site/routes.js'
+import { FOR_COMPANIES_PATH, FUNDING_PATH } from '@/site/routes.js'
 
 const BREADCRUMB = [
-  { label: 'Strona główna', href: HOME_PATH },
-  { label: 'Dla firm', href: DLA_FIRM_PATH },
+  { label: 'Dla firm', href: FOR_COMPANIES_PATH },
 ]
 
 // Cel obu przycisków „Zamów wycenę” (hero i kroki): formularz na dole tej strony.
-const QUOTE_HREF = '#kontakt'
+const QUOTE_HREF = '#contact'
 
 const MATCHING_ITEMS = [
   'Zakres: jeden temat albo kilka połączonych, np. InDesign i przygotowanie do druku.',
@@ -101,12 +100,12 @@ const QUESTIONS = [
  * Podstrona Dla firm (Figma: Page / Dla firm, 6903:39539). Sekcje i ich stan opisuje plan:
  * docs/superpowers/plans/2026-12-10-podstrona-dla-firm.md. Tytuł karty jest roboczy, do zatwierdzenia.
  */
-export default function DlaFirm() {
-  usePageTitle('Szkolenia graficzne dla firm | Publishing School')
+export default function ForCompanies() {
+  usePageTitle('Szkolenia graficzne dla firm')
 
   return (
     <>
-      <DlaFirmHero breadcrumb={BREADCRUMB} quoteHref={QUOTE_HREF} />
+      <ForCompaniesHero breadcrumb={BREADCRUMB} quoteHref={QUOTE_HREF} />
       <TrainingTopics />
       <MediaSplit
         image={matchingImage}
@@ -128,7 +127,7 @@ export default function DlaFirm() {
         title="Jak można sfinansować szkolenie"
         description="Dostępność wsparcia zależy od aktualnych naborów i decyzji instytucji. Dokumenty ze strony szkoły przygotujemy na zapytanie."
         items={FUNDING_SOURCES}
-        cta={{ label: 'Sprawdź możliwe dofinansowania', href: DOFINANSOWANIE_PATH }}
+        cta={{ label: 'Sprawdź możliwe dofinansowania', href: FUNDING_PATH }}
       />
       <Faq
         className="lg:pt-24"

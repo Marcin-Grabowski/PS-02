@@ -1,9 +1,13 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion.jsx'
+import checkIcon from '@/assets/icons/check.svg'
 import { Badge } from '@/components/ui/badge.jsx'
+import { Icon } from '@/components/ui/icon.jsx'
 
 // Figma pokazuje opis tylko pierwszego modułu. Opisy modułów 2–7 są tymczasowe: złożone z tekstów,
 // które strona już ma (kafelki w CourseLearn, cena w CoursePricing); zastąpić treścią programu.
 // Numer jest w tytule („1. UI i UX • 38 godzin”), bo w Figmie warstwa number jest wyłączona.
+const LEAD = '200 godzin dydaktycznych w 7 modułach. Zajęcia w soboty i niedziele, dwa razy w miesiącu.'
+
 const MODULES = [
   {
     title: '1. UI i UX • 38 godzin',
@@ -25,8 +29,34 @@ const MODULES = [
   },
 ]
 
+/** Treść modułu: opis i opcjonalna lista z ptaszkami (Accordion / Item: show-description, show-list). */
+function ModuleContent({ description, listTitle, items = [] }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <p>{description}</p>
+      {items.length > 0 && (
+        <div className="flex flex-col gap-1">
+          <p>{listTitle}</p>
+          <ul>
+            {items.map((item) => (
+              <li key={item} className="flex items-start gap-1 py-1">
+                <Icon src={checkIcon} className="text-icon-brand" />
+                <span className="min-w-0 flex-1">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  )
+}
+
 /**
  * Figma: Section / Text + accordion, surface=dark, jako sekcja „Program kursu” (Accordion theme=dark).
+ * Domyślna treść to kurs roczny; inne kursy podają własne propsy:
+ * - `badge` (nadtytuł, np. nazwa kursu), `heading` (h2), `lead`;
+ * - `modules`: lista { title, subtitle, description, listTitle, items }; `subtitle` (np. dzień) i lista
+ *   z ptaszkami są opcjonalne.
  * Od lg dwie kolumny po 1fr z odstępem 32 px (nadtytuł, nagłówek i lead po lewej, Accordion po prawej),
  * niżej jedna kolumna. Padding pionowy 48 px, od lg 96 px (padding/section/y), gradient marki z jasną
  * plamą w lewym górnym rogu, jak w CtaFinal i Dofinansowania. Pierwszy moduł jest otwarty, jak w makiecie.
@@ -34,7 +64,7 @@ const MODULES = [
  * nagłówek ok. 160 px pod górą okna (pod nagłówkiem strony i paskiem menu): 112 + 48 px paddingu
  * na mobile, 64 + 96 px od lg.
  */
-export default function CourseProgram({ title }) {
+export default function CourseProgram({ badge, heading = 'Program kursu', lead = LEAD, modules = MODULES }) {
   return (
     <section
       id="program"
@@ -48,20 +78,25 @@ export default function CourseProgram({ title }) {
       <div className="section-container relative grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div className="flex flex-col items-start gap-6 self-start text-white">
           <Badge variant="ghost" size="sm" color="white" className="font-normal">
-            {title}
+            {badge}
           </Badge>
           <h2 id="program-title" className="text-h2">
-            Program kursu
+            {heading}
           </h2>
-          <p className="text-body-md">
-            200 godzin dydaktycznych w 7 modułach. Zajęcia w soboty i niedziele, dwa razy w miesiącu.
-          </p>
+          <p className="text-body-md">{lead}</p>
         </div>
         <Accordion theme="dark" defaultValue={[0]}>
-          {MODULES.map(({ title: moduleTitle, description }, index) => (
-            <AccordionItem key={moduleTitle} value={index}>
-              <AccordionTrigger>{moduleTitle}</AccordionTrigger>
-              <AccordionContent>{description}</AccordionContent>
+          {modules.map(({ title, subtitle, ...content }, index) => (
+            <AccordionItem key={title} value={index}>
+              <AccordionTrigger>
+                <span className="flex min-w-0 flex-1 flex-col gap-2">
+                  {title}
+                  {subtitle && <span className="font-normal">{subtitle}</span>}
+                </span>
+              </AccordionTrigger>
+              <AccordionContent>
+                <ModuleContent {...content} />
+              </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

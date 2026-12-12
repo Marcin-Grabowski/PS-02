@@ -92,12 +92,12 @@ function ContactItem({ icon, title, lines, muted = false }) {
 /**
  * Figma: Section / Hero na podstronie Kontakt (7624:56092): po lewej plakietka, nagłówek, lead i dane
  * kontaktowe, po prawej karta Contact form type=general. Poniżej `lg` kolumny stoją jedna pod drugą.
- * Okruszki ma osobna sekcja PageBreadcrumb, dlatego sekcja nie ma pt. id „kontakt” to cel przycisków
+ * Okruszki ma osobna sekcja PageBreadcrumb, dlatego sekcja nie ma pt. id „contact” to cel przycisków
  * z kolejnych sekcji strony.
  */
-export default function KontaktHero() {
+export default function ContactHero() {
   return (
-    <section aria-labelledby="kontakt-hero-title" className="section-gutter flex flex-col items-center pb-12">
+    <section aria-labelledby="contact-hero-title" className="section-gutter flex flex-col items-center pb-12">
       <div className="section-container grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
         {/* Figma (info): 16 px nad plakietką i 32 px od karty formularza, gdy kolumny stoją obok siebie. */}
         <div className="flex min-w-0 flex-col gap-8 lg:pt-4 lg:pr-8">
@@ -106,7 +106,7 @@ export default function KontaktHero() {
             <Badge variant="secondary" color="info" className="font-normal whitespace-normal">
               {BADGE}
             </Badge>
-            <h1 id="kontakt-hero-title" className="text-h1 text-foreground wrap-break-word max-sm:hyphens-auto sm:text-balance">
+            <h1 id="contact-hero-title" className="text-h1 text-foreground wrap-break-word max-sm:hyphens-auto sm:text-balance">
               Skontaktuj się z nami
             </h1>
             <p className="text-body-md text-muted-foreground">{LEAD}</p>
@@ -121,7 +121,7 @@ export default function KontaktHero() {
           </address>
         </div>
 
-        <div id="kontakt" className="min-w-0">
+        <div id="contact" className="min-w-0">
           <ContactForm type="general" showNote={false} onSubmit={submitForm} />
         </div>
       </div>

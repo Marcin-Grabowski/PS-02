@@ -47,7 +47,8 @@ function PricingCard({ action, note, children }) {
  * Figma: Pricing / Annual payment (payment=raty | calosc). Zakładki przełączają kartę z ceną, a karta
  * z dofinansowaniem jest taka sama w obu stanach. Układ dwukolumnowy od md, na mobile karty jedna
  * pod drugą. Tytuły kart to h3, więc komponent wchodzi do sekcji z nagłówkiem h2.
- * - `payments`: lista { value, tab, title, price, unit, note }; `unit` (np. „/ miesiąc”) jest opcjonalny;
+ * - `payments`: lista { value, tab, title, price, unit, note }; `unit` (np. „/ miesiąc”) jest opcjonalny.
+ *   Przy jednej płatności (kurs krótki) zakładek nie ma;
  * - `includes`: { title, items }, lista „Cena obejmuje” wspólna dla obu stanów;
  * - `enroll`: { label, href, note }, przycisk primary pod kartą z ceną;
  * - `funding`: { title, description, listTitle, items, label, href, note }, karta z dofinansowaniem
@@ -68,13 +69,15 @@ export function PricingAnnualPayment({
       defaultValue={payments[0].value}
       className={cn('items-center gap-8', className)}
     >
-      <TabsList aria-label={tabsLabel}>
-        {payments.map(({ value, tab }) => (
-          <TabsTrigger key={value} value={value}>
-            {tab}
-          </TabsTrigger>
-        ))}
-      </TabsList>
+      {payments.length > 1 && (
+        <TabsList aria-label={tabsLabel}>
+          {payments.map(({ value, tab }) => (
+            <TabsTrigger key={value} value={value}>
+              {tab}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      )}
 
       {payments.map((payment) => (
         <TabsContent

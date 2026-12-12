@@ -24,7 +24,7 @@ export default function LongCourses({
 }) {
   return (
     <section
-      id="kursy-roczne"
+      id="long-courses"
       aria-labelledby="long-courses-title"
       className={cn('section-gutter flex flex-col items-center bg-page py-12 lg:py-24', className)}
     >

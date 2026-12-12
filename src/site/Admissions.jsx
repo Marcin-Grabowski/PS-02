@@ -1,22 +1,22 @@
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
-import RekrutacjaHero from '@/site/sections/hero/RekrutacjaHero.jsx'
-import RekrutacjaHeroShadcn from '@/site/sections/hero/RekrutacjaHeroShadcn.jsx'
-import MetodyZapisu from '@/site/sections/offer/MetodyZapisu.jsx'
-import KrokiDofinansowanie from '@/site/sections/offer/KrokiDofinansowanie.jsx'
+import AdmissionsHero from '@/site/sections/hero/AdmissionsHero.jsx'
+import AdmissionsHeroShadcn from '@/site/sections/hero/AdmissionsHeroShadcn.jsx'
+import EnrollmentMethods from '@/site/sections/offer/EnrollmentMethods.jsx'
+import FundingSteps from '@/site/sections/offer/FundingSteps.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import LongCourses from '@/site/sections/content/LongCourses.jsx'
 import Faq from '@/site/sections/content/Faq.jsx'
 import Contact from '@/site/sections/contact/Contact.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
-import { HOME_PATH, REKRUTACJA_PATH } from '@/site/routes.js'
+import { ENROLLMENT_SEASON } from '@/site/enrollment.js'
+import { ADMISSIONS_PATH } from '@/site/routes.js'
 
 // Nowa wersja hero (Figma: Centered trust, wzorzec shadcnblocks hero7). `false` przywraca poprzednią;
 // oba pliki zostają.
 const SHADCN_HERO = true
 
 const BREADCRUMB = [
-  { label: 'Strona główna', href: HOME_PATH },
-  { label: 'Rekrutacja', href: REKRUTACJA_PATH },
+  { label: 'Rekrutacja', href: ADMISSIONS_PATH },
 ]
 
 // CTA final i Annual courses to sekcje ze strony głównej (CtaFinal, LongCourses) z tekstem z Figmy dla tej
@@ -25,14 +25,14 @@ const BREADCRUMB = [
 const CTA = {
   title: 'Masz pytania o zapis?',
   description: 'Zadzwoń albo napisz. Telefon odbieramy codziennie od 9:00 do 20:00.',
-  primary: { label: 'Zadaj pytanie', href: '#kontakt' },
-  secondary: { label: 'Zobacz kursy roczne', href: '#kursy-roczne' },
+  primary: { label: 'Zadaj pytanie', href: '#contact' },
+  secondary: { label: 'Zobacz kursy roczne', href: '#long-courses' },
 }
 
 const ANNUAL_COURSES = {
   title: 'Programy kierunków rocznych',
   description:
-    'Trwa nabór na kursy roczne 2026/2027: Grafika 3D, Web Designer UI/UX, Grafika DTP i Graphic Designer. Sprawdź program, wybierz formę nauki i wyślij zgłoszenie.',
+    `Trwa nabór na kursy roczne ${ENROLLMENT_SEASON}: Grafika 3D, Web Designer UI/UX, Grafika DTP i Graphic Designer. Sprawdź program, wybierz formę nauki i wyślij zgłoszenie.`,
 }
 
 // Figma: Section / Text + accordion. Pytania i odpowiedzi 1 oraz lead są z makiety; odpowiedzi 2–4 makieta
@@ -65,26 +65,26 @@ const FAQ = {
 }
 
 /**
- * Podstrona Rekrutacja (Figma), wszystkie sekcje ze szkicu: okruszki, Hero, MetodyZapisu,
- * KrokiDofinansowanie, CtaFinal, LongCourses, Faq i Contact (z oceną Google i przyciskiem telefonu).
+ * Podstrona Rekrutacja (Figma), wszystkie sekcje ze szkicu: okruszki, Hero, EnrollmentMethods,
+ * FundingSteps, CtaFinal, LongCourses, Faq i Contact (z oceną Google i przyciskiem telefonu).
  * Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
-export default function Rekrutacja() {
-  usePageTitle('Rekrutacja | Publishing School')
+export default function Admissions() {
+  usePageTitle('Rekrutacja')
 
   return (
     <>
       {/* Nowe hero ma okruszki w środku (i wypełnia cały ekran), poprzednie dostaje je osobno. */}
       {SHADCN_HERO ? (
-      <RekrutacjaHeroShadcn breadcrumb={BREADCRUMB} />
+      <AdmissionsHeroShadcn breadcrumb={BREADCRUMB} />
       ) : (
         <>
           <PageBreadcrumb items={BREADCRUMB} />
-          <RekrutacjaHero />
+          <AdmissionsHero />
         </>
       )}
-      <MetodyZapisu />
-      <KrokiDofinansowanie />
+      <EnrollmentMethods />
+      <FundingSteps />
       <CtaFinal {...CTA} />
       {/* Figma: padding góra i dół 48 px (nad sekcją jest CTA, a nie sąsiad wymagający 96), nagłówek w stylu h2/medium. */}
       <LongCourses {...ANNUAL_COURSES} className="lg:py-12" titleClassName="font-medium" />

@@ -45,7 +45,7 @@ export default function CourseListSection() {
 
   return (
     <section
-      id="lista-kursow"
+      id="course-list"
       aria-labelledby={titleId}
       className="section-gutter flex flex-col items-center bg-page py-12"
     >

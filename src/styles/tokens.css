@@ -10,7 +10,8 @@
   /* Ikony: Material Symbols Outlined (w Figmie: komponent Icon, domyślnie 24 px). Użycie: class="font-icon". */
   --font-icon: 'Material Symbols Outlined';
 
-  --color-rating: #ffb200;
+  /* Gwiazdki oceny Google (próba: złoty o kontraście 3,1:1 na tle strony, WCAG 1.4.11; było #ffb200, 1,7:1) */
+  --color-rating: #b8860b;
   /* Gwiazdki w kartach opinii (Rating): component/rating/fill */
   --color-rating-fill: #b85f02;
 

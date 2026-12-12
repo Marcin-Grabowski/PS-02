@@ -15,7 +15,7 @@ const ITEMS = [
 export default function SchoolIntro() {
   return (
     <MediaSplit
-      id="o-nas"
+      id="school-intro"
       image={peopleTeamColorSwatches}
       badge="Publishing School"
       title="Uczymy praktycznie, od pierwszych zajęć"

@@ -15,7 +15,7 @@ const DESCRIPTION =
  * z numerem telefonu („submit”, jak na stronie Rekrutacja).
  * Domyślne teksty i typ formularza to zapytanie o kurs; „Dla firm” podaje własne (`badge`, `title`,
  * `description`, `formType="business"`) i włącza notkę pod przyciskiem (`showNote`).
- * id „kontakt” to cel przycisków „Zadaj pytanie”; miejsce pod nagłówkiem strony zostawia scroll-padding z index.css.
+ * id „contact” to cel przycisków „Zadaj pytanie”; miejsce pod nagłówkiem strony zostawia scroll-padding z index.css.
  */
 export default function Contact({
   badge = 'Kontakt',
@@ -28,7 +28,7 @@ export default function Contact({
 }) {
   return (
     <section
-      id="kontakt"
+      id="contact"
       aria-labelledby="contact-title"
       className="section-gutter flex flex-col items-center gap-12 pt-12 pb-12 lg:pb-24"
     >

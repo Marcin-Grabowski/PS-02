@@ -1,7 +1,7 @@
 // Źródło zdjęcia: unsplash:58c1dnakdRQ (media/workspace-tablet-drawing w Figmie).
 // Źródło zdjęcia: pixabay-2587219 (media/ui-website-gallery w Figmie).
-import websiteGalleryMonitor from '@/assets/kursy-krotkie/website-gallery-monitor.jpg'
-import workspaceTabletDrawing from '@/assets/kursy-krotkie/workspace-tablet-drawing.png'
+import websiteGalleryMonitor from '@/assets/short-courses/website-gallery-monitor.jpg'
+import workspaceTabletDrawing from '@/assets/short-courses/workspace-tablet-drawing.png'
 import CourseListHero from '@/site/sections/hero/CourseListHero.jsx'
 import CourseListSection from '@/site/sections/content/CourseListSection.jsx'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
@@ -9,11 +9,11 @@ import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import CtaBanner from '@/site/sections/contact/CtaBanner.jsx'
 import Contact from '@/site/sections/contact/Contact.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
-import { ABOUT_PATH, HOME_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
+import { ENROLLMENT_SEASON } from '@/site/enrollment.js'
+import { ABOUT_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
 
-// Okruszki z Figmy („Strona główna › Kursy krótkie”).
+// Okruszki z Figmy („Strona główna › Kursy krótkie”); „Strona główna” dokłada PageBreadcrumb.
 const BREADCRUMB = [
-  { label: 'Strona główna', href: HOME_PATH },
   { label: 'Kursy krótkie', href: SHORT_COURSES_PATH },
 ]
 
@@ -42,7 +42,7 @@ const ANNUAL = {
   badge: 'Kursy roczne',
   title: 'Chcesz rozwijać się przez cały rok?',
   description:
-    'Trwa nabór na kursy roczne 2026/2027. To 200 godzin nauki od podstaw do portfolio, w weekendy, online albo w Krakowie.',
+    `Trwa nabór na kursy roczne ${ENROLLMENT_SEASON}. To 200 godzin nauki od podstaw do portfolio, w weekendy, online albo w Krakowie.`,
   items: ['Grafika 3D', 'Web Designer UI/UX', 'Grafika DTP', 'Graphic Designer', '200 godzin od podstaw', 'Dyplom PL/EN'],
   itemsColumns: 2,
 }
@@ -55,8 +55,8 @@ const CTA = {
   title: 'Nie ma terminu, który Ci pasuje?',
   description:
     'Zapisz się na listę rezerwową albo napisz do sekretariatu. Damy znać, gdy pojawi się nowy termin. Dla grup i firm ustalamy go indywidualnie.',
-  primary: { label: 'Zapytaj o termin', href: '#kontakt' },
-  secondary: { label: 'Zobacz kursy roczne', href: '/#kursy-roczne' },
+  primary: { label: 'Zapytaj o termin', href: '#contact' },
+  secondary: { label: 'Zobacz kursy roczne', href: '/#long-courses' },
 }
 
 /**
@@ -65,7 +65,7 @@ const CTA = {
  * (zdjęcie po prawej, lista w 2 kolumnach) oraz Contact z formularzem. Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function CourseList() {
-  usePageTitle('Kursy krótkie | Publishing School')
+  usePageTitle('Kursy krótkie')
 
   return (
     <>

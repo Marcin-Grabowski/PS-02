@@ -8,6 +8,7 @@ import { buttonVariants } from '@/components/ui/button.jsx'
 import { CardInfo } from '@/components/ui/card/card-info.jsx'
 import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
+import { FUNDING_PATH } from '@/site/routes.js'
 
 const SOURCES = [
   {
@@ -36,8 +37,7 @@ const SOURCES = [
   },
 ]
 
-// Strona z dofinansowaniami jeszcze nie istnieje, więc przycisk nie ma `href` i jest wyłączony (linkProps).
-const DEFAULT_CTA = { label: 'Sprawdź możliwe dofinansowania' }
+const DEFAULT_CTA = { label: 'Sprawdź możliwe dofinansowania', href: FUNDING_PATH }
 
 /**
  * Figma: Section / Funding overview (ciemny gradient, nagłówek, cztery karty Card, przycisk

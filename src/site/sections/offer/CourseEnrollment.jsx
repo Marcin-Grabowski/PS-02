@@ -43,7 +43,7 @@ const STEPS = [
 export default function CourseEnrollment() {
   return (
     <section
-      id="jak-sie-zapisac"
+      id="enrollment"
       aria-labelledby="course-enrollment-title"
       className="section-gutter flex flex-col items-center py-12 anchor-top-28"
     >

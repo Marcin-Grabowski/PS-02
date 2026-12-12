@@ -1,4 +1,4 @@
-import orlyEdukacjiLogo from '@/assets/o-szkole/awards-orly-edukacji.png'
+import orlyEdukacjiLogo from '@/assets/about/awards-orly-edukacji.png'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 
 const ITEMS = [

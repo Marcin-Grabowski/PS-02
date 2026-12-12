@@ -1,12 +1,12 @@
-import galleryPlaceholder1 from '@/assets/o-szkole/gallery-placeholder-1.png'
-import galleryPlaceholder2 from '@/assets/o-szkole/gallery-placeholder-2.png'
-import galleryPlaceholder3 from '@/assets/o-szkole/gallery-placeholder-3.png'
+import galleryPlaceholder1 from '@/assets/about/gallery-placeholder-1.png'
+import galleryPlaceholder2 from '@/assets/about/gallery-placeholder-2.png'
+import galleryPlaceholder3 from '@/assets/about/gallery-placeholder-3.png'
 import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { CardGallery } from '@/components/ui/card/card-gallery.jsx'
 import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
-import { PRACE_ABSOLWENTOW_PATH } from '@/site/routes.js'
+import { GRADUATE_WORK_PATH } from '@/site/routes.js'
 
 // UWAGA: treść zastępcza z Figmy. To grafiki stockowe i inicjały wymyślone na potrzeby makiety, nie
 // prawdziwe prace absolwentów. Przed publikacją podmienić każdą pozycję na realną pracę: obraz,
@@ -68,7 +68,7 @@ export default function Gallery() {
         </ul>
       </div>
 
-      <a {...linkProps(PRACE_ABSOLWENTOW_PATH)} className={cn(buttonVariants({ variant: 'outline' }))}>
+      <a {...linkProps(GRADUATE_WORK_PATH)} className={cn(buttonVariants({ variant: 'outline' }))}>
         Zobacz więcej prac
       </a>
     </section>

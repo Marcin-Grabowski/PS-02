@@ -4,23 +4,23 @@ import Footer from '@/site/sections/layout/Footer.jsx'
 import Home from '@/site/Home.jsx'
 import CoursePage from '@/site/CoursePage.jsx'
 import AboutPage from '@/site/About.jsx'
-import Rekrutacja from '@/site/Rekrutacja.jsx'
-import Dofinansowanie from '@/site/Dofinansowanie.jsx'
-import DlaFirm from '@/site/DlaFirm.jsx'
+import Admissions from '@/site/Admissions.jsx'
+import Funding from '@/site/Funding.jsx'
+import ForCompanies from '@/site/ForCompanies.jsx'
 import CourseList from '@/site/CourseList.jsx'
 import ShortCoursePage from '@/site/ShortCoursePage.jsx'
-import Kadra from '@/site/Kadra.jsx'
-import PraceAbsolwentow from '@/site/PraceAbsolwentow.jsx'
-import Kontakt from '@/site/Kontakt.jsx'
+import Faculty from '@/site/Faculty.jsx'
+import GraduateWork from '@/site/GraduateWork.jsx'
+import ContactPage from '@/site/ContactPage.jsx'
 import { findLongCourse } from '@/site/long-courses.js'
 import {
   ABOUT_PATH,
-  DLA_FIRM_PATH,
-  DOFINANSOWANIE_PATH,
-  KADRA_PATH,
-  KONTAKT_PATH,
-  PRACE_ABSOLWENTOW_PATH,
-  REKRUTACJA_PATH,
+  FOR_COMPANIES_PATH,
+  FUNDING_PATH,
+  FACULTY_PATH,
+  CONTACT_PATH,
+  GRADUATE_WORK_PATH,
+  ADMISSIONS_PATH,
   SHORT_COURSE_PATH,
   SHORT_COURSES_PATH,
   normalizePath,
@@ -29,15 +29,15 @@ import {
 // Podstrony statyczne: adres (bez ukośnika na końcu) → strona. Nowa podstrona to wpis w routes.js, jeden tutaj
 // i jeden w vercel.json.
 const STATIC_PAGES = {
-  [REKRUTACJA_PATH]: Rekrutacja,
-  [DOFINANSOWANIE_PATH]: Dofinansowanie,
-  [DLA_FIRM_PATH]: DlaFirm,
+  [ADMISSIONS_PATH]: Admissions,
+  [FUNDING_PATH]: Funding,
+  [FOR_COMPANIES_PATH]: ForCompanies,
   [ABOUT_PATH]: AboutPage,
   [SHORT_COURSES_PATH]: CourseList,
   [SHORT_COURSE_PATH]: ShortCoursePage,
-  [KADRA_PATH]: Kadra,
-  [PRACE_ABSOLWENTOW_PATH]: PraceAbsolwentow,
-  [KONTAKT_PATH]: Kontakt,
+  [FACULTY_PATH]: Faculty,
+  [GRADUATE_WORK_PATH]: GraduateWork,
+  [CONTACT_PATH]: ContactPage,
 }
 
 /**
@@ -50,7 +50,7 @@ function App() {
   const course = findLongCourse(pathname)
   const StaticPage = STATIC_PAGES[normalizePath(pathname)]
 
-  // Sekcje rysuje dopiero React, więc przy wejściu z innej strony (np. /#kontakt) przeglądarka nie znajduje
+  // Sekcje rysuje dopiero React, więc przy wejściu z innej strony (np. /#contact) przeglądarka nie znajduje
   // jeszcze celu kotwicy. Po pierwszym renderze powtarzamy skok do niej: replace, a nie scrollIntoView, bo
   // przenosi też punkt, od którego rusza klawisz Tab (WCAG 2.4.3), i nie dokłada wpisu w historii. Po
   // odświeżeniu i przy „Wstecz” nie skaczemy, żeby nie nadpisać pozycji, którą przywraca przeglądarka.

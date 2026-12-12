@@ -32,7 +32,7 @@ const STEPS = [
  * Propsy `title` i `description` są dla podstrony Dofinansowanie (Figma: Section / Funding steps), gdzie
  * kroki są te same, a nagłówek inny. Wartości domyślne to teksty z Rekrutacji.
  */
-export default function KrokiDofinansowanie({
+export default function FundingSteps({
   title = 'Zapis z dofinansowaniem',
   description = 'Jeśli za kurs płaci urząd pracy albo pracodawca, zacznij od wniosku.',
 }) {

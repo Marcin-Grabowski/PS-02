@@ -327,15 +327,19 @@ export const SHORT_COURSE_CATEGORIES = {
   'web-i-ux': 'Web design',
 }
 
-// Filtry listy (FilteredList). „Najbliższe” to kursy z konkretnym terminem, od najwcześniejszego.
+// Filtry po dziale (FilteredList), po jednym na dział; działają na każdej liście, której elementy mają
+// `category` (kursy krótkie, kadra).
+export const CATEGORY_FILTERS = Object.entries(SHORT_COURSE_CATEGORIES).map(([category, label]) => ({
+  label,
+  pick: (items) => items.filter((item) => item.category === category),
+}))
+
+// Filtry listy kursów. „Najbliższe” to kursy z konkretnym terminem, od najwcześniejszego.
 export const SHORT_COURSE_FILTERS = [
   { label: 'Wszystkie' },
   {
     label: 'Najbliższe',
     pick: (courses) => courses.filter((course) => course.date).sort((a, b) => a.date.localeCompare(b.date)),
   },
-  ...Object.entries(SHORT_COURSE_CATEGORIES).map(([category, label]) => ({
-    label,
-    pick: (courses) => courses.filter((course) => course.category === category),
-  })),
+  ...CATEGORY_FILTERS,
 ]

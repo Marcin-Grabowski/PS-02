@@ -3,6 +3,7 @@ import googleLogo from '@/assets/images/google-logo.svg'
 import { Badge, BadgeDot } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { cn } from '@/lib/utils'
+import { ENROLLMENT_BADGE, ENROLLMENT_START_YEAR } from '@/site/enrollment.js'
 import { GOOGLE_RATING, formatRating, formatReviewCount } from '@/lib/google-rating.js'
 
 /** Logo Google (90×24, logo wystaje poza ramkę jak w Figmie) i ocena z liczbą opinii. */
@@ -22,7 +23,7 @@ function HeroRating() {
       {/* text-[0px] zeruje „strut” akapitu: wysokość wierszy wynika tylko z rozmiarów span-ów. */}
       <p className="w-26 text-[0px]">
         <span className="text-body-sm text-foreground">{formatRating(rating)} </span>
-        <span role="img" aria-label={`${rating} na 5 gwiazdek`} className="text-xs font-normal text-rating">
+        <span role="img" aria-label={`${rating} na 5 gwiazdek`} className="text-sm font-normal text-rating">
           ★★★★★
         </span>
         <br />
@@ -41,10 +42,10 @@ export default function Hero() {
             <div className="flex flex-wrap items-start gap-2">
               {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
               <Badge color="important" icon={<BadgeDot />} className="text-center whitespace-normal">
-                Nabór na kursy roczne 2026/2027 · do 30 września
+                {ENROLLMENT_BADGE}
               </Badge>
               <Badge color="info" className="font-normal">
-                Start: koniec września 2026
+                Start: koniec września {ENROLLMENT_START_YEAR}
               </Badge>
             </div>
 
@@ -63,10 +64,10 @@ export default function Hero() {
 
           <div className="flex w-full flex-col items-start gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <a href="#kursy-roczne" className={cn(buttonVariants())}>
+              <a href="#long-courses" className={cn(buttonVariants())}>
                 Zobacz kursy roczne
               </a>
-              <a href="#kursy-krotkie" className={cn(buttonVariants({ variant: 'outline' }))}>
+              <a href="#short-courses" className={cn(buttonVariants({ variant: 'outline' }))}>
                 Przeglądaj kursy krótkie
               </a>
             </div>

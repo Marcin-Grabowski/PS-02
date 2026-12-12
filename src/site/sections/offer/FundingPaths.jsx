@@ -1,11 +1,11 @@
 import { ContactLink } from '@/components/ui/contact-link.jsx'
-import MetodyZapisu from '@/site/sections/offer/MetodyZapisu.jsx'
-import calculatorImage from '@/assets/dofinansowanie/workspace-budget-calculator.jpg'
-import officeImage from '@/assets/kursroczny/career-media.jpg'
+import EnrollmentMethods from '@/site/sections/offer/EnrollmentMethods.jsx'
+import calculatorImage from '@/assets/funding/workspace-budget-calculator.jpg'
+import officeImage from '@/assets/long-course/career-media.jpg'
 import laptopImage from '@/assets/images/hero-media.jpg'
-import meetingImage from '@/assets/rekrutacja/people-reviewing-study-materials.jpg'
-import designerImage from '@/assets/kursroczny/hero-media.jpg'
-import projectImage from '@/assets/kurs-krotki/learn-media.jpg'
+import meetingImage from '@/assets/admissions/people-reviewing-study-materials.jpg'
+import designerImage from '@/assets/long-course/hero-media.jpg'
+import projectImage from '@/assets/short-course/learn-media.jpg'
 
 // Teksty z Figmy (Funding / Paths panel) i copy-decku („Ścieżki finansowania”), kolejność zakładek z Figmy.
 // Zdjęcie przy „Urząd pracy” jest z Figmy. Pozostałe zakładki mają w makiecie to samo zdjęcie sali, więc zamiast
@@ -70,10 +70,10 @@ const PATHS = [
   },
 ]
 
-/** Figma: Section / Funding paths. Układ jest w MetodyZapisu, tu tylko treść sześciu ścieżek. */
-export default function SciezkiFinansowania() {
+/** Figma: Section / Funding paths. Układ jest w EnrollmentMethods, tu tylko treść sześciu ścieżek. */
+export default function FundingPaths() {
   return (
-    <MetodyZapisu
+    <EnrollmentMethods
       badge="Ścieżki finansowania"
       title="Skąd wziąć pieniądze na kurs?"
       description="Wybierz sytuację, która Cię opisuje. Przy każdej ścieżce piszemy, od czego zacząć i co przygotuje szkoła."

@@ -1,6 +1,6 @@
 // Zdjęcie z Figmy (media/classroom-coding-lecture, unsplash:MWdcDtDTq9E) to podgląd Unsplash+ ze znakiem wodnym, więc tymczasowo
 // stoi tu zdjęcie sali, które już jest w repo. Do podmiany, gdy będzie licencja albo inne zdjęcie.
-import lectureImage from '@/assets/rekrutacja/people-classroom-lecture.jpg'
+import lectureImage from '@/assets/admissions/people-classroom-lecture.jpg'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 import { ABOUT_PATH } from '@/site/routes.js'
 

@@ -44,7 +44,7 @@ const AUDIENCE = [
 export default function CourseAudience({ title, lead = LEAD, items = AUDIENCE }) {
   return (
     <section
-      id="dla-kogo"
+      id="audience"
       aria-labelledby="course-audience-title"
       className="section-gutter flex flex-col items-center pt-12 pb-12 anchor-top-28 lg:anchor-top-0 lg:pt-40"
     >

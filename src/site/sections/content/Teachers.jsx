@@ -1,10 +1,10 @@
-import teacherPlaceholder from '@/assets/o-szkole/teacher-placeholder.jpg'
+import teacherPlaceholder from '@/assets/about/teacher-placeholder.jpg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { CardTeacher } from '@/components/ui/card/card-teacher.jsx'
 import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
-import { KADRA_PATH } from '@/site/routes.js'
+import { FACULTY_PATH } from '@/site/routes.js'
 
 // UWAGA: treść zastępcza z Figmy. To fikcyjne osoby i jeden portret stockowy (opis komponentu w Figmie:
 // „Fikcyjne nazwiska i portrety stockowe nie przedstawiają kadry szkoły”). Przed publikacją podmienić
@@ -71,7 +71,7 @@ export default function Teachers() {
         </ul>
       </div>
 
-      <a {...linkProps(KADRA_PATH)} className={cn(buttonVariants({ variant: 'outline' }))}>
+      <a {...linkProps(FACULTY_PATH)} className={cn(buttonVariants({ variant: 'outline' }))}>
         Poznaj całą kadrę
       </a>
     </section>

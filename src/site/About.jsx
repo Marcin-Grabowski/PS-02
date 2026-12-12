@@ -17,11 +17,10 @@ import AnnualCourses from '@/site/sections/content/AnnualCourses.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { PHONES } from '@/lib/contact.js'
-import { ABOUT_PATH, HOME_PATH, KONTAKT_PATH } from '@/site/routes.js'
+import { ABOUT_PATH, CONTACT_PATH } from '@/site/routes.js'
 
-// Okruszki z Figmy („Strona główna › O szkole”).
+// Okruszki z Figmy („Strona główna › O szkole”); „Strona główna” dokłada PageBreadcrumb.
 const BREADCRUMB = [
-  { label: 'Strona główna', href: HOME_PATH },
   { label: 'O szkole', href: ABOUT_PATH },
 ]
 
@@ -72,7 +71,7 @@ const DOCUMENTS = {
 const CTA = {
   title: 'Pomożemy wybrać kurs',
   description: 'Sekretariat pomoże wybrać kurs, sprawdzić najbliższy termin i możliwości finansowania.',
-  primary: { label: 'Zadaj pytanie', href: KONTAKT_PATH },
+  primary: { label: 'Zadaj pytanie', href: CONTACT_PATH },
   secondary: { label: 'Zadzwoń', href: PHONES[0].href },
 }
 
@@ -83,7 +82,7 @@ const CTA = {
  * strona nie ma). Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function AboutPage() {
-  usePageTitle('O szkole | Publishing School')
+  usePageTitle('O szkole')
 
   return (
     <>

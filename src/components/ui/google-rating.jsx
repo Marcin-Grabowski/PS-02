@@ -15,7 +15,7 @@ export function GoogleRating({ rating = GOOGLE_RATING.rating, reviewCount = GOOG
       <img src={googleRatingLogo} alt="Google" width="74" height="24" className="h-6 w-18.5 shrink-0" />
       <div className="flex items-center gap-2">
         <span className="text-body-md font-semibold">{ratingLabel}</span>
-        <span role="img" aria-label={`Ocena ${ratingLabel} na 5`} className="text-xs font-normal text-rating">
+        <span role="img" aria-label={`Ocena ${ratingLabel} na 5`} className="text-sm font-normal text-rating">
           ★★★★★
         </span>
         <span className="text-xs">{formatReviewCount(reviewCount)}</span>

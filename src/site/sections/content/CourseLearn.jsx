@@ -4,7 +4,7 @@ import editLineIcon from '@/assets/icons/edit-line.svg'
 import globeIcon from '@/assets/icons/globe.svg'
 import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
 import videocamIcon from '@/assets/icons/videocam.svg'
-import learnMedia from '@/assets/kursroczny/learn-media.jpg'
+import learnMedia from '@/assets/long-course/learn-media.jpg'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 
 // Treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero);
@@ -32,7 +32,7 @@ const CARDS = [
 export default function CourseLearn() {
   return (
     <MediaSplit
-      id="czego-sie-nauczysz"
+      id="outcomes"
       className="anchor-top-28 lg:pb-24"
       image={learnMedia}
       badge="Czego się nauczysz"

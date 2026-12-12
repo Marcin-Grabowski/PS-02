@@ -15,7 +15,7 @@ export default function Home() {
       <Hero />
       <SocialProof />
       <LongCourses />
-      <FundingOptions id="dofinansowanie" />
+      <FundingOptions id="funding" />
       <ShortCourses />
       <CtaFinal />
       <SchoolIntro />

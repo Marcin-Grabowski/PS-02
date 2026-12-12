@@ -2,23 +2,23 @@ import { buttonVariants } from '@/components/ui/button.jsx'
 import { cn } from '@/lib/utils'
 import CenteredHero from '@/site/sections/hero/CenteredHero.jsx'
 // Nagłówek i lead są wspólne z poprzednim hero (w makiecie to teksty robocze), więc zmienia się je
-// w jednym miejscu: RekrutacjaHero.jsx.
-import { HEADING, LEAD } from '@/site/sections/hero/RekrutacjaHero.jsx'
+// w jednym miejscu: AdmissionsHero.jsx.
+import { HEADING, LEAD } from '@/site/sections/hero/AdmissionsHero.jsx'
 
 // Figma: show-buttons jest wyłączone. `true` przywraca przycisk (tekst i cel do ustalenia).
 const SHOW_BUTTONS = false
 
 /** Hero strony Rekrutacja: treść i to, czym różni się od pozostałych. Układ jest w CenteredHero. */
-export default function RekrutacjaHeroShadcn({ breadcrumb }) {
+export default function AdmissionsHeroShadcn({ breadcrumb }) {
   return (
     <CenteredHero
-      id="rekrutacja-hero-title"
+      id="admissions-hero-title"
       breadcrumb={breadcrumb}
       title={HEADING}
       lead={LEAD}
       actions={
         SHOW_BUTTONS && (
-          <a href="#kursy-roczne" className={cn(buttonVariants())}>
+          <a href="#long-courses" className={cn(buttonVariants())}>
             Button do ustalenia
           </a>
         )

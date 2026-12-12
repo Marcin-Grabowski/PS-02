@@ -40,12 +40,12 @@ function renderCourse({ title, description, category, icon, date, dateText, hour
  * Treść tymczasowa: dane i karty kursów krótkich (site/short-courses.js), do podmiany na właściwe.
  * h2 widzi tylko czytnik ekranu (WCAG 1.3.1 A; karty mają h3). `id` pozwala linkować do sekcji.
  */
-export default function PraceAbsolwentowSection() {
+export default function GraduateWorkSection() {
   const titleId = useId()
 
   return (
     <section
-      id="galeria-prac"
+      id="graduate-work-list"
       aria-labelledby={titleId}
       className="section-gutter flex flex-col items-center bg-page py-12"
     >

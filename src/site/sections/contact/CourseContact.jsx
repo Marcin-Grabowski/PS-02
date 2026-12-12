@@ -14,7 +14,7 @@ import PhoneButton from '@/site/sections/contact/PhoneButton.jsx'
 export default function CourseContact({ title }) {
   return (
     <section
-      id="formularz"
+      id="enrollment-form"
       aria-labelledby="course-contact-title"
       className="section-gutter flex flex-col items-center gap-12 pt-12 pb-12 anchor-top-28 lg:pb-24"
     >

@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { Badge } from '@/components/ui/badge.jsx'
 import { CardCourse } from '@/components/ui/card/card-course.jsx'
+import { ENROLLMENT_SEASON } from '@/site/enrollment.js'
 import { LONG_COURSE_PAGES } from '@/site/long-courses.js'
 import { longCoursePath } from '@/site/routes.js'
 
@@ -32,7 +33,7 @@ export default function AnnualCourses() {
             Programy kierunków rocznych
           </h2>
           <p className="max-w-156 text-body-md">
-            Trwa nabór na kursy roczne 2026/2027: Grafika 3D, Web Designer UI/UX, Grafika DTP i Graphic
+            Trwa nabór na kursy roczne {ENROLLMENT_SEASON}: Grafika 3D, Web Designer UI/UX, Grafika DTP i Graphic
             Designer. Sprawdź program, wybierz formę nauki i wyślij zgłoszenie.
           </p>
         </div>

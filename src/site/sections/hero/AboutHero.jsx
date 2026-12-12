@@ -1,7 +1,7 @@
 import checkIcon from '@/assets/icons/check.svg'
 // Uwaga: to podgląd z Unsplash+ (znak wodny „Unsplash+”, źródło unsplash:MWdcDtDTq9E z makiety). Przed
 // publikacją podmienić plik na licencjonowany oryginał o tych samych proporcjach (987 × 1439).
-import studentsMedia from '@/assets/o-szkole/students-group-laptop.jpg'
+import studentsMedia from '@/assets/about/students-group-laptop.jpg'
 import { Icon } from '@/components/ui/icon.jsx'
 
 const TITLE = 'Uczymy grafiki komputerowej od 1998 roku'

@@ -4,7 +4,7 @@ import CourseContent from '@/site/course/CourseContent.jsx'
 import CourseOffer from '@/site/course/CourseOffer.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { getLongCourse } from '@/site/long-courses.js'
-import { HOME_PATH, longCoursePath } from '@/site/routes.js'
+import { longCoursePath } from '@/site/routes.js'
 
 /**
  * Wzór podstrony kursu rocznego (Figma): jedna strona dla wszystkich czterech kursów, z osobnym tytułem i wprowadzeniem dla każdego kursu. Gdy któryś kurs dostanie własny układ lub treść,
@@ -16,9 +16,8 @@ import { HOME_PATH, longCoursePath } from '@/site/routes.js'
  */
 export default function CoursePage({ slug }) {
   const { title, lead } = getLongCourse(slug)
-  usePageTitle(`${title} — kurs roczny | Publishing School`)
+  usePageTitle(`${title} — kurs roczny`)
   const breadcrumb = [
-    { label: 'Strona główna', href: HOME_PATH },
     // Strona „Kursy roczne” jeszcze nie istnieje: element jest nieaktywny (disabled) na pokaz.
     { label: 'Kursy roczne', disabled: true },
     { label: title, href: longCoursePath(slug) },

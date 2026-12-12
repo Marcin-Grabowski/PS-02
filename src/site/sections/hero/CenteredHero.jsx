@@ -6,9 +6,7 @@ import { GoogleRating } from '@/components/ui/google-rating.jsx'
 import { Icon } from '@/components/ui/icon.jsx'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import { cn } from '@/lib/utils'
-
-// Plakietka jest taka sama we wszystkich hero. Termin potwierdzić przed publikacją (audyt UX, R05).
-const ENROLLMENT_BADGE = 'Nabór na kursy roczne 2026/2027 · do 30 września'
+import { ENROLLMENT_BADGE } from '@/site/enrollment.js'
 
 /**
  * Figma: Section / Hero (Centered logos / Centered trust), jedna sekcja dla podstron Rekrutacja, Kursy

@@ -1,6 +1,6 @@
 /**
  * Figma: Section / Hero (układ dwukolumnowy): po lewej nagłówek i lead, po prawej zdjęcie. Wspólny dla hero
- * kursu rocznego (CourseHero) i podstrony Kadra. Okruszki ma osobna sekcja PageBreadcrumb (jej odstępy
+ * kursu rocznego (CourseHero), kursu krótkiego (ShortCourseHero) i podstrony Kadra. Okruszki ma osobna sekcja PageBreadcrumb (jej odstępy
  * zastępują górny padding), dlatego sekcja nie ma pt.
  *
  * `badges` to plakietki nad nagłówkiem, a `children` to, co stoi pod leadem (cena, przyciski); bez nich nie

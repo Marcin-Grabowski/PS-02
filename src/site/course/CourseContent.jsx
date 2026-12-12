@@ -12,7 +12,7 @@ export default function CourseContent({ title }) {
     <>
       <CourseAudience title={title} />
       <CourseLearn />
-      <CourseProgram title={title} />
+      <CourseProgram badge={title} />
       <CourseCareerPaths />
     </>
   )

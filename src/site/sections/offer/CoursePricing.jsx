@@ -1,6 +1,8 @@
 import { Badge } from '@/components/ui/badge.jsx'
 import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { PHONES } from '@/lib/contact.js'
+import { ENROLLMENT_END_YEAR, ENROLLMENT_START_YEAR } from '@/site/enrollment.js'
+import { FUNDING_PATH } from '@/site/routes.js'
 import { PricingAnnualPayment } from '@/components/ui/pricing-annual-payment.jsx'
 
 // Spacje w kwotach są niełamliwe (U+00A0), żeby „739 zł” i „8 129 zł” nie rozchodziły się na dwie linie.
@@ -35,11 +37,10 @@ const INCLUDES = {
   ],
 }
 
-// Zapis prowadzi do formularza z menu kotwic („Formularz”); strona dofinansowania jeszcze nie istnieje, więc
-// przycisk dofinansowania nie ma `href` i jest wyłączony.
+// Zapis prowadzi do formularza z menu kotwic („Formularz”), a drugi przycisk do strony dofinansowania.
 const ENROLL = {
   label: 'Zapisz się na kurs',
-  href: '#formularz',
+  href: '#enrollment-form',
   note: 'Wystawiamy faktury dla osób prywatnych i firm.',
 }
 
@@ -55,6 +56,7 @@ const FUNDING = {
     'Ustal zasady płatności przed rozpoczęciem zajęć.',
   ],
   label: 'Sprawdź możliwości dofinansowania',
+  href: FUNDING_PATH,
   note: (
     <>
       Zapytaj sekretariat: <ContactLink href={PHONES[0].href}>{PHONES[0].label}</ContactLink>
@@ -62,17 +64,30 @@ const FUNDING = {
   ),
 }
 
+const HEADING = 'Cena i organizacja kursu'
+const LEAD =
+  `Zajęcia w soboty i niedziele, dwa razy w miesiącu, od końca września ${ENROLLMENT_START_YEAR} do końca czerwca ${ENROLLMENT_END_YEAR}. Online na żywo z grupą albo w Krakowie, w tej samej cenie.`
+
 /**
- * Figma: Section / Pricing (course=roczne) z komponentem Pricing / Annual payment. Kurs krótki ma
- * w Figmie tylko płatność za całość i dojdzie z własną sekcją. id „cena” to cel linku „Cena”
- * w CourseAnchorNav. Padding 48 px u góry i na dole, a anchor-top ustawia treść ok. 160 px pod górą
- * okna (pod nagłówkiem i paskiem menu): 112 + 48 px paddingu.
+ * Figma: Section / Pricing z komponentem Pricing / Annual payment. Domyślna treść to kurs roczny;
+ * kurs krótki podaje własne propsy (jedna płatność, więc bez zakładek):
+ * - `id` (cel linku w menu kotwic; domyślnie „cena” z CourseAnchorNav), `lead`;
+ * - `payments`, `includes`, `enroll`, `funding`: dane dla PricingAnnualPayment.
+ * Padding 48 px u góry i na dole, a anchor-top ustawia treść ok. 160 px pod górą okna (pod nagłówkiem
+ * i paskiem menu): 112 + 48 px paddingu.
  */
-export default function CoursePricing() {
+export default function CoursePricing({
+  id = 'pricing',
+  lead = LEAD,
+  payments = PAYMENTS,
+  includes = INCLUDES,
+  enroll = ENROLL,
+  funding = FUNDING,
+}) {
   return (
     <section
-      id="cena"
-      aria-labelledby="cena-title"
+      id={id}
+      aria-labelledby={`${id}-title`}
       className="section-gutter flex anchor-top-28 flex-col items-center bg-page py-12"
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
@@ -80,15 +95,12 @@ export default function CoursePricing() {
           <Badge variant="ghost" size="sm" color="important" className="font-normal">
             Cena i organizacja
           </Badge>
-          <h2 id="cena-title" className="text-h2 text-balance">
-            Cena i organizacja kursu
+          <h2 id={`${id}-title`} className="text-h2 text-balance">
+            {HEADING}
           </h2>
-          <p className="max-w-156 text-body-md">
-            Zajęcia w soboty i niedziele, dwa razy w miesiącu, od końca września 2026 do końca czerwca
-            2027. Online na żywo z grupą albo w Krakowie, w tej samej cenie.
-          </p>
+          <p className="max-w-156 text-body-md">{lead}</p>
         </div>
-        <PricingAnnualPayment payments={PAYMENTS} includes={INCLUDES} enroll={ENROLL} funding={FUNDING} />
+        <PricingAnnualPayment payments={payments} includes={includes} enroll={enroll} funding={funding} />
       </div>
     </section>
   )
