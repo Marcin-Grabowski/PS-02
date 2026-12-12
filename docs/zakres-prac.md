@@ -4,6 +4,29 @@ Stan na 12.12.2026. Repozytorium: PS-02 (Vite + React 19, Tailwind 4, shadcn/Bas
 Lista powstała z przeglądu kodu, makiet Figmy (PS Hi-Fi) i dokumentacji w `PS-redesign/docs` (roadmapa, backlog B1–B55, mapa strony).
 Znaczniki: `[ ]` do zrobienia, `[~]` zrobione częściowo. Wymagania zewnętrzne (decyzje, treści) oznaczono **„blokuje”**.
 
+## Beta 14.12.2026 (poniedziałek): zakres minimalny
+
+Do terminu zostają dwa dni (sobota 12.12 i niedziela 13.12). Przy takim czasie beta nie obejmuje czatu, n8n,
+prawdziwego bloga ani 30 stron kursów krótkich; reszta dokumentu to zakres do pełnego wydania.
+
+**P0, bez tego beta nie wychodzi**
+- [ ] Przegląd mobile (390 i 320 px) wszystkich 14 tras na ekranie i poprawki błędów układu (pkt 3).
+- [ ] Terminy: usunąć lub zastąpić daty z przeszłości (18.07.2026, zgłoszenia do 7.07.2026) albo oznaczyć jako przykład. Jedno źródło dla menu, kursu, sekcji Kursy krótkie i listy (pkt 1).
+- [ ] Formularze w becie: komunikat sukcesu nie może obiecywać e-maila („Potwierdzenie wysłaliśmy…”), dopóki nie ma n8n. Albo podłączyć wysyłkę (B1), albo zmienić treść na demonstracyjną.
+- [ ] Strona 404 zamiast powrotu na stronę główną (pkt 2).
+- [ ] Beta nie może się indeksować: `noindex` w `index.html` i `robots.txt`, do wydania produkcyjnego. Dodać też meta description i Open Graph.
+- [ ] Sprawdzić wdrożenie na Vercelu po pushu: wszystkie trasy (w tym `/blog`) otwierają się z odświeżenia i z linku bezpośredniego.
+- [ ] Oznaczyć w becie treści zastępcze (blog, opinie, zdjęcia) albo je ukryć, żeby nikt nie wziął ich za prawdziwe.
+
+**P1, jeśli starczy czasu**
+- [ ] Sticky CTA na mobile (`7055:36704`) i linki „Przejdź do treści”.
+- [ ] Strony „Polityka prywatności” i „Procedura reklamacyjna” (przynajmniej treść tymczasowa) zamiast wyłączonych linków.
+- [ ] Spójność danych kursów (Blender), zdjęcia powtórzone na blogu i w opiniach.
+
+**Poza betą (po 14.12):** czat (pkt 4), n8n i prawdziwa wysyłka (pkt 5), prawdziwy blog i artykuły, strony 30 kursów, lightbox, testy i CI, analityka, migracja domeny, CMS.
+
+**Do decyzji właściciela przed betą:** kto ma widzieć betę (zespół czy klienci), czy formularze mają działać naprawdę, czy czat jest w becie (rekomendacja: nie), skąd wziąć aktualne terminy kursów.
+
 ## 0. Stan wyjściowy
 
 Zrobione: 14 tras (Home, 4 sloty kursów rocznych, lista kursów krótkich, wzór strony kursu krótkiego, Rekrutacja,
