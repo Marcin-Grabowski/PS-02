@@ -52,11 +52,11 @@ export default function Hero() {
               </Badge>
             </div>
 
-            {/* hyphens-auto: przy 320 px „komputerowej” (48 px) jest szersze niż kolumna, więc wyraz się dzieli (WCAG 1.4.10). */}
+            {/* Bez dzielenia wyrazów: „komputerowej” (36 px) mieści się w kolumnie 280 px. Twarde spacje po „i” i „w” nie zostawiają spójnika na końcu wiersza. */}
             {/* Mobile: 36/44, -0.8 px (Figma Semantic=Mobile); od sm token h1 z DS. */}
-            <h1 className="text-[36px] leading-11 font-semibold tracking-[-0.8px] text-foreground hyphens-auto wrap-break-word sm:text-h1 sm:leading-(--text-h1--line-height) sm:tracking-(--text-h1--letter-spacing)">
+            <h1 className="text-[36px] leading-11 font-semibold tracking-[-0.8px] text-foreground wrap-break-word sm:text-h1 sm:leading-(--text-h1--line-height) sm:tracking-(--text-h1--letter-spacing)">
               <span className="block">Kursy grafiki komputerowej</span>
-              <span className="block">online i w Krakowie</span>
+              <span className="block">online i w Krakowie</span>
             </h1>
 
             <p className="text-body-md text-foreground">
