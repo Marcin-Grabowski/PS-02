@@ -82,7 +82,8 @@ const PLACEHOLDER_REVIEWS = [
  * - `rating` i `reviewCount` to ocena średnia i liczba opinii w nagłówku (też z Google).
  * Lead („Tak o zajęciach piszą…”) jest w Figmie oznaczony jako tekst roboczy do zatwierdzenia.
  * Tor kart wychodzi poza kontener do obu krawędzi ekranu (`bleed`): w Figmie widać część poprzedniej
- * i następnej karty. Figma pokazuje trzy pełne karty w widoku; na węższych ekranach są dwie (md) i jedna.
+ * i następnej karty. Figma pokazuje trzy pełne karty w widoku; na węższych ekranach są dwie (md), a na mobile
+ * jedna karta 280 px z fragmentem następnej (Figma 7017:92521); nagłówek jest wtedy do lewej.
  */
 export default function Reviews({
   reviews = PLACEHOLDER_REVIEWS,
@@ -97,9 +98,9 @@ export default function Reviews({
       className="section-gutter flex flex-col items-center overflow-x-clip py-12"
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
-        <div className="flex w-full max-w-156 flex-col items-center gap-4 text-center text-foreground">
-          <p className="text-xs font-light text-brand uppercase">Opinie</p>
-          <h2 id={titleId} className="text-h2">
+        <div className="flex w-full max-w-156 flex-col items-start gap-4 text-left text-foreground sm:items-center sm:text-center">
+          <p className="text-xs font-light text-brand uppercase max-sm:self-center">Opinie</p>
+          <h2 id={titleId} className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
             Opinie słuchaczy w Google
           </h2>
           <p className="text-body-md">Tak o zajęciach piszą słuchacze kursów rocznych i krótkich.</p>
@@ -113,7 +114,7 @@ export default function Reviews({
               <CarouselItem
                 key={id}
                 aria-label={`${index + 1} z ${reviews.length}`}
-                className="md:basis-1/2 lg:basis-1/3"
+                className="basis-76 md:basis-1/2 lg:basis-1/3"
               >
                 <CardReview {...review} />
               </CarouselItem>

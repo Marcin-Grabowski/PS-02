@@ -28,9 +28,11 @@ export function Carousel({ opts, bleed = false, className, children, ...props })
   const rootRef = useRef(null)
   // Odsunięcie aktywnej karty od lewej krawędzi ekranu to połowa różnicy szerokości ekranu i kontenera.
   // Funkcja jest stabilna, żeby Embla nie inicjowała się ponownie przy każdym renderze.
+  // „- 12”: poprawka dobrana pomiarem (320, 360, 390, 768 i 1440 px), bo bez niej aktywna karta stała 12 px
+  // (połowa odstępu 24 px) za daleko od lewej krawędzi kontenera, a Figma ma ją równo z nim.
   const bleedOpts = useMemo(
     () => ({
-      align: (viewSize) => (viewSize - (rootRef.current?.offsetWidth ?? viewSize)) / 2,
+      align: (viewSize) => (viewSize - (rootRef.current?.offsetWidth ?? viewSize)) / 2 - 12,
       containScroll: false,
     }),
     [],

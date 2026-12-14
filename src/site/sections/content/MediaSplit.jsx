@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 /**
  * Figma: Section / Media split (zastępuje Section / School intro, Section / Career paths i stary
  * Media split), media = left | right, content = list | cards. Zdjęcie ma 468 px wysokości na
- * desktopie, a na mobile proporcje 3:2 pod tekstem. Kolumna z tekstem ma padding 24 px od strony
+ * desktopie, a na mobile proporcje 4:3 pod tekstem (Figma 7017:91955), z nagłówkiem 30/36 px. Kolumna z tekstem ma padding 24 px od strony
  * zdjęcia.
  * - `image` to adres pliku; `imageAlt` zostaje pusty, bo zdjęcie jest ozdobne;
  * - `mediaHref` (opcjonalny) robi z obrazka link otwierany w nowej karcie, np. mapę do Map Google;
@@ -67,7 +67,7 @@ export default function MediaSplit({
       <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div
           className={cn(
-            'relative aspect-3/2 overflow-hidden rounded-3xl lg:aspect-auto lg:h-117',
+            'relative aspect-4/3 overflow-hidden rounded-3xl lg:aspect-auto lg:h-117',
             // Ramka z overflow-hidden ucięłaby obrys linku, więc fokus (WCAG 2.4.7) rysuje ramka.
             mediaHref &&
               'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-focus-visible:outline-solid',
@@ -97,7 +97,7 @@ export default function MediaSplit({
                 {badge}
               </Badge>
             )}
-            <h2 id={titleId} className="text-h2 text-balance">
+            <h2 id={titleId} className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing) text-balance">
               {title}
             </h2>
             {description && <p className="text-body-md">{description}</p>}

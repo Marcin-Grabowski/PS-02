@@ -15,6 +15,7 @@ const DESCRIPTION =
  * z numerem telefonu („submit”, jak na stronie Rekrutacja).
  * Domyślne teksty i typ formularza to zapytanie o kurs; „Dla firm” podaje własne (`badge`, `title`,
  * `description`, `formType="business"`) i włącza notkę pod przyciskiem (`showNote`).
+ * Mobile (Figma 8084:12037): nagłówek do lewej, h2 30/36, odstęp od formularza 32 px.
  * id „contact” to cel przycisków „Zadaj pytanie”; miejsce pod nagłówkiem strony zostawia scroll-padding z index.css.
  */
 export default function Contact({
@@ -30,14 +31,14 @@ export default function Contact({
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="section-gutter flex flex-col items-center gap-12 pt-12 pb-12 lg:pb-24"
+      className="section-gutter flex flex-col items-center gap-8 pt-12 pb-12 sm:gap-12 lg:pb-24"
     >
-      <div className="flex w-full max-w-210.5 flex-col items-center gap-6 text-center">
-        <div className="flex flex-col items-center gap-4">
+      <div className="flex w-full max-w-210.5 flex-col items-start gap-6 text-left sm:items-center sm:text-center">
+        <div className="flex flex-col items-start gap-4 sm:items-center">
           <Badge variant="ghost" size="sm" color="important">
             {badge}
           </Badge>
-          <h2 id="contact-title" className="text-h2">
+          <h2 id="contact-title" className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
             {title}
           </h2>
           <p className="text-body-md text-muted-foreground">{description}</p>

@@ -75,7 +75,7 @@ const LINKEDIN_URL = 'https://www.linkedin.com/company/9482298'
 const FACEBOOK_URL = 'https://www.facebook.com/publishingschoolpl'
 const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' }
 
-/** LinkedIn i Facebook (Figma: soclal icon). Na desktopie stoją pod opisem szkoły, na mobile nad notką prawną. */
+/** LinkedIn i Facebook (Figma: soclal icon). Na desktopie i mobile stoją pod opisem szkoły. */
 function SocialLinks({ className }) {
   return (
     <ul aria-label="Media społecznościowe" className={cn('flex items-start gap-4', className)}>
@@ -126,7 +126,7 @@ function NavGroup({ id, title, links, className }) {
 /**
  * Figma: Section / Footer (breakpoint=desktop 1440 i mobile 360, jedyny stan expanded).
  * Od `lg` układ desktop (opis szkoły, trzy kolumny linków obok, separator i notka prawna w jednym wierszu),
- * poniżej układ mobile (adres zamiast opisu, wszystko jedno pod drugim, ikony społecznościowe nad notką prawną).
+ * poniżej układ mobile (te same bloki jeden pod drugim: opis, ikony, kontakt z adresem, trzy kolumny linków, notka prawna).
  * Desktop ma u góry linię 1 px w kolorze color/border/default na całą szerokość (mobile jej nie ma).
  * Stopka nie ma własnego tła: tło jest globalne.
  */
@@ -142,35 +142,44 @@ export default function Footer() {
                   <Logo className="h-12 w-40 lg:h-16 lg:w-[214.4px]" />
                   <p className="w-full text-center text-body-md font-semibold">Szkoła grafiki komputerowej</p>
                 </div>
-                <p className="hidden text-body-md lg:block">
-                  Od 1998 roku uczymy grafiki praktycznie, na kursach rocznych i krótkich, online i w Krakowie.
+                <p className="text-body-md">
+                  Od 1998 roku uczymy praktycznie grafiki komputerowej, na kursach rocznych i krótkich, online i w Krakowie.
                 </p>
               </div>
 
-              <SocialLinks className="hidden lg:flex" />
+              <SocialLinks />
 
-              {/* Figma (mobile): nad adresem jest pusta linia „org” (20 px + odstęp 16 px), stąd dodatkowe 36 px. */}
-              <address className="mt-9 text-body-md not-italic lg:hidden">
-                <p>„Publishing School” Placówka Kształcenia Ustawicznego</p>
-                <p>ul. Kosynierów 15B, II piętro</p>
-                <p>31-572 Kraków</p>
-              </address>
-
-              {/* Figma: link-2 (pierwszy telefon) ma body/sm, pozostałe body/md. Tu wszystkie mają body/md. */}
-              <ul>
-                <li className="flex">
-                  <a href={`mailto:${SEKRETARIAT_EMAIL}`} className={FOOTER_LINK_CLASS}>
-                    {SEKRETARIAT_EMAIL}
-                  </a>
-                </li>
-                {PHONES.map(({ label, href }) => (
-                  <li key={href} className="flex">
-                    <a href={href} className={FOOTER_LINK_CLASS}>
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              {/* Figma: blok „Kontakt:” (podpis, e-mail, telefony), pod nim adres szkoły w body/sm. Telefon i e-mail jako linki. */}
+              <div className="flex flex-col gap-4">
+                <div>
+                  <p id="footer-contact" className="flex h-6.5 items-center text-body-md">
+                    Kontakt:
+                  </p>
+                  {/* Figma: link-2 (pierwszy telefon) ma body/sm, pozostałe body/md. Tu wszystkie mają body/md. */}
+                  <ul aria-labelledby="footer-contact">
+                    <li className="flex">
+                      <a href={`mailto:${SEKRETARIAT_EMAIL}`} className={FOOTER_LINK_CLASS}>
+                        {SEKRETARIAT_EMAIL}
+                      </a>
+                    </li>
+                    {PHONES.map(({ label, href }) => (
+                      <li key={href} className="flex">
+                        <a href={href} className={FOOTER_LINK_CLASS}>
+                          {label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                {/* Mobile: adres w trzech wierszach jak w Figmie; od lg ulica i miasto w jednym. */}
+                <address className="text-body-sm not-italic">
+                  <p>„Publishing School” Placówka Kształcenia Ustawicznego</p>
+                  <p>
+                    <span className="block lg:inline">ul. Kosynierów 15B, II piętro,</span>{' '}
+                    <span className="block lg:inline">31-572 Kraków</span>
+                  </p>
+                </address>
+              </div>
             </div>
           </div>
 
@@ -187,7 +196,6 @@ export default function Footer() {
         <div className="flex flex-col gap-4">
           <Separator className="hidden lg:block" />
           <div className="flex flex-col items-start gap-4 text-xs lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:py-2">
-            <SocialLinks className="lg:hidden" />
             <p>© 2026 Publishing School · NIP 675-178-63-00 · REGON 388971036 · Rejestr Szkół i Placówek Oświatowych nr 277460</p>
             <ul className="flex w-full flex-wrap justify-between gap-x-6 gap-y-4 lg:w-auto lg:shrink-0 lg:justify-center">
               <li>
