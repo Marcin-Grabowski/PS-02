@@ -22,24 +22,34 @@ const CARDS = [
   { icon: videocamIcon, title: 'After Effects', description: 'animacje do internetu' },
 ]
 
+const DESCRIPTION =
+  'Program łączy projektowanie interfejsów z tworzeniem stron. Przy UX, w Figmie i w Webflow korzystasz też z narzędzi AI. Z projektów z zajęć budujesz portfolio.'
+
 /**
+ * Props (`title`, `description`, `cards`, `category`) pozwalają podać treść innego kursu rocznego; domyślne to Web Designer UI/UX.
  * Figma: Section / Media split (media=left, content=cards). W Figmie plakietka ma tekst zastępczy
  * „Default”, więc jako etykieta jest nazwa linku z menu kotwic (jak „Dla kogo” w CourseAudience).
  * id „czego-sie-nauczysz” to cel drugiego linku w CourseAnchorNav. Sekcja ma tylko 48 px paddingu
  * u góry, więc anchor-top zostawia po przewinięciu miejsce pod nagłówkiem i paskiem menu (80 + 72 px
  * + 8 px oddechu). Padding dolny to 96 px od lg (padding/section/y).
  */
-export default function CourseLearn() {
+export default function CourseLearn({
+  category = 'web-i-ux',
+  title = 'Czego nauczysz się na kursie?',
+  description = DESCRIPTION,
+  cards = CARDS,
+  image = learnMedia,
+}) {
   return (
     <MediaSplit
       id="outcomes"
       className="anchor-top-28 lg:pb-24"
-      image={learnMedia}
+      image={image}
       badge="Czego się nauczysz"
-      title="Czego nauczysz się na kursie?"
-      description="Program łączy projektowanie interfejsów z tworzeniem stron. Przy UX, w Figmie i w Webflow korzystasz też z narzędzi AI. Z projektów z zajęć budujesz portfolio."
-      cards={CARDS}
-      cardsCategory="web-i-ux"
+      title={title}
+      description={description}
+      cards={cards}
+      cardsCategory={category}
     />
   )
 }

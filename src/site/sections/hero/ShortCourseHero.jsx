@@ -42,12 +42,13 @@ export default function ShortCourseHero({ title, lead }) {
       }
     >
       <div className="flex flex-col items-start">
-        <p className="text-h2 text-brand">{PRICE}</p>
+        {/* Mobile: cena 30/36 (Figma 7051:21765); od sm token h2. */}
+        <p className="text-[30px] leading-9 font-semibold tracking-[-0.6px] text-brand sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">{PRICE}</p>
         <p className="text-body-md text-neutral-500">{PRICE_NOTE}</p>
       </div>
 
       <div className="flex w-full flex-col items-start gap-2">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-2">
           <a href="#enrollment-form" className={cn(buttonVariants())}>
             Zapisz się
           </a>

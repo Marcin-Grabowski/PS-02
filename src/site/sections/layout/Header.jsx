@@ -258,7 +258,7 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className={cn('fixed inset-x-0 top-0 z-50 bg-page', open && 'max-lg:flex max-lg:h-dvh max-lg:flex-col')}
+      className={cn('fixed inset-x-0 top-0 z-50 border-b border-border bg-page', open && 'max-lg:flex max-lg:h-dvh max-lg:flex-col')}
     >
       <div className="section-gutter flex shrink-0 flex-col items-center py-4">
         <div ref={containerRef} className="section-container flex items-center justify-between lg:gap-12">

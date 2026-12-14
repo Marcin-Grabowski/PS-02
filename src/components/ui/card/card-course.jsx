@@ -11,7 +11,8 @@ import locationOnIcon from '@/assets/icons/location-on.svg'
 // drugim). Klasy tekstu są wpisane w całości, bo `cn` traktuje `text-body-sm` i `text-foreground` jak jedną grupę
 // i usunąłby rozmiar. Link na kartach ma zawsze 400, także gdy makieta nadpisuje go na medium.
 const META_CLASS = {
-  row: 'flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-body-sm text-foreground',
+  // Mobile (Figma 8513:6417): wiersze jeden pod drugim; od `sm` w rzędzie z zawijaniem.
+  row: 'flex flex-col items-start gap-2 text-body-sm text-foreground sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4',
   stacked: 'flex flex-col items-start gap-2 text-body-sm text-foreground',
 }
 

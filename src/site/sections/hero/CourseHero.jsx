@@ -14,15 +14,16 @@ const PRICE = '739 zł'
 const INSTALMENTS = '11 rat 0% · razem 8 129 zł'
 
 const IMAGE = { src: heroMedia, width: '2500', height: '1875' }
+const IMAGE_SIZE = { width: '1486', height: '1120' }
 
 /** Figma: Section / Hero (wariant kursu): treść (badge, nagłówek, lead, cena, przyciski) i zdjęcie. Układ jest w SplitHero. */
-export default function CourseHero({ title, lead }) {
+export default function CourseHero({ title, lead, image }) {
   return (
     <SplitHero
       id="course-hero-title"
       title={title}
       lead={lead}
-      image={IMAGE}
+      image={image ? { src: image, ...IMAGE_SIZE } : IMAGE}
       badges={
         <>
           {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
@@ -50,7 +51,7 @@ export default function CourseHero({ title, lead }) {
       </div>
 
       <div className="flex w-full flex-col items-start gap-2">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-2">
           <a href="#enrollment-form" className={cn(buttonVariants())}>
             Zapisz się na kurs
           </a>

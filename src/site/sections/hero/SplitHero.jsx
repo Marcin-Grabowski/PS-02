@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 
 /**
- * Figma: Section / Hero (układ dwukolumnowy): po lewej nagłówek i lead, po prawej zdjęcie. Wspólny dla hero
+ * Figma: Section / Hero (układ dwukolumnowy): po lewej nagłówek i lead, po prawej zdjęcie. Mobile (Figma 7051:21765): plakietki jedna pod drugą, h1 36/44, zdjęcie 4:3 pod treścią. Wspólny dla hero
  * kursu rocznego (CourseHero), kursu krótkiego (ShortCourseHero) i podstrony Kadra. Okruszki ma osobna sekcja PageBreadcrumb (jej odstępy
  * zastępują górny padding), dlatego sekcja nie ma pt.
  *
@@ -11,15 +11,19 @@ import { cn } from '@/lib/utils'
  */
 export default function SplitHero({ id, title, lead, image, badges, children, className }) {
   return (
-    <section aria-labelledby={id} className={cn('section-gutter flex flex-col items-center pb-12 lg:pb-24', className)}>
-      <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
+    <section aria-labelledby={id} className={cn('section-gutter flex flex-col items-center pb-8 sm:pb-12 lg:pb-24', className)}>
+      <div className="section-container grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2">
         {/* Figma: kolumna ma 468 px wysokości; min-h zamiast stałej wysokości, żeby treść się nie ucinała. */}
-        <div className="flex flex-col items-start justify-center gap-6 py-8 lg:min-h-117 lg:pr-8">
+        <div className="flex flex-col items-start justify-center gap-8 sm:gap-6 max-sm:py-0 py-8 lg:min-h-117 lg:pr-8">
           <div className="flex w-full flex-col gap-6 lg:pr-20">
-            {badges && <div className="flex flex-wrap items-start gap-2">{badges}</div>}
+            {badges && <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap">{badges}</div>}
 
             <div className="flex flex-col gap-4 text-foreground">
-              <h1 id={id} className="text-h1 wrap-break-word">
+              {/* Mobile (Figma 7051:21765): h1 36/44, -0.8 px; od sm token h1 z DS. */}
+              <h1
+                id={id}
+                className="text-[36px] leading-11 font-semibold tracking-[-0.8px] wrap-break-word sm:text-h1 sm:leading-(--text-h1--line-height) sm:tracking-(--text-h1--letter-spacing)"
+              >
                 {title}
               </h1>
               <p className="text-body-md">{lead}</p>

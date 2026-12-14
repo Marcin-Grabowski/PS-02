@@ -20,7 +20,11 @@ const CARDS = [
   },
 ]
 
+const DESCRIPTION =
+  'Umiejętności z programu odpowiadają zadaniom web designera, projektanta UI i grafika tworzącego materiały do internetu. Zatrudnienie zależy także od portfolio i doświadczenia.'
+
 /**
+ * Props (`description`, `cards`, `category`) pozwalają podać treść innego kursu rocznego; domyślne to Web Designer UI/UX.
  * Figma: „career-paths”, czyli Section / Media split (media=left, content=cards), jak CourseLearn.
  * W Figmie plakietka ma tekst zastępczy „Default”, więc jako etykieta jest nazwa linku z menu kotwic.
  * id „sciezki-zawodowe” to cel czwartego linku w CourseAnchorNav. Padding: 96 px u góry od lg
@@ -29,17 +33,17 @@ const CARDS = [
  * Audyt R07 (P2): sekcja nie pokazuje konkretnych projektów ani prowadzących; rozważyć podpisany
  * przykład projektu lub kadrę. Zastrzeżenie o portfolio i doświadczeniu jest już w opisie.
  */
-export default function CourseCareerPaths() {
+export default function CourseCareerPaths({ category = 'web-i-ux', description = DESCRIPTION, cards = CARDS, image = careerMedia }) {
   return (
     <MediaSplit
       id="career-paths"
       className="anchor-top-28 lg:anchor-top-16 lg:pt-24"
-      image={careerMedia}
+      image={image}
       badge="Ścieżki zawodowe"
       title="Gdzie możesz pracować po kursie?"
-      description="Umiejętności z programu odpowiadają zadaniom web designera, projektanta UI i grafika tworzącego materiały do internetu. Zatrudnienie zależy także od portfolio i doświadczenia."
-      cards={CARDS}
-      cardsCategory="web-i-ux"
+      description={description}
+      cards={cards}
+      cardsCategory={category}
     />
   )
 }

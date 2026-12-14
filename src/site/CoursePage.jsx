@@ -4,6 +4,7 @@ import CourseContent from '@/site/course/CourseContent.jsx'
 import CourseOffer from '@/site/course/CourseOffer.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { getLongCourse } from '@/site/long-courses.js'
+import { getLongCourseContent } from '@/site/long-course-content.js'
 import { longCoursePath } from '@/site/routes.js'
 
 /**
@@ -16,6 +17,7 @@ import { longCoursePath } from '@/site/routes.js'
  */
 export default function CoursePage({ slug }) {
   const { title, lead } = getLongCourse(slug)
+  const { images } = getLongCourseContent(slug)
   usePageTitle(`${title} — kurs roczny`)
   const breadcrumb = [
     // Strona „Kursy roczne” jeszcze nie istnieje: element jest nieaktywny (disabled) na pokaz.
@@ -25,9 +27,9 @@ export default function CoursePage({ slug }) {
 
   return (
     <>
-      <CourseIntro title={title} lead={lead} breadcrumb={breadcrumb} />
+      <CourseIntro title={title} lead={lead} breadcrumb={breadcrumb} image={images?.hero} />
       <CourseAnchorNav />
-      <CourseContent title={title} />
+      <CourseContent title={title} slug={slug} />
       <CourseOffer title={title} />
     </>
   )

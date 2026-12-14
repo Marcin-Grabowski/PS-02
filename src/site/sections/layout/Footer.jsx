@@ -39,8 +39,6 @@ const NAV_GROUPS = [
   {
     id: 'footer-enrollment',
     title: 'Zapisy',
-    // Figma (mobile): ta kolumna ma stałą szerokość 148 px.
-    className: 'max-lg:w-37',
     links: [
       { label: 'Rekrutacja', href: ADMISSIONS_PATH },
       { label: 'Dofinansowanie', href: FUNDING_PATH },
@@ -75,7 +73,7 @@ const LINKEDIN_URL = 'https://www.linkedin.com/company/9482298'
 const FACEBOOK_URL = 'https://www.facebook.com/publishingschoolpl'
 const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' }
 
-/** LinkedIn i Facebook (Figma: soclal icon). Na desktopie i mobile stoją pod opisem szkoły. */
+/** LinkedIn i Facebook (Figma: soclal icon). Na desktopie stoją pod opisem szkoły, na mobile w siatce nawigacji. */
 function SocialLinks({ className }) {
   return (
     <ul aria-label="Media społecznościowe" className={cn('flex items-start gap-4', className)}>
@@ -140,14 +138,16 @@ export default function Footer() {
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col items-start justify-center lg:w-fit">
                   <Logo className="h-12 w-40 lg:h-16 lg:w-[214.4px]" />
-                  <p className="w-full text-center text-body-md font-semibold">Szkoła grafiki komputerowej</p>
+                  {/* Mobile (Figma 7037:123499): podpis do lewej, caption/medium; od lg jak desktop. */}
+                  <p className="w-full text-xs font-medium lg:text-center lg:text-base lg:font-semibold">Szkoła grafiki komputerowej</p>
                 </div>
                 <p className="text-body-md">
                   Od 1998 roku uczymy praktycznie grafiki komputerowej, na kursach rocznych i krótkich, online i w Krakowie.
                 </p>
               </div>
 
-              <SocialLinks />
+              {/* Mobile: ikony stoją w siatce nawigacji (obok „Publishing School”). */}
+              <SocialLinks className="max-lg:hidden" />
 
               {/* Figma: blok „Kontakt:” (podpis, e-mail, telefony), pod nim adres szkoły w body/sm. Telefon i e-mail jako linki. */}
               <div className="flex flex-col gap-4">
@@ -185,11 +185,12 @@ export default function Footer() {
 
           <nav
             aria-label="Nawigacja w stopce"
-            className="flex flex-wrap content-start items-start justify-between gap-y-3 lg:shrink-0 lg:flex-nowrap lg:justify-start lg:gap-x-4"
+            className="grid grid-cols-2 gap-x-8 gap-y-3 lg:flex lg:shrink-0 lg:flex-nowrap lg:content-start lg:items-start lg:justify-start lg:gap-x-4"
           >
             {NAV_GROUPS.map((group) => (
               <NavGroup key={group.id} {...group} />
             ))}
+            <SocialLinks className="self-end lg:hidden" />
           </nav>
         </div>
 
