@@ -45,6 +45,7 @@ const DEFAULT_CTA = { label: 'Sprawdź możliwe dofinansowania', href: FUNDING_P
  * inny tekst, bez przycisku), więc domyślna treść to strona główna, a podstrona podaje własną propsami:
  * `badge`, `title`, `description`, `items` (`icon`, `title`, `description` dla CardInfo) i `cta`
  * (`{ label, href }`; bez `href` przycisk jest wyłączony; `null` pomija przycisk).
+ * Mobile (Figma 8522:85992): tekst do lewej, h2 30/36, karty co 16 px, przycisk na całą szerokość; od `sm` jak desktop.
  * Nazwę sekcji dla czytnika (`aria-labelledby`) daje `useId`, więc instancji może być dowolnie wiele.
  * `id` (opcjonalne) to kotwica, do której prowadzi link z zewnątrz (np. „Dofinansowanie” w stopce);
  * podaje je strona, która chce być celem linku; miejsce pod przypiętym nagłówkiem (80 px, WCAG 2.4.11)
@@ -70,18 +71,22 @@ export default function FundingOptions({
         aria-hidden="true"
         className="pointer-events-none absolute top-[-64.87px] -left-11.75 size-55.5 rounded-full bg-decoration-primary opacity-20 blur-2xl"
       />
-      <div className="section-container relative flex flex-col items-center gap-8">
-        <div className="flex max-w-210.5 flex-col items-center gap-4 text-center text-white">
+      <div className="section-container relative flex flex-col items-stretch gap-8 sm:items-center">
+        <div className="flex max-w-210.5 flex-col items-start gap-4 text-left text-white sm:items-center sm:text-center">
           <Badge variant="ghost" size="sm" color="white">
             {badge}
           </Badge>
-          <h2 id={titleId} className="text-h2">
+          {/* Mobile: 30/36, -0.6 px (Figma Semantic=Mobile); od sm token h2 z DS. */}
+          <h2
+            id={titleId}
+            className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)"
+          >
             {title}
           </h2>
           <p className="max-w-156 text-body-md">{description}</p>
         </div>
 
-        <ul className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8 xl:grid-cols-4">
           {items.map((item) => (
             <li key={item.title} className="flex">
               <CardInfo {...item} className="w-full" />
@@ -90,7 +95,7 @@ export default function FundingOptions({
         </ul>
 
         {cta && (
-          <a {...linkProps(cta.href)} className={cn(buttonVariants({ variant: 'inverse' }))}>
+          <a {...linkProps(cta.href)} className={cn(buttonVariants({ variant: 'inverse' }), 'max-sm:w-full')}>
             {cta.label}
           </a>
         )}

@@ -34,7 +34,11 @@ export default function CtaFinal({
         <CtaGlow />
         <div className="relative flex flex-col gap-6 text-white md:items-center md:text-center">
           <div className="flex flex-col gap-4 md:max-w-210.5">
-            <h2 id="cta-final-title" className="text-h2">
+            {/* Mobile: 30/36, -0.6 px (Figma Semantic=Mobile); od sm token h2 z DS. */}
+            <h2
+              id="cta-final-title"
+              className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)"
+            >
               {title}
             </h2>
             <div className="flex flex-col gap-2 text-body-md md:items-center">

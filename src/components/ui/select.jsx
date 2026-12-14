@@ -6,14 +6,15 @@ import arrowUpIcon from '@/assets/icons/keyboard-arrow-up.svg'
 import { cn } from '@/lib/utils'
 
 // `pill` to Figma: Tabs type=mobile (7045:134548 zamknięta, 7045:134547 otwarta): pigułka 48 px w kolorach
-// button/primary-inverse, strzałka 24 px, lista z promieniem 24 px i pozycjami 48 px. `field` to pole formularza.
+// magenta/100 (pole) i magenta/50 (lista), strzałka 24 px, lista z promieniem 24 px, cieniem md i pozycjami
+// 48 px (hover: tekst i ikona w kolorze primary, Tabs / Item type=option). `field` to pole formularza.
 const VARIANTS = {
   field: { trigger: '', popup: '', item: '', iconSize: 16 },
   pill: {
     trigger:
-      'h-12 rounded-full border-transparent bg-btn-primary-inverse px-5 py-3 text-btn-primary-inverse-text hover:border-transparent hover:bg-btn-primary-inverse-hover data-popup-open:border-transparent data-popup-open:ring-0',
-    popup: 'rounded-3xl border-0 bg-btn-primary-inverse p-0',
-    item: 'min-h-12 rounded-full px-5 py-3 text-base leading-6',
+      'h-12 rounded-full border-transparent bg-icon-brand-bg px-5 py-3 text-btn-primary-inverse-text hover:border-transparent hover:bg-icon-brand-bg data-popup-open:border-transparent data-popup-open:ring-0',
+    popup: 'rounded-3xl border-0 bg-btn-primary-inverse p-0 shadow-md',
+    item: 'min-h-12 rounded-full px-5 py-3 text-base leading-6 data-highlighted:bg-transparent data-highlighted:text-btn-primary',
     iconSize: 24,
   },
 }

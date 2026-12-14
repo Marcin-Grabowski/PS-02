@@ -27,22 +27,29 @@ const cardStatVariants = cva('flex items-center gap-3 rounded-2xl p-3', {
  * (body/md/semibold + caption/regular). `icon` to adres pliku SVG (`iconSize` w px, domyślnie 24, np.
  * 32 dla ikon narysowanych na 32 px, jak globe); bez niego karta nie ma ikony. `category` to kolor
  * Wrappera: brand (domyślnie) albo kategoria kursu (grafika-3d, dtp-i-druk, web-i-ux,
- * grafika-i-marketing). Szerokość wyznacza rodzic (w Figmie karta ma domyślnie 240 px).
+ * grafika-i-marketing). `compactOnMobile` daje na mobile wariant „Card / Highlight - mobile” z Figmy (Wrapper 40 px,
+ * karta 64 px). Szerokość wyznacza rodzic (w Figmie karta ma domyślnie 240 px).
  */
 export function CardStat({
   background,
   category = 'brand',
   icon,
   iconSize = 24,
+  compactOnMobile = false,
   title,
   description,
   className,
   ...props
 }) {
   return (
-    <div data-slot="card-stat" className={cn(cardStatVariants({ background }), className)} {...props}>
+    <div data-slot="card-stat" className={cn(cardStatVariants({ background }), compactOnMobile && 'max-sm:h-16', className)} {...props}>
       {icon && (
-        <Wrapper type="soft" color={category} size="md">
+        <Wrapper
+          type="soft"
+          color={category}
+          size="md"
+          className={compactOnMobile ? 'max-sm:size-10 max-sm:rounded-lg' : undefined}
+        >
           <Icon src={icon} size={iconSize} />
         </Wrapper>
       )}
