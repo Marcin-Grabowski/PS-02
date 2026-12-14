@@ -9,13 +9,15 @@ import { cn } from '@/lib/utils'
 // magenta/100 (pole) i magenta/50 (lista), strzałka 24 px, lista z promieniem 24 px, cieniem md i pozycjami
 // 48 px (hover: tekst i ikona w kolorze primary, Tabs / Item type=option). `field` to pole formularza.
 const VARIANTS = {
-  field: { trigger: '', popup: '', item: '', iconSize: 16 },
+  field: { trigger: '', popup: '', item: '', iconSize: 16, collisionAvoidance: undefined },
   pill: {
     trigger:
       'h-12 rounded-full border-transparent bg-icon-brand-bg px-5 py-3 text-btn-primary-inverse-text hover:border-transparent hover:bg-icon-brand-bg data-popup-open:border-transparent data-popup-open:ring-0',
     popup: 'rounded-3xl border-0 bg-btn-primary-inverse p-0 shadow-md',
     item: 'min-h-12 rounded-full px-5 py-3 text-base leading-6 data-highlighted:bg-transparent data-highlighted:text-btn-primary',
     iconSize: 24,
+    // Filtr listy zawsze otwiera się w dół: domyślne odwrócenie (flip) na wąskim ekranie przerzucało listę nad pole.
+    collisionAvoidance: { side: 'none', align: 'shift', fallbackAxisSide: 'none' },
   },
 }
 
@@ -70,7 +72,13 @@ function Select({
       <SelectPrimitive.Portal>
         {/* Lista otwiera się pod polem (bez `alignItemWithTrigger`, które nakłada ją na pole); z-60: nad
             przypiętym nagłówkiem strony (z-50). */}
-        <SelectPrimitive.Positioner alignItemWithTrigger={false} sideOffset={4} className="z-60 outline-none">
+        <SelectPrimitive.Positioner
+          alignItemWithTrigger={false}
+          side="bottom"
+          sideOffset={4}
+          collisionAvoidance={styles.collisionAvoidance}
+          className="z-60 outline-none"
+        >
           <SelectPrimitive.Popup
             className={cn(
               'max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-2xl border border-border bg-popover p-2 text-popover-foreground shadow-[0_8px_12px_#0000001a] outline-none',

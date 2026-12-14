@@ -70,7 +70,10 @@ const PATHS = [
   },
 ]
 
-/** Figma: Section / Funding paths. Układ jest w EnrollmentMethods, tu tylko treść sześciu ścieżek. */
+/**
+ * Figma: Section / Funding paths. Układ jest w EnrollmentMethods, tu treść sześciu ścieżek i nowe Tabs
+ * (wspólna powierzchnia magenta/100, aktywna zakładka magenta) na ciemnym gradiencie.
+ */
 export default function FundingPaths() {
   return (
     <EnrollmentMethods
@@ -78,6 +81,7 @@ export default function FundingPaths() {
       title="Skąd wziąć pieniądze na kurs?"
       description="Wybierz sytuację, która Cię opisuje. Przy każdej ścieżce piszemy, od czego zacząć i co przygotuje szkoła."
       tabsLabel="Ścieżka finansowania"
+      tabsSurface="light"
       paths={PATHS}
     />
   )

@@ -52,7 +52,7 @@ const DESCRIPTION =
  * tło i dekoracja jak w FundingOptions.
  *
  * Ten sam układ ma Section / Funding paths (FundingPaths), więc domyślna treść to zapisy, a druga
- * sekcja podaje własną propsami: `badge`, `title`, `description`, `paths` i `tabsLabel` (EnrollmentPanel).
+ * sekcja podaje własną propsami: `badge`, `title`, `description`, `paths`, `tabsLabel` i `tabsSurface` (EnrollmentPanel).
  * `id` nagłówka jest stały, więc na jednej stronie ta sekcja może być tylko raz.
  */
 export default function EnrollmentMethods({
@@ -61,6 +61,7 @@ export default function EnrollmentMethods({
   description = DESCRIPTION,
   paths = PATHS,
   tabsLabel,
+  tabsSurface,
 }) {
   return (
     <section
@@ -81,7 +82,7 @@ export default function EnrollmentMethods({
           </h2>
           <p className="max-w-156 text-body-md">{description}</p>
         </div>
-        <EnrollmentPanel paths={paths} tabsLabel={tabsLabel} />
+        <EnrollmentPanel paths={paths} tabsLabel={tabsLabel} tabsSurface={tabsSurface} />
       </div>
     </section>
   )

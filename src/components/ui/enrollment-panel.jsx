@@ -10,15 +10,17 @@ import checkIcon from '@/assets/icons/check.svg'
  * wchodzi do sekcji z nagłówkiem h2. Kroki mają numer w treści („01. …”), dlatego to lista nieuporządkowana
  * (jak w Figmie), a nie <ol>: czytnik nie odczytuje numeru dwa razy.
  * Bez `steps` to Figma: Funding / Paths panel (sam tytuł i opis, 32 px odstępu od zdjęcia).
+ * - `tabsSurface` (domyślnie „dark”): wygląd zakładek. „light” to nowe Tabs na wspólnej powierzchni
+ *   magenta/100, którego używa Funding paths także na ciemnym tle;
  * - `paths`: lista { value, tab, title, description, steps, image }; `steps` to teksty albo elementy
  *   (np. z ContactLink do e-maila; lista jest stała, więc kluczem jest indeks), a `image`
  *   to { src, width, height } (zdjęcie ozdobne, alt pusty).
  */
-export function EnrollmentPanel({ paths, tabsLabel = 'Ścieżka zapisu', className }) {
+export function EnrollmentPanel({ paths, tabsLabel = 'Ścieżka zapisu', tabsSurface = 'dark', className }) {
   return (
     <Tabs
       data-slot="enrollment-panel"
-      surface="dark"
+      surface={tabsSurface}
       defaultValue={paths[0].value}
       className={cn('w-full items-center gap-8', className)}
     >
