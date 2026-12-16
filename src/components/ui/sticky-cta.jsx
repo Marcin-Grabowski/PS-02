@@ -9,7 +9,7 @@ function StickyCta({ price, href, className }) {
   return (
     <div className={cn('flex w-full items-center gap-3 border-t border-border bg-page px-5 py-3 shadow-sm', className)}>
       <p className="min-w-0 flex-1 text-body-md font-semibold text-foreground">{price}</p>
-      <a href={href} className={cn(buttonVariants(), 'font-medium')}>
+      <a href={href} className={buttonVariants()}>
         Zapisz się
       </a>
     </div>
