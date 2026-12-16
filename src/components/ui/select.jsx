@@ -23,7 +23,7 @@ const VARIANTS = {
 
 /**
  * Figma: Select (6274:42782; state=default | hover | focus | open | invalid | disabled), Select / Content
- * (6274:42804) i Select / Item (6274:42803). Wymiary, tło i stany pola są jak w Input (42 px), żeby pola
+ * (6274:42804) i Select / Item (6274:42803). Wymiary, tło i stany pola są jak w Input (44 px), żeby pola
  * formularza były równe (w Figmie lista jest niższa). Strzałka 16 px, przy otwartej liście w górę.
  * Klawiaturę i role (combobox, listbox, option) obsługuje Base UI.
  * - `options` to lista napisów; wartością jest wybrany napis;
@@ -54,7 +54,7 @@ function Select({
       <SelectPrimitive.Trigger
         data-slot="select-trigger"
         className={cn(
-          'group/select flex w-full items-center gap-2 rounded-[6px] border border-input bg-page py-2 pr-2 pl-3 text-left text-base text-foreground transition-[color,box-shadow] outline-none hover:border-input-hover focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring data-popup-open:border-ring data-popup-open:ring-2 data-popup-open:ring-ring data-disabled:pointer-events-none data-disabled:opacity-50 data-placeholder:text-muted-foreground aria-invalid:border-error-border aria-invalid:ring-3 aria-invalid:ring-error-ring',
+          'group/select flex min-h-11 w-full items-center gap-2 rounded-[6px] border border-input bg-page py-2 pr-2 pl-3 text-left text-base text-foreground transition-[color,box-shadow] outline-none hover:border-input-hover focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring data-popup-open:border-ring data-popup-open:ring-2 data-popup-open:ring-ring data-disabled:pointer-events-none data-disabled:opacity-50 data-placeholder:text-muted-foreground aria-invalid:border-error-border aria-invalid:ring-3 aria-invalid:ring-error-ring',
           styles.trigger,
           className,
         )}

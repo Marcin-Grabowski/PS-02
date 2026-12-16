@@ -59,14 +59,14 @@ const NAV_GROUPS = [
 ]
 
 const SOCIAL_LINK_CLASS =
-  'flex size-8 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-50'
+  'flex size-8 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:min-w-11'
 
 // Linki prawne (caption): linia pod tekstem po najechaniu.
 const TEXT_LINK_CLASS =
-  'rounded-sm underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:text-disabled'
+  'rounded-sm underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:text-disabled max-lg:inline-flex max-lg:min-h-11 max-lg:items-center'
 
 // Figma: Link variant=tertiary (kolor tekstu, na hover i active kolor link-hover z linią pod tekstem).
-const FOOTER_LINK_CLASS = cn(buttonVariants({ variant: 'tertiary', size: 'link' }), 'justify-start')
+const FOOTER_LINK_CLASS = cn(buttonVariants({ variant: 'tertiary', size: 'link' }), 'justify-start max-lg:inline-flex max-lg:min-h-11 max-lg:items-center')
 
 // Profil na LinkedIn po identyfikatorze organizacji (z wyszukiwania), bez parametrów śledzących.
 const LINKEDIN_URL = 'https://www.linkedin.com/company/9482298'
@@ -78,8 +78,10 @@ function SocialLinks({ className }) {
   return (
     <ul aria-label="Media społecznościowe" className={cn('flex items-start gap-4', className)}>
       <li>
-        <a href={LINKEDIN_URL} {...EXTERNAL} aria-label="Publishing School na LinkedIn (nowa karta)" className={cn(SOCIAL_LINK_CLASS, 'bg-icon-brand')}>
-          <img src={linkedinGlyph} alt="" className="block h-5 w-[20.054px] max-w-none" />
+        <a href={LINKEDIN_URL} {...EXTERNAL} aria-label="Publishing School na LinkedIn (nowa karta)" className={SOCIAL_LINK_CLASS}>
+          <span className="flex size-8 items-center justify-center rounded-lg bg-icon-brand">
+            <img src={linkedinGlyph} alt="" className="block h-5 w-[20.054px] max-w-none" />
+          </span>
         </a>
       </li>
       <li>

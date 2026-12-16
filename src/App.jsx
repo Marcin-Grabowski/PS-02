@@ -65,8 +65,15 @@ function App() {
 
   return (
     <>
+      {/* Widoczny dopiero po wejściu klawiszem Tab (WCAG 2.4.1). */}
+      <a
+        href="#main"
+        className="fixed top-4 left-4 z-60 -translate-y-24 rounded-lg border border-border bg-page px-4 py-3 text-body-md outline-none focus:translate-y-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        Przejdź do treści
+      </a>
       <Header />
-      <main>
+      <main id="main" tabIndex={-1}>
         {course ? <CoursePage slug={course.slug} /> : StaticPage ? <StaticPage /> : <Home />}
       </main>
       <Footer />
