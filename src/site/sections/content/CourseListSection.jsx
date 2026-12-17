@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { Badge } from '@/components/ui/badge.jsx'
 import { CardCourse } from '@/components/ui/card/card-course.jsx'
 import { FilteredList } from '@/components/ui/filtered-list.jsx'
-import { cn } from '@/lib/utils'
+import { COURSE_PENDING_PATH } from '@/site/routes.js'
 import { SHORT_COURSE_CATEGORIES, SHORT_COURSE_FILTERS, SHORT_COURSES } from '@/site/short-courses.js'
 
 // Termin w zapisie z Figmy („6.02.2027”): dzień bez zera, miesiąc z zerem.
@@ -28,9 +28,9 @@ function renderCourse({ title, description, category, icon, date, dateText, hour
       date={termLabel(date, dateText)}
       duration={`${hours} godz. dydaktycznych`}
       location={location}
-      href={href}
-      // Karta bez podstrony nie jest linkiem, więc po najechaniu nie zmienia cienia (jak w TrainingTopics).
-      className={cn('w-full', !href && 'hover:shadow-sm')}
+      href={href ?? COURSE_PENDING_PATH}
+      linkLabel={href ? undefined : 'Strona w budowie'}
+      className="w-full"
     />
   )
 }

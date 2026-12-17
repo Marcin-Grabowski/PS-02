@@ -9,7 +9,8 @@ import { SHORT_COURSES_PATH } from '@/site/routes.js'
 /**
  * Figma: Section / Training topics (8476:16325), karty to Card / Course bez linku, plakietki i meta.
  * Padding góra i dół 48 px. Nagłówek ma styl text-4xl/semibold (36/40), jak w CourseAudience, bo tak
- * jest w Figmie. W Figmie karty są oznaczone jako linki, ale nie mają jeszcze strony docelowej, a karta
+ * jest w Figmie; poniżej `sm` (mobilna
+ * makieta) 30/36, wyrównany do lewej, a między kartami 16 px. W Figmie karty są oznaczone jako linki, ale nie mają jeszcze strony docelowej, a karta
  * bez celu nie jest linkiem (decyzje z 25.11 i 4.12), więc po najechaniu nie zmienia też cienia.
  */
 export default function TrainingTopics() {
@@ -18,11 +19,14 @@ export default function TrainingTopics() {
   return (
     <section aria-labelledby={titleId} className="section-gutter flex flex-col items-center gap-8 py-12">
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
-        <div className="flex flex-col items-center gap-4 text-center text-foreground">
+        <div className="flex flex-col items-center gap-4 text-center text-foreground max-sm:w-full max-sm:items-start max-sm:text-left">
           <Badge variant="ghost" color="neutral">
             Proponowane szkolenia
           </Badge>
-          <h2 id={titleId} className="max-w-210.5 text-4xl font-semibold text-balance wrap-break-word">
+          <h2
+            id={titleId}
+            className="max-w-210.5 text-4xl font-semibold text-balance wrap-break-word max-sm:text-[30px] max-sm:leading-9 max-sm:tracking-[-0.6px] max-sm:text-wrap"
+          >
             Czego ma się nauczyć Twój zespół?
           </h2>
           <p className="max-w-156 text-body-md">
@@ -30,7 +34,7 @@ export default function TrainingTopics() {
           </p>
         </div>
 
-        <ul className="grid w-full grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid w-full grid-cols-1 gap-8 max-sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
           {TRAINING_TOPICS.map((topic) => (
             <li key={topic.title} className="flex">
               <CardCourse {...topic} className="w-full hover:shadow-sm" />

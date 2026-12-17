@@ -15,10 +15,13 @@ import GraduateWork from '@/site/GraduateWork.jsx'
 import ContactPage from '@/site/ContactPage.jsx'
 import Blog from '@/site/Blog.jsx'
 import PrivacyPolicy from '@/site/PrivacyPolicy.jsx'
+import { PendingArticle, PendingCourse } from '@/site/PendingPage.jsx'
 import Complaints from '@/site/Complaints.jsx'
 import { findLongCourse } from '@/site/long-courses.js'
 import {
   ABOUT_PATH,
+  ARTICLE_PENDING_PATH,
+  COURSE_PENDING_PATH,
   BLOG_PATH,
   PRIVACY_PATH,
   COMPLAINTS_PATH,
@@ -36,6 +39,8 @@ import {
 // Podstrony statyczne: adres (bez ukośnika na końcu) → strona. Nowa podstrona to wpis w routes.js, jeden tutaj
 // i jeden w vercel.json.
 const STATIC_PAGES = {
+  [ARTICLE_PENDING_PATH]: PendingArticle,
+  [COURSE_PENDING_PATH]: PendingCourse,
   [ADMISSIONS_PATH]: Admissions,
   [FUNDING_PATH]: Funding,
   [FOR_COMPANIES_PATH]: ForCompanies,

@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { CardArticle } from '@/components/ui/card/card-article.jsx'
 import { FilteredList } from '@/components/ui/filtered-list.jsx'
-import { cn } from '@/lib/utils'
+import { ARTICLE_PENDING_PATH } from '@/site/routes.js'
 import { BLOG_POSTS } from '@/site/blog-posts.js'
 import { CATEGORY_FILTERS, SHORT_COURSE_CATEGORIES } from '@/site/short-courses.js'
 
@@ -24,8 +24,9 @@ function renderPost({ title, excerpt, category, date, readMinutes, image, href }
       readTime={`${readMinutes} min czytania`}
       title={title}
       excerpt={excerpt}
-      href={href}
-      className={cn('w-full', !href && 'hover:shadow-sm')}
+      href={href ?? ARTICLE_PENDING_PATH}
+      linkLabel={href ? undefined : 'Artykuł w przygotowaniu'}
+      className="w-full"
     />
   )
 }

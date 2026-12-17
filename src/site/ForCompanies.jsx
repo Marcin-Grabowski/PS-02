@@ -115,6 +115,7 @@ export default function ForCompanies() {
         items={MATCHING_ITEMS}
       />
       <ProcessSteps
+        mobileStart
         className="lg:pb-24"
         badge="Współpraca"
         title="Od zapytania do szkolenia w trzech krokach"
