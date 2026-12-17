@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils'
  *   wtedy `imageAlt` jest nazwą linku i musi mówić, dokąd prowadzi (WCAG 2.4.4);
  * - `badge`, `description`, `items` (punkty z ptaszkiem), `cards` i `cta` ({ label, href }) są
  *   opcjonalne; punkt to tekst albo element JSX z `key` (np. z linkiem tel:);
+ * - `ctaClassName` dokłada klasy przyciskowi;
  * - `itemsColumns` = 2 to wersja content = list-2col: punkty w dwóch kolumnach (odstęp 32 px, kolejność
  *   wierszami) od `sm`, na wąskim ekranie nadal w jednej;
  * - `cards` to lista { icon, iconSize, title, description } (Card / Highlight w kodzie CardStat,
@@ -45,6 +46,7 @@ export default function MediaSplit({
   cards = [],
   cardsCategory,
   cta,
+  ctaClassName,
 }) {
   const titleId = useId()
   const mediaLeft = mediaSide === 'left'
@@ -93,7 +95,7 @@ export default function MediaSplit({
         >
           <div className="flex flex-col gap-4 text-foreground">
             {badge && (
-              <Badge variant="ghost" size="sm" color="important" className="self-start">
+              <Badge variant="ghost" color="neutral" className="self-start">
                 {badge}
               </Badge>
             )}
@@ -132,7 +134,7 @@ export default function MediaSplit({
           )}
 
           {cta && (
-            <a href={cta.href} className={cn(buttonVariants({ variant: 'outline' }), 'self-start')}>
+            <a href={cta.href} className={cn(buttonVariants({ variant: 'outline' }), 'self-start', ctaClassName)}>
               {cta.label}
             </a>
           )}

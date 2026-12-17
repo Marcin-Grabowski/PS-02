@@ -3,6 +3,8 @@ import rocketLaunchIcon from '@/assets/icons/rocket-launch.svg'
 import searchIcon from '@/assets/icons/search.svg'
 import workIcon from '@/assets/icons/work.svg'
 import CourseAudience from '@/site/sections/content/CourseAudience.jsx'
+import { SHORT_COURSE_PATH } from '@/site/routes.js'
+import { SHORT_COURSES } from '@/site/short-courses.js'
 
 // Figma: Section / Audience. Nagłówek w makiecie używa krótszej nazwy („kurs Blender 3D”), stąd osobny `title`.
 const AUDIENCE = {
@@ -32,7 +34,10 @@ const AUDIENCE = {
   ],
 }
 
+// Kolor ikon to dział kursu, ten sam co na karcie na liście kursów.
+const { category } = SHORT_COURSES.find((course) => course.href === SHORT_COURSE_PATH)
+
 /** Sekcja „Dla kogo” kursu krótkiego: CourseAudience z treścią z Figmy. */
 export default function ShortCourseAudience() {
-  return <CourseAudience {...AUDIENCE} />
+  return <CourseAudience category={category} {...AUDIENCE} />
 }

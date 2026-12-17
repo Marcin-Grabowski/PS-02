@@ -35,7 +35,7 @@ export default function Contact({
     >
       <div className="flex w-full max-w-210.5 flex-col items-start gap-6 text-left sm:items-center sm:text-center">
         <div className="flex flex-col items-start gap-4 sm:items-center">
-          <Badge variant="ghost" size="sm" color="important">
+          <Badge variant="ghost" color="neutral">
             {badge}
           </Badge>
           <h2 id="contact-title" className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">

@@ -1,5 +1,5 @@
 import heroMedia from '@/assets/short-course/hero-media.jpg'
-import { Badge, BadgeDot } from '@/components/ui/badge.jsx'
+import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { PHONES } from '@/lib/contact.js'
@@ -32,10 +32,10 @@ export default function ShortCourseHero({ title, lead }) {
       image={IMAGE}
       badges={
         <>
-          <Badge variant="default" color="important" icon={<BadgeDot />}>
+          <Badge variant="ghost" color="neutral">
             {DATES_BADGE}
           </Badge>
-          <Badge color="info">
+          <Badge variant="ghost" color="neutral">
             {DEADLINE_BADGE}
           </Badge>
         </>

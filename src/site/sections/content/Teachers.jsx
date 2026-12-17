@@ -8,14 +8,13 @@ import { FACULTY_PATH } from '@/site/routes.js'
 
 // UWAGA: treść zastępcza z Figmy. To fikcyjne osoby i jeden portret stockowy (opis komponentu w Figmie:
 // „Fikcyjne nazwiska i portrety stockowe nie przedstawiają kadry szkoły”). Przed publikacją podmienić
-// na prawdziwą kadrę: imię, rolę, przedmioty, kierunek (`category` + `tag`) i zdjęcie każdej osoby.
+// na prawdziwą kadrę: imię, rolę, przedmioty, kierunek (`tag`) i zdjęcie każdej osoby.
 const TEACHERS = [
   {
     photo: teacherPlaceholder,
     name: 'Ewa Kowalczyk',
     role: 'Projektantka UX',
     subjects: 'Projektowanie UX i UI',
-    category: 'web-i-ux',
     tag: 'Web design',
   },
   {
@@ -23,7 +22,6 @@ const TEACHERS = [
     name: 'Anna Zielińska',
     role: 'Projektantka grafiki 3D',
     subjects: 'Modelowanie w Blenderze',
-    category: 'grafika-3d',
     tag: 'Grafika 3D',
   },
   {
@@ -31,7 +29,6 @@ const TEACHERS = [
     name: 'Tomasz Kaczmarek',
     role: 'Projektant graficzny',
     subjects: 'Illustrator, Photoshop i Canva',
-    category: 'grafika-i-marketing',
     tag: 'Grafika i marketing',
   },
 ]
@@ -50,7 +47,7 @@ export default function Teachers() {
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center text-foreground">
-          <Badge variant="ghost" size="sm" color="important">
+          <Badge variant="ghost" color="neutral">
             Kadra
           </Badge>
           <h2 id="teachers-title" className="max-w-210.5 text-h2">

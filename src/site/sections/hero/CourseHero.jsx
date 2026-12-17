@@ -1,5 +1,5 @@
 import heroMedia from '@/assets/long-course/hero-media.jpg'
-import { Badge, BadgeDot } from '@/components/ui/badge.jsx'
+import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import SplitHero from '@/site/sections/hero/SplitHero.jsx'
 import { cn } from '@/lib/utils'
@@ -27,15 +27,14 @@ export default function CourseHero({ title, lead, image }) {
       badges={
         <>
           {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
-          <Badge
-            variant="default"
-            color="important"
-            icon={<BadgeDot />}
+          <Badge variant="ghost"
+            color="neutral"
+           
             className="whitespace-normal"
           >
             {ENROLLMENT_BADGE}
           </Badge>
-          <Badge color="info">
+          <Badge variant="ghost" color="neutral">
             {GROUP_BADGE}
           </Badge>
         </>

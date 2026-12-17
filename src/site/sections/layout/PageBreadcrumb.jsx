@@ -23,7 +23,8 @@ export default function PageBreadcrumb({ items, className }) {
   const crumbs = [HOME_CRUMB, ...items]
   return (
     <div className={cn('section-gutter flex flex-col items-center pt-20 pb-8 max-sm:pt-24 lg:pb-14', className)}>
-      <div className="section-container">
+      {/* Okruszki są na razie ukryte na wszystkich stronach (decyzja z 17.12). Odstępy zostają, żeby treść nie weszła pod nagłówek. */}
+      <div className="section-container hidden">
         <Breadcrumb>
           <BreadcrumbList className="max-sm:gap-y-5">
             {crumbs.map(({ label, href, disabled }, index) => {

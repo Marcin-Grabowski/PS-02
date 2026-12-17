@@ -11,7 +11,7 @@ export function BadgeDot() {
 /**
  * Badge z Figmy: variant default (pełne tło), secondary (jasne tło), outline (ramka 1 px), ghost
  * (sam tekst, np. nadtytuł sekcji) lub destructive (błąd, tylko neutral), size default
- * (24 px, py-1) lub sm (20 px, py-0.5), tekst text-xs/regular; ghost ma własne grubości (compoundVariants). Kolor: 4 kategorie kursów, important,
+ * (24 px, py-1) lub sm (20 px, py-0.5), tekst text-xs/regular; ghost to pogrubione wersaliki (compoundVariants), na jasnym tle w kolorze neutral, na ciemnym white. Kolor: 4 kategorie kursów, important,
  * info, neutral i white (tylko na ciemne tło; nie dla destructive).
  * Ramka outline to `outline` z ujemnym offsetem (nie `border`), żeby wysokość zostawała 24 / 20 px jak w Figmie.
  */
@@ -82,10 +82,8 @@ const badgeVariants = cva(
       { variant: 'outline', color: 'info', className: 'outline-badge-info-foreground' },
       { variant: 'outline', color: 'neutral', className: 'outline-badge-neutral-border' },
       { variant: 'outline', color: 'white', className: 'outline-badge-white-foreground' },
-      // ghost: 24 px to pogrubione wersaliki, 20 px zwykły zapis w medium (w Figmie biały 20 px jest jak 24 px)
-      { variant: 'ghost', size: 'default', className: 'font-bold tracking-[0.5px] uppercase' },
-      { variant: 'ghost', size: 'sm', className: 'font-medium' },
-      { variant: 'ghost', size: 'sm', color: 'white', className: 'font-bold tracking-[0.5px] uppercase' },
+      // ghost: zawsze pogrubione wersaliki, w obu rozmiarach
+      { variant: 'ghost', className: 'font-bold tracking-[0.5px] uppercase' },
       // destructive: niezależny od koloru
       { variant: 'destructive', className: 'bg-badge-destructive text-badge-destructive-foreground' },
     ],

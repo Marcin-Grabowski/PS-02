@@ -6,18 +6,21 @@ import arrowUpIcon from '@/assets/icons/keyboard-arrow-up.svg'
 import { cn } from '@/lib/utils'
 
 // `pill` to Figma: Tabs type=mobile (7045:134548 zamknięta, 7045:134547 otwarta): pigułka 48 px w kolorach
-// magenta/100 (pole) i magenta/50 (lista), strzałka 24 px, lista z promieniem 24 px, cieniem md i pozycjami
+// magenta/100 (pole) i magenta/50 (lista), strzałka 24 px, lista przypięta do dołu ekranu z promieniem 24 px u góry, cieniem i pozycjami
 // 48 px (hover: tekst i ikona w kolorze primary, Tabs / Item type=option). `field` to pole formularza.
 const VARIANTS = {
-  field: { trigger: '', popup: '', item: '', iconSize: 16, collisionAvoidance: undefined },
+  field: { trigger: '', backdrop: '', positioner: '', popup: '', item: '', iconSize: 16 },
   pill: {
     trigger:
       'h-12 rounded-full border-transparent bg-icon-brand-bg px-5 py-3 text-btn-primary-inverse-text hover:border-transparent hover:bg-icon-brand-bg data-popup-open:border-transparent data-popup-open:ring-0',
-    popup: 'rounded-3xl border-0 bg-btn-primary-inverse p-0 shadow-md',
+    // Lista jest przypięta do dołu ekranu (nie do pola): `!` nadpisuje pozycję, którą Base UI wpisuje w style.
+    // Przyciemnienie strony pod otwartą listą: czerń 20%.
+    backdrop: 'fixed inset-0 z-55 bg-black/20',
+    positioner: 'fixed! inset-x-0! top-auto! bottom-0! transform-none!',
+    popup:
+      'max-h-[70dvh] w-full rounded-3xl rounded-b-none border-0 bg-btn-primary-inverse p-0 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_12px_#0000001a]',
     item: 'min-h-12 rounded-full px-5 py-3 text-base leading-6 data-highlighted:bg-transparent data-highlighted:text-btn-primary',
     iconSize: 24,
-    // Filtr listy zawsze otwiera się w dół: domyślne odwrócenie (flip) na wąskim ekranie przerzucało listę nad pole.
-    collisionAvoidance: { side: 'none', align: 'shift', fallbackAxisSide: 'none' },
   },
 }
 
@@ -70,14 +73,14 @@ function Select({
       </SelectPrimitive.Trigger>
 
       <SelectPrimitive.Portal>
+        {styles.backdrop && <SelectPrimitive.Backdrop className={styles.backdrop} />}
         {/* Lista otwiera się pod polem (bez `alignItemWithTrigger`, które nakłada ją na pole); z-60: nad
             przypiętym nagłówkiem strony (z-50). */}
         <SelectPrimitive.Positioner
           alignItemWithTrigger={false}
           side="bottom"
           sideOffset={4}
-          collisionAvoidance={styles.collisionAvoidance}
-          className="z-60 outline-none"
+          className={cn('z-60 outline-none', styles.positioner)}
         >
           <SelectPrimitive.Popup
             className={cn(

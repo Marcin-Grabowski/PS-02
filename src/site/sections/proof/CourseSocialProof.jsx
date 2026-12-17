@@ -17,6 +17,6 @@ const ITEMS = [
 ]
 
 /** Figma: Section / Social proof na podstronie kursu rocznego (te same karty co na stronie głównej, inna treść). */
-export default function CourseSocialProof({ category }) {
-  return <SocialProof items={ITEMS} category={category} />
+export default function CourseSocialProof() {
+  return <SocialProof items={ITEMS} />
 }

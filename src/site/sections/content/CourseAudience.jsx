@@ -3,7 +3,7 @@ import rocketLaunchIcon from '@/assets/icons/rocket-launch.svg'
 import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
 import workIcon from '@/assets/icons/work.svg'
 import { Badge } from '@/components/ui/badge.jsx'
-import { CardFeature } from '@/components/ui/card/card-feature.jsx'
+import { CardInfo } from '@/components/ui/card/card-info.jsx'
 
 // Domyślna treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero);
 // zmienia się tylko nazwa kursu w nagłówku. Kurs krótki przekazuje własny lead i karty.
@@ -33,8 +33,9 @@ const AUDIENCE = [
 ]
 
 /**
- * Figma: Section / Audience (8468:15861; 4 kolumny, Card / Feature w kodzie CardFeature `large`).
- * `category` to kolor ikon (kategoria kursu rocznego); bez niej kolor marki. Padding z Figmy: góra 160 px (padding/section/y-under-nav), dół 48 px. Od sm nagłówek
+ * Figma: Section / Audience (8468:15861; wariant Section / Cards: basic, 4 kolumny, Card w kodzie to CardInfo
+ * z tłem white).
+ * `category` to kolor ikon (kategoria kursu); bez niej kolor marki. Padding z Figmy: góra 160 px (padding/section/y-under-nav), dół 48 px. Od sm nagłówek
  * ma styl text-4xl/semibold (36/40), a nie h2 (40/48) jak pozostałe sekcje, bo tak jest w Figmie.
  * Mobile (Figma 8511:2, Section / Audience / Mobile): py-12, tekst do lewej, nadtytuł medium, h2 30/36,
  * odstęp między kartami 16 px.
@@ -51,7 +52,7 @@ export default function CourseAudience({ title, category, lead = LEAD, items = A
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex w-full flex-col items-start gap-4 text-foreground sm:items-center sm:text-center">
-          <Badge variant="ghost" size="sm" color="important" className="max-sm:py-1">
+          <Badge variant="ghost" color="neutral">
             Dla kogo
           </Badge>
           <h2 id="course-audience-title" className="max-w-210.5 text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-4xl sm:tracking-normal">
@@ -63,7 +64,7 @@ export default function CourseAudience({ title, category, lead = LEAD, items = A
         <ul className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
           {items.map((item) => (
             <li key={item.title} className="flex">
-              <CardFeature large category={category} {...item} className="w-full" />
+              <CardInfo background="white" category={category} {...item} className="w-full" />
             </li>
           ))}
         </ul>

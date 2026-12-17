@@ -7,12 +7,12 @@ import CourseContact from '@/site/sections/contact/CourseContact.jsx'
  * Blok „Oferta i zapisy”: cena, FAQ, jak się zapisać i formularz. Zwraca fragment (bez własnego
  * elementu), a kolejność sekcji jest ta sama co linków w CourseAnchorNav.
  */
-export default function CourseOffer({ title }) {
+export default function CourseOffer({ title, category }) {
   return (
     <>
       <CoursePricing />
       <CourseFaq />
-      <CourseEnrollment />
+      <CourseEnrollment category={category} />
       <CourseContact title={title} />
     </>
   )

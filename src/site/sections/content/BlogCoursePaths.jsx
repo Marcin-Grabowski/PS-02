@@ -47,7 +47,7 @@ export default function BlogCoursePaths() {
     >
       <div className="section-container flex flex-col items-center gap-12">
         <div className="flex w-full max-w-210.5 flex-col items-center gap-4 text-center">
-          <Badge variant="ghost" size="sm" color="important">
+          <Badge variant="ghost" color="neutral">
             Od czytania do praktyki
           </Badge>
           <h2 id={titleId} className="text-h2">

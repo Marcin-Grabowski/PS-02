@@ -2,14 +2,6 @@ import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge.jsx'
 import { Icon } from '@/components/ui/icon.jsx'
 
-/** Kolor tekstu plakietki kierunku (Figma: Badge ghost w kolorze kategorii, tokeny cat-*-foreground). */
-const TAG_COLOR = {
-  'grafika-3d': 'text-cat-3d-foreground',
-  'dtp-i-druk': 'text-cat-dtp-foreground',
-  'web-i-ux': 'text-cat-web-foreground',
-  'grafika-i-marketing': 'text-cat-marketing-foreground',
-}
-
 /**
  * Card / Teacher z Figmy (Card/Default w Section / Cards: cards=teacher): zdjęcie 222 px na całą
  * szerokość, imię (h3, subtitle/semibold), rola (body/md), przedmioty (body/sm) i plakietka kierunku.
@@ -17,11 +9,11 @@ const TAG_COLOR = {
  * - `photo` to adres pliku; ma `alt=""`, bo osobę nazywa tekst obok;
  * - `items` to [{ icon, label }]: wiersze z ikoną 20 px w ramce 24 px (Figma: List z markerami, body/sm),
  *   jak meta w CardCourse; ikona jest ozdobna (aria-hidden), treść niesie tekst;
- * - `category` (grafika-3d, dtp-i-druk, web-i-ux, grafika-i-marketing) wybiera kolor plakietki `tag`.
+ * - `tag` to plakietka kierunku (Badge ghost neutral).
  * Karta nie jest linkiem (Figma nie definiuje akcji), więc to `article`. Poziom h3 zakłada sekcję
  * z nagłówkiem h2. Szerokość i wysokość (równa w rzędzie) wyznacza rodzic.
  */
-export function CardTeacher({ photo, name, role, subjects, items, category, tag, className, ...props }) {
+export function CardTeacher({ photo, name, role, subjects, items, tag, className, ...props }) {
   return (
     <article
       data-slot="card-teacher"
@@ -61,7 +53,7 @@ export function CardTeacher({ photo, name, role, subjects, items, category, tag,
           </ul>
         )}
         {tag && (
-          <Badge variant="ghost" size="sm" className={cn('self-start font-normal', TAG_COLOR[category])}>
+          <Badge variant="ghost" size="sm" color="neutral" className="self-start">
             {tag}
           </Badge>
         )}

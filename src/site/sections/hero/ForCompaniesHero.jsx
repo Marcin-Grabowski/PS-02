@@ -1,6 +1,6 @@
 // Źródło: unsplash:Zcp8xN9DnjM (Figma: media/team-wireframes-sticky-notes).
 import teamImage from '@/assets/for-companies/team-wireframes-sticky-notes.jpg'
-import { Badge, BadgeDot } from '@/components/ui/badge.jsx'
+import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { PHONES } from '@/lib/contact.js'
 import { cn } from '@/lib/utils'
@@ -30,15 +30,14 @@ export default function ForCompaniesHero({ breadcrumb, quoteHref }) {
             <div className="flex w-full flex-col gap-6 xl:pr-20">
               <div className="flex flex-wrap items-start gap-2 max-sm:flex-col">
                 {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
-                <Badge
-                  variant="default"
-                  color="important"
-                  icon={<BadgeDot />}
+                <Badge variant="ghost"
+                  color="neutral"
+                 
                   className="whitespace-normal"
                 >
                   Szkolenia zamknięte dla firm
                 </Badge>
-                <Badge color="info">
+                <Badge variant="ghost" color="neutral">
                   Online lub w Krakowie
                 </Badge>
               </div>

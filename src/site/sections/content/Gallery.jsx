@@ -47,7 +47,7 @@ export default function Gallery() {
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center text-foreground">
-          <Badge variant="ghost" size="sm" color="important">
+          <Badge variant="ghost" color="neutral">
             Prace absolwentów
           </Badge>
           <h2 id="gallery-title" className="max-w-210.5 text-h2">

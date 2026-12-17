@@ -30,7 +30,7 @@ export default function LongCourses({
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex flex-col items-start gap-4 text-left text-foreground sm:items-center sm:text-center">
-          <Badge variant="ghost" size="sm" color="important">
+          <Badge variant="ghost" color="neutral">
             Kursy roczne
           </Badge>
           {/* Mobile (Figma 8513:6417): h2 30/36, opis 16/24; od sm tokeny DS. */}

@@ -21,7 +21,7 @@ export default function CourseContact({ title }) {
       <div className="flex w-full max-w-210.5 flex-col items-start gap-4 sm:items-center sm:text-center">
         <div className="flex flex-col items-start gap-6 sm:items-center">
           <div className="flex flex-col items-start gap-4 sm:items-center">
-            <Badge variant="ghost" size="sm" color="important">
+            <Badge variant="ghost" color="neutral">
               Kontakt
             </Badge>
             <h2 id="course-contact-title" className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">

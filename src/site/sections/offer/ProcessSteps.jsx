@@ -30,7 +30,7 @@ export default function ProcessSteps({ badge, title, description, steps, cta, cl
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center text-foreground">
-          <Badge variant="ghost" size="sm" color="important">
+          <Badge variant="ghost" color="neutral">
             {badge}
           </Badge>
           {/* hyphens-auto + wrap-break-word: przy 320 px długi wyraz (np. „dofinansowaniem”, 40 px) jest szerszy

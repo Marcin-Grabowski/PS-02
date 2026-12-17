@@ -46,7 +46,7 @@ export default function Hero() {
           <div className="flex w-full flex-col gap-6">
             <div className="flex flex-col items-start">
               {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
-              <Badge variant="ghost" color="info" className="whitespace-normal">
+              <Badge variant="ghost" color="neutral" className="whitespace-normal">
                 {ENROLLMENT_BADGE}
               </Badge>
             </div>

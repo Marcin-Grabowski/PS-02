@@ -19,7 +19,7 @@ export default function TrainingTopics() {
     <section aria-labelledby={titleId} className="section-gutter flex flex-col items-center gap-8 py-12">
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center text-foreground">
-          <Badge variant="ghost" size="sm" color="important">
+          <Badge variant="ghost" color="neutral">
             Proponowane szkolenia
           </Badge>
           <h2 id={titleId} className="max-w-210.5 text-4xl font-semibold text-balance wrap-break-word">

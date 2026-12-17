@@ -22,16 +22,17 @@ const cardInfoVariants = cva('flex flex-col gap-5 rounded-2xl p-6', {
  * `icon` to adres pliku SVG. Zamiast ikony może być `number` (karta kroku zapisu: liczba h4/medium
  * w tym samym Wrapperze); jest ozdobą (aria-hidden), bo kolejność kroków niesie lista uporządkowana.
  * `description` może zawierać linki. Tytuł to h3, więc karta wchodzi do sekcji z nagłówkiem h2.
+ * `category` to kolor ramki ikony albo numeru (kategoria kursu); bez niej kolor marki.
  * Szerokość wyznacza rodzic.
  */
-export function CardInfo({ background, icon, number, title, description, className, ...props }) {
+export function CardInfo({ background, category = 'brand', icon, number, title, description, className, ...props }) {
   return (
     <div
       data-slot="card-info"
       className={cn(cardInfoVariants({ background }), className)}
       {...props}
     >
-      <Wrapper type="soft" color="brand" size="md">
+      <Wrapper type="soft" color={category} size="md">
         {number ? (
           <span aria-hidden="true" className="text-h4 font-medium">
             {number}

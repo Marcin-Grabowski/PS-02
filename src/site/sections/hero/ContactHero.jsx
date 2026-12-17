@@ -103,7 +103,7 @@ export default function ContactHero() {
         <div className="flex min-w-0 flex-col gap-8 lg:pt-4 lg:pr-8">
           <div className="flex flex-col items-start gap-4">
             {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
-            <Badge variant="secondary" color="info" className="whitespace-normal">
+            <Badge variant="ghost" color="neutral" className="whitespace-normal">
               {BADGE}
             </Badge>
             <h1 id="contact-hero-title" className="text-h1 text-foreground wrap-break-word sm:text-balance max-sm:text-[36px] max-sm:leading-11 max-sm:tracking-[-0.8px]">

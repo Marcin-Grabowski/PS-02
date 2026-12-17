@@ -29,10 +29,10 @@ export default function CoursePage({ slug }) {
 
   return (
     <>
-      <CourseIntro title={title} lead={lead} category={category} breadcrumb={breadcrumb} image={images?.hero} />
+      <CourseIntro title={title} lead={lead} breadcrumb={breadcrumb} image={images?.hero} />
       <CourseAnchorNav />
       <CourseContent title={title} slug={slug} />
-      <CourseOffer title={title} />
+      <CourseOffer title={title} category={category} />
       <EnrollmentBar price={`${ANNUAL_PRICE.monthly} ${ANNUAL_PRICE.monthlyUnit}`} note={ANNUAL_PRICE.monthlyNote} />
     </>
   )

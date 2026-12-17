@@ -1,4 +1,4 @@
-import peopleTeamColorSwatches from '@/assets/images/people-team-color-swatches.png'
+import schoolIntroTeam from '@/assets/images/school-intro-team.jpg'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 import { ABOUT_PATH } from '@/site/routes.js'
 
@@ -11,17 +11,19 @@ const ITEMS = [
 /**
  * Figma: Section / School introduction (Section / Media split, media=left, content=list).
  * Przycisk „Poznaj szkołę” prowadzi na podstronę O szkole (ABOUT_PATH).
+ * Mobile (Figma 8084:11756): przycisk na całą szerokość.
  */
 export default function SchoolIntro() {
   return (
     <MediaSplit
       id="school-intro"
-      image={peopleTeamColorSwatches}
+      image={schoolIntroTeam}
       badge="Publishing School"
       title="Uczymy praktycznie, od pierwszych zajęć"
       description="Od 1998 roku przygotowujemy do pracy w zawodach graficznych. Nie prowadzimy wykładów: na każdych zajęciach pracujesz w programie nad konkretnym projektem."
       items={ITEMS}
       cta={{ label: 'Poznaj szkołę', href: ABOUT_PATH }}
+      ctaClassName="max-sm:self-stretch"
     />
   )
 }

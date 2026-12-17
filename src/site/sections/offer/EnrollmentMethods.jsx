@@ -75,7 +75,7 @@ export default function EnrollmentMethods({
       />
       <div className="section-container relative flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex max-w-210.5 flex-col items-center gap-4 text-center text-white">
-          <Badge variant="ghost" size="sm" color="white">
+          <Badge variant="ghost" color="white">
             {badge}
           </Badge>
           <h2 id="enrollment-methods-title" className="text-h2 text-balance">

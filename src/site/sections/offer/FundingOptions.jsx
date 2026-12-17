@@ -73,7 +73,7 @@ export default function FundingOptions({
       />
       <div className="section-container relative flex flex-col items-stretch gap-8 sm:items-center">
         <div className="flex max-w-210.5 flex-col items-start gap-4 text-left text-white sm:items-center sm:text-center">
-          <Badge variant="ghost" size="sm" color="white">
+          <Badge variant="ghost" color="white">
             {badge}
           </Badge>
           {/* Mobile: 30/36, -0.6 px (Figma Semantic=Mobile); od sm token h2 z DS. */}
