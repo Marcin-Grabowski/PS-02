@@ -2,11 +2,10 @@ import { ContactForm } from '@/components/contact-form.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
 import { GoogleRating } from '@/components/ui/google-rating.jsx'
 import { submitForm } from '@/lib/submit-form.js'
-import PhoneButton from '@/site/sections/contact/PhoneButton.jsx'
 
 /**
  * Figma: Section / Contact, type=course (nadtytuł, nagłówek z nazwą kursu, lead, Reviews / Google
- * rating, przycisk z telefonem i karta Contact form type=course-annual bez własnego nagłówka).
+ * rating i karta Contact form type=course-annual bez własnego nagłówka).
  * Padding góra 48 px, dół 96 px od lg (jak Contact na stronie głównej). id „formularz” to cel
  * ostatniego linku w CourseAnchorNav; anchor-top zostawia po przewinięciu miejsce pod nagłówkiem
  * strony i paskiem menu (112 + 48 px paddingu).
@@ -33,7 +32,6 @@ export default function CourseContact({ title }) {
           </div>
           <GoogleRating />
         </div>
-        <PhoneButton />
       </div>
       <ContactForm
         type="course-annual"

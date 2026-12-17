@@ -70,7 +70,7 @@ export default function Funding() {
       <SchoolRegisters />
       <CtaFinal {...CTA} />
       <Faq {...FAQ} />
-      <Contact showCall />
+      <Contact showRating />
     </>
   )
 }

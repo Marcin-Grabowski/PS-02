@@ -2,7 +2,6 @@ import { ContactForm } from '@/components/contact-form.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
 import { GoogleRating } from '@/components/ui/google-rating.jsx'
 import { submitForm } from '@/lib/submit-form.js'
-import PhoneButton from '@/site/sections/contact/PhoneButton.jsx'
 
 const DESCRIPTION =
   'Masz pytanie o termin, program, raty lub dofinansowanie? Napisz albo zadzwoń. Telefon odbieramy codziennie od 9:00 do 20:00.'
@@ -10,9 +9,8 @@ const DESCRIPTION =
 /**
  * Figma: Section / Contact (nadtytuł, nagłówek, lead i karta Contact form type=general).
  * Karta nie ma własnego nagłówka ani notki o godzinach telefonu, bo podaje je lead sekcji.
- * Warstwy nagłówka w Figmie (domyślnie wyłączone) włącza się osobno: `showRating` dodaje pod leadem
- * ocenę Google („Reviews / Google rating”, np. lista kursów), `showCall` ocenę razem z przyciskiem
- * z numerem telefonu („submit”, jak na stronie Rekrutacja).
+ * `showRating` (domyślnie wyłączone) dodaje pod leadem ocenę Google („Reviews / Google rating”).
+ * Figma ma tu też przycisk z numerem telefonu; na życzenie usunięty.
  * Domyślne teksty i typ formularza to zapytanie o kurs; „Dla firm” podaje własne (`badge`, `title`,
  * `description`, `formType="business"`) i włącza notkę pod przyciskiem (`showNote`).
  * Mobile (Figma 8084:12037): nagłówek do lewej, h2 30/36, odstęp od formularza 32 px.
@@ -24,7 +22,6 @@ export default function Contact({
   description = DESCRIPTION,
   formType = 'general',
   showRating = false,
-  showCall = false,
   showNote = false,
 }) {
   return (
@@ -43,8 +40,7 @@ export default function Contact({
           </h2>
           <p className="text-body-md text-muted-foreground">{description}</p>
         </div>
-        {(showRating || showCall) && <GoogleRating />}
-        {showCall && <PhoneButton />}
+        {showRating && <GoogleRating />}
       </div>
       <ContactForm
         type={formType}

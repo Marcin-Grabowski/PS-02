@@ -29,6 +29,7 @@ const LINK_CLASS = cn(
  *   nim mają padding/section/y-under-nav (160 px). Następna sekcja musi więc mieć u góry co najmniej 56 px.
  * - Linki, do których nie ma jeszcze sekcji o danym id, nic nie robią (adres dostaje tylko #id).
  * - Gdy linki nie mieszczą się w szerokości, menu przewija się poziomo.
+ * - Na mobile (poniżej `sm`) menu jest ukryte.
  */
 export default function AnchorNav({ items }) {
   const [activeId, setActiveId] = useState(null)
@@ -56,7 +57,7 @@ export default function AnchorNav({ items }) {
     <nav
       aria-label="Sekcje strony"
       data-slot="anchor-nav"
-      className="sticky top-20 z-40 bg-page shadow-sm after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border lg:-mb-14"
+      className="sticky top-20 z-40 max-sm:hidden bg-page shadow-sm after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border lg:-mb-14"
     >
       <div className="section-gutter overflow-x-auto scrollbar-none">
         <ul className="section-container mx-auto flex min-w-max items-center [&>li:first-child]:-ml-3">

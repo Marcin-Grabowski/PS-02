@@ -2,13 +2,12 @@ import { ContactForm } from '@/components/contact-form.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
 import { GoogleRating } from '@/components/ui/google-rating.jsx'
 import { submitForm } from '@/lib/submit-form.js'
-import PhoneButton from '@/site/sections/contact/PhoneButton.jsx'
 
 const STEPS = ['Wyślij zgłoszenie', 'Opłać kurs przed startem', 'Odbierz harmonogram e-mailem']
 
 /**
  * Figma: Section / Contact, type=course, z włączonym „show steps” (nadtytuł, nagłówek z nazwą kursu,
- * lead, Reviews / Google rating, trzy kroki zapisu, przycisk z telefonem i karta Contact form
+ * lead, Reviews / Google rating, trzy kroki zapisu i karta Contact form
  * type=course-short bez własnego nagłówka). `terms` to terminy do wyboru w polu „Termin”.
  * id „enrollment-form” to cel linków „Formularz” i „Zapisz się”; anchor-top zostawia miejsce pod
  * nagłówkiem strony i paskiem menu.
@@ -51,7 +50,6 @@ export default function ShortCourseContact({ title, terms }) {
             ))}
           </ol>
         </div>
-        <PhoneButton />
       </div>
       <ContactForm
         type="course-short"

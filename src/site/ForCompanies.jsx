@@ -141,7 +141,7 @@ export default function ForCompanies() {
         title={COPY.business.title}
         description={COPY.business.lead}
         formType="business"
-        showCall
+        showRating
         showNote
       />
     </>
