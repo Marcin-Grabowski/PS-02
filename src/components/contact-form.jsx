@@ -9,6 +9,7 @@ import { Icon } from '@/components/ui/icon.jsx'
 import { Input } from '@/components/ui/input.jsx'
 import { Wrapper } from '@/components/ui/wrapper.jsx'
 import { PHONES } from '@/lib/contact.js'
+import { PRIVACY_PATH } from '@/site/routes.js'
 import { linkProps } from '@/lib/link-props.js'
 import checkCircleIcon from '@/assets/icons/check-circle.svg'
 import errorIcon from '@/assets/icons/error.svg'
@@ -188,9 +189,8 @@ export function ContactForm({ type = 'general', course, showHeader = true, showN
                 <FieldLabel htmlFor={id('consent')} className="block text-sm leading-5 font-normal">
                   Wyrażam zgodę na przetwarzanie moich danych osobowych przez Publishing School w celu{' '}
                   {copy.consentPurpose}. Szczegóły w{' '}
-                  {/* Strona polityki prywatności jeszcze nie istnieje, więc link nie ma `href` i jest wyłączony (bez podkreślenia). */}
                   <a
-                    {...linkProps()}
+                    {...linkProps(PRIVACY_PATH)}
                     className="underline decoration-from-font [text-underline-position:from-font] aria-disabled:no-underline"
                   >
                     polityce prywatności

@@ -13,10 +13,14 @@ import Faculty from '@/site/Faculty.jsx'
 import GraduateWork from '@/site/GraduateWork.jsx'
 import ContactPage from '@/site/ContactPage.jsx'
 import Blog from '@/site/Blog.jsx'
+import PrivacyPolicy from '@/site/PrivacyPolicy.jsx'
+import Complaints from '@/site/Complaints.jsx'
 import { findLongCourse } from '@/site/long-courses.js'
 import {
   ABOUT_PATH,
   BLOG_PATH,
+  PRIVACY_PATH,
+  COMPLAINTS_PATH,
   FOR_COMPANIES_PATH,
   FUNDING_PATH,
   FACULTY_PATH,
@@ -41,6 +45,8 @@ const STATIC_PAGES = {
   [GRADUATE_WORK_PATH]: GraduateWork,
   [CONTACT_PATH]: ContactPage,
   [BLOG_PATH]: Blog,
+  [PRIVACY_PATH]: PrivacyPolicy,
+  [COMPLAINTS_PATH]: Complaints,
 }
 
 /**

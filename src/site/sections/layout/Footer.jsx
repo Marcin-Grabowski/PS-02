@@ -14,6 +14,8 @@ import {
   FACULTY_PATH,
   GRADUATE_WORK_PATH,
   BLOG_PATH,
+  PRIVACY_PATH,
+  COMPLAINTS_PATH,
   CONTACT_PATH,
   SHORT_COURSES_PATH,
   longCoursePath,
@@ -202,12 +204,12 @@ export default function Footer() {
             <p>© 2026 Publishing School · NIP 675-178-63-00 · REGON 388971036 · Rejestr Szkół i Placówek Oświatowych nr 277460</p>
             <ul className="flex w-full flex-wrap justify-between gap-x-6 gap-y-4 lg:w-auto lg:shrink-0 lg:justify-center">
               <li>
-                <a {...linkProps()} className={TEXT_LINK_CLASS}>
+                <a {...linkProps(PRIVACY_PATH)} className={TEXT_LINK_CLASS}>
                   Polityka prywatności
                 </a>
               </li>
               <li>
-                <a {...linkProps()} className={TEXT_LINK_CLASS}>
+                <a {...linkProps(COMPLAINTS_PATH)} className={TEXT_LINK_CLASS}>
                   Procedura reklamacyjna
                 </a>
               </li>
