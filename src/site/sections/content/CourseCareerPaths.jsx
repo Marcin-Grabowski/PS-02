@@ -48,6 +48,7 @@ export default function CourseCareerPaths({ category = 'web-i-ux', description =
       description={description}
       cards={cards.map((card) => ({ ...card, compactOnMobile: true, className: MOBILE_CARD }))}
       cardsCategory={category}
+      cta={{ label: 'Zapisz się na kurs', href: '#enrollment-form' }}
     />
   )
 }

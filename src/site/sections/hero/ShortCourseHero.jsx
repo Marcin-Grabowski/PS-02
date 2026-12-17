@@ -8,8 +8,8 @@ import SplitHero from '@/site/sections/hero/SplitHero.jsx'
 
 // Terminy i cena są tymczasowe, dopóki kursy krótkie nie mają własnych danych (jak badge w CourseHero).
 // Spacja niełamliwa, żeby „zł” nie zostawało samo w osobnym wierszu.
-const DATES_BADGE = 'Zajęcia 15, 16 i 17 stycznia'
-const DEADLINE_BADGE = 'Zgłoszenia i wpłaty do 7.07.2026'
+const DATES_BADGE = 'Zajęcia 9, 10 i 16 stycznia 2027'
+const DEADLINE_BADGE = 'Zgłoszenia i wpłaty do 29.12.2026'
 const PRICE = '880 zł'
 const PRICE_NOTE = 'brutto, za cały kurs'
 
@@ -50,7 +50,7 @@ export default function ShortCourseHero({ title, lead }) {
       <div className="flex w-full flex-col items-start gap-2">
         <div className="flex flex-wrap items-center gap-3 max-sm:w-full max-sm:flex-col max-sm:items-stretch sm:gap-2">
           <a href="#enrollment-form" className={cn(buttonVariants())}>
-            Zapisz się
+            Zapisz się na kurs
           </a>
           <a href="#program" className={cn(buttonVariants({ variant: 'outline' }))}>
             Zobacz program

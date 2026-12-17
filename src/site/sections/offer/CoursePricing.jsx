@@ -26,16 +26,22 @@ const PAYMENTS = [
   },
 ]
 
-const INCLUDES = {
+/** Lista „Cena obejmuje”; [nauka, portfolio] to dwa punkty zależne od kursu. */
+export const annualIncludes = ([learning, portfolio]) => ({
   title: 'Cena obejmuje:',
   items: [
-    'Naukę projektowania i tworzenia stron od podstaw.',
+    learning,
     '200 godzin praktycznych zajęć.',
-    'Pracę nad portfolio web designera.',
+    portfolio,
     'Konsultacje i prezentację projektu w module Portfolio.',
     'Dyplom PL/EN z suplementem i zaświadczenie MEN.',
   ],
-}
+})
+
+const INCLUDES = annualIncludes([
+  'Naukę projektowania i tworzenia stron od podstaw.',
+  'Pracę nad portfolio web designera.',
+])
 
 // Zapis prowadzi do formularza z menu kotwic („Formularz”), a drugi przycisk do strony dofinansowania.
 const ENROLL = {

@@ -21,12 +21,12 @@ const FAQ = {
     {
       question: 'Ile trwa kurs i co oznacza godzina dydaktyczna?',
       answer:
-        'Kurs to 14 godzin dydaktycznych w trzy dni: soboty 18 i 25.07 oraz niedziela 19.07. Jedna godzina dydaktyczna trwa 45 minut.',
+        'Kurs to 14 godzin dydaktycznych w trzy dni: soboty 9 i 16.01.2027 oraz niedziela 10.01. Jedna godzina dydaktyczna trwa 45 minut.',
     },
     {
       question: 'Jak zapisać się na kurs Blender 3D?',
       answer:
-        'Kliknij „Zapisz się na kurs” albo wypełnij formularz na tej stronie. Zgłoszenia i wpłaty przyjmujemy do 7.07.2026, a całą kwotę 880 zł wpłacasz przed rozpoczęciem kursu.',
+        'Kliknij „Zapisz się na kurs” albo wypełnij formularz na tej stronie. Zgłoszenia i wpłaty przyjmujemy do 29.12.2026, a całą kwotę 880 zł wpłacasz przed rozpoczęciem kursu.',
     },
   ],
 }

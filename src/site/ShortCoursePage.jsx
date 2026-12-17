@@ -14,7 +14,7 @@ const LEAD =
   'Kurs online dla początkujących. W trzy dni budujesz scenę 3D: model, tekstury, światło i render do portfolio.'
 
 // Terminy do wyboru w formularzu (Figma: Contact form, course-short); do czasu danych kursów krótkich.
-const TERMS = ['18, 19 i 25.07.2026 · online']
+const TERMS = ['9, 10 i 16.01.2027 · online']
 
 const BREADCRUMB = [
   { label: 'Kursy krótkie', href: SHORT_COURSES_PATH },

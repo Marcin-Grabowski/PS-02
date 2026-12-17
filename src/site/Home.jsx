@@ -20,7 +20,7 @@ export default function Home() {
       <CtaFinal />
       <SchoolIntro />
       <Reviews />
-      <Contact />
+      <Contact showRating />
     </>
   )
 }

@@ -1,6 +1,8 @@
 import heroMedia from '@/assets/long-course/hero-media.jpg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
+import { ContactLink } from '@/components/ui/contact-link.jsx'
+import { PHONES } from '@/lib/contact.js'
 import SplitHero from '@/site/sections/hero/SplitHero.jsx'
 import { cn } from '@/lib/utils'
 import { ENROLLMENT_DEADLINE, ENROLLMENT_SEASON } from '@/site/enrollment.js'
@@ -59,7 +61,8 @@ export default function CourseHero({ title, lead, image }) {
           </a>
         </div>
         <p className="text-body-md text-foreground">
-          Opłatę wnosisz dopiero po przyjęciu, na pierwszych zajęciach.
+          Opłatę wnosisz dopiero po przyjęciu, na pierwszych zajęciach. Masz pytanie? Zadzwoń:{' '}
+          <ContactLink href={PHONES[0].href}>{PHONES[0].label}</ContactLink>.
         </p>
       </div>
     </SplitHero>

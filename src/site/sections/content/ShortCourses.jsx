@@ -28,7 +28,7 @@ export default function ShortCourses() {
             Jeden program albo temat, kilka dni nauki
           </h2>
           <p className="max-w-156 text-[18px] leading-7 sm:text-body-md">
-            Nie musisz zapisywać się na cały rok. Wybierz program albo narzędzie i zacznij w najbliższy weekend.
+            Nie musisz zapisywać się na cały rok. Wybierz program albo narzędzie i sprawdź najbliższy termin.
           </p>
         </div>
 
@@ -45,7 +45,7 @@ export default function ShortCourses() {
               }
               title="Blender 3D od podstaw"
               description="Od pierwszego uruchomienia programu do gotowego renderu własnej sceny 3D."
-              date="18, 19 i 25.07.2026"
+              date="9, 10 i 16.01.2027"
               duration="14 godz."
               location="Online na żywo"
               href={SHORT_COURSE_PATH}

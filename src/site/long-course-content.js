@@ -39,6 +39,9 @@ const SCHEDULE =
 
 export const LONG_COURSE_CONTENT = {
   'grafika-3d': {
+    focus: 'Modelowanie i animacja 3D',
+    includes: ['Naukę modelowania i animacji 3D od podstaw.', 'Pracę nad portfolio grafika 3D.'],
+    beginnerAnswer: 'Tak. Zaczynasz od zera: poznajesz programy 3D i budujesz pierwsze sceny krok po kroku.',
     images: { hero: g3dHero, learn: g3dLearn, career: g3dCareer },
     audience: {
       lead: 'Dla osób, które chcą tworzyć modele, sceny i animacje 3D. Nie potrzebujesz doświadczenia: każdego programu uczymy od podstaw, a każde zajęcia to praca przy komputerze.',
@@ -161,6 +164,9 @@ export const LONG_COURSE_CONTENT = {
   },
 
   'grafika-dtp': {
+    focus: 'Skład i przygotowanie do druku',
+    includes: ['Naukę składu i przygotowania publikacji do druku od podstaw.', 'Pracę nad portfolio grafika DTP.'],
+    beginnerAnswer: 'Tak. Zaczynasz od zera: poznajesz programy graficzne i zasady składu tekstu.',
     images: { hero: dtpHero, learn: dtpLearn, career: dtpCareer },
     audience: {
       lead: 'Dla osób, które chcą przygotowywać publikacje do druku. Nie potrzebujesz doświadczenia: InDesigna, Photoshopa i Illustratora uczymy od podstaw, a o drukarni uczysz się przy konkretnych projektach.',
@@ -270,6 +276,9 @@ export const LONG_COURSE_CONTENT = {
   },
 
   'graphic-designer': {
+    focus: 'Reklama do internetu i druku',
+    includes: ['Naukę projektowania reklamy do internetu i druku od podstaw.', 'Pracę nad portfolio graphic designera.'],
+    beginnerAnswer: 'Tak. Zaczynasz od zera: poznajesz programy graficzne na prostych projektach reklamowych.',
     images: { hero: gdHero, learn: gdLearn, career: gdCareer },
     audience: {
       lead: 'Dla osób, które chcą projektować reklamę do internetu i druku. Nie potrzebujesz doświadczenia: programów graficznych uczymy od podstaw, a tekstów reklamowych uczysz się razem z grafiką.',

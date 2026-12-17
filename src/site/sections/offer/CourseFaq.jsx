@@ -29,7 +29,12 @@ const FAQ = {
       answer:
         'Kurs kosztuje 8 129 zł: płacisz jednorazowo albo w 11 ratach 0% po 739 zł miesięcznie. Osoby bezrobotne i pracujące mogą ubiegać się w WUP o zwrot kosztów nauki.',
     },
+    {
+      question: 'Pracuję. Czy pogodzę kurs z pracą?',
+      answer: 'Zajęcia są w soboty i niedziele, dwa razy w miesiącu, online na żywo albo w Krakowie.',
+    },
   ],
+  cta: { label: 'Zadaj pytanie', href: '#enrollment-form' },
 }
 
 /**
@@ -37,6 +42,9 @@ const FAQ = {
  * kursu. id „faq” to cel szóstego linku w CourseAnchorNav; padding 48 px, więc anchor-top (112 px)
  * ustawia nagłówek ok. 160 px pod górą okna (pod nagłówkiem strony i paskiem menu).
  */
-export default function CourseFaq() {
-  return <Faq id="faq" className="anchor-top-28" {...FAQ} />
+export default function CourseFaq({ beginnerAnswer }) {
+  const items = beginnerAnswer
+    ? FAQ.items.map((item, index) => (index === 2 ? { ...item, answer: beginnerAnswer } : item))
+    : FAQ.items
+  return <Faq id="faq" className="anchor-top-28" {...FAQ} items={items} />
 }

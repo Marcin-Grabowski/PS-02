@@ -28,19 +28,19 @@ export default function Hero() {
             </h1>
 
             <p className="text-body-md text-foreground">
-              Kurs roczny przygotowuje do pracy w grafice 3D, DTP, web designie albo reklamie. Kurs
-              krótki to kilka dni nauki jednego programu, np. Photoshopa albo Blendera. Zajęcia są
-              w weekendy, na żywo, z praktykami z branży.
+              Kurs roczny prowadzi od podstaw do portfolio w grafice 3D, DTP, web designie albo
+              reklamie. Kurs krótki to kilka dni nauki jednego programu, np. Photoshopa albo
+              Blendera. Zajęcia na żywo z praktykami z branży, online lub w Krakowie.
             </p>
           </div>
 
           <div className="flex w-full flex-col items-start gap-3 sm:gap-2">
             <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
-              <a href="#contact" className={cn(buttonVariants(), 'max-sm:w-full')}>
-                Umów wizytę w sprawie nauki
+              <a href="#long-courses" className={cn(buttonVariants(), 'max-sm:w-full')}>
+                Zobacz kursy roczne
               </a>
-              <a href="#long-courses" className={cn(buttonVariants({ variant: 'outline' }), 'max-sm:w-full')}>
-                Sprawdź kursy roczne
+              <a href="#contact" className={cn(buttonVariants({ variant: 'outline' }), 'max-sm:w-full')}>
+                Zapytaj o kurs
               </a>
             </div>
             <p className="max-w-148 text-body-md text-foreground">

@@ -55,7 +55,7 @@ const FUNDING = {
 export default function ShortCoursePricing() {
   return (
     <CoursePricing
-      lead="Trzy spotkania online na żywo: soboty 18 i 25.07 od 9:00 do 13:15 oraz niedziela 19.07 od 9:00 do 12:00. Zgłoszenia i wpłaty do 7.07.2026."
+      lead="Trzy spotkania online na żywo: soboty 9 i 16.01.2027 od 9:00 do 13:15 oraz niedziela 10.01 od 9:00 do 12:00. Zgłoszenia i wpłaty do 29.12.2026."
       payments={PAYMENTS}
       includes={INCLUDES}
       enroll={ENROLL}

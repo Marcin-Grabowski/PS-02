@@ -15,6 +15,7 @@ import { Wrapper } from '@/components/ui/wrapper.jsx'
 import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
 import { ENROLLMENT_DEADLINE, ENROLLMENT_SEASON } from '@/site/enrollment.js'
+import { getHeaderCta } from '@/site/header-cta.js'
 import { getLongCourse } from '@/site/long-courses.js'
 import {
   ABOUT_PATH,
@@ -66,7 +67,8 @@ const NAV_LINK_CLASS = cn(
 )
 
 // Figma: CTA w nagłówku to Button primary z cieniem shadow/sm (sam komponent Button jest bez cienia).
-// Prowadzi do podstrony Kontakt (formularz), jak link „Kontakt”.
+// Figma ma wszędzie „Zapytaj o kurs”. Celowe odstępstwo: tekst i cel przycisku w pasku i w menu mobilnym zależą od
+// podstrony (header-cta.js). CTA_HREF (podstrona Kontakt) zostaje dla przycisku w banerze mega menu „Kursy”.
 const CTA_CLASS = cn(buttonVariants(), 'shadow-sm')
 const CTA_HREF = CONTACT_PATH
 
@@ -94,7 +96,7 @@ const SHORT_MENU = [
   },
   {
     title: 'Blender 3D od podstaw',
-    description: 'Najbliższy kurs, start 18.07.2026',
+    description: 'Najbliższy kurs, start 9.01.2027',
     href: SHORT_COURSE_PATH,
     color: course3d.category,
     icon: course3d.icon,
@@ -197,6 +199,7 @@ function CoursesMenu() {
  * i oddaje fokus przyciskowi; menu zamyka się też po poszerzeniu okna do `lg`, gdzie jest pasek linków.
  */
 export default function Header() {
+  const cta = getHeaderCta(window.location.pathname)
   const [open, setOpen] = useState(false)
   // Otwarty widok podmenu w menu mobilnym: etykieta pozycji z NAV_LINKS albo null (lista).
   const [submenu, setSubmenu] = useState(null)
@@ -316,8 +319,8 @@ export default function Header() {
                 </NavigationMenuItem>
               ))}
             </NavigationMenuList>
-            <a href={CTA_HREF} className={CTA_CLASS}>
-              Zapytaj o kurs
+            <a href={cta.href} className={CTA_CLASS}>
+              {cta.label}
             </a>
           </NavigationMenu>
 
@@ -407,12 +410,14 @@ export default function Header() {
               do dołu. Tytuł subtitle/semibold i podpis caption/medium na środku; w makiecie teksty to szablon
               („Title”, „<termin>”), termin jak w nagłówku strony Rekrutacja. */}
           <div className="flex shrink-0 flex-col gap-4 px-5 py-4">
-            <div className="flex flex-col items-center gap-1 text-center">
-              <p className="text-subtitle font-semibold">Rekrutacja trwa</p>
-              <p className="text-xs font-medium text-muted-foreground">Nabór na kursy trwa do {ENROLLMENT_DEADLINE}</p>
-            </div>
-            <a href={CTA_HREF} onClick={closeMenu} className={cn(CTA_CLASS, 'w-full')}>
-              Zapytaj o kurs
+            {cta.recruitment && (
+              <div className="flex flex-col items-center gap-1 text-center">
+                <p className="text-subtitle font-semibold">Rekrutacja trwa</p>
+                <p className="text-xs font-medium text-muted-foreground">Nabór na kursy trwa do {ENROLLMENT_DEADLINE}</p>
+              </div>
+            )}
+            <a href={cta.href} onClick={closeMenu} className={cn(CTA_CLASS, 'w-full')}>
+              {cta.label}
             </a>
           </div>
         </div>

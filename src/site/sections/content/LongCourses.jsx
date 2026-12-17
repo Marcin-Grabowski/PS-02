@@ -17,8 +17,8 @@ const META = {
  * id „kursy-roczne” to cel linków do listy kursów rocznych; miejsce pod przypiętym nagłówkiem zostawia scroll-padding z index.css.
  */
 export default function LongCourses({
-  title = 'Kursy roczne',
-  description = 'Kursy roczne przygotowują do pracy w grafice 3D, DTP, web designie albo reklamie.',
+  title = 'Zmień zawód i zdobądź portfolio',
+  description = '200 godzin praktyki na każdym kierunku: w soboty i niedziele, dwa razy w miesiącu, online na żywo albo w Krakowie. Uczysz się od podstaw do własnego portfolio.',
   className,
   titleClassName,
 }) {
