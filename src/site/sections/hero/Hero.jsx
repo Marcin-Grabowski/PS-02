@@ -1,42 +1,11 @@
 import heroMedia from '@/assets/images/hero-media.jpg'
-import googleLogo from '@/assets/images/google-logo.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { cn } from '@/lib/utils'
 import { ENROLLMENT_BADGE } from '@/site/enrollment.js'
 import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { PHONES, SEKRETARIAT_EMAIL } from '@/lib/contact.js'
-import { GOOGLE_RATING, formatRating, formatReviewCount } from '@/lib/google-rating.js'
-
-/**
- * Logo Google (90×24, logo wystaje poza ramkę jak w Figmie) i ocena z liczbą opinii w pigułce
- * (Figma 9202:120125). Nie ma akcji w prototypie, więc to zwykły blok, nie przycisk.
- */
-function HeroRating() {
-  const { rating, reviewCount } = GOOGLE_RATING
-  const ratingLabel = formatRating(rating)
-  return (
-    // min-h i flex-wrap: przy 320 px ocena schodzi pod logo zamiast wypychać stronę.
-    <div className="flex min-h-12 flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-3xl border border-rating px-5 py-2">
-      <div className="relative h-6 w-22.5 shrink-0">
-        <img
-          src={googleLogo}
-          alt="Google"
-          width="90.1073"
-          height="27.8075"
-          className="absolute top-[-0.17px] left-[-0.1px] block h-[27.8075px] w-[90.1073px] max-w-none"
-        />
-      </div>
-      <p className="flex items-center gap-1 whitespace-nowrap text-foreground">
-        <span className="text-body-md font-medium">{ratingLabel}</span>
-        <span role="img" aria-label={`Ocena ${ratingLabel} na 5`} className="text-body-md text-rating">
-          ★★★★★
-        </span>
-        <span className="text-xs font-medium">({formatReviewCount(reviewCount)})</span>
-      </p>
-    </div>
-  )
-}
+import { GoogleRating } from '@/components/ui/google-rating.jsx'
 
 export default function Hero() {
   return (
@@ -81,7 +50,7 @@ export default function Hero() {
             </p>
           </div>
 
-          <HeroRating />
+          <GoogleRating />
         </div>
 
         <div className="relative aspect-4/3 overflow-hidden rounded-3xl lg:aspect-auto">

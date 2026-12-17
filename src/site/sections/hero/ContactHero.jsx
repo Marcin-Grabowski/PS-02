@@ -1,6 +1,6 @@
-import callIcon from '@/assets/icons/call.svg'
+import accountCircleIcon from '@/assets/icons/account-circle.svg'
+import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 import locationOnIcon from '@/assets/icons/location-on-24.svg'
-import personIcon from '@/assets/icons/person.svg'
 import { ContactForm } from '@/components/contact-form.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
@@ -13,18 +13,16 @@ import { cn } from '@/lib/utils'
 const BADGE = 'Odpowiadamy codziennie od 9:00 do 20:00'
 const LEAD = 'Zadzwoń, napisz albo przyjdź do szkoły w Krakowie. Wybierz sposób, który Ci odpowiada.'
 
-const LANDLINE = PHONES[1]
-
-// Figma: contact-list, grupy z ikoną (dobrana do treści) i nazwą. Wiersz to tekst albo link:
-// { label, href?, external? }; `muted` to szary tekst wierszy (grupa z adresem).
+// Figma: contact-list, grupy z ikoną i nazwą. Wiersz to tekst albo link: { label, href? }; `muted` to szary
+// tekst wierszy (grupa z adresem); `link` to osobny link pod wierszami ({ label, href }, nowa karta).
 const CONTACTS = [
   {
-    icon: callIcon,
+    icon: accountCircleIcon,
     title: 'Sekretariat',
-    lines: [LANDLINE, { label: SEKRETARIAT_EMAIL, href: `mailto:${SEKRETARIAT_EMAIL}` }],
+    lines: [...PHONES, { label: SEKRETARIAT_EMAIL, href: `mailto:${SEKRETARIAT_EMAIL}` }],
   },
   {
-    icon: personIcon,
+    icon: accountCircleIcon,
     title: 'Dyrektor',
     lines: [{ label: DIRECTOR_EMAIL, href: `mailto:${DIRECTOR_EMAIL}` }],
   },
@@ -32,7 +30,8 @@ const CONTACTS = [
     icon: locationOnIcon,
     title: 'Adres',
     muted: true,
-    lines: [{ label: 'Publishing School' }, { label: ADDRESS, href: MAPS_URL, external: true }],
+    lines: [{ label: 'Publishing School' }, { label: ADDRESS }],
+    link: { label: 'Zobacz na mapie', href: MAPS_URL },
   },
 ]
 
@@ -56,7 +55,7 @@ function breakAfterAt(text) {
   )
 }
 
-function ContactItem({ icon, title, lines, muted = false }) {
+function ContactItem({ icon, title, lines, muted = false, link }) {
   return (
     <li className="flex flex-col gap-2">
       {/* Figma: Art-icon type=base (sama ikona 32 px w kolorze marki) i nazwa grupy. */}
@@ -65,19 +64,12 @@ function ContactItem({ icon, title, lines, muted = false }) {
         {title}
       </p>
       <div className={cn('flex min-w-0 flex-col gap-0.5 wrap-break-word', muted ? 'text-muted-foreground' : 'text-foreground')}>
-        {lines.map(({ label, href, external }) => (
+        {lines.map(({ label, href }) => (
           <p key={label}>
             {href ? (
-              <a
-                href={href}
-                className={LINK_CLASS}
-                {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-              >
+              <a href={href} className={LINK_CLASS}>
                 {/* span: link jest inline-flex, więc bez niego części adresu byłyby osobnymi kolumnami. */}
-                <span>
-                  {breakAfterAt(label)}
-                  {external && <span className="sr-only"> (Mapy Google, nowa karta)</span>}
-                </span>
+                <span>{breakAfterAt(label)}</span>
               </a>
             ) : (
               label
@@ -85,6 +77,18 @@ function ContactItem({ icon, title, lines, muted = false }) {
           </p>
         ))}
       </div>
+      {link && (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(buttonVariants({ variant: 'link', size: 'link' }), 'h-12 self-start decoration-2 max-sm:h-11')}
+        >
+          {link.label}
+          <span className="sr-only"> (Mapy Google, nowa karta)</span>
+          <Icon src={chevronRightIcon} />
+        </a>
+      )}
     </li>
   )
 }

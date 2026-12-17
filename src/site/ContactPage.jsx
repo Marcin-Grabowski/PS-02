@@ -1,11 +1,9 @@
-import { Fragment } from 'react'
 import mapImage from '@/assets/contact/map-krakow-kosynierow.png'
-import { ContactLink } from '@/components/ui/contact-link.jsx'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import ContactHero from '@/site/sections/hero/ContactHero.jsx'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
-import { ADDRESS, MAPS_URL, PHONES, SECRETARIAT_HOURS } from '@/lib/contact.js'
+import { MAPS_URL } from '@/lib/contact.js'
 import SchoolDetails from '@/site/sections/contact/SchoolDetails.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import { ENROLLMENT_DEADLINE, ENROLLMENT_SEASON } from '@/site/enrollment.js'
@@ -25,11 +23,9 @@ const CTA = {
 }
 
 const PLACE_ITEMS = [
-  ADDRESS,
-  SECRETARIAT_HOURS,
-  <Fragment key="phone">
-    Telefon: <ContactLink href={PHONES[0].href} className="max-sm:-my-2.5 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{PHONES[0].label}</ContactLink>
-  </Fragment>,
+  'W obu formach uczysz się na żywo z prowadzącym',
+  'Sekretariat na miejscu: pon–pt, 12:30–18:30',
+  'Ta sama cena online i w Krakowie',
 ]
 
 /**
@@ -57,7 +53,7 @@ export default function ContactPage() {
         mediaHref={MAPS_URL}
         badge="Miejsce nauki"
         title="Gdzie odbywają się zajęcia"
-        description="Zajęcia stacjonarne odbywają się w siedzibie szkoły przy ul. Kosynierów 15B, na II piętrze. W sali pracujesz na komputerach Mac, a online na własnym komputerze PC lub Mac."
+        description="Stacjonarnie uczysz się na komputerach Mac w siedzibie szkoły, na II piętrze. Online łączysz się przez Jitsi z własnego PC lub Maca, bez zakładania konta. Nie każdy kurs krótki ma obie formy."
         items={PLACE_ITEMS}
       />
       <SchoolDetails />
