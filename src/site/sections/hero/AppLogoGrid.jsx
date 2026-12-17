@@ -5,7 +5,6 @@ import illustratorMark from '@/assets/apps/illustrator-mark.svg'
 import indesign from '@/assets/apps/indesign.svg'
 import photoshopBg from '@/assets/apps/photoshop-bg.svg'
 import photoshopMark from '@/assets/apps/photoshop-mark.svg'
-import { cn } from '@/lib/utils'
 
 // Figma: Adobe Apps (ikona 48 px w ramce 32 px). Photoshop i Illustrator to w Figmie dwie warstwy (tło
 // i litery), a położenia w % są z komponentu, więc skalują się razem z ramką. W makiecie wszystkie cztery
@@ -32,41 +31,34 @@ const APPS = [
 
 /**
  * Figma: Section / Hero, blok „Logos”: podpis i siatka kafelków aplikacji (Background=Logo tile),
- * 4 w rzędzie od `md`, węziej po 2; poniżej 375 px ikona stoi nad nazwą, żeby nazwa mieściła się w
- * kafelku. Ikony są ozdobne (alt=""), bo obok jest nazwa programu.
+ * 4 w rzędzie od `md`, węziej po 2. Ikony są ozdobne (alt=""), bo obok jest nazwa programu.
  *
- * `compactMobile` (Figma 9193:34819): poniżej `sm` cztery kafelki z samą ikoną w jednym rzędzie, rozsunięte na
- * całą szerokość, a podpis do lewej. Nazwa programu zostaje dla czytników ekranu.
+ * Poniżej `sm` (Figma 9193:34819) cztery kafelki z samą ikoną stoją w jednym rzędzie, rozsunięte na całą
+ * szerokość, a podpis jest do lewej. Nazwa programu zostaje dla czytników ekranu.
  */
-export default function AppLogoGrid({ compactMobile = false }) {
+export default function AppLogoGrid() {
   const captionId = useId()
 
   return (
-    <div className={cn('flex w-full flex-col items-center gap-2', compactMobile && 'max-sm:items-start max-sm:gap-3')}>
-      <p id={captionId} className={cn('text-center text-body-md text-muted-foreground', compactMobile && 'max-sm:text-left')}>
+    <div className="flex w-full flex-col items-center gap-2 max-sm:items-start max-sm:gap-3">
+      <p id={captionId} className="text-center text-body-md text-muted-foreground max-sm:text-left">
         Pracujesz w programach, których używa branża
       </p>
       <ul
         aria-labelledby={captionId}
-        className={cn(
-          'grid w-full max-w-210.5 grid-cols-2 gap-4 md:grid-cols-4',
-          compactMobile && 'max-sm:flex max-sm:justify-between max-sm:gap-2',
-        )}
+        className="grid w-full max-w-210.5 grid-cols-2 gap-4 max-sm:flex max-sm:justify-between max-sm:gap-2 md:grid-cols-4"
       >
         {APPS.map(({ name, layers }) => (
           <li
             key={name}
-            className={cn(
-              'flex flex-col items-center justify-center gap-2 rounded-xl border border-border bg-card p-4 min-[375px]:flex-row min-[375px]:gap-3',
-              compactMobile && 'max-sm:p-3',
-            )}
+            className="flex items-center justify-center gap-3 rounded-xl border border-border bg-card p-4 max-sm:p-3"
           >
             <span className="relative size-8 shrink-0">
               {layers.map(({ src, className }) => (
                 <img key={src} src={src} alt="" className={`absolute max-w-none ${className}`} />
               ))}
             </span>
-            <span className={cn('text-body-md font-medium text-foreground', compactMobile && 'max-sm:sr-only')}>{name}</span>
+            <span className="text-body-md font-medium text-foreground max-sm:sr-only">{name}</span>
           </li>
         ))}
       </ul>

@@ -24,7 +24,7 @@ export default function FundingHero({ breadcrumb }) {
       title={HEADING}
       lead={LEAD}
       proof={
-        <p className="text-center text-body-md text-muted-foreground">
+        <p className="text-center text-body-md text-muted-foreground max-sm:text-left">
           Placówka kształcenia ustawicznego w rejestrach państwowych
         </p>
       }
