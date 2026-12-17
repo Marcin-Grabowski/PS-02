@@ -53,7 +53,8 @@ export default function CourseHero({ title, lead, image }) {
 
       <div className="flex w-full flex-col items-start gap-2">
         <div className="flex flex-wrap items-center gap-3 max-sm:w-full max-sm:flex-col max-sm:items-stretch sm:gap-2">
-          <a href="#enrollment-form" className={cn(buttonVariants())}>
+          {/* Poniżej lg zapis jest w przypiętym pasku (EnrollmentBar), więc tu ukryty, żeby był jeden przycisk. */}
+          <a href="#enrollment-form" className={cn(buttonVariants(), 'max-lg:hidden')}>
             Zapisz się na kurs
           </a>
           <a href="#program" className={cn(buttonVariants({ variant: 'outline' }))}>
