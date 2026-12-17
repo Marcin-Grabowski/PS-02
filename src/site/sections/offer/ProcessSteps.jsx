@@ -17,8 +17,7 @@ const COLUMNS = {
  * steps, FundingSteps) i kroki współpracy dla firm (Section / Cooperation steps, 8476:17192).
  * - `steps` to propsy CardInfo (`number` albo `icon`, `title`, `description`), 3 lub 4 kroki;
  * - `cta` to opcjonalne `{ label, href }`;
- * - `mobileStart` (Figma 8269:21363, Dofinansowanie): poniżej `sm` nagłówek do lewej, mniejszy (30/36), plakietka bez
- *   wersalików w kolorze important, numery „01” i 16 px między kartami;
+ * - `mobileStart` (Figma 8269:21363, Dofinansowanie): poniżej `sm` nagłówek do lewej, mniejszy (30/36), numery „01” i 16 px między kartami;
  * - padding bazowy to 48 px góra i dół; większy (zależy od sąsiada w Figmie) podaje `className`.
  * Nazwę sekcji dla czytnika (`aria-labelledby`) daje `useId`, więc instancji może być dowolnie wiele.
  */
@@ -37,14 +36,7 @@ export default function ProcessSteps({ badge, title, description, steps, cta, mo
             mobileStart && 'max-sm:w-full max-sm:items-start max-sm:text-left',
           )}
         >
-          <Badge
-            variant="ghost"
-            color="neutral"
-            className={
-              mobileStart &&
-              'max-sm:font-normal max-sm:tracking-normal max-sm:text-badge-important-foreground max-sm:normal-case'
-            }
-          >
+          <Badge variant="ghost" color="neutral">
             {badge}
           </Badge>
           {/* hyphens-auto + wrap-break-word: przy 320 px długi wyraz (np. „dofinansowaniem”, 40 px) jest szerszy

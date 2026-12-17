@@ -53,7 +53,7 @@ export function CardTeacher({ photo, name, role, subjects, items, tag, className
           </ul>
         )}
         {tag && (
-          <Badge variant="ghost" size="sm" color="neutral" className="self-start">
+          <Badge variant="ghost" color="neutral" className="self-start">
             {tag}
           </Badge>
         )}

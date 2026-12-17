@@ -83,8 +83,8 @@ export default function Admissions() {
           <AdmissionsHero />
         </>
       )}
-      <EnrollmentMethods tabsSurface="light" mobileSelect />
-      <FundingSteps />
+      <EnrollmentMethods tabsSurface="light" mobileSelect mobileStart />
+      <FundingSteps mobileStart />
       <CtaFinal {...CTA} />
       {/* Figma: padding góra i dół 48 px (nad sekcją jest CTA, a nie sąsiad wymagający 96), nagłówek w stylu h2/medium. */}
       <LongCourses {...ANNUAL_COURSES} className="lg:py-12" titleClassName="font-medium" />

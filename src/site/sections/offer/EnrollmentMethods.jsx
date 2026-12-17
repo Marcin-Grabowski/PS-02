@@ -54,8 +54,7 @@ const DESCRIPTION =
  *
  * Ten sam układ ma Section / Funding paths (FundingPaths), więc domyślna treść to zapisy, a druga
  * sekcja podaje własną propsami: `badge`, `title`, `description`, `paths`, `tabsLabel`, `tabsSurface` i `mobileSelect` (EnrollmentPanel).
- * `mobileStart` (Figma 8266:23888, Dofinansowanie): poniżej `sm` nagłówek sekcji jest wyrównany do lewej, mniejszy (30/36)
- * i z plakietką bez wersalików.
+ * `mobileStart` (Figma 8266:23888, Dofinansowanie): poniżej `sm` nagłówek sekcji jest wyrównany do lewej, mniejszy (30/36).
  * `id` nagłówka jest stały, więc na jednej stronie ta sekcja może być tylko raz.
  */
 export default function EnrollmentMethods({
@@ -84,11 +83,7 @@ export default function EnrollmentMethods({
             mobileStart && 'max-sm:w-full max-sm:items-start max-sm:text-left',
           )}
         >
-          <Badge
-            variant="ghost"
-            color="white"
-            className={mobileStart && 'max-sm:font-medium max-sm:tracking-normal max-sm:normal-case'}
-          >
+          <Badge variant="ghost" color="white">
             {badge}
           </Badge>
           <h2
