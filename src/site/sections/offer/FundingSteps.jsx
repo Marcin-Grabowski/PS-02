@@ -27,14 +27,15 @@ const STEPS = [
 
 /**
  * Figma: Section / Enrollment steps (4 kroki z numerem, układ w ProcessSteps). Padding z Figmy: góra 96 px
- * (padding/section/y), dół 48 px. Wersji mobile w Figmie nie ma, więc tam odstępy są jak w innych sekcjach
- * (py-12).
+ * (padding/section/y), dół 48 px. Na mobile odstępy to py-12; układ tekstów z mobilnej
+ * makiety Dofinansowania włącza `mobileStart`.
  * Propsy `title` i `description` są dla podstrony Dofinansowanie (Figma: Section / Funding steps), gdzie
  * kroki są te same, a nagłówek inny. Wartości domyślne to teksty z Rekrutacji.
  */
 export default function FundingSteps({
   title = 'Zapis z dofinansowaniem',
   description = 'Jeśli za kurs płaci urząd pracy albo pracodawca, zacznij od wniosku.',
+  mobileStart,
 }) {
   return (
     <ProcessSteps
@@ -42,6 +43,7 @@ export default function FundingSteps({
       title={title}
       description={description}
       steps={STEPS}
+      mobileStart={mobileStart}
       className="lg:pt-24"
     />
   )

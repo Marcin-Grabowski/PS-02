@@ -83,6 +83,7 @@ export default function FundingPaths() {
       tabsLabel="Ścieżka finansowania"
       tabsSurface="light"
       mobileSelect
+      mobileStart
       paths={PATHS}
     />
   )

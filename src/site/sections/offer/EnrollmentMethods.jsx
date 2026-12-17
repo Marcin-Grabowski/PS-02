@@ -4,6 +4,7 @@ import { EnrollmentPanel } from '@/components/ui/enrollment-panel.jsx'
 import { SEKRETARIAT_EMAIL } from '@/lib/contact.js'
 import reviewingImage from '@/assets/admissions/people-reviewing-study-materials.jpg'
 import lectureImage from '@/assets/admissions/people-classroom-lecture.jpg'
+import { cn } from '@/lib/utils'
 
 // Treść pochodzi z Figmy (Enrollment / Panel, path=roczne i krotkie). Zdjęcie ścieżki rocznej to
 // „people-reviewing-study-materials”, a krótkiej „people-classroom-lecture” (domyślne w komponencie).
@@ -53,6 +54,8 @@ const DESCRIPTION =
  *
  * Ten sam układ ma Section / Funding paths (FundingPaths), więc domyślna treść to zapisy, a druga
  * sekcja podaje własną propsami: `badge`, `title`, `description`, `paths`, `tabsLabel`, `tabsSurface` i `mobileSelect` (EnrollmentPanel).
+ * `mobileStart` (Figma 8266:23888, Dofinansowanie): poniżej `sm` nagłówek sekcji jest wyrównany do lewej, mniejszy (30/36)
+ * i z plakietką bez wersalików.
  * `id` nagłówka jest stały, więc na jednej stronie ta sekcja może być tylko raz.
  */
 export default function EnrollmentMethods({
@@ -63,6 +66,7 @@ export default function EnrollmentMethods({
   tabsLabel,
   tabsSurface,
   mobileSelect,
+  mobileStart,
 }) {
   return (
     <section
@@ -74,11 +78,23 @@ export default function EnrollmentMethods({
         className="pointer-events-none absolute top-[-64.87px] -left-11.75 size-55.5 rounded-full bg-decoration-primary opacity-20 blur-2xl"
       />
       <div className="section-container relative flex flex-col items-center gap-8 lg:gap-12">
-        <div className="flex max-w-210.5 flex-col items-center gap-4 text-center text-white">
-          <Badge variant="ghost" color="white">
+        <div
+          className={cn(
+            'flex max-w-210.5 flex-col items-center gap-4 text-center text-white',
+            mobileStart && 'max-sm:w-full max-sm:items-start max-sm:text-left',
+          )}
+        >
+          <Badge
+            variant="ghost"
+            color="white"
+            className={mobileStart && 'max-sm:font-medium max-sm:tracking-normal max-sm:normal-case'}
+          >
             {badge}
           </Badge>
-          <h2 id="enrollment-methods-title" className="text-h2 text-balance">
+          <h2
+            id="enrollment-methods-title"
+            className={cn('text-h2 text-balance', mobileStart && 'max-sm:text-wrap max-sm:text-[30px] max-sm:leading-9 max-sm:tracking-[-0.6px]')}
+          >
             {title}
           </h2>
           <p className="max-w-156 text-body-md">{description}</p>

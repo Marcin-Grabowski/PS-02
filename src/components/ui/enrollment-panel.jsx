@@ -17,7 +17,8 @@ import checkIcon from '@/assets/icons/check.svg'
  * - `paths`: lista { value, tab, title, description, steps, image }; `steps` to teksty albo elementy
  *   (np. z ContactLink do e-maila; lista jest stała, więc kluczem jest indeks), a `image`
  *   to { src, width, height } (zdjęcie ozdobne, alt pusty);
- * - `mobileSelect`: poniżej `sm` zamiast zakładek lista wyboru (Select variant="pill", jak w FilteredList).
+ * - `mobileSelect`: poniżej `sm` zamiast zakładek lista wyboru (Select variant="pill", jak w FilteredList), 16 px nad
+ *   tytułem ścieżki, a tytuł w body/md/semibold (Figma: Funding / Mobile path picker).
  */
 export function EnrollmentPanel({ paths, tabsLabel = 'Ścieżka zapisu', tabsSurface = 'dark', mobileSelect = false, className }) {
   const [active, setActive] = useState(paths[0].value)
@@ -28,7 +29,7 @@ export function EnrollmentPanel({ paths, tabsLabel = 'Ścieżka zapisu', tabsSur
       surface={tabsSurface}
       value={active}
       onValueChange={setActive}
-      className={cn('w-full items-center gap-8', className)}
+      className={cn('w-full items-center gap-8', mobileSelect && 'max-sm:gap-4', className)}
     >
       <TabsList aria-label={tabsLabel} className={mobileSelect ? 'max-sm:hidden' : undefined}>
         {paths.map(({ value, tab }) => (
@@ -52,7 +53,7 @@ export function EnrollmentPanel({ paths, tabsLabel = 'Ścieżka zapisu', tabsSur
         <TabsContent key={value} value={value} className="grid w-full grid-cols-1 gap-8 lg:grid-cols-2">
           <div className={cn('flex flex-col justify-center gap-4 self-center text-white', !steps && 'lg:pr-8')}>
             <div className="flex flex-col gap-4">
-              <h3 className="text-h4">{title}</h3>
+              <h3 className={cn('text-h4', mobileSelect && 'max-sm:text-body-md max-sm:font-semibold')}>{title}</h3>
               <p className="text-body-md">{description}</p>
             </div>
             {steps && (
