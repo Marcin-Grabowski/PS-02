@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import CookieConsent from '@/components/cookie/CookieConsent.jsx'
 import Header from '@/site/sections/layout/Header.jsx'
 import Footer from '@/site/sections/layout/Footer.jsx'
 import Home from '@/site/Home.jsx'
@@ -78,6 +79,8 @@ function App() {
       >
         Przejdź do treści
       </a>
+      {/* Przed nagłówkiem: klawiatura i czytnik trafiają na baner od razu. */}
+      <CookieConsent />
       <Header />
       <main id="main" tabIndex={-1}>
         {course ? <CoursePage slug={course.slug} /> : StaticPage ? <StaticPage /> : <Home />}

@@ -1,3 +1,5 @@
+import { Dialog } from '@base-ui/react/dialog'
+import { cookieDialog } from '@/components/cookie/cookie-dialog.js'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { Icon } from '@/components/ui/icon.jsx'
 import { Logo } from '@/components/ui/logo.jsx'
@@ -212,6 +214,11 @@ export default function Footer() {
                 <a {...linkProps(COMPLAINTS_PATH)} className={TEXT_LINK_CLASS}>
                   Procedura reklamacyjna
                 </a>
+              </li>
+              <li>
+                <Dialog.Trigger handle={cookieDialog} className={cn(TEXT_LINK_CLASS, 'cursor-pointer')}>
+                  Ustawienia cookies
+                </Dialog.Trigger>
               </li>
             </ul>
           </div>

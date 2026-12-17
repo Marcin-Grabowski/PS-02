@@ -27,7 +27,7 @@ export default function AboutHero() {
       className="section-gutter flex flex-col items-center pb-12 lg:pb-24"
     >
       <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <div className="flex flex-col items-start justify-center gap-6 py-8 lg:min-h-117 lg:pr-8">
+        <div className="flex flex-col items-start justify-center gap-6 py-8 max-sm:pt-0 lg:min-h-117 lg:pr-8">
           <div className="flex w-full flex-col gap-6 text-foreground">
             {/* Figma: prawy padding 80 px ma tylko nagłówek z leadem, lista punktów jest szersza. */}
             <div className="flex flex-col gap-4 lg:pr-20">

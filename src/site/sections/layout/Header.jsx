@@ -287,7 +287,8 @@ export default function Header() {
             positioner={panelPosition(containerRef)}
             className="hidden flex-1 items-center justify-between lg:flex"
           >
-            <NavigationMenuList className="flex items-center gap-6">
+            {/* Od lg do xl odstęp 16 px zamiast 24, żeby linki i najdłuższy przycisk („Zapisz się na kurs”) mieściły się w wierszu. */}
+            <NavigationMenuList className="flex items-center gap-4 xl:gap-6">
               {NAV_LINKS.map(({ label, href, items, mega }) => (
                 <NavigationMenuItem key={label} value={label}>
                   {mega ? (

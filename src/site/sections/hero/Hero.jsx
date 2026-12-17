@@ -9,7 +9,7 @@ import { GoogleRating } from '@/components/ui/google-rating.jsx'
 
 export default function Hero() {
   return (
-    <section className="section-gutter flex flex-col items-center gap-2 pt-28 pb-12 sm:pt-24 sm:pb-16 lg:pt-40 lg:pb-24">
+    <section className="section-gutter flex flex-col items-center gap-2 pt-24 pb-12 sm:pb-16 lg:pt-40 lg:pb-24">
       <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div className="flex flex-col items-start justify-center gap-8 lg:gap-6 lg:py-8">
           <div className="flex w-full flex-col gap-6">

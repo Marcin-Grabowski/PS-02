@@ -26,6 +26,14 @@ const sections = [
     paragraphs: ['Szkoła chroni dane osobowe. Udostępnia je wyłącznie uprawnionym organom, gdy wymagają tego przepisy. Przetwarzanie obejmuje zbieranie, przechowywanie, opracowywanie i usuwanie danych, a także ich udostępnianie zgodnie z prawem, w szczególności z RODO.'],
   },
   {
+    id: 'cookies',
+    title: 'Pliki cookies',
+    paragraphs: [
+      'Strona nie używa plików cookies analitycznych ani reklamowych i nie ładuje skryptów śledzących.',
+      'W pamięci Twojej przeglądarki zapisujemy tylko wybór z okna cookies, żeby nie pokazywać go przy każdej wizycie. Ustawienia otworzysz przyciskiem „Ustawienia cookies” w stopce, a zapis usuniesz, czyszcząc dane witryny w przeglądarce.',
+    ],
+  },
+  {
     id: 'prawa',
     title: 'Twoje prawa',
     paragraphs: ['Jeśli zapisujesz się na kurs lub otrzymujesz newsletter, możesz skorzystać z następujących praw.'],
@@ -39,7 +47,7 @@ export default function PrivacyPolicy() {
     <>
       <PageBreadcrumb items={[{ label: title, href: PRIVACY_PATH }]} />
       <Legal1
-        className="section-gutter py-8 md:py-12"
+        className="section-gutter py-8 max-sm:pt-0 md:py-12"
         heading={title}
         updated={null}
         contactEmail={null}

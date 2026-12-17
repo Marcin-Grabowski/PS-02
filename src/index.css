@@ -33,6 +33,10 @@
       padding-bottom: 6rem;
     }
   }
+  /* Baner cookies leży nad paskiem zapisu, więc pasek znika, żeby nie łapał fokusu pod spodem. */
+  html:has([data-slot='cookie-banner']) [data-slot='sticky-cta'] {
+    visibility: hidden;
+  }
   * {
     @apply border-border outline-ring/50;
   }
