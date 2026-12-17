@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge.jsx'
+import { CardInfo } from '@/components/ui/card/card-info.jsx'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import ComplaintRules from '@/site/sections/content/ComplaintRules.jsx'
-import ProcessSteps from '@/site/sections/offer/ProcessSteps.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { SEKRETARIAT_EMAIL } from '@/lib/contact.js'
@@ -36,7 +36,7 @@ const CTA = {
 
 /**
  * Podstrona Procedura reklamacyjna. Figma nie ma tej ramki, więc jest złożona z istniejących sekcji:
- * nagłówek, kroki (ProcessSteps), pełne zasady (ComplaintRules) i CTA final.
+ * nagłówek z trzema krokami (CardInfo), pełne zasady (ComplaintRules) i CTA final.
  */
 export default function Complaints() {
   usePageTitle('Procedura reklamacyjna')
@@ -45,27 +45,33 @@ export default function Complaints() {
     <>
       <PageBreadcrumb items={BREADCRUMB} />
       <section aria-labelledby="complaints-title" className="section-gutter flex flex-col items-center pb-12">
-        <div className="section-container flex flex-col items-center gap-4 text-center text-foreground">
-          <Badge variant="ghost" color="neutral" className="whitespace-normal">
-            Obowiązuje od 10 lipca 2021 r.
-          </Badge>
-          <h1
-            id="complaints-title"
-            className="max-w-210.5 text-h1 hyphens-auto wrap-break-word max-sm:hyphens-manual sm:text-balance max-sm:text-[36px] max-sm:leading-11 max-sm:tracking-[-0.8px]"
-          >
-            Procedura reklamacyjna
-          </h1>
-          <p className="max-w-131 text-body-md text-muted-foreground">
-            Kurs nie przebiegł zgodnie z ofertą? Sprawdź, jak złożyć reklamację i kiedy dostaniesz odpowiedź.
-          </p>
+        <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
+          <div className="flex flex-col items-center gap-4 text-center text-foreground">
+            <Badge variant="ghost" color="neutral" className="whitespace-normal">
+              Obowiązuje od 10 lipca 2021 r.
+            </Badge>
+            <h1
+              id="complaints-title"
+              className="max-w-210.5 text-h1 hyphens-auto wrap-break-word max-sm:hyphens-manual sm:text-balance max-sm:text-[36px] max-sm:leading-11 max-sm:tracking-[-0.8px]"
+            >
+              Procedura reklamacyjna
+            </h1>
+            <p className="max-w-131 text-body-md text-muted-foreground">
+              Kurs nie przebiegł zgodnie z ofertą? Zobacz w 3 krokach, jak złożyć reklamację i kiedy dostaniesz odpowiedź.
+            </p>
+          </div>
+
+          {/* Bez widocznego drugiego tytułu; h2 dla czytnika zachowuje kolejność nagłówków (h1 → h2 → h3). */}
+          <h2 className="sr-only">Reklamacja w 3 krokach</h2>
+          <ol className="grid w-full grid-cols-1 gap-8 lg:grid-cols-3">
+            {STEPS.map((step) => (
+              <li key={step.title} className="flex">
+                <CardInfo background="white" {...step} className="w-full" />
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
-      <ProcessSteps
-        badge="Jak to wygląda"
-        title="Reklamacja w 3 krokach"
-        description="Od zgłoszenia do naszej odpowiedzi."
-        steps={STEPS}
-      />
       <ComplaintRules />
       <CtaFinal {...CTA} className="lg:pb-24" />
     </>
