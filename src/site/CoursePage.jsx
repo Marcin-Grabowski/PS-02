@@ -2,6 +2,8 @@ import CourseIntro from '@/site/course/CourseIntro.jsx'
 import CourseAnchorNav from '@/site/sections/layout/CourseAnchorNav.jsx'
 import CourseContent from '@/site/course/CourseContent.jsx'
 import CourseOffer from '@/site/course/CourseOffer.jsx'
+import EnrollmentBar from '@/site/sections/layout/EnrollmentBar.jsx'
+import { ANNUAL_PRICE } from '@/site/enrollment.js'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { getLongCourse } from '@/site/long-courses.js'
 import { getLongCourseContent } from '@/site/long-course-content.js'
@@ -31,6 +33,7 @@ export default function CoursePage({ slug }) {
       <CourseAnchorNav />
       <CourseContent title={title} slug={slug} />
       <CourseOffer title={title} />
+      <EnrollmentBar price={`${ANNUAL_PRICE.monthly} ${ANNUAL_PRICE.monthlyUnit}`} note={ANNUAL_PRICE.monthlyNote} />
     </>
   )
 }

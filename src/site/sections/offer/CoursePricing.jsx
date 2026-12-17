@@ -1,11 +1,11 @@
 import { Badge } from '@/components/ui/badge.jsx'
 import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { PHONES } from '@/lib/contact.js'
-import { ENROLLMENT_END_YEAR, ENROLLMENT_START_YEAR } from '@/site/enrollment.js'
+import { ANNUAL_PRICE, ENROLLMENT_END_YEAR, ENROLLMENT_START_YEAR } from '@/site/enrollment.js'
 import { FUNDING_PATH } from '@/site/routes.js'
 import { PricingAnnualPayment } from '@/components/ui/pricing-annual-payment.jsx'
 
-// Spacje w kwotach są niełamliwe (U+00A0), żeby „739 zł” i „8 129 zł” nie rozchodziły się na dwie linie.
+// Kwoty są w enrollment.js.
 // Treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero), a lista
 // „Cena obejmuje” pochodzi z kursu Web Designer UI/UX.
 const PAYMENTS = [
@@ -13,15 +13,15 @@ const PAYMENTS = [
     value: 'raty',
     tab: 'Raty 0%',
     title: 'Płatność w ratach',
-    price: '739 zł',
-    unit: '/ miesiąc',
-    note: '11 rat 0% · razem 8 129 zł',
+    price: ANNUAL_PRICE.monthly,
+    unit: ANNUAL_PRICE.monthlyUnit,
+    note: ANNUAL_PRICE.monthlyNote,
   },
   {
     value: 'calosc',
     tab: 'Płatność jednorazowa',
     title: 'Cena całego kursu',
-    price: '8 129 zł',
+    price: ANNUAL_PRICE.total,
     note: 'Płatność jednorazowa za cały kurs',
   },
 ]

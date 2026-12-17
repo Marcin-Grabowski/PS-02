@@ -23,6 +23,16 @@
   html:has([data-slot='anchor-nav']) {
     --chrome-top: 8.5rem;
   }
+  /* Pasek zapisu (StickyCta) zasłania dół okna poniżej lg: miejsce na niego pod stopką i przy przewijaniu
+     do elementu z fokusem (WCAG 2.4.11). 6rem mieści pasek także wtedy, gdy tekst łamie się na trzy wiersze. */
+  @media (width < 64rem) {
+    html:has([data-slot='sticky-cta']) {
+      scroll-padding-bottom: 6rem;
+    }
+    html:has([data-slot='sticky-cta']) main ~ footer {
+      padding-bottom: 6rem;
+    }
+  }
   * {
     @apply border-border outline-ring/50;
   }

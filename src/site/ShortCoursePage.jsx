@@ -2,6 +2,8 @@ import ShortCourseIntro from '@/site/short-course/ShortCourseIntro.jsx'
 import ShortCourseAnchorNav from '@/site/sections/layout/ShortCourseAnchorNav.jsx'
 import ShortCourseContent from '@/site/short-course/ShortCourseContent.jsx'
 import ShortCourseOffer from '@/site/short-course/ShortCourseOffer.jsx'
+import EnrollmentBar from '@/site/sections/layout/EnrollmentBar.jsx'
+import { SHORT_PRICE } from '@/site/enrollment.js'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { SHORT_COURSE_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
 
@@ -34,6 +36,7 @@ export default function ShortCoursePage() {
       <ShortCourseAnchorNav />
       <ShortCourseContent />
       <ShortCourseOffer title={TITLE} terms={TERMS} />
+      <EnrollmentBar price={`${SHORT_PRICE.total} ${SHORT_PRICE.unit}`} note={SHORT_PRICE.barNote} />
     </>
   )
 }

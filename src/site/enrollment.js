@@ -9,3 +9,17 @@ export const ENROLLMENT_SEASON = `${ENROLLMENT_START_YEAR}/${ENROLLMENT_END_YEAR
 export const ENROLLMENT_DEADLINE = '30 września'
 // Plakietka naboru z hero podstron i strony głównej.
 export const ENROLLMENT_BADGE = `Nabór na kursy roczne ${ENROLLMENT_SEASON} · do ${ENROLLMENT_DEADLINE}`
+
+// Ceny kursów (na razie wspólne dla wszystkich kursów danego rodzaju): sekcja „Cena” i pasek zapisu na mobile
+// biorą je stąd. Spacje w kwotach są niełamliwe (U+00A0).
+export const ANNUAL_PRICE = {
+  monthly: '739 zł',
+  monthlyUnit: '/ miesiąc',
+  monthlyNote: '11 rat 0% · razem 8 129 zł',
+  total: '8 129 zł',
+}
+export const SHORT_PRICE = {
+  total: '880 zł',
+  unit: 'brutto',
+  barNote: '14 godz. · online',
+}

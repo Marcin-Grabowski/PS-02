@@ -1,16 +1,17 @@
 import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { PHONES } from '@/lib/contact.js'
+import { SHORT_PRICE } from '@/site/enrollment.js'
 import { FUNDING_PATH } from '@/site/routes.js'
 import CoursePricing from '@/site/sections/offer/CoursePricing.jsx'
 
 // Figma: Section / Pricing (7694:65645). Kurs krótki ma jedną płatność za całość, więc bez zakładek.
-// Spacje w kwocie są niełamliwe (U+00A0).
+// Kwota jest w enrollment.js.
 const PAYMENTS = [
   {
     value: 'calosc',
     title: 'Cena całego kursu',
-    price: '880 zł',
-    unit: 'brutto',
+    price: SHORT_PRICE.total,
+    unit: SHORT_PRICE.unit,
     note: 'Cała kwota przed rozpoczęciem kursu',
   },
 ]
