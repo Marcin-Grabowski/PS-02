@@ -76,11 +76,11 @@ export default function CourseProgram({ badge, heading = 'Program kursu', lead =
         className="pointer-events-none absolute -top-16.5 -left-11.75 size-55.5 rounded-full bg-decoration-primary opacity-20 blur-2xl"
       />
       <div className="section-container relative grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <div className="flex flex-col items-start gap-6 self-start text-white">
-          <Badge variant="ghost" size="sm" color="white" className="font-normal">
+        <div className="flex flex-col items-start gap-4 self-start text-white sm:gap-6">
+          <Badge variant="ghost" size="sm" color="white" className="max-sm:py-0.5 sm:font-normal">
             {badge}
           </Badge>
-          <h2 id="program-title" className="text-h2">
+          <h2 id="program-title" className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
             {heading}
           </h2>
           <p className="text-body-md">{lead}</p>
@@ -88,7 +88,8 @@ export default function CourseProgram({ badge, heading = 'Program kursu', lead =
         <Accordion theme="dark" defaultValue={[0]}>
           {modules.map(({ title, subtitle, ...content }, index) => (
             <AccordionItem key={title} value={index}>
-              <AccordionTrigger>
+              {/* Mobile: pole dotyku min. 44 px; ujemny margines zostawia układ karty bez zmian. */}
+              <AccordionTrigger className="max-sm:-my-3 max-sm:py-3">
                 <span className="flex min-w-0 flex-1 flex-col gap-2">
                   {title}
                   {subtitle && <span className="font-normal">{subtitle}</span>}

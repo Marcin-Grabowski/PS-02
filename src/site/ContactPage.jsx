@@ -28,7 +28,7 @@ const PLACE_ITEMS = [
   ADDRESS,
   SECRETARIAT_HOURS,
   <Fragment key="phone">
-    Telefon: <ContactLink href={PHONES[0].href}>{PHONES[0].label}</ContactLink>
+    Telefon: <ContactLink href={PHONES[0].href} className="max-sm:-my-2.5 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{PHONES[0].label}</ContactLink>
   </Fragment>,
 ]
 

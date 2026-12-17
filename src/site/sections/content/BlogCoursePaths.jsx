@@ -69,7 +69,7 @@ export default function BlogCoursePaths() {
                 description={
                   <>
                     <span className="block">{text}</span>
-                    <a href={link.href} className={cn(buttonVariants({ variant: 'link', size: 'link' }), 'mt-5')}>
+                    <a href={link.href} className={cn(buttonVariants({ variant: 'link', size: 'link' }), 'mt-5 max-sm:-mb-2.5 max-sm:h-11')}>
                       {link.label}
                     </a>
                   </>

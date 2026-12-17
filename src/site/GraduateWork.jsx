@@ -27,7 +27,7 @@ const CTA = {
 }
 
 /**
- * Podstrona Prace absolwentów: hero (z okruszkami, jak na liście kursów: bez wysokości ekranu i oceny Google, zakładki przy dolnej krawędzi pierwszego ekranu) i sekcja na galerię prac (na razie kopia listy kursów krótkich) i CtaFinal.
+ * Podstrona Prace absolwentów: hero (z okruszkami, jak na liście kursów: bez wysokości ekranu i oceny Google, zakładki przy dolnej krawędzi pierwszego ekranu) galeria prac (GraduateWorkSection) i CtaFinal.
  * Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function GraduateWork() {

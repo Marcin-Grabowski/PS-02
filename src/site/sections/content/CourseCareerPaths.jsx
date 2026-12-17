@@ -23,6 +23,10 @@ const CARDS = [
 const DESCRIPTION =
   'Umiejętności z programu odpowiadają zadaniom web designera, projektanta UI i grafika tworzącego materiały do internetu. Zatrudnienie zależy także od portfolio i doświadczenia.'
 
+// Mobile (Figma 8532:4417): karta 72 px (radius xl, padding 16, ikona 40 px, oba wiersze 14/20, bez cienia).
+const MOBILE_CARD =
+  'w-full max-sm:h-auto max-sm:rounded-xl max-sm:p-4 max-sm:shadow-none max-sm:[&_p]:text-sm max-sm:[&_p]:leading-5'
+
 /**
  * Props (`description`, `cards`, `category`) pozwalają podać treść innego kursu rocznego; domyślne to Web Designer UI/UX.
  * Figma: „career-paths”, czyli Section / Media split (media=left, content=cards), jak CourseLearn.
@@ -42,7 +46,7 @@ export default function CourseCareerPaths({ category = 'web-i-ux', description =
       badge="Ścieżki zawodowe"
       title="Gdzie możesz pracować po kursie?"
       description={description}
-      cards={cards}
+      cards={cards.map((card) => ({ ...card, compactOnMobile: true, className: MOBILE_CARD }))}
       cardsCategory={category}
     />
   )

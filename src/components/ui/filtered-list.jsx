@@ -11,11 +11,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs.j
  * - `filters` to [{ label, pick }]: `pick(items)` zwraca pozycje filtra w kolejności wyświetlania, a bez
  *   `pick` filtr pokazuje wszystkie;
  * - `items`, `getKey(item)` i `renderItem(item)`: dane i karta;
- * - `moreLabel(n)` to napis przycisku, gdzie n to liczba pozycji, które dojdą po kliknięciu.
+ * - `moreLabel(n)` to napis przycisku, gdzie n to liczba pozycji, które dojdą po kliknięciu;
+ * - z `lessLabel` przycisk odsłania od razu wszystkie pozycje, a potem (z tym napisem) zwija do pierwszej porcji.
  * Zmiana filtra wraca do pierwszej porcji. Po „Pokaż kolejne” fokus trafia na pierwszą nową kartę
  * (WCAG 2.4.3 A), a liczbę widocznych pozycji ogłasza `role="status"` (WCAG 4.1.3 AA).
  */
-export function FilteredList({ label, filters, items, getKey, renderItem, pageSize = 6, moreLabel }) {
+export function FilteredList({ label, filters, items, getKey, renderItem, pageSize = 6, moreLabel, lessLabel }) {
   const [active, setActive] = useState(filters[0].label)
   const [count, setCount] = useState(pageSize)
   const listRef = useRef(null)
@@ -24,7 +25,9 @@ export function FilteredList({ label, filters, items, getKey, renderItem, pageSi
   const { pick } = filters.find((filter) => filter.label === active)
   const results = pick ? pick(items) : items
   const visible = results.slice(0, count)
-  const next = Math.min(pageSize, results.length - visible.length)
+  const hidden = results.length - visible.length
+  const next = lessLabel ? hidden : Math.min(pageSize, hidden)
+  const canCollapse = Boolean(lessLabel) && !next && results.length > pageSize
 
   useEffect(() => {
     if (focusIndex.current === null) return
@@ -41,7 +44,14 @@ export function FilteredList({ label, filters, items, getKey, renderItem, pageSi
 
   function showMore() {
     focusIndex.current = visible.length
-    setCount(count + pageSize)
+    setCount(lessLabel ? results.length : count + pageSize)
+  }
+
+  // Po zwinięciu lista się skraca: przycisk (z fokusem) zostaje w widoku.
+  function showLess(event) {
+    const button = event.currentTarget
+    setCount(pageSize)
+    requestAnimationFrame(() => button.scrollIntoView({ block: 'center', behavior: 'instant' }))
   }
 
   return (
@@ -87,9 +97,9 @@ export function FilteredList({ label, filters, items, getKey, renderItem, pageSi
       <p role="status" className="sr-only">
         {`Wyświetlono ${visible.length} z ${results.length}`}
       </p>
-      {next > 0 && (
-        <Button variant="outline" onClick={showMore} className="max-sm:w-full">
-          {moreLabel(next)}
+      {(next > 0 || canCollapse) && (
+        <Button variant="outline" onClick={canCollapse ? showLess : showMore} className="max-sm:w-full">
+          {canCollapse ? lessLabel : moreLabel(next)}
         </Button>
       )}
     </div>

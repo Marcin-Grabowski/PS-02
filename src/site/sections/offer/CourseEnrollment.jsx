@@ -35,8 +35,8 @@ const STEPS = [
 
 /**
  * Figma: Section / Enrollment steps (wariant Section / Cards: basic, 4 kolumny, jak CourseAudience;
- * Card w kodzie to CardInfo z numerem zamiast ikony). Padding góra i dół 48 px. Wersji mobile w
- * Figmie nie ma, więc tam karty układają się w 1 kolumnę (od sm w 2). id „jak-sie-zapisac” to cel
+ * Card w kodzie to CardInfo z numerem zamiast ikony). Padding góra i dół 48 px. Mobile (Figma 8511:3609):
+ * tekst do lewej, h2 30/36, 1 kolumna z odstępem 16 px (od sm 2 kolumny). id „jak-sie-zapisac” to cel
  * siódmego linku w CourseAnchorNav; anchor-top zostawia po przewinięciu miejsce pod nagłówkiem
  * strony i paskiem menu (112 + 48 px paddingu).
  */
@@ -48,11 +48,11 @@ export default function CourseEnrollment() {
       className="section-gutter flex flex-col items-center py-12 anchor-top-28"
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
-        <div className="flex flex-col items-center gap-4 text-center text-foreground">
-          <Badge variant="ghost" size="sm" color="important" className="font-normal">
+        <div className="flex w-full flex-col items-start gap-4 text-foreground sm:items-center sm:text-center">
+          <Badge variant="ghost" size="sm" color="important" className="max-sm:py-1 sm:font-normal">
             Zapisy
           </Badge>
-          <h2 id="course-enrollment-title" className="text-h2 max-w-210.5">
+          <h2 id="course-enrollment-title" className="max-w-210.5 text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
             Jak zapisać się na kurs roczny?
           </h2>
           <p className="max-w-156 text-body-md">
@@ -61,7 +61,7 @@ export default function CourseEnrollment() {
           </p>
         </div>
 
-        <ol className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
           {STEPS.map((step) => (
             <li key={step.number} className="flex">
               <CardInfo background="white" {...step} className="w-full" />

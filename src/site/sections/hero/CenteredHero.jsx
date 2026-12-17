@@ -59,7 +59,7 @@ export default function CenteredHero({
             </Badge>
             <div className="flex w-full flex-col items-center gap-4">
               {/* hyphens-auto + wrap-break-word: przy 320 px długi wyraz się dzieli, a nie wypycha strony (WCAG 1.4.10). */}
-              <h1 id={id} className="text-h1 text-foreground hyphens-auto wrap-break-word sm:text-balance">
+              <h1 id={id} className="text-h1 text-foreground hyphens-auto wrap-break-word max-sm:hyphens-manual sm:text-balance max-sm:text-[36px] max-sm:leading-11 max-sm:tracking-[-0.8px]">
                 {title}
               </h1>
               <p className="max-w-131 text-body-md text-muted-foreground">{lead}</p>

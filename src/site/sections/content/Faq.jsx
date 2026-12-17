@@ -23,10 +23,10 @@ export default function Faq({ id, className, title, description, items, cta, not
     >
       <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div className="flex flex-col items-start gap-4 self-start">
-          <Badge variant="ghost" size="sm" color="important" className="font-normal">
+          <Badge variant="ghost" size="sm" color="important" className="sm:font-normal">
             FAQ
           </Badge>
-          <h2 id="faq-title" className="text-h2">
+          <h2 id="faq-title" className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
             {title}
           </h2>
           <p className="text-body-md text-muted-foreground">{description}</p>

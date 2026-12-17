@@ -29,7 +29,7 @@ export default function AdmissionsHero() {
           <GoogleRating className="text-foreground" />
           <div className="flex w-full flex-col items-center gap-4">
             {/* hyphens-auto + wrap-break-word: przy 320 px długi wyraz się dzieli, a nie wypycha strony (WCAG 1.4.10). */}
-            <h1 id="admissions-hero-title" className="text-h1 text-foreground hyphens-auto wrap-break-word">
+            <h1 id="admissions-hero-title" className="text-h1 text-foreground hyphens-auto wrap-break-word max-sm:hyphens-manual max-sm:text-[36px] max-sm:leading-11 max-sm:tracking-[-0.8px]">
               {HEADING}
             </h1>
             <p className="max-w-180 text-body-md text-muted-foreground">{LEAD}</p>

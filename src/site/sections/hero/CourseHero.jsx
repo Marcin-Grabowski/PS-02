@@ -51,7 +51,7 @@ export default function CourseHero({ title, lead, image }) {
       </div>
 
       <div className="flex w-full flex-col items-start gap-2">
-        <div className="flex flex-wrap items-center gap-3 sm:gap-2">
+        <div className="flex flex-wrap items-center gap-3 max-sm:w-full max-sm:flex-col max-sm:items-stretch sm:gap-2">
           <a href="#enrollment-form" className={cn(buttonVariants())}>
             Zapisz się na kurs
           </a>

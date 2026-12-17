@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Icon } from '@/components/ui/icon.jsx'
+import { Select } from '@/components/ui/select.jsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs.jsx'
 import { cn } from '@/lib/utils'
 import checkIcon from '@/assets/icons/check.svg'
@@ -14,23 +16,37 @@ import checkIcon from '@/assets/icons/check.svg'
  *   magenta/100, którego używa Funding paths także na ciemnym tle;
  * - `paths`: lista { value, tab, title, description, steps, image }; `steps` to teksty albo elementy
  *   (np. z ContactLink do e-maila; lista jest stała, więc kluczem jest indeks), a `image`
- *   to { src, width, height } (zdjęcie ozdobne, alt pusty).
+ *   to { src, width, height } (zdjęcie ozdobne, alt pusty);
+ * - `mobileSelect`: poniżej `sm` zamiast zakładek lista wyboru (Select variant="pill", jak w FilteredList).
  */
-export function EnrollmentPanel({ paths, tabsLabel = 'Ścieżka zapisu', tabsSurface = 'dark', className }) {
+export function EnrollmentPanel({ paths, tabsLabel = 'Ścieżka zapisu', tabsSurface = 'dark', mobileSelect = false, className }) {
+  const [active, setActive] = useState(paths[0].value)
+
   return (
     <Tabs
       data-slot="enrollment-panel"
       surface={tabsSurface}
-      defaultValue={paths[0].value}
+      value={active}
+      onValueChange={setActive}
       className={cn('w-full items-center gap-8', className)}
     >
-      <TabsList aria-label={tabsLabel}>
+      <TabsList aria-label={tabsLabel} className={mobileSelect ? 'max-sm:hidden' : undefined}>
         {paths.map(({ value, tab }) => (
           <TabsTrigger key={value} value={value}>
             {tab}
           </TabsTrigger>
         ))}
       </TabsList>
+      {mobileSelect && (
+        <Select
+          variant="pill"
+          aria-label={tabsLabel}
+          options={paths.map(({ tab }) => tab)}
+          value={paths.find((path) => path.value === active).tab}
+          onChange={(event) => setActive(paths.find((path) => path.tab === event.target.value).value)}
+          className="sm:hidden"
+        />
+      )}
 
       {paths.map(({ value, title, description, steps, image }) => (
         <TabsContent key={value} value={value} className="grid w-full grid-cols-1 gap-8 lg:grid-cols-2">

@@ -31,9 +31,8 @@ export default function AboutHero() {
           <div className="flex w-full flex-col gap-6 text-foreground">
             {/* Figma: prawy padding 80 px ma tylko nagłówek z leadem, lista punktów jest szersza. */}
             <div className="flex flex-col gap-4 lg:pr-20">
-              {/* max-sm:hyphens-auto: przy 320 px „komputerowej” (48 px) jest szersze niż kolumna, więc wyraz się dzieli
-                  (WCAG 1.4.10); od sm bez dzielenia, żeby „komputerowej” przechodziło w całości do następnego wiersza, jak w Figmie. */}
-              <h1 id="about-hero-title" className="text-h1 wrap-break-word max-sm:hyphens-auto">
+              {/* Mobile: h1 36/44, -0.8 px (jak na stronach kursów); przy 320 px wyrazy mieszczą się w całości. */}
+              <h1 id="about-hero-title" className="text-h1 wrap-break-word max-sm:text-[36px] max-sm:leading-11 max-sm:tracking-[-0.8px]">
                 {TITLE}
               </h1>
               <p className="text-body-md">{LEAD}</p>

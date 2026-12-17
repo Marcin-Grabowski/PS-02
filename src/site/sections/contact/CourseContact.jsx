@@ -16,15 +16,15 @@ export default function CourseContact({ title }) {
     <section
       id="enrollment-form"
       aria-labelledby="course-contact-title"
-      className="section-gutter flex flex-col items-center gap-12 pt-12 pb-12 anchor-top-28 lg:pb-24"
+      className="section-gutter flex flex-col items-center gap-8 sm:gap-12 pt-12 pb-12 anchor-top-28 lg:pb-24"
     >
-      <div className="flex w-full max-w-210.5 flex-col items-center gap-4 text-center">
-        <div className="flex flex-col items-center gap-6">
-          <div className="flex flex-col items-center gap-4">
+      <div className="flex w-full max-w-210.5 flex-col items-start gap-4 sm:items-center sm:text-center">
+        <div className="flex flex-col items-start gap-6 sm:items-center">
+          <div className="flex flex-col items-start gap-4 sm:items-center">
             <Badge variant="ghost" size="sm" color="important">
               Kontakt
             </Badge>
-            <h2 id="course-contact-title" className="text-h2">
+            <h2 id="course-contact-title" className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
               Zapisz się na {title}
             </h2>
             <p className="text-body-md text-muted-foreground">

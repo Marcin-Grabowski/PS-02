@@ -82,6 +82,7 @@ export default function FundingPaths() {
       description="Wybierz sytuację, która Cię opisuje. Przy każdej ścieżce piszemy, od czego zacząć i co przygotuje szkoła."
       tabsLabel="Ścieżka finansowania"
       tabsSurface="light"
+      mobileSelect
       paths={PATHS}
     />
   )

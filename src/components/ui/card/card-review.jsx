@@ -46,7 +46,7 @@ export function CardReview({ name, meta, rating = 5, text, initials, className, 
         </Avatar>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="truncate text-body-sm font-semibold text-foreground">{name}</p>
-          {meta && <p className="truncate text-xs text-muted-foreground">{meta}</p>}
+          {meta && <p className="truncate text-xs text-muted-foreground max-sm:wrap-break-word max-sm:whitespace-normal">{meta}</p>}
         </div>
         <img
           src={googleLogoSource}

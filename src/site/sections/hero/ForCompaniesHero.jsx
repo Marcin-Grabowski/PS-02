@@ -44,9 +44,8 @@ export default function ForCompaniesHero({ breadcrumb, quoteHref }) {
               </div>
 
               <div className="flex flex-col gap-4 text-foreground">
-                {/* max-sm:hyphens-auto: na wąskim ekranie długi wyraz się dzieli (WCAG 1.4.10), a od sm
-                    wiersze łamią się jak w Figmie. */}
-                <h1 id="for-companies-hero-title" className="text-h1 wrap-break-word max-sm:hyphens-auto">
+                {/* Mobile: h1 36/44, -0.8 px (jak na stronach kursów); przy 320 px wyrazy mieszczą się w całości. */}
+                <h1 id="for-companies-hero-title" className="text-h1 wrap-break-word max-sm:text-[36px] max-sm:leading-11 max-sm:tracking-[-0.8px]">
                   Szkolenia dopasowane do pracy Twojego zespołu
                 </h1>
                 <p className="text-body-md">{LEAD}</p>

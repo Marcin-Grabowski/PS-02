@@ -41,7 +41,7 @@ const CONTACTS = [
 // select-none z Button, żeby numer i adres dało się zaznaczyć i skopiować.
 const LINK_CLASS = cn(
   buttonVariants({ variant: 'tertiary', size: 'link' }),
-  'h-auto min-h-6 pb-0 text-left whitespace-normal wrap-anywhere text-inherit select-text',
+  'h-auto min-h-6 pb-0 max-sm:min-h-11 text-left whitespace-normal wrap-anywhere text-inherit select-text',
 )
 
 /** Na wąskim ekranie adres e-mail łamie się po „@”, a nie w środku domeny. */
@@ -106,7 +106,7 @@ export default function ContactHero() {
             <Badge variant="secondary" color="info" className="font-normal whitespace-normal">
               {BADGE}
             </Badge>
-            <h1 id="contact-hero-title" className="text-h1 text-foreground wrap-break-word max-sm:hyphens-auto sm:text-balance">
+            <h1 id="contact-hero-title" className="text-h1 text-foreground wrap-break-word sm:text-balance max-sm:text-[36px] max-sm:leading-11 max-sm:tracking-[-0.8px]">
               Skontaktuj się z nami
             </h1>
             <p className="text-body-md text-muted-foreground">{LEAD}</p>

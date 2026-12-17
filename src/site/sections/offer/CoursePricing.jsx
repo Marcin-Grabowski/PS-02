@@ -91,11 +91,11 @@ export default function CoursePricing({
       className="section-gutter flex anchor-top-28 flex-col items-center bg-page py-12"
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
-        <div className="flex max-w-210.5 flex-col items-center gap-4 text-center text-foreground">
-          <Badge variant="ghost" size="sm" color="important" className="font-normal">
+        <div className="flex w-full max-w-210.5 flex-col items-start gap-4 text-foreground sm:items-center sm:text-center">
+          <Badge variant="ghost" size="sm" color="important" className="sm:font-normal">
             Cena i organizacja
           </Badge>
-          <h2 id={`${id}-title`} className="text-h2 text-balance">
+          <h2 id={`${id}-title`} className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing) text-balance">
             {HEADING}
           </h2>
           <p className="max-w-156 text-body-md">{lead}</p>
