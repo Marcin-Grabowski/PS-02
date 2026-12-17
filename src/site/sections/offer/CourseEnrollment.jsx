@@ -49,7 +49,7 @@ export default function CourseEnrollment() {
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex w-full flex-col items-start gap-4 text-foreground sm:items-center sm:text-center">
-          <Badge variant="ghost" size="sm" color="important" className="max-sm:py-1 sm:font-normal">
+          <Badge variant="ghost" size="sm" color="important" className="max-sm:py-1">
             Zapisy
           </Badge>
           <h2 id="course-enrollment-title" className="max-w-210.5 text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">

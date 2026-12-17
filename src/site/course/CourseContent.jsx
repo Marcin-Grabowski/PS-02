@@ -14,7 +14,7 @@ export default function CourseContent({ title, slug }) {
   const { category } = getLongCourse(slug)
   return (
     <>
-      <CourseAudience title={title} {...audience} />
+      <CourseAudience title={title} category={category} {...audience} />
       <CourseLearn category={category} image={images?.learn} {...learn} />
       <CourseProgram badge={title} {...program} />
       <CourseCareerPaths category={category} image={images?.career} {...careerPaths} />

@@ -54,7 +54,7 @@ export default function CenteredHero({
             className={cn('flex w-full max-w-210.5 flex-col items-center gap-6 text-center lg:pt-6', contentClassName)}
           >
             {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
-            <Badge variant="secondary" color="important" className="font-normal whitespace-normal">
+            <Badge variant="secondary" color="important" className="whitespace-normal">
               {ENROLLMENT_BADGE}
             </Badge>
             <div className="flex w-full flex-col items-center gap-4">

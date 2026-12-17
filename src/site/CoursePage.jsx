@@ -18,7 +18,7 @@ import { longCoursePath } from '@/site/routes.js'
  * Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function CoursePage({ slug }) {
-  const { title, lead } = getLongCourse(slug)
+  const { title, lead, category } = getLongCourse(slug)
   const { images } = getLongCourseContent(slug)
   usePageTitle(`${title} — kurs roczny`)
   const breadcrumb = [
@@ -29,7 +29,7 @@ export default function CoursePage({ slug }) {
 
   return (
     <>
-      <CourseIntro title={title} lead={lead} breadcrumb={breadcrumb} image={images?.hero} />
+      <CourseIntro title={title} lead={lead} category={category} breadcrumb={breadcrumb} image={images?.hero} />
       <CourseAnchorNav />
       <CourseContent title={title} slug={slug} />
       <CourseOffer title={title} />

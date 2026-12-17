@@ -34,7 +34,7 @@ function MetaItem({ icon, className, children }) {
  * - `icon` (adres pliku SVG, 32 px) w Wrapperze; `category` to jego kolor (grafika-3d, dtp-i-druk,
  *   web-i-ux, grafika-i-marketing), bez niego ikona jest w kolorze marki;
  * - `badge` to gotowy element w prawym górnym rogu, np.
- *   <Badge variant="default" size="sm" color="dtp-i-druk" className="font-normal">Kurs roczny</Badge>;
+ *   <Badge variant="default" size="sm" color="dtp-i-druk">Kurs roczny</Badge>;
  * - `date` (termin, body/md), `duration` i `location` (body/sm) to wiersze meta;
  * - `variant` to układ meta: `row` (domyślnie) albo `stacked` (lista kursów krótkich);
  * - Gdy podano `href`, cała karta jest linkiem z nazwą zawierającą tytuł kursu, a napis „Zobacz program”

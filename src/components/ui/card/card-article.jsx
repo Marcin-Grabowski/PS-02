@@ -55,7 +55,7 @@ export function CardArticle({
       />
       <div className="flex flex-1 flex-col gap-4 p-6">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <Badge variant="default" size="sm" color={category} className="font-normal">
+          <Badge variant="default" size="sm" color={category}>
             {categoryLabel}
           </Badge>
           <p className="text-xs text-muted-foreground">

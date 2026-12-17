@@ -34,11 +34,11 @@ export default function ForCompaniesHero({ breadcrumb, quoteHref }) {
                   variant="default"
                   color="important"
                   icon={<BadgeDot />}
-                  className="text-center font-normal whitespace-normal"
+                  className="whitespace-normal"
                 >
                   Szkolenia zamknięte dla firm
                 </Badge>
-                <Badge color="info" className="font-normal">
+                <Badge color="info">
                   Online lub w Krakowie
                 </Badge>
               </div>

@@ -40,7 +40,7 @@ function ModuleContent({ description, listTitle, items = [] }) {
           <ul>
             {items.map((item) => (
               <li key={item} className="flex items-start gap-1 py-1">
-                <Icon src={checkIcon} className="text-icon-brand" />
+                <Icon src={checkIcon} className="text-white" />
                 <span className="min-w-0 flex-1">{item}</span>
               </li>
             ))}
@@ -77,7 +77,7 @@ export default function CourseProgram({ badge, heading = 'Program kursu', lead =
       />
       <div className="section-container relative grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div className="flex flex-col items-start gap-4 self-start text-white sm:gap-6">
-          <Badge variant="ghost" size="sm" color="white" className="max-sm:py-0.5 sm:font-normal">
+          <Badge variant="ghost" size="sm" color="white" className="max-sm:py-0.5">
             {badge}
           </Badge>
           <h2 id="program-title" className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">

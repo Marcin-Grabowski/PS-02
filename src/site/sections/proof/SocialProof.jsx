@@ -19,8 +19,9 @@ const STATS = [
  * Figma: Section / Social proof (ciemny gradient, cztery karty Card / Highlight, w kodzie CardStat).
  * Mobile (Figma 7017:91949): jedna kolumna, padding sekcji 32 px i odstęp między kartami 12 px; od `sm` jak desktop.
  * `items` to lista { icon, title, description }; bez niej sekcja pokazuje treść ze strony głównej.
+ * `category` to kolor ikon (kategoria kursu rocznego); bez niej kolor marki.
  */
-export default function SocialProof({ items = STATS }) {
+export default function SocialProof({ items = STATS, category }) {
   return (
     <section className="section-gutter bg-brand-gradient relative flex flex-col items-center gap-6 overflow-hidden py-8 sm:py-16">
       <div
@@ -32,6 +33,7 @@ export default function SocialProof({ items = STATS }) {
           <li key={title} className="flex">
             <CardStat
               background="on-gradient"
+              category={category}
               icon={icon}
               compactOnMobile
               title={title}

@@ -93,7 +93,7 @@ export default function MediaSplit({
         >
           <div className="flex flex-col gap-4 text-foreground">
             {badge && (
-              <Badge variant="ghost" size="sm" color="important" className="self-start font-normal">
+              <Badge variant="ghost" size="sm" color="important" className="self-start">
                 {badge}
               </Badge>
             )}

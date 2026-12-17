@@ -19,7 +19,7 @@ function renderCourse({ title, description, category, icon, date, dateText, hour
       category={category}
       icon={icon}
       badge={
-        <Badge variant="default" size="sm" color={category} className="font-normal">
+        <Badge variant="default" size="sm" color={category}>
           {SHORT_COURSE_CATEGORIES[category]}
         </Badge>
       }

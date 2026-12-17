@@ -50,7 +50,7 @@ export default function Teachers() {
     >
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center text-foreground">
-          <Badge variant="ghost" size="sm" color="important" className="font-normal">
+          <Badge variant="ghost" size="sm" color="important">
             Kadra
           </Badge>
           <h2 id="teachers-title" className="max-w-210.5 text-h2">

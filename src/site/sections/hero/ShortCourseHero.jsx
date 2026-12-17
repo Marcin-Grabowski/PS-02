@@ -32,10 +32,10 @@ export default function ShortCourseHero({ title, lead }) {
       image={IMAGE}
       badges={
         <>
-          <Badge variant="default" color="important" icon={<BadgeDot />} className="font-normal">
+          <Badge variant="default" color="important" icon={<BadgeDot />}>
             {DATES_BADGE}
           </Badge>
-          <Badge color="info" className="font-normal">
+          <Badge color="info">
             {DEADLINE_BADGE}
           </Badge>
         </>

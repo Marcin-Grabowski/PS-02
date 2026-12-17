@@ -1,6 +1,6 @@
 import heroMedia from '@/assets/images/hero-media.jpg'
 import googleLogo from '@/assets/images/google-logo.svg'
-import { Badge, BadgeDot } from '@/components/ui/badge.jsx'
+import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { cn } from '@/lib/utils'
 import { ENROLLMENT_BADGE } from '@/site/enrollment.js'
@@ -46,7 +46,7 @@ export default function Hero() {
           <div className="flex w-full flex-col gap-6">
             <div className="flex flex-col items-start">
               {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
-              <Badge variant="default" color="info" icon={<BadgeDot />} className="w-full text-center font-normal whitespace-normal sm:w-auto">
+              <Badge variant="ghost" color="info" className="whitespace-normal">
                 {ENROLLMENT_BADGE}
               </Badge>
             </div>

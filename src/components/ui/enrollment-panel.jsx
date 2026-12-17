@@ -59,7 +59,7 @@ export function EnrollmentPanel({ paths, tabsLabel = 'Ścieżka zapisu', tabsSur
               <ul className="flex flex-col">
                 {steps.map((step, index) => (
                   <li key={index} className="flex items-start gap-1 py-1">
-                    <Icon src={checkIcon} className="text-icon-brand" />
+                    <Icon src={checkIcon} className="text-white" />
                     <span className="min-w-0 flex-1 text-body-md">{step}</span>
                   </li>
                 ))}

@@ -31,11 +31,11 @@ export default function CourseHero({ title, lead, image }) {
             variant="default"
             color="important"
             icon={<BadgeDot />}
-            className="text-center font-normal whitespace-normal"
+            className="whitespace-normal"
           >
             {ENROLLMENT_BADGE}
           </Badge>
-          <Badge color="info" className="font-normal">
+          <Badge color="info">
             {GROUP_BADGE}
           </Badge>
         </>

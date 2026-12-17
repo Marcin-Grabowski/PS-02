@@ -39,7 +39,7 @@ export default function ShortCourses() {
               icon={deployedCodeIcon}
               variant="stacked"
               badge={
-                <Badge variant="default" size="sm" color="grafika-3d" className="font-normal">
+                <Badge variant="default" size="sm" color="grafika-3d">
                   Grafika 3D
                 </Badge>
               }
@@ -57,7 +57,7 @@ export default function ShortCourses() {
             <CardCourse
               icon={menuBookIcon}
               badge={
-                <Badge variant="default" size="sm" color="neutral" className="font-normal">
+                <Badge variant="default" size="sm" color="neutral">
                   Katalog
                 </Badge>
               }

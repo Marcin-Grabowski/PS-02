@@ -10,20 +10,20 @@ export function BadgeDot() {
 
 /**
  * Badge z Figmy: variant default (pełne tło), secondary (jasne tło), outline (ramka 1 px), ghost
- * (sam tekst WERSALIKAMI, np. nadtytuł sekcji) lub destructive (błąd, tylko neutral), size default
- * (24 px, py-1) lub sm (20 px, py-0.5), tekst text-xs/medium. Kolor: 4 kategorie kursów, important,
+ * (sam tekst, np. nadtytuł sekcji) lub destructive (błąd, tylko neutral), size default
+ * (24 px, py-1) lub sm (20 px, py-0.5), tekst text-xs/regular; ghost ma własne grubości (compoundVariants). Kolor: 4 kategorie kursów, important,
  * info, neutral i white (tylko na ciemne tło; nie dla destructive).
  * Ramka outline to `outline` z ujemnym offsetem (nie `border`), żeby wysokość zostawała 24 / 20 px jak w Figmie.
  */
 const badgeVariants = cva(
-  'inline-flex items-center justify-center gap-1 rounded-full text-xs font-medium whitespace-nowrap',
+  'inline-flex items-center justify-center gap-1 rounded-full text-xs font-normal whitespace-nowrap',
   {
     variants: {
       variant: {
         default: 'px-2',
         secondary: 'px-2',
         outline: 'px-2 outline-1 -outline-offset-1',
-        ghost: 'uppercase',
+        ghost: '',
         destructive: 'px-2',
       },
       size: {
@@ -82,6 +82,10 @@ const badgeVariants = cva(
       { variant: 'outline', color: 'info', className: 'outline-badge-info-foreground' },
       { variant: 'outline', color: 'neutral', className: 'outline-badge-neutral-border' },
       { variant: 'outline', color: 'white', className: 'outline-badge-white-foreground' },
+      // ghost: 24 px to pogrubione wersaliki, 20 px zwykły zapis w medium (w Figmie biały 20 px jest jak 24 px)
+      { variant: 'ghost', size: 'default', className: 'font-bold tracking-[0.5px] uppercase' },
+      { variant: 'ghost', size: 'sm', className: 'font-medium' },
+      { variant: 'ghost', size: 'sm', color: 'white', className: 'font-bold tracking-[0.5px] uppercase' },
       // destructive: niezależny od koloru
       { variant: 'destructive', className: 'bg-badge-destructive text-badge-destructive-foreground' },
     ],

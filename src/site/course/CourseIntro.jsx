@@ -7,12 +7,12 @@ import CourseSocialProof from '@/site/sections/proof/CourseSocialProof.jsx'
  * elementu), więc sekcje zostają bezpośrednimi dziećmi <main>. Okruszki mają własne odstępy, dlatego
  * hero nie ma górnego paddingu.
  */
-export default function CourseIntro({ title, lead, breadcrumb, image }) {
+export default function CourseIntro({ title, lead, category, breadcrumb, image }) {
   return (
     <>
       <PageBreadcrumb items={breadcrumb} />
       <CourseHero title={title} lead={lead} image={image} />
-      <CourseSocialProof />
+      <CourseSocialProof category={category} />
     </>
   )
 }
