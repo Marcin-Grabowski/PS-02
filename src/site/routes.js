@@ -16,6 +16,8 @@ export const COURSE_PENDING_PATH = `${SHORT_COURSES_PATH}/w-budowie`
 export const ARTICLE_PENDING_PATH = `${BLOG_PATH}/w-budowie`
 // Wzór podstrony kursu krótkiego; na razie jedyny kurs (Blender 3D od podstaw).
 export const SHORT_COURSE_PATH = `${SHORT_COURSES_PATH}/blender-3d-od-podstaw`
+// Artykuł bloga: /blog/<slug>.
+export const blogPostPath = (slug) => `${BLOG_PATH}/${slug}`
 export const longCoursePath = (slug) => `/kursy-roczne/${slug}`
 
 /** Adres bez ukośnika na końcu, żeby `/rekrutacja` i `/rekrutacja/` były tą samą stroną. */

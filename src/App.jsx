@@ -17,6 +17,8 @@ import Blog from '@/site/Blog.jsx'
 import PrivacyPolicy from '@/site/PrivacyPolicy.jsx'
 import { PendingArticle, PendingCourse } from '@/site/PendingPage.jsx'
 import Complaints from '@/site/Complaints.jsx'
+import BlogArticle from '@/site/BlogArticle.jsx'
+import { findBlogArticle } from '@/site/blog-articles.js'
 import { findLongCourse } from '@/site/long-courses.js'
 import {
   ABOUT_PATH,
@@ -64,6 +66,7 @@ function App() {
   const { pathname } = window.location
   const course = findLongCourse(pathname)
   const StaticPage = STATIC_PAGES[normalizePath(pathname)]
+  const article = findBlogArticle(pathname)
 
   // Sekcje rysuje dopiero React, więc przy wejściu z innej strony (np. /#contact) przeglądarka nie znajduje
   // jeszcze celu kotwicy. Po pierwszym renderze powtarzamy skok do niej: replace, a nie scrollIntoView, bo
@@ -88,7 +91,7 @@ function App() {
       <CookieConsent />
       <Header />
       <main id="main" tabIndex={-1}>
-        {course ? <CoursePage slug={course.slug} /> : StaticPage ? <StaticPage /> : <Home />}
+        {course ? <CoursePage slug={course.slug} /> : article ? <BlogArticle article={article} /> : StaticPage ? <StaticPage /> : <Home />}
       </main>
       <Footer />
     </>

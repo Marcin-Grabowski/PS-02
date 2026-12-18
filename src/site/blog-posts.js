@@ -4,6 +4,8 @@ import blenderHero from '@/assets/short-course/hero-media.jpg'
 import teamColorSwatches from '@/assets/images/people-team-color-swatches.png'
 import teamWireframes from '@/assets/for-companies/team-wireframes-sticky-notes.jpg'
 import studyMaterials from '@/assets/admissions/people-reviewing-study-materials.jpg'
+import { BLOG_ARTICLES } from '@/site/blog-articles.js'
+import { blogPostPath } from '@/site/routes.js'
 
 // TYMCZASOWE wpisy do czasu podpięcia bloga (obecny blog działa na publishingschool.pl/blog, 414 wpisów).
 // Tytuły, zajawki i zdjęcia są zastępcze; kształt wpisu to to, czego potrzebuje CardArticle, więc dane z bloga
@@ -84,4 +86,18 @@ export const BLOG_POSTS = [
     readMinutes: 6,
     image: teamWireframes,
   },
+  // Prawdziwe artykuły (blog-articles.js): karta prowadzi na stronę wpisu.
+  ...BLOG_ARTICLES.map(({ slug, title, description, category, date, readMinutes, image }) => ({
+    title,
+    excerpt: description,
+    category,
+    date,
+    readMinutes,
+    image,
+    href: blogPostPath(slug),
+  })),
 ]
+
+// Data w zapisie „8 grudnia 2026” (dopełniacz miesiąca, jak po polsku w tekście ciągłym).
+const dateFormat = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
+export const formatPostDate = (date) => dateFormat.format(new Date(date))

@@ -2,13 +2,10 @@ import { useId } from 'react'
 import { CardArticle } from '@/components/ui/card/card-article.jsx'
 import { FilteredList } from '@/components/ui/filtered-list.jsx'
 import { ARTICLE_PENDING_PATH } from '@/site/routes.js'
-import { BLOG_POSTS } from '@/site/blog-posts.js'
+import { BLOG_POSTS, formatPostDate } from '@/site/blog-posts.js'
 import { CATEGORY_FILTERS, SHORT_COURSE_CATEGORIES } from '@/site/short-courses.js'
 
 const FILTERS = [{ label: 'Wszystkie' }, ...CATEGORY_FILTERS]
-
-// Data w zapisie „8 grudnia 2026” (dopełniacz miesiąca, jak po polsku w tekście ciągłym).
-const dateFormat = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
 
 // Od najnowszego; sortowanie raz, poza renderem.
 const POSTS = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date))
@@ -19,7 +16,7 @@ function renderPost({ title, excerpt, category, date, readMinutes, image, href }
       image={image}
       category={category}
       categoryLabel={SHORT_COURSE_CATEGORIES[category]}
-      date={dateFormat.format(new Date(date))}
+      date={formatPostDate(date)}
       dateTime={date}
       readTime={`${readMinutes} min czytania`}
       title={title}

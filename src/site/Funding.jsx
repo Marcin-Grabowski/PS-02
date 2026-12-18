@@ -66,7 +66,6 @@ export default function Funding() {
       <FundingSteps
         title="Jak uzyskać dofinansowanie w 4 krokach?"
         description="Kurs może sfinansować urząd pracy albo pracodawca z KFS."
-        mobileStart
       />
       <SchoolRegisters />
       <CtaFinal {...CTA} />

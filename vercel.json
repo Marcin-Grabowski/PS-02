@@ -11,6 +11,7 @@
     { "source": "/blog/w-budowie", "destination": "/index.html" },
     { "source": "/kursy-krotkie/w-budowie", "destination": "/index.html" },
     { "source": "/blog", "destination": "/index.html" },
+    { "source": "/blog/:slug", "destination": "/index.html" },
     { "source": "/polityka-prywatnosci", "destination": "/index.html" },
     { "source": "/procedura-reklamacyjna", "destination": "/index.html" },
     { "source": "/kursy-krotkie", "destination": "/index.html" },
