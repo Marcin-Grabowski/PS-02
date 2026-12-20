@@ -129,35 +129,30 @@ function NavGroup({ id, title, links, className }) {
   )
 }
 
-// Figma (9256:22647): w kolumnie Kontakt najpierw telefon stacjonarny, potem komórkowy.
+// Figma (6655:56266): najpierw telefon stacjonarny, potem komórkowy.
 const DESKTOP_PHONES = [PHONES[1], PHONES[0]]
 
 /**
- * Figma: Column / Kontakt (tylko desktop): e-mail i telefony z ikonami po lewej, pod nimi LinkedIn i Facebook.
- * Mobile ma kontakt i adres w bloku pod opisem szkoły.
+ * Figma: About (tylko desktop): pod opisem szkoły e-mail i telefony z ikonami po lewej, niżej LinkedIn i Facebook.
+ * Mobile ma kontakt i adres w osobnym bloku pod opisem.
  */
-function ContactColumn() {
+function AboutContact() {
   const links = [
     { label: SEKRETARIAT_EMAIL, href: `mailto:${SEKRETARIAT_EMAIL}`, icon: mailIcon },
     ...DESKTOP_PHONES.map(({ label, href }) => ({ label, href, icon: callIcon })),
   ]
   return (
-    <div className="flex shrink-0 flex-col gap-4 max-lg:hidden">
-      <div className="flex flex-col gap-2">
-        <p id="footer-contact-column" className="text-body-md font-semibold">
-          Kontakt
-        </p>
-        <ul aria-labelledby="footer-contact-column">
-          {links.map(({ label, href, icon }) => (
-            <li key={href} className="flex">
-              <a href={href} className={FOOTER_LINK_CLASS}>
-                <Icon src={icon} />
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div className="flex flex-col gap-4 max-lg:hidden">
+      <ul aria-label="Kontakt">
+        {links.map(({ label, href, icon }) => (
+          <li key={href} className="flex">
+            <a href={href} className={FOOTER_LINK_CLASS}>
+              <Icon src={icon} />
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
       <SocialLinks />
     </div>
   )
@@ -165,7 +160,7 @@ function ContactColumn() {
 
 /**
  * Figma: Section / Footer (breakpoint=desktop 1440 i mobile 360, jedyny stan expanded).
- * Od `lg` układ desktop z nowej makiety 9256:22647 (opis szkoły, trzy kolumny linków i kolumna Kontakt obok, separator
+ * Od `lg` układ desktop z makiety 6655:56266 (opis szkoły z kontaktem i social media, trzy kolumny linków obok, separator
  * i notka prawna w jednym wierszu; między `lg` a `xl` kolumny linków stoją pod opisem szkoły),
  * poniżej układ mobile (te same bloki jeden pod drugim: opis, ikony, kontakt z adresem, trzy kolumny linków, notka prawna).
  * Desktop ma u góry linię 1 px w kolorze color/border/default na całą szerokość (mobile jej nie ma).
@@ -176,8 +171,8 @@ export default function Footer() {
     <footer className="section-gutter flex flex-col items-center border-border pt-8 lg:border-t lg:pt-16">
       <div className="section-container flex flex-col gap-6">
         <div className="flex flex-col gap-6 lg:gap-8 xl:flex-row xl:justify-between">
-          <div className="flex min-w-0 flex-col lg:max-w-102.75 xl:flex-1">
-            <div className="flex w-full flex-col gap-4 lg:gap-8">
+          <div className="flex min-w-0 flex-col lg:max-w-102.75 xl:w-74 xl:flex-initial">
+            <div className="flex w-full flex-col gap-4">
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col items-start justify-center lg:w-fit">
                   <Logo className="h-12 w-40 lg:h-16 lg:w-[214.4px]" />
@@ -189,10 +184,10 @@ export default function Footer() {
                 </p>
               </div>
 
-              {/* Mobile: ikony stoją w siatce nawigacji (obok „Publishing School”), a na desktopie w kolumnie Kontakt. */}
+              {/* Mobile: ikony stoją w siatce nawigacji (obok „Publishing School”), a na desktopie pod kontaktem w kolumnie About. */}
 
               {/* Mobile: blok „Kontakt:” (podpis, e-mail, telefony), pod nim adres szkoły w body/sm. Telefon i e-mail jako linki.
-                  Desktop ma kontakt w osobnej kolumnie (ContactColumn), bez adresu (Figma 9256:22647). */}
+                  Desktop ma kontakt pod opisem (AboutContact), bez adresu (Figma 6655:56266). */}
               <div className="flex flex-col gap-4 lg:hidden">
                 <div>
                   <p id="footer-contact" className="flex h-6.5 items-center text-body-md">
@@ -223,18 +218,18 @@ export default function Footer() {
                   </p>
                 </address>
               </div>
+              <AboutContact />
             </div>
           </div>
 
           <nav
             aria-label="Nawigacja w stopce"
-            className="grid grid-cols-2 gap-x-8 gap-y-3 lg:flex lg:shrink-0 lg:flex-wrap lg:content-start lg:items-start lg:justify-start lg:gap-x-4 lg:gap-y-8 xl:flex-nowrap"
+            className="grid grid-cols-2 gap-x-8 gap-y-3 lg:flex lg:shrink-0 lg:flex-wrap lg:content-start lg:items-start lg:justify-start lg:gap-x-16 lg:gap-y-8 xl:w-156 xl:flex-nowrap xl:justify-between xl:gap-x-4"
           >
             {NAV_GROUPS.map((group) => (
               <NavGroup key={group.id} {...group} />
             ))}
             <SocialLinks className="self-end lg:hidden" />
-            <ContactColumn />
           </nav>
         </div>
 

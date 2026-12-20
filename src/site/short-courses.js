@@ -421,12 +421,15 @@ export const CATEGORY_FILTERS = Object.entries(SHORT_COURSE_CATEGORIES).map(([ca
   pick: (items) => items.filter((item) => item.category === category),
 }))
 
-// Filtry listy kursów. „Najbliższe” to kursy z konkretnym terminem, od najwcześniejszego.
+// Filtry listy kursów. „Najbliższe” jest pierwsze (domyślne) i pokazuje wszystkie kursy: najpierw te z konkretnym
+// terminem, od najwcześniejszego, potem kursy z terminem do ustalenia w kolejności z danych.
 export const SHORT_COURSE_FILTERS = [
-  { label: 'Wszystkie' },
   {
     label: 'Najbliższe',
-    pick: (courses) => courses.filter((course) => course.date).sort((a, b) => a.date.localeCompare(b.date)),
+    pick: (courses) => [
+      ...courses.filter((course) => course.date).sort((a, b) => a.date.localeCompare(b.date)),
+      ...courses.filter((course) => !course.date),
+    ],
   },
   ...CATEGORY_FILTERS,
 ]

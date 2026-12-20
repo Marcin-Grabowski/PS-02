@@ -301,8 +301,8 @@ export default function Header() {
                   ) : items ? (
                     <>
                       <NavigationMenuTrigger className={NAV_LINK_CLASS}>{label}</NavigationMenuTrigger>
-                      {/* Figma: Header / Menu panel kind=kind4 (padding 24, z prawej 64). */}
-                      <NavigationMenuContent className="py-6 pr-16 pl-6">
+                      {/* Figma: Header / Menu panel kind=group (9006:273938): padding 12 góra i dół, 24 z lewej, 64 z prawej. */}
+                      <NavigationMenuContent className="py-3 pr-16 pl-6">
                         <ul>
                           {items.map((item) => (
                             <li key={item.label}>
