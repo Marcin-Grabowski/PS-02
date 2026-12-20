@@ -47,17 +47,17 @@ export default function CenteredHero({
 
   return (
     <div className={cn('flex flex-col', fitContent ? 'lg:min-h-[calc(100svh-7rem)]' : 'sm:min-h-svh')}>
-      {/* Figma: 96 px nad okruszkami. */}
-      <PageBreadcrumb items={breadcrumb} className={fitContent ? 'lg:pt-24 lg:pb-3' : 'lg:pt-24'} />
+      {/* Figma: 96 px nad okruszkami, 56 px pod nimi (domyślny odstęp PageBreadcrumb): plakietka zaczyna się 152 px od góry na każdej stronie z tym hero. */}
+      <PageBreadcrumb items={breadcrumb} className="lg:pt-24" />
       <section
         aria-labelledby={id}
         className={cn('section-gutter flex flex-1 flex-col items-center pb-16 max-sm:pb-12', !fitContent && 'lg:pb-24')}
       >
         <div className="section-container flex flex-col items-center gap-8">
-          {/* Figma: 24 px nad plakietką; na mobile zostaje sam odstęp pod okruszkami. */}
+          {/* Bez dodatkowego odstępu nad plakietką: górny odstęp jest wspólny i pochodzi z PageBreadcrumb. */}
           <div
             className={cn(
-              'flex w-full max-w-210.5 flex-col items-center gap-6 text-center max-sm:items-start max-sm:text-left lg:pt-6',
+              'flex w-full max-w-210.5 flex-col items-center gap-6 text-center max-sm:items-start max-sm:text-left',
               contentClassName,
             )}
           >

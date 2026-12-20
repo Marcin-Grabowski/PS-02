@@ -29,8 +29,6 @@ export default function FundingHero({ breadcrumb }) {
         </p>
       }
       certificateLabel="Dyplom lub certyfikat Publishing School"
-      // Figma: w tym hero plakietka nie ma dodatkowych 24 px nad sobą.
-      contentClassName="lg:pt-0"
     />
   )
 }
