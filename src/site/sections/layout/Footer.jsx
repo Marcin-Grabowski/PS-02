@@ -23,6 +23,8 @@ import {
   longCoursePath,
 } from '@/site/routes.js'
 import arrowRightAltIcon from '@/assets/icons/arrow-right-alt.svg'
+import callIcon from '@/assets/icons/call.svg'
+import mailIcon from '@/assets/icons/mail.svg'
 import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 import facebookIcon from '@/assets/images/facebook.svg'
 import linkedinGlyph from '@/assets/images/linkedin-glyph.svg'
@@ -37,22 +39,22 @@ const NAV_GROUPS = [
     title: 'Kursy',
     links: [
       ...FOOTER_COURSE_SLUGS.map((slug) => ({ label: getLongCourse(slug).title, href: longCoursePath(slug) })),
-      { label: 'Kursy krótkie', href: SHORT_COURSES_PATH },
+      { label: 'Wszystkie kursy krótkie', href: SHORT_COURSES_PATH },
     ],
   },
   {
     id: 'footer-enrollment',
-    title: 'Zapisy',
+    title: 'Rekrutacja',
     links: [
-      { label: 'Rekrutacja', href: ADMISSIONS_PATH },
+      { label: 'Jak się zapisać', href: ADMISSIONS_PATH },
       { label: 'Dofinansowanie', href: FUNDING_PATH },
+      { label: 'Dla firm', href: FOR_COMPANIES_PATH },
     ],
   },
   {
     id: 'footer-school',
     title: 'Publishing School',
     links: [
-      { label: 'Dla firm', href: FOR_COMPANIES_PATH },
       { label: 'O nas', href: ABOUT_PATH },
       { label: 'Kadra', href: FACULTY_PATH },
       { label: 'Prace absolwentów', href: GRADUATE_WORK_PATH },
@@ -127,9 +129,44 @@ function NavGroup({ id, title, links, className }) {
   )
 }
 
+// Figma (9256:22647): w kolumnie Kontakt najpierw telefon stacjonarny, potem komórkowy.
+const DESKTOP_PHONES = [PHONES[1], PHONES[0]]
+
+/**
+ * Figma: Column / Kontakt (tylko desktop): e-mail i telefony z ikonami po lewej, pod nimi LinkedIn i Facebook.
+ * Mobile ma kontakt i adres w bloku pod opisem szkoły.
+ */
+function ContactColumn() {
+  const links = [
+    { label: SEKRETARIAT_EMAIL, href: `mailto:${SEKRETARIAT_EMAIL}`, icon: mailIcon },
+    ...DESKTOP_PHONES.map(({ label, href }) => ({ label, href, icon: callIcon })),
+  ]
+  return (
+    <div className="flex shrink-0 flex-col gap-4 max-lg:hidden">
+      <div className="flex flex-col gap-2">
+        <p id="footer-contact-column" className="text-body-md font-semibold">
+          Kontakt
+        </p>
+        <ul aria-labelledby="footer-contact-column">
+          {links.map(({ label, href, icon }) => (
+            <li key={href} className="flex">
+              <a href={href} className={FOOTER_LINK_CLASS}>
+                <Icon src={icon} />
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <SocialLinks />
+    </div>
+  )
+}
+
 /**
  * Figma: Section / Footer (breakpoint=desktop 1440 i mobile 360, jedyny stan expanded).
- * Od `lg` układ desktop (opis szkoły, trzy kolumny linków obok, separator i notka prawna w jednym wierszu),
+ * Od `lg` układ desktop z nowej makiety 9256:22647 (opis szkoły, trzy kolumny linków i kolumna Kontakt obok, separator
+ * i notka prawna w jednym wierszu; między `lg` a `xl` kolumny linków stoją pod opisem szkoły),
  * poniżej układ mobile (te same bloki jeden pod drugim: opis, ikony, kontakt z adresem, trzy kolumny linków, notka prawna).
  * Desktop ma u góry linię 1 px w kolorze color/border/default na całą szerokość (mobile jej nie ma).
  * Stopka nie ma własnego tła: tło jest globalne.
@@ -138,8 +175,8 @@ export default function Footer() {
   return (
     <footer className="section-gutter flex flex-col items-center border-border pt-8 lg:border-t lg:pt-16">
       <div className="section-container flex flex-col gap-6">
-        <div className="flex flex-col gap-6 lg:flex-row lg:justify-between lg:gap-8">
-          <div className="flex min-w-0 flex-col lg:max-w-102.75 lg:flex-1">
+        <div className="flex flex-col gap-6 lg:gap-8 xl:flex-row xl:justify-between">
+          <div className="flex min-w-0 flex-col lg:max-w-102.75 xl:flex-1">
             <div className="flex w-full flex-col gap-4 lg:gap-8">
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col items-start justify-center lg:w-fit">
@@ -152,11 +189,11 @@ export default function Footer() {
                 </p>
               </div>
 
-              {/* Mobile: ikony stoją w siatce nawigacji (obok „Publishing School”). */}
-              <SocialLinks className="max-lg:hidden" />
+              {/* Mobile: ikony stoją w siatce nawigacji (obok „Publishing School”), a na desktopie w kolumnie Kontakt. */}
 
-              {/* Figma: blok „Kontakt:” (podpis, e-mail, telefony), pod nim adres szkoły w body/sm. Telefon i e-mail jako linki. */}
-              <div className="flex flex-col gap-4">
+              {/* Mobile: blok „Kontakt:” (podpis, e-mail, telefony), pod nim adres szkoły w body/sm. Telefon i e-mail jako linki.
+                  Desktop ma kontakt w osobnej kolumnie (ContactColumn), bez adresu (Figma 9256:22647). */}
+              <div className="flex flex-col gap-4 lg:hidden">
                 <div>
                   <p id="footer-contact" className="flex h-6.5 items-center text-body-md">
                     Kontakt:
@@ -191,19 +228,25 @@ export default function Footer() {
 
           <nav
             aria-label="Nawigacja w stopce"
-            className="grid grid-cols-2 gap-x-8 gap-y-3 lg:flex lg:shrink-0 lg:flex-nowrap lg:content-start lg:items-start lg:justify-start lg:gap-x-4"
+            className="grid grid-cols-2 gap-x-8 gap-y-3 lg:flex lg:shrink-0 lg:flex-wrap lg:content-start lg:items-start lg:justify-start lg:gap-x-4 lg:gap-y-8 xl:flex-nowrap"
           >
             {NAV_GROUPS.map((group) => (
               <NavGroup key={group.id} {...group} />
             ))}
             <SocialLinks className="self-end lg:hidden" />
+            <ContactColumn />
           </nav>
         </div>
 
         <div className="flex flex-col gap-4">
           <Separator className="hidden lg:block" />
           <div className="flex flex-col items-start gap-4 text-xs lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:py-2">
-            <p>© 2026 Publishing School · NIP 675-178-63-00 · REGON 388971036 · Rejestr Szkół i Placówek Oświatowych nr 277460</p>
+            <p>
+              © 2026 Publishing School · NIP 675-178-63-00 · REGON 388971036
+              <span className="lg:hidden"> · </span>
+              <br className="max-lg:hidden" />
+              Rejestr Szkół i Placówek Oświatowych nr 277460
+            </p>
             <ul className="flex w-full flex-wrap justify-between gap-x-6 gap-y-4 lg:w-auto lg:shrink-0 lg:justify-center">
               <li>
                 <a {...linkProps(PRIVACY_PATH)} className={TEXT_LINK_CLASS}>
