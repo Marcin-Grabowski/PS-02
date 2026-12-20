@@ -5,16 +5,17 @@ import { cn } from '@/lib/utils'
  * kursu rocznego (CourseHero), kursu krótkiego (ShortCourseHero) i podstrony Kadra. Okruszki ma osobna sekcja PageBreadcrumb (jej odstępy
  * zastępują górny padding), dlatego sekcja nie ma pt.
  *
+ * `contentClassName` dokłada klasy kolumnie z tekstem (np. wspólna minimalna wysokość hero kursów).
  * `className` nadpisuje odstępy sekcji (Kadra: pod hero zaczyna się nagłówek listy, więc dół to 48 px).
  * `badges` to plakietki nad nagłówkiem, a `children` to, co stoi pod leadem (cena, przyciski); bez nich nie
  * zostają puste wiersze. `image` to { src, width, height }; zdjęcie jest ozdobne (alt pusty).
  */
-export default function SplitHero({ id, title, lead, image, badges, children, className }) {
+export default function SplitHero({ id, title, lead, image, badges, children, className, contentClassName }) {
   return (
     <section aria-labelledby={id} className={cn('section-gutter flex flex-col items-center pb-8 sm:pb-12 lg:pb-24', className)}>
       <div className="section-container grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2">
         {/* Figma: kolumna ma 468 px wysokości; min-h zamiast stałej wysokości, żeby treść się nie ucinała. */}
-        <div className="flex flex-col items-start justify-center gap-8 sm:gap-6 max-sm:py-0 py-8 lg:min-h-117 lg:pr-8">
+        <div className={cn('flex flex-col items-start justify-center gap-8 sm:gap-6 max-sm:py-0 py-8 lg:min-h-117 lg:pr-8', contentClassName)}>
           <div className="flex w-full flex-col gap-6 lg:pr-20">
             {badges && <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap">{badges}</div>}
 

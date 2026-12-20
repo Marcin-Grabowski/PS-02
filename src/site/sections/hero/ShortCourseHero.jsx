@@ -19,6 +19,7 @@ export default function ShortCourseHero({ course }) {
   const { title, lead, dates, deadline, price, images } = course
   return (
     <SplitHero
+      contentClassName="lg:min-h-122"
       id="short-course-hero-title"
       title={title}
       lead={lead}
