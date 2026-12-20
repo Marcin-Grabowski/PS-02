@@ -54,7 +54,7 @@ export default function Hero() {
           <GoogleRating />
         </div>
 
-        <div className="relative aspect-4/3 overflow-hidden rounded-3xl lg:aspect-auto">
+        <div className="relative aspect-4/3 self-center overflow-hidden rounded-3xl">
           <img
             src={heroMedia}
             alt=""
