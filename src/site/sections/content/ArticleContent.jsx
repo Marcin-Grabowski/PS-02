@@ -22,13 +22,13 @@ export default function ArticleContent({ image, imageAlt, intro, sections, tags 
             fetchPriority="high"
             className="aspect-video w-full rounded-3xl object-cover"
           />
-          <div className="flex flex-col gap-4 text-body-md">
+          <div className="flex max-w-[60ch] flex-col gap-4 text-body-md">
             {intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
           {sections.map(({ title, paragraphs }) => (
-            <section key={title} aria-labelledby={slugify(title)} className="flex flex-col gap-4">
+            <section key={title} aria-labelledby={slugify(title)} className="flex max-w-[60ch] flex-col gap-4">
               <h2 id={slugify(title)} className="text-h4 text-balance sm:text-h3">{title}</h2>
               {paragraphs.map((block) =>
                 typeof block === 'string' ? (

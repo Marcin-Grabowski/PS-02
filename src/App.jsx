@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useNbsp } from '@/hooks/useNbsp.js'
 import CookieConsent from '@/components/cookie/CookieConsent.jsx'
 import Header from '@/site/sections/layout/Header.jsx'
 import Footer from '@/site/sections/layout/Footer.jsx'
@@ -60,6 +61,7 @@ const STATIC_PAGES = {
  * bezpośrednim dzieckiem <main>, czego wymaga przypięte menu kotwic (AnchorNav).
  */
 function App() {
+  useNbsp()
   const { pathname } = window.location
   const course = findLongCourse(pathname)
   const shortCourse = findShortCourse(pathname)

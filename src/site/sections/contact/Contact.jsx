@@ -40,7 +40,7 @@ export default function Contact({
           <h2 id="contact-title" className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
             {title}
           </h2>
-          <p className="text-body-md text-muted-foreground">{description}</p>
+          <p className="max-w-[60ch] text-body-md text-muted-foreground">{description}</p>
         </div>
         {showRating && <GoogleRating />}
       </div>

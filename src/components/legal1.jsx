@@ -135,7 +135,7 @@ const Legal1 = (props) => {
               </div>
             </nav>
 
-            <div className="flex max-w-2xl flex-col gap-12">
+            <div className="flex max-w-[60ch] flex-col gap-12">
               {sections.map((section) => (
                 <article
                   key={section.id}

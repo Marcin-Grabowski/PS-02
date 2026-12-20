@@ -43,6 +43,19 @@
   body {
     @apply bg-page text-foreground;
   }
+  /* Łamanie tekstu: nagłówki równo, akapity bez jednowyrazowego ostatniego wiersza. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
+  }
 }
 
 /* Miejsce sekcji w oknie po skoku do kotwicy, liczone od górnej krawędzi okna: `anchor-top-28` to 112 px.

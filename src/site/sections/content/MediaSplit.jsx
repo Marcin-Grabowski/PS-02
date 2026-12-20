@@ -107,7 +107,7 @@ export default function MediaSplit({
             <h2 id={titleId} className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing) text-balance">
               {title}
             </h2>
-            {description && <p className="text-body-md">{description}</p>}
+            {description && <p className="max-w-[60ch] text-body-md">{description}</p>}
           </div>
 
           {items.length > 0 && (
