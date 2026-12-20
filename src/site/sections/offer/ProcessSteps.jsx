@@ -54,7 +54,7 @@ export default function ProcessSteps({ badge, title, description, steps, cta, mo
           {steps.map((step) => (
             <li key={step.title} className="flex">
               <CardInfo
-                background="white"
+                background="plain"
                 {...step}
                 number={
                   mobileStart && step.number ? (

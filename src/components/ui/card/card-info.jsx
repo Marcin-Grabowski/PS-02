@@ -10,6 +10,10 @@ const cardInfoVariants = cva('flex flex-col gap-5 rounded-2xl p-6', {
       'on-gradient': 'bg-on-gradient text-white',
       // Figma: na jasnej sekcji karta jest bez tła i cienia, z ramką 1 px (Section / Audience 8468:15861);
       // na mobile zostaje biała karta z cieniem.
+      // Figma (Section / Enrollment, Funding i Cooperation steps): karta kroku bez tła, ramki i cienia, wyśrodkowana,
+      // tytuł 18/28; na mobile zostaje biała karta z cieniem, tekst do lewej.
+      plain:
+        'items-center rounded-xl text-center text-foreground max-sm:items-start max-sm:rounded-2xl max-sm:bg-card max-sm:text-left max-sm:shadow-sm [&_h3]:text-lg',
       white: 'rounded-xl border border-border text-foreground max-sm:rounded-2xl max-sm:border-0 max-sm:bg-card max-sm:shadow-sm',
       // Figma (Section / Audience): karta bez tła i cienia, z ramką 1 px i zaokrągleniem 12 px.
       outline: 'rounded-xl border border-border text-foreground',
