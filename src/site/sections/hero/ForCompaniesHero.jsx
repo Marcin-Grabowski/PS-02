@@ -19,13 +19,13 @@ const LEAD =
  */
 export default function ForCompaniesHero({ breadcrumb, quoteHref }) {
   return (
-    <div className="flex min-h-svh flex-col">
+    <>
       <PageBreadcrumb items={breadcrumb} />
       <section
         aria-labelledby="for-companies-hero-title"
-        className="section-gutter flex flex-1 flex-col items-center pb-12"
+        className="section-gutter flex flex-col items-center pb-12"
       >
-        <div className="section-container grid grid-cols-1 gap-8 lg:flex-1 lg:grid-cols-2">
+        <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
           <div className="flex flex-col items-start justify-center gap-6 py-8 max-sm:pt-0 lg:min-h-117 lg:pr-8">
             {/* Figma: prawy padding 80 px z ramki 1440 px; od xl, bo przy 1024 px zostawiał kolumnie 296 px. */}
             <div className="flex w-full flex-col gap-6 xl:pr-20">
@@ -79,6 +79,6 @@ export default function ForCompaniesHero({ breadcrumb, quoteHref }) {
           </div>
         </div>
       </section>
-    </div>
+    </>
   )
 }
