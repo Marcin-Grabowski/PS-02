@@ -25,11 +25,11 @@ const DESCRIPTION =
 
 // Mobile (Figma 8532:4417): karta 72 px (radius xl, padding 16, ikona 40 px, oba wiersze 14/20, bez cienia).
 const MOBILE_CARD =
-  'w-full max-sm:h-auto max-sm:rounded-xl max-sm:p-4 max-sm:shadow-none max-sm:[&_p]:text-sm max-sm:[&_p]:leading-5'
+  'w-full max-sm:h-auto max-sm:shadow-none max-sm:[&_p]:text-sm max-sm:[&_p]:leading-5'
 
 /**
  * Props (`description`, `cards`, `category`) pozwalają podać treść innego kursu rocznego; domyślne to Web Designer UI/UX.
- * Figma: „career-paths”, czyli Section / Media split (media=left, content=cards), jak CourseLearn.
+ * Figma: „career-paths” (6655:56192), czyli Section / Media split (media=left, content=cards), jak CourseLearn, ale karty bez ramki.
  * W Figmie plakietka ma tekst zastępczy „Default”, więc jako etykieta jest nazwa linku z menu kotwic.
  * id „sciezki-zawodowe” to cel czwartego linku w CourseAnchorNav. Padding: 96 px u góry od lg
  * (padding/section/y), 48 px na dole. Scroll-mt ustawia treść ok. 160 px pod górą okna (pod

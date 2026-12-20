@@ -3,16 +3,15 @@ import { Icon } from '@/components/ui/icon.jsx'
 import { Wrapper } from '@/components/ui/wrapper.jsx'
 
 /**
- * Card / Feature z Figmy: wyśrodkowana ikona w Wrapperze (soft, brand, md), tytuł (subtitle/semibold)
- * i opis (body/md/regular), bez tła i cienia. To inny komponent niż CardInfo (ten ma tło i tekst do
- * lewej). `icon` to adres pliku SVG. Tytuł to h3, więc karta wchodzi do sekcji z nagłówkiem h2.
+ * Card / Feature z Figmy: ikona w Wrapperze (soft, brand, md), tytuł (subtitle/semibold) i opis
+ * (body/md/regular), wszystko do lewej, w ramce 1 px bez tła i cienia (Figma 8476:17969). `icon` to adres pliku SVG. Tytuł to h3, więc karta wchodzi do sekcji z nagłówkiem h2.
  * Szerokość wyznacza rodzic.
  */
 export function CardFeature({ icon, title, description, className, ...props }) {
   return (
     <div
       data-slot="card-feature"
-      className={cn('flex flex-col items-center gap-5 rounded-2xl p-6 text-center text-foreground', className)}
+      className={cn('flex flex-col items-start gap-5 rounded-xl border border-border p-6 text-foreground', className)}
       {...props}
     >
       <Wrapper type="soft" color="brand" size="md">

@@ -24,7 +24,7 @@ const HERO = {
   image: { src: directorPhoto, width: '1440', height: '960' },
 }
 
-// Figma: Feature list, dwie Card / Highlight (Background bez wypełnienia, padding 8 px, ikona soft brand md).
+// Figma: Feature list, dwie Card / Highlight (bez tła, ramki i paddingu, ikona soft brand sm, tekst body/sm).
 const HIGHLIGHTS = [
   { icon: schoolIcon, title: 'Dyrektor szkoły', description: 'Publishing School' },
   { icon: editDocumentIcon, title: 'Poligraf i ekonomistka', description: 'copywriting i redakcja' },
@@ -55,7 +55,7 @@ export default function Faculty() {
         <ul className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
           {HIGHLIGHTS.map((card) => (
             <li key={card.title} className="flex">
-              <CardStat className="w-full bg-transparent p-2 shadow-none" {...card} />
+              <CardStat background="plain" className="w-full max-sm:bg-transparent max-sm:p-0" {...card} />
             </li>
           ))}
         </ul>

@@ -3,12 +3,16 @@ import { cn } from '@/lib/utils'
 import { Icon } from '@/components/ui/icon.jsx'
 import { Wrapper } from '@/components/ui/wrapper.jsx'
 
-/** Tło karty zależy od tła sekcji: on-gradient na ciemnej, white (z cieniem shadow/sm) na jasnej. */
+/** Tło karty zależy od tła sekcji: on-gradient na ciemnej, white (ramka 1 px bez cienia; mobile z cieniem shadow/sm) na jasnej. */
 const cardInfoVariants = cva('flex flex-col gap-5 rounded-2xl p-6', {
   variants: {
     background: {
       'on-gradient': 'bg-on-gradient text-white',
-      white: 'bg-card text-foreground shadow-sm',
+      // Figma: na jasnej sekcji karta jest bez tła i cienia, z ramką 1 px (Section / Audience 8468:15861);
+      // na mobile zostaje biała karta z cieniem.
+      white: 'rounded-xl border border-border text-foreground max-sm:rounded-2xl max-sm:border-0 max-sm:bg-card max-sm:shadow-sm',
+      // Figma (Section / Audience): karta bez tła i cienia, z ramką 1 px i zaokrągleniem 12 px.
+      outline: 'rounded-xl border border-border text-foreground',
     },
   },
   defaultVariants: {

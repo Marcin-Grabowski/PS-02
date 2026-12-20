@@ -21,8 +21,8 @@ import { cn } from '@/lib/utils'
  * - `itemsColumns` = 2 to wersja content = list-2col: punkty w dwóch kolumnach (odstęp 32 px, kolejność
  *   wierszami) od `sm`, na wąskim ekranie nadal w jednej;
  * - `cards` to lista { icon, iconSize, title, description } (Card / Highlight w kodzie CardStat,
- *   Background=Grey: biała karta z cieniem, w 2 kolumnach, na mobile w jednej); `cardsCategory` to
- *   kolor ikon (kategoria kursu);
+ *   bez ramki, tła i cienia, w 2 kolumnach, na mobile w jednej); `cardsCategory` to
+ *   kolor ikon (kategoria kursu), `cardsBackground` = plain (bez ramki, domyślnie) albo outline (z ramką);
  * - `id` i `className` pozwalają zrobić z sekcji cel kotwicy i nadpisać odstępy (Figma: padding
  *   sekcji zależy od sąsiada, domyślnie 48 px góra i dół);
  * - `mediaClassName`, `imageClassName` i `contentClassName` (opcjonalne) nadpisują ramkę zdjęcia, samo
@@ -46,6 +46,7 @@ export default function MediaSplit({
   itemsColumns = 1,
   cards = [],
   cardsCategory,
+  cardsBackground = 'plain',
   cta,
   ctaClassName,
 }) {
@@ -131,7 +132,7 @@ export default function MediaSplit({
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {cards.map((card) => (
                 <li key={card.title} className="flex">
-                  <CardStat background="grey" category={cardsCategory} className="w-full" {...card} />
+                  <CardStat background={cardsBackground} category={cardsCategory} className="w-full" {...card} />
                 </li>
               ))}
             </ul>

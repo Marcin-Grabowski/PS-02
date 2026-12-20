@@ -5,11 +5,10 @@ import { CardCourse } from '@/components/ui/card/card-course.jsx'
 import { TRAINING_TOPICS } from '@/lib/training-topics.js'
 import { cn } from '@/lib/utils'
 import { SHORT_COURSES_PATH } from '@/site/routes.js'
-import { CTA_LABELS } from '@/site/cta-labels.js'
 
 /**
  * Figma: Section / Training topics (8476:16325), karty to Card / Course bez linku, plakietki i meta.
- * Padding góra i dół 48 px. Nagłówek ma styl text-4xl/semibold (36/40), jak w CourseAudience, bo tak
+ * Tytuł karty ma w tej sekcji wagę 400 (h4/regular), przycisk „Zobacz pełną listę kursów”. Padding góra i dół 48 px. Nagłówek ma styl text-4xl/semibold (36/40), jak w CourseAudience, bo tak
  * jest w Figmie; poniżej `sm` (mobilna
  * makieta) 30/36, wyrównany do lewej, a między kartami 16 px. W Figmie karty są oznaczone jako linki, ale nie mają jeszcze strony docelowej, a karta
  * bez celu nie jest linkiem (decyzje z 25.11 i 4.12), więc po najechaniu nie zmienia też cienia.
@@ -38,14 +37,14 @@ export default function TrainingTopics() {
         <ul className="grid w-full grid-cols-1 gap-8 max-sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
           {TRAINING_TOPICS.map((topic) => (
             <li key={topic.title} className="flex">
-              <CardCourse {...topic} className="w-full hover:shadow-sm" />
+              <CardCourse {...topic} className="w-full hover:shadow-sm [&_h3]:font-normal" />
             </li>
           ))}
         </ul>
       </div>
 
       <a href={SHORT_COURSES_PATH} className={cn(buttonVariants({ variant: 'outline' }), 'max-sm:w-full')}>
-        {CTA_LABELS.viewShort}
+        Zobacz pełną listę kursów
       </a>
     </section>
   )

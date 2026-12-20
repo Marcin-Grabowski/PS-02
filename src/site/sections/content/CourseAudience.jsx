@@ -37,6 +37,7 @@ const AUDIENCE = [
  * z tłem white).
  * `category` to kolor ikon (kategoria kursu); bez niej kolor marki. Padding z Figmy: góra 160 px (padding/section/y-under-nav), dół 48 px. Od sm nagłówek
  * ma styl text-4xl/semibold (36/40), a nie h2 (40/48) jak pozostałe sekcje, bo tak jest w Figmie.
+ * Od sm karty są bez tła i cienia, z ramką 1 px i tekstem do lewej (Figma 8468:15861); mobile zostaje białą kartą z cieniem.
  * Mobile (Figma 8511:2, Section / Audience / Mobile): py-12, tekst do lewej, nadtytuł medium, h2 30/36,
  * odstęp między kartami 16 px.
  * id „dla-kogo” to cel pierwszego linku w menu kotwic (CourseAnchorNav, ShortCourseAnchorNav). Od lg padding
