@@ -5,6 +5,7 @@ import { buttonVariants } from '@/components/ui/button.jsx'
 import { PHONES } from '@/lib/contact.js'
 import { cn } from '@/lib/utils'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // Treść z Figmy.
 const LEAD =
@@ -56,10 +57,10 @@ export default function ForCompaniesHero({ breadcrumb, quoteHref }) {
               <div className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:flex-col max-sm:items-stretch max-sm:gap-3">
                 {/* Figma: w tym hero przycisk primary ma cień shadow/sm, jak CTA w nagłówku. */}
                 <a href={quoteHref} className={cn(buttonVariants(), 'shadow-sm')}>
-                  Zamów wycenę
+                  {CTA_LABELS.quote}
                 </a>
                 <a href={PHONES[0].href} className={cn(buttonVariants({ variant: 'outline' }))}>
-                  Zadzwoń
+                  {CTA_LABELS.call}
                 </a>
               </div>
               <p className="text-body-md text-foreground max-sm:text-xs">Wycena jest bezpłatna i niezobowiązująca.</p>

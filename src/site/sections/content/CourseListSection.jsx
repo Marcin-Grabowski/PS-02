@@ -2,17 +2,17 @@ import { useId } from 'react'
 import { Badge } from '@/components/ui/badge.jsx'
 import { CardCourse } from '@/components/ui/card/card-course.jsx'
 import { FilteredList } from '@/components/ui/filtered-list.jsx'
-import { COURSE_PENDING_PATH } from '@/site/routes.js'
 import { SHORT_COURSE_CATEGORIES, SHORT_COURSE_FILTERS, SHORT_COURSES } from '@/site/short-courses.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // Termin w zapisie z Figmy („6.02.2027”): dzień bez zera, miesiąc z zerem.
 function termLabel(date, dateText) {
-  if (!date) return 'Zapytaj o termin'
+  if (!date) return 'Termin do ustalenia'
   const [year, month, day] = date.split('-')
   return `Najbliższy termin: ${dateText ?? `${Number(day)}.${month}.${year}`}`
 }
 
-function renderCourse({ title, description, category, icon, date, dateText, hours, location, href }) {
+function renderCourse({ title, description, category, icon, date, dateText, hours, location, href, linkLabel }) {
   return (
     <CardCourse
       variant="stacked"
@@ -28,8 +28,8 @@ function renderCourse({ title, description, category, icon, date, dateText, hour
       date={termLabel(date, dateText)}
       duration={`${hours} godz. dydaktycznych`}
       location={location}
-      href={href ?? COURSE_PENDING_PATH}
-      linkLabel={href ? undefined : 'Strona w budowie'}
+      href={href}
+      linkLabel={linkLabel}
       className="w-full"
     />
   )
@@ -59,7 +59,7 @@ export default function CourseListSection() {
           items={SHORT_COURSES}
           getKey={(course) => course.title}
           renderItem={renderCourse}
-          moreLabel={(count) => `Pokaż kolejne kursy (${count})`}
+          moreLabel={CTA_LABELS.showMore}
         />
       </div>
     </section>

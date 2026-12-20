@@ -92,7 +92,7 @@ const QUESTIONS = [
   },
   {
     question: 'Jakie dokumenty dostanie firma i uczestnicy?',
-    answer: 'Każdy uczestnik dostaje certyfikat z hologramem szkoły. Firma dostaje fakturę.',
+    answer: 'Każdy uczestnik dostaje certyfikat Publishing School. Firma dostaje fakturę.',
   },
 ]
 

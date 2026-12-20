@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { usePageMeta } from '@/hooks/usePageMeta.js'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
-import ArticleBody from '@/site/sections/content/ArticleBody.jsx'
+import ArticleContent from '@/site/sections/content/ArticleContent.jsx'
 import ArticleHeader from '@/site/sections/content/ArticleHeader.jsx'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
@@ -10,13 +10,13 @@ import { BLOG_PATH, blogPostPath, longCoursePath } from '@/site/routes.js'
 import placeholder from '@/assets/blog/placeholder-dark.svg'
 
 /**
- * Szablon artykułu bloga, jeden dla wszystkich wpisów (dane: site/blog-articles.js): okruszki, nagłówek z wstępem
- * i okładką (ArticleHeader), tekst (ArticleBody) i zakończenie w układzie sekcji „O szkole” (MediaSplit) z linkiem
- * do powiązanego kursu rocznego. Tytuł karty (WCAG 2.4.2 A) i metadane SEO ustawiają usePageTitle i usePageMeta.
+ * Szablon artykułu bloga, jeden dla wszystkich wpisów (dane: site/blog-articles.js): okruszki, nagłówek
+ * (ArticleHeader), treść w układzie bloku „Blog content” Creative Tim (ArticleContent: obraz, wstęp, tekst, tagi
+ * i udostępnianie) i zakończenie w układzie sekcji „O szkole” (MediaSplit) z linkiem do powiązanego kursu rocznego. Tytuł karty (WCAG 2.4.2 A) i metadane SEO ustawiają usePageTitle i usePageMeta.
  * TYMCZASOWE: zdjęcie przy zakończeniu to ciemne pole zastępcze (jak okładka) do czasu zdjęć z banku.
  */
 export default function BlogArticle({ article }) {
-  const { slug, title, description, category, author, date, readMinutes, intro, sections, image, imageAlt, course, cta } = article
+  const { slug, title, description, category, author, date, readMinutes, intro, sections, tags, image, imageAlt, course, cta } = article
   const relatedCourse = getLongCourse(course)
 
   usePageTitle(title)
@@ -38,6 +38,7 @@ export default function BlogArticle({ article }) {
   return (
     <>
       <PageBreadcrumb
+        visible
         items={[
           { label: 'Blog', href: BLOG_PATH },
           { label: title, href: blogPostPath(slug) },
@@ -49,17 +50,14 @@ export default function BlogArticle({ article }) {
         author={author}
         date={date}
         readMinutes={readMinutes}
-        intro={intro}
-        image={image}
-        imageAlt={imageAlt}
       />
-      <ArticleBody sections={sections} />
+      <ArticleContent image={image} imageAlt={imageAlt} intro={intro} sections={sections} tags={tags} />
       <MediaSplit
         id="article-course"
         mediaSide="right"
         image={placeholder}
-        title={cta.title}
-        description={`Poznaj nasz kurs ${relatedCourse.title} i ${cta.text}`}
+        title={cta?.title ?? `Kurs ${relatedCourse.title}`}
+        description={cta ? `Poznaj nasz kurs ${relatedCourse.title} i ${cta.text}` : relatedCourse.lead}
         cta={{ label: `Zobacz kurs ${relatedCourse.title}`, href: longCoursePath(course) }}
         ctaClassName="max-sm:self-stretch"
         className="pb-12 lg:pb-24"

@@ -70,13 +70,23 @@ function Notice({ ref, children }) {
  * `showHeader` i `showNote` wyłączają nagłówek karty i notkę pod przyciskiem (sekcja ma własne).
  * `course` (course-annual i course-short) to nazwa kursu w polu „Kurs” tylko do odczytu; trafia też do
  * `onSubmit` razem z wartościami pól. `terms` (course-short) to lista terminów w polu „Termin”.
+ * `initialMessage` (opcjonalny) wstępnie wypełnia pole wiadomości; użytkownik może go zmienić.
  */
-export function ContactForm({ type = 'general', course, showHeader = true, showNote = true, terms, onSubmit, className }) {
+export function ContactForm({
+  type = 'general',
+  course,
+  showHeader = true,
+  showNote = true,
+  terms,
+  initialMessage = '',
+  onSubmit,
+  className,
+}) {
   const copy = COPY[type]
   const summaryLabel = (field) =>
     field === 'consent' ? 'Zgoda' : fieldProps(field, copy).label.replace(' (opcjonalnie)', '')
   const uid = useId()
-  const [values, setValues] = useState(INITIAL_VALUES)
+  const [values, setValues] = useState({ ...INITIAL_VALUES, message: initialMessage })
   const [submitted, setSubmitted] = useState(false)
   const [summary, setSummary] = useState([])
   const [status, setStatus] = useState('idle') // idle | sending | failed | success

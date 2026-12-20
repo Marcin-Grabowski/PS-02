@@ -1,4 +1,5 @@
 import Faq from '@/site/sections/content/Faq.jsx'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // Pytanie 1 z odpowiedzią, nagłówek i lead są z Figmy (tekst z uwagi audytu R02 jest już poprawiony:
 // odpowiedź dotyczy nauki online). Lead o dofinansowaniu zostaje taki jak w makiecie. Odpowiedzi 2–4
@@ -34,7 +35,7 @@ const FAQ = {
       answer: 'Zajęcia są w soboty i niedziele, dwa razy w miesiącu, online na żywo albo w Krakowie.',
     },
   ],
-  cta: { label: 'Zadaj pytanie', href: '#enrollment-form' },
+  cta: { label: CTA_LABELS.askOffice, href: '#enrollment-form' },
 }
 
 /**

@@ -4,6 +4,7 @@ import { FilteredList } from '@/components/ui/filtered-list.jsx'
 import { GalleryLightbox } from '@/components/ui/gallery-lightbox.jsx'
 import { GRADUATE_WORKS } from '@/site/graduate-works.js'
 import { CATEGORY_FILTERS, SHORT_COURSE_CATEGORIES } from '@/site/short-courses.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 const FILTERS = [{ label: 'Wszystkie' }, ...CATEGORY_FILTERS]
 
@@ -45,7 +46,7 @@ export default function GraduateWorkSection() {
               className="w-full"
             />
           )}
-          moreLabel={() => 'Pokaż więcej'}
+          moreLabel={CTA_LABELS.showMore}
           lessLabel="Pokaż mniej"
         />
       </div>

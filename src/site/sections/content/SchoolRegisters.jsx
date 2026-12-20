@@ -3,6 +3,7 @@
 import lectureImage from '@/assets/admissions/people-classroom-lecture.jpg'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 import { ABOUT_PATH } from '@/site/routes.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 const ITEMS = [
   'Status słuchacza honorują ZUS, KRUS i urzędy pracy.',
@@ -25,7 +26,7 @@ export default function SchoolRegisters() {
       title="Szkoła w rejestrach państwowych"
       description="Publishing School jest w Rejestrze Szkół i Placówek Oświatowych (nr 277460) i w Rejestrze Instytucji Szkoleniowych WUP w Krakowie (nr 2.12/00188/2021). Wpis do RIS ułatwia uzyskanie dofinansowania."
       items={ITEMS}
-      cta={{ label: 'Poznaj szkołę', href: ABOUT_PATH }}
+      cta={{ label: CTA_LABELS.viewTeaching, href: ABOUT_PATH }}
     />
   )
 }

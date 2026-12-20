@@ -1,27 +1,36 @@
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { cn } from '@/lib/utils'
+import { CTA_LABELS } from '@/site/cta-labels.js'
+import { ENROLLMENT_SEASON } from '@/site/enrollment.js'
 import CenteredHero from '@/site/sections/hero/CenteredHero.jsx'
 // Nagłówek i lead są wspólne z poprzednim hero (w makiecie to teksty robocze), więc zmienia się je
 // w jednym miejscu: AdmissionsHero.jsx.
 import { HEADING, LEAD } from '@/site/sections/hero/AdmissionsHero.jsx'
 
-// Figma: show-buttons jest wyłączone. `true` przywraca przycisk (tekst i cel do ustalenia).
-const SHOW_BUTTONS = false
-
-/** Hero strony Rekrutacja: treść i to, czym różni się od pozostałych. Układ jest w CenteredHero. */
+/**
+ * Hero strony Rekrutacja: treść i to, czym różni się od pozostałych. Układ jest w CenteredHero. Dwa przyciski
+ * (Figma ma show-buttons wyłączone, tu włączone): „Wybierz kierunek” przewija do programów kursów rocznych,
+ * „Zapytaj o kurs” do formularza; na mobile są jeden pod drugim, na całą szerokość. Plakietka nad nagłówkiem
+ * jest krótsza niż domyślna, bo ta mówiłaby to samo co nagłówek („Nabór na kursy roczne … do …”).
+ */
 export default function AdmissionsHeroShadcn({ breadcrumb }) {
   return (
     <CenteredHero
       id="admissions-hero-title"
       breadcrumb={breadcrumb}
+      badge={`Kursy roczne ${ENROLLMENT_SEASON}`}
       title={HEADING}
       lead={LEAD}
+      certificateLabel="Dyplom lub certyfikat Publishing School"
       actions={
-        SHOW_BUTTONS && (
+        <>
           <a href="#long-courses" className={cn(buttonVariants())}>
-            Button do ustalenia
+            {CTA_LABELS.chooseCourse}
           </a>
-        )
+          <a href="#contact" className={cn(buttonVariants({ variant: 'outline' }))}>
+            {CTA_LABELS.askCourse}
+          </a>
+        </>
       }
       // Figma: tu nad rejestrami jest 96 px (na liście kursów 64 px).
       proofClassName="lg:pt-24"

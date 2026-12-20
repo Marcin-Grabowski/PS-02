@@ -4,16 +4,16 @@ import ShortCourseProgram from '@/site/sections/content/ShortCourseProgram.jsx'
 import ShortCourseInstructor from '@/site/sections/content/ShortCourseInstructor.jsx'
 
 /**
- * Blok „Treść kursu”: dla kogo, czego się nauczysz, program i prowadząca. Zwraca fragment (bez własnego
+ * Blok „Treść kursu”: dla kogo, czego się nauczysz, program i prowadzący. Zwraca fragment (bez własnego
  * elementu), a kolejność sekcji jest ta sama co linków w ShortCourseAnchorNav.
  */
-export default function ShortCourseContent() {
+export default function ShortCourseContent({ course }) {
   return (
     <>
-      <ShortCourseAudience />
-      <ShortCourseOutcomes />
-      <ShortCourseProgram />
-      <ShortCourseInstructor />
+      <ShortCourseAudience course={course} />
+      <ShortCourseOutcomes course={course} />
+      <ShortCourseProgram course={course} />
+      <ShortCourseInstructor course={course} />
     </>
   )
 }

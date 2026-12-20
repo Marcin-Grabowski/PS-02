@@ -21,6 +21,7 @@ import { ENROLLMENT_BADGE } from '@/site/enrollment.js'
  * a padding dolny to 48 px.
  *
  * `actions` (show-buttons) to przyciski, `proof` (show-proof) to blok nad rejestrami, np. kafelki programów.
+ * `badge` (plakietka nad nagłówkiem) domyślnie to plakietka naboru; podstrona może podać krótszą, gdy nagłówek mówi to samo.
  * `contentClassName` (plakietka z tekstem), `proofClassName` i `ratingClassName` nadpisują to, czym dana
  * strona różni się od pozostałych.
  */
@@ -32,6 +33,7 @@ export default function CenteredHero({
   actions,
   proof,
   certificateLabel = 'Dyplom z hologramem',
+  badge = ENROLLMENT_BADGE,
   contentClassName,
   proofClassName,
   ratingClassName,
@@ -61,7 +63,7 @@ export default function CenteredHero({
           >
             {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
             <Badge variant="ghost" color="neutral" className="whitespace-normal">
-              {ENROLLMENT_BADGE}
+              {badge}
             </Badge>
             <div className="flex w-full flex-col items-center gap-4 max-sm:items-start">
               {/* hyphens-auto + wrap-break-word: przy 320 px długi wyraz się dzieli, a nie wypycha strony (WCAG 1.4.10). */}
@@ -72,7 +74,11 @@ export default function CenteredHero({
             </div>
           </div>
 
-          {actions && <div className="flex flex-wrap items-center justify-center gap-4">{actions}</div>}
+          {actions && (
+            <div className="flex flex-wrap items-center justify-center gap-4 max-sm:w-full max-sm:flex-col max-sm:items-stretch max-sm:gap-3">
+              {actions}
+            </div>
+          )}
 
           <div
             className={cn(

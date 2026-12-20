@@ -1,4 +1,3 @@
-import heroMedia from '@/assets/short-course/hero-media.jpg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { ContactLink } from '@/components/ui/contact-link.jsx'
@@ -6,45 +5,39 @@ import { PHONES } from '@/lib/contact.js'
 import { cn } from '@/lib/utils'
 import SplitHero from '@/site/sections/hero/SplitHero.jsx'
 
-// Terminy i cena są tymczasowe, dopóki kursy krótkie nie mają własnych danych (jak badge w CourseHero).
-// Spacja niełamliwa, żeby „zł” nie zostawało samo w osobnym wierszu.
-const DATES_BADGE = 'Zajęcia 9, 10 i 16 stycznia 2027'
-const DEADLINE_BADGE = 'Zgłoszenia i wpłaty do 29.12.2026'
-const PRICE = '880 zł'
-const PRICE_NOTE = 'brutto, za cały kurs'
-
 const PHONE = PHONES[0]
 
-const IMAGE = { src: heroMedia, width: '1437', height: '958' }
+const IMAGE_SIZE = { width: '1437', height: '958' }
 
 /**
  * Figma: Section / Hero (wariant kursu krótkiego): badge z terminami, nagłówek, lead, cena, przyciski,
- * telefon i zdjęcie. Układ (kolumna treści i zdjęcie) jest w SplitHero, a okruszki to osobna sekcja PageBreadcrumb. Przyciski prowadzą do
+ * telefon i zdjęcie; dane kursu (terminy, cena, zdjęcie) pochodzą z short-course-content.js. Układ (kolumna treści i zdjęcie) jest w SplitHero, a okruszki to osobna sekcja PageBreadcrumb. Przyciski prowadzą do
  * kotwic #enrollment-form i #program, których na tej podstronie jeszcze nie ma (tak samo jak w Figmie,
  * gdzie scrollują do sekcji poniżej).
  */
-export default function ShortCourseHero({ title, lead }) {
+export default function ShortCourseHero({ course }) {
+  const { title, lead, dates, deadline, price, images } = course
   return (
     <SplitHero
       id="short-course-hero-title"
       title={title}
       lead={lead}
-      image={IMAGE}
+      image={{ src: images.hero, ...IMAGE_SIZE }}
       badges={
         <>
           <Badge variant="ghost" color="neutral">
-            {DATES_BADGE}
+            Zajęcia {dates}
           </Badge>
           <Badge variant="ghost" color="neutral">
-            {DEADLINE_BADGE}
+            Zgłoszenia i wpłaty do {deadline}
           </Badge>
         </>
       }
     >
       <div className="flex flex-col items-start">
         {/* Mobile: cena 30/36 (Figma 7051:21765); od sm token h2. */}
-        <p className="text-[30px] leading-9 font-semibold tracking-[-0.6px] text-brand sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">{PRICE}</p>
-        <p className="text-body-md text-neutral-500">{PRICE_NOTE}</p>
+        <p className="text-[30px] leading-9 font-semibold tracking-[-0.6px] text-brand sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">{price.total}</p>
+        <p className="text-body-md text-neutral-500">{price.unit}, za cały kurs</p>
       </div>
 
       <div className="flex w-full flex-col items-start gap-2">

@@ -7,6 +7,7 @@ import Faq from '@/site/sections/content/Faq.jsx'
 import Contact from '@/site/sections/contact/Contact.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { FUNDING_PATH } from '@/site/routes.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 const BREADCRUMB = [
   { label: 'Dofinansowanie', href: FUNDING_PATH },
@@ -16,7 +17,7 @@ const BREADCRUMB = [
 const CTA = {
   title: 'Nie wiesz, które dofinansowanie wybrać?',
   description: 'Zadzwoń albo napisz. Telefon odbieramy codziennie od 9:00 do 20:00.',
-  primary: { label: 'Zadaj pytanie', href: '#contact' },
+  primary: { label: CTA_LABELS.askFunding, href: '#contact' },
   secondary: { label: 'Zobacz kursy', href: '/#long-courses' },
 }
 
@@ -27,7 +28,7 @@ const FAQ = {
   title: 'Pytania o finansowanie kursu',
   description:
     'Wsparcie wymaga sprawdzenia aktualnych warunków. Sam zapis na kurs nie oznacza przyznania dofinansowania.',
-  cta: { label: 'Zadaj pytanie', href: '#contact' },
+  cta: { label: CTA_LABELS.askFunding, href: '#contact' },
   note: 'Informacje ogólne. O przyznaniu dofinansowania decyduje urząd pracy.',
   items: [
     {

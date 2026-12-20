@@ -3,40 +3,36 @@ import ShortCourseAnchorNav from '@/site/sections/layout/ShortCourseAnchorNav.js
 import ShortCourseContent from '@/site/short-course/ShortCourseContent.jsx'
 import ShortCourseOffer from '@/site/short-course/ShortCourseOffer.jsx'
 import EnrollmentBar from '@/site/sections/layout/EnrollmentBar.jsx'
-import { SHORT_PRICE } from '@/site/enrollment.js'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
-import { SHORT_COURSE_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
-
-// Treść z Figmy (Section / Hero, wariant kursu krótkiego). Gdy kursy krótkie dostaną własne dane,
-// tytuł i lead przeniosą się do pliku z danymi, a strona dostanie `slug` jak CoursePage.
-const TITLE = 'Blender 3D od podstaw'
-const LEAD =
-  'Kurs online dla początkujących. W trzy dni budujesz scenę 3D: model, tekstury, światło i render do portfolio.'
-
-// Terminy do wyboru w formularzu (Figma: Contact form, course-short); do czasu danych kursów krótkich.
-const TERMS = ['9, 10 i 16.01.2027 · online']
-
-const BREADCRUMB = [
-  { label: 'Kursy krótkie', href: SHORT_COURSES_PATH },
-  { label: TITLE, href: SHORT_COURSE_PATH },
-]
+import { SHORT_COURSES_PATH, shortCoursePath } from '@/site/routes.js'
+import { getShortCourse } from '@/site/short-course-content.js'
 
 /**
  * Wzór podstrony kursu krótkiego (Figma: Page / Kurs krótki — wzór), złożony z trzech bloków (folder short-course/)
- * i menu kotwic między pierwszym a drugim. Menu zostaje poza blokami, bo jako przypięte (sticky) musi być
- * bezpośrednim dzieckiem <main>; bloki są fragmentami, więc tego nie zmieniają. Zwraca same sekcje (bez <main>),
- * a okruszki są pierwszym elementem strony. Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
+ * i menu kotwic między pierwszym a drugim. Treść kursu o danym `slug` jest w short-course-content.js, jak
+ * w CoursePage. Menu zostaje poza blokami, bo jako przypięte (sticky) musi być bezpośrednim dzieckiem <main>;
+ * bloki są fragmentami, więc tego nie zmieniają. Zwraca same sekcje (bez <main>), a okruszki są pierwszym
+ * elementem strony. Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
-export default function ShortCoursePage() {
-  usePageTitle(`${TITLE} — kurs krótki`)
+export default function ShortCoursePage({ slug }) {
+  const course = getShortCourse(slug)
+  usePageTitle(`${course.title} — kurs krótki`)
+
+  const breadcrumb = [
+    { label: 'Kursy krótkie', href: SHORT_COURSES_PATH },
+    { label: course.title, href: shortCoursePath(slug) },
+  ]
 
   return (
     <>
-      <ShortCourseIntro title={TITLE} lead={LEAD} breadcrumb={BREADCRUMB} />
-      <ShortCourseAnchorNav />
-      <ShortCourseContent />
-      <ShortCourseOffer title={TITLE} terms={TERMS} />
-      <EnrollmentBar price={`${SHORT_PRICE.total} ${SHORT_PRICE.unit}`} note={SHORT_PRICE.barNote} />
+      <ShortCourseIntro course={course} breadcrumb={breadcrumb} />
+      <ShortCourseAnchorNav course={course} />
+      <ShortCourseContent course={course} />
+      <ShortCourseOffer course={course} />
+      <EnrollmentBar
+        price={`${course.price.total} ${course.price.unit}`}
+        note={`${course.hours} godz. · ${course.place}`}
+      />
     </>
   )
 }

@@ -6,6 +6,7 @@ import { Select } from '@/components/ui/select.jsx'
 import { Textarea } from '@/components/ui/textarea.jsx'
 import { PHONES } from '@/lib/contact.js'
 import { TRAINING_TOPICS } from '@/lib/training-topics.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 const PHONE = PHONES[0]
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -79,7 +80,7 @@ export const COPY = {
   general: {
     title: 'Napisz do nas',
     lead: 'Odpowiemy na pytania o kursy, terminy i dofinansowanie.',
-    submit: 'Wyślij wiadomość',
+    submit: CTA_LABELS.sendQuestion,
     note: 'Telefon odbieramy codziennie od 9:00 do 20:00.',
     consentPurpose: 'odpowiedzi na wiadomość',
     consentMissing: 'Zaznacz zgodę. Bez niej nie możemy odpowiedzieć na wiadomość.',
@@ -98,7 +99,7 @@ export const COPY = {
   'course-annual': {
     title: 'Zapisz się na kurs roczny',
     lead: 'Wyślij zgłoszenie, a sekretariat umówi z Tobą rozmowę wstępną online. Opłatę wnosisz dopiero po przyjęciu.',
-    submit: 'Wyślij zgłoszenie',
+    submit: CTA_LABELS.sendEnrollment,
     note: 'Następny krok: 2 zdjęcia legitymacyjne wyślesz mailem.',
     consentPurpose: 'przeprowadzenia rekrutacji i kontaktu w jej sprawie',
     consentMissing: 'Zaznacz zgodę. Bez niej nie możemy przyjąć zgłoszenia.',
@@ -113,7 +114,7 @@ export const COPY = {
   'course-short': {
     title: 'Zapisz się na kurs krótki',
     lead: 'Wyślij zgłoszenie, a w e-mailu dostaniesz potwierdzenie i informację o wpłacie.',
-    submit: 'Wyślij zgłoszenie',
+    submit: CTA_LABELS.sendEnrollment,
     note: 'Miejsce jest Twoje, gdy opłacisz kurs.',
     consentPurpose: 'obsługi zgłoszenia na kurs',
     consentMissing: 'Zaznacz zgodę. Bez niej nie możemy przyjąć zgłoszenia.',
@@ -128,7 +129,7 @@ export const COPY = {
   business: {
     title: 'Zamów wycenę szkolenia dla zespołu',
     lead: 'Opisz krótko, czego ma się nauczyć zespół. Na tej podstawie ustalimy szczegóły potrzebne do przygotowania programu i wyceny.',
-    submit: 'Wyślij zapytanie o wycenę',
+    submit: CTA_LABELS.sendQuote,
     note: 'Zapytanie nie zobowiązuje do zamówienia szkolenia.',
     consentPurpose: 'przygotowania wyceny szkolenia',
     consentMissing: 'Zaznacz zgodę. Bez niej nie możemy przygotować wyceny.',

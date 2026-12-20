@@ -15,15 +15,15 @@ import GraduateWork from '@/site/GraduateWork.jsx'
 import ContactPage from '@/site/ContactPage.jsx'
 import Blog from '@/site/Blog.jsx'
 import PrivacyPolicy from '@/site/PrivacyPolicy.jsx'
-import { PendingArticle, PendingCourse } from '@/site/PendingPage.jsx'
+import { PendingArticle } from '@/site/PendingPage.jsx'
 import Complaints from '@/site/Complaints.jsx'
 import BlogArticle from '@/site/BlogArticle.jsx'
 import { findBlogArticle } from '@/site/blog-articles.js'
 import { findLongCourse } from '@/site/long-courses.js'
+import { findShortCourse } from '@/site/short-course-content.js'
 import {
   ABOUT_PATH,
   ARTICLE_PENDING_PATH,
-  COURSE_PENDING_PATH,
   BLOG_PATH,
   PRIVACY_PATH,
   COMPLAINTS_PATH,
@@ -33,7 +33,6 @@ import {
   CONTACT_PATH,
   GRADUATE_WORK_PATH,
   ADMISSIONS_PATH,
-  SHORT_COURSE_PATH,
   SHORT_COURSES_PATH,
   normalizePath,
 } from '@/site/routes.js'
@@ -42,13 +41,11 @@ import {
 // i jeden w vercel.json.
 const STATIC_PAGES = {
   [ARTICLE_PENDING_PATH]: PendingArticle,
-  [COURSE_PENDING_PATH]: PendingCourse,
   [ADMISSIONS_PATH]: Admissions,
   [FUNDING_PATH]: Funding,
   [FOR_COMPANIES_PATH]: ForCompanies,
   [ABOUT_PATH]: AboutPage,
   [SHORT_COURSES_PATH]: CourseList,
-  [SHORT_COURSE_PATH]: ShortCoursePage,
   [FACULTY_PATH]: Faculty,
   [GRADUATE_WORK_PATH]: GraduateWork,
   [CONTACT_PATH]: ContactPage,
@@ -65,6 +62,7 @@ const STATIC_PAGES = {
 function App() {
   const { pathname } = window.location
   const course = findLongCourse(pathname)
+  const shortCourse = findShortCourse(pathname)
   const StaticPage = STATIC_PAGES[normalizePath(pathname)]
   const article = findBlogArticle(pathname)
 
@@ -91,7 +89,7 @@ function App() {
       <CookieConsent />
       <Header />
       <main id="main" tabIndex={-1}>
-        {course ? <CoursePage slug={course.slug} /> : article ? <BlogArticle article={article} /> : StaticPage ? <StaticPage /> : <Home />}
+        {course ? <CoursePage slug={course.slug} /> : shortCourse ? <ShortCoursePage slug={shortCourse.slug} /> : article ? <BlogArticle article={article} /> : StaticPage ? <StaticPage /> : <Home />}
       </main>
       <Footer />
     </>

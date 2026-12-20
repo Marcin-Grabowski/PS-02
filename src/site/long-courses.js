@@ -12,11 +12,11 @@ export const LONG_COURSE_PAGES = [
   {
     slug: 'grafika-3d',
     title: 'Grafika 3D',
-    lead: 'Zbudujesz trójwymiarową scenę i pokażesz ją w ruchu. Podczas pracy w Blenderze i Mayi poznasz techniki modelowania i animacji wykorzystywane w grach, filmie i wizualizacjach architektonicznych.',
+    lead: 'Zbudujesz trójwymiarową scenę i pokażesz ją w ruchu. Podczas pracy w Blenderze, Mayi i Cinema 4D poznasz techniki modelowania i animacji wykorzystywane w grach, filmie i wizualizacjach architektonicznych.',
     category: 'grafika-3d',
     icon: deployedCodeIcon,
     cardDescription:
-      'Wizualizacje i animacje do gier, filmu i architektury. Pracujesz w programach Blender, Maya, ZBrush, Unity i After Effects.',
+      'Wizualizacje i animacje do gier, filmu i architektury. Pracujesz w programach Blender, Cinema 4D, Maya, ZBrush, Unity i After Effects.',
   },
   {
     slug: 'grafika-dtp',

@@ -6,6 +6,7 @@ import teacherPlaceholder from '@/assets/about/teacher-placeholder.jpg'
 import { CardTeacher } from '@/components/ui/card/card-teacher.jsx'
 import { FilteredList } from '@/components/ui/filtered-list.jsx'
 import { CATEGORY_FILTERS, SHORT_COURSE_CATEGORIES } from '@/site/short-courses.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // UWAGA: treść zastępcza. To fikcyjne osoby i jeden portret stockowy (opis Card/Default w Figmie:
 // „Fikcyjne nazwiska i portrety stockowe nie przedstawiają kadry szkoły”). Przed publikacją podmienić
@@ -74,7 +75,7 @@ export default function FacultySection() {
           items={TEACHERS}
           getKey={(teacher) => teacher.name}
           renderItem={renderTeacher}
-          moreLabel={(count) => `Pokaż kolejne osoby (${count})`}
+          moreLabel={CTA_LABELS.showMore}
         />
       </div>
     </section>

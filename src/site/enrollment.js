@@ -18,8 +18,3 @@ export const ANNUAL_PRICE = {
   monthlyNote: '11 rat 0% · razem 8 129 zł',
   total: '8 129 zł',
 }
-export const SHORT_PRICE = {
-  total: '880 zł',
-  unit: 'brutto',
-  barNote: '14 godz. · online',
-}

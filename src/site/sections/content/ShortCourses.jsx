@@ -1,8 +1,13 @@
-import deployedCodeIcon from '@/assets/icons/deployed-code.svg'
 import menuBookIcon from '@/assets/icons/menu-book.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { CardCourse } from '@/components/ui/card/card-course.jsx'
-import { SHORT_COURSE_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
+import { SHORT_COURSES_PATH, shortCoursePath } from '@/site/routes.js'
+import { NEAREST_SHORT_COURSE } from '@/site/short-course-content.js'
+import { SHORT_COURSE_CATEGORIES, SHORT_COURSES } from '@/site/short-courses.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
+
+const NEAREST = NEAREST_SHORT_COURSE
+const { category: NEAREST_CATEGORY, icon: NEAREST_ICON } = SHORT_COURSES.find(({ slug }) => slug === NEAREST.slug)
 
 /**
  * Figma: Section / Cards (9075:306667; wariant cards=course z 2 kartami: Card / Course + karta
@@ -35,21 +40,21 @@ export default function ShortCourses() {
         <ul className="grid w-full grid-cols-1 gap-4 sm:gap-8 md:grid-cols-2">
           <li className="flex">
             <CardCourse
-              category="grafika-3d"
-              icon={deployedCodeIcon}
+              category={NEAREST_CATEGORY}
+              icon={NEAREST_ICON}
               variant="stacked"
               badge={
-                <Badge variant="default" size="sm" color="grafika-3d">
-                  Grafika 3D
+                <Badge variant="default" size="sm" color={NEAREST_CATEGORY}>
+                  {SHORT_COURSE_CATEGORIES[NEAREST_CATEGORY]}
                 </Badge>
               }
-              title="Blender 3D od podstaw"
-              description="Od pierwszego uruchomienia programu do gotowego renderu własnej sceny 3D."
-              date="9, 10 i 16.01.2027"
-              duration="14 godz."
+              title={NEAREST.title}
+              description={NEAREST.cardDescription}
+              date={NEAREST.datesShort}
+              duration={`${NEAREST.hours} godz.`}
               location="Online na żywo"
-              href={SHORT_COURSE_PATH}
-              linkLabel="Zobacz kurs"
+              href={shortCoursePath(NEAREST.slug)}
+              linkLabel={CTA_LABELS.viewCourse}
               className="w-full"
             />
           </li>

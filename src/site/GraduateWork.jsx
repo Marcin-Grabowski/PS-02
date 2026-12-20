@@ -4,6 +4,7 @@ import GraduateWorkSection from '@/site/sections/content/GraduateWorkSection.jsx
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { CONTACT_PATH, GRADUATE_WORK_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // Okruszek w makiecie to „Galeria”; tu jest „Prace absolwentów”, jak nagłówek i link w stopce.
 const BREADCRUMB = [
@@ -18,12 +19,12 @@ const HERO = {
 }
 
 // Figma: Section / CTA final (6706:44972), treść z makiety. Ta strona nie ma sekcji Contact, więc
-// „Zadaj pytanie” prowadzi na podstronę Kontakt; „Przeglądaj kursy” na listę kursów krótkich.
+// „Zapytaj o kurs” prowadzi na podstronę Kontakt; „Zobacz kursy krótkie” na listę kursów krótkich.
 const CTA = {
   title: 'Nie wiesz, który kurs wybrać?',
   description: 'Zadzwoń albo napisz. Pomożemy wybrać kurs roczny albo krótki.',
-  primary: { label: 'Zadaj pytanie', href: CONTACT_PATH },
-  secondary: { label: 'Przeglądaj kursy', href: SHORT_COURSES_PATH },
+  primary: { label: CTA_LABELS.askCourse, href: CONTACT_PATH },
+  secondary: { label: CTA_LABELS.viewShort, href: SHORT_COURSES_PATH },
 }
 
 /**

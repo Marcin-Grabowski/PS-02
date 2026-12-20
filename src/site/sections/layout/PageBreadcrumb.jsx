@@ -17,15 +17,23 @@ const HOME_CRUMB = { label: 'Strona główna', href: HOME_PATH }
  * { label, href, disabled }; ostatni element to bieżąca strona (bez linku), a `disabled` (bez `href`)
  * oznacza stronę, której jeszcze nie ma. Odstępy (pt-20 nad paskiem, na mobile pt-24, czyli 96 px od góry i 16 px pod nagłówkiem
  * strony; 32 / 56 px pod nim, na mobile 0, dopóki okruszki są ukryte: po ich włączeniu usunąć max-sm:pb-0) są stąd, więc
- * pierwsza sekcja pod nim nie ma już górnego paddingu (pt-0). `className` nadpisuje odstępy, gdy hero w
+ * pierwsza sekcja pod nim nie ma już górnego paddingu (pt-0). `visible` pokazuje okruszki (domyślnie ukryte). `className` nadpisuje odstępy, gdy hero w
  * Figmie ma inne (lista kursów: 96 px nad okruszkami).
  */
-export default function PageBreadcrumb({ items, className }) {
+export default function PageBreadcrumb({ items, visible = false, className }) {
   const crumbs = [HOME_CRUMB, ...items]
   return (
-    <div className={cn('section-gutter flex flex-col items-center pt-20 pb-8 max-sm:pt-24 max-sm:pb-0 lg:pb-14', className)}>
-      {/* Okruszki są na razie ukryte na wszystkich stronach (decyzja z 17.12). Odstępy zostają, żeby treść nie weszła pod nagłówek. */}
-      <div className="section-container hidden">
+    <div
+      className={cn(
+        'section-gutter flex flex-col items-center pt-20 pb-8 max-sm:pt-24 lg:pb-14',
+        // Widoczne okruszki mają 16 px odstępu pod nagłówkiem strony (80 px) także od `sm`, jak na mobile.
+        visible ? 'sm:pt-24' : 'max-sm:pb-0',
+        className,
+      )}
+    >
+      {/* Okruszki są domyślnie ukryte na wszystkich stronach (decyzja z 17.12); `visible` pokazuje je na wybranej
+          (artykuł bloga). Ukryte okruszki zostawiają odstępy, żeby treść nie weszła pod nagłówek. */}
+      <div className={cn('section-container', !visible && 'hidden')}>
         <Breadcrumb>
           <BreadcrumbList className="max-sm:gap-y-5">
             {crumbs.map(({ label, href, disabled }, index) => {

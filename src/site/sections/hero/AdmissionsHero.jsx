@@ -7,7 +7,7 @@ import { ENROLLMENT_DEADLINE } from '@/site/enrollment.js'
 // Dane, które się zmieniają (termin naboru, raty), są tu na górze pliku. Treść pochodzi z Figmy.
 // Termin naboru jest w enrollment.js (tam też uwaga z audytu UX, R05).
 export const HEADING = `Nabór na kursy roczne trwa do ${ENROLLMENT_DEADLINE}`
-export const LEAD = 'Na kursy krótkie zapisujesz się na wybrany termin. Informacje na temat zapisów, widoczne poniżej'
+export const LEAD = 'Na kursy krótkie zapisujesz się na wybrany termin. Szczegóły zapisów znajdziesz poniżej.'
 export const SUMMARY = [
   { icon: schoolIcon, label: 'Bez doświadczenia w grafice' },
   { icon: paymentsIcon, label: 'Kurs roczny w 11 ratach 0%' },

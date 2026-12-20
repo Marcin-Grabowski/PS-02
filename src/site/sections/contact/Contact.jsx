@@ -9,12 +9,13 @@ const DESCRIPTION =
 /**
  * Figma: Section / Contact (nadtytuł, nagłówek, lead i karta Contact form type=general).
  * Karta nie ma własnego nagłówka ani notki o godzinach telefonu, bo podaje je lead sekcji.
+ * `initialMessage` (opcjonalny) wstępnie wypełnia pole wiadomości, np. pytaniem o termin wybranego kursu.
  * `showRating` (domyślnie wyłączone) dodaje pod leadem ocenę Google („Reviews / Google rating”).
  * Figma ma tu też przycisk z numerem telefonu; na życzenie usunięty.
  * Domyślne teksty i typ formularza to zapytanie o kurs; „Dla firm” podaje własne (`badge`, `title`,
  * `description`, `formType="business"`) i włącza notkę pod przyciskiem (`showNote`).
  * Mobile (Figma 8084:12037): nagłówek do lewej, h2 30/36, odstęp od formularza 32 px.
- * id „contact” to cel przycisków „Zadaj pytanie”; miejsce pod nagłówkiem strony zostawia scroll-padding z index.css.
+ * id „contact” to cel przycisków „Zapytaj o kurs” i „Zapytaj o termin”; miejsce pod nagłówkiem strony zostawia scroll-padding z index.css.
  */
 export default function Contact({
   badge = 'Kontakt',
@@ -23,6 +24,7 @@ export default function Contact({
   formType = 'general',
   showRating = false,
   showNote = false,
+  initialMessage,
 }) {
   return (
     <section
@@ -46,6 +48,7 @@ export default function Contact({
         type={formType}
         showHeader={false}
         showNote={showNote}
+        initialMessage={initialMessage}
         onSubmit={submitForm}
         className="max-w-210.5"
       />

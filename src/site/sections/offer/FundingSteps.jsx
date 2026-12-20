@@ -1,4 +1,5 @@
 import ProcessSteps from '@/site/sections/offer/ProcessSteps.jsx'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // Treść pochodzi z Figmy (Section / Enrollment steps). Numer kroku to osobna wartość (`number`), a nie część
 // tytułu: karta pokazuje go w ramce i ukrywa przed czytnikiem, bo kolejność niesie lista uporządkowana.
@@ -10,7 +11,7 @@ const STEPS = [
   },
   {
     number: 2,
-    title: 'Poproś o ofertę',
+    title: CTA_LABELS.askOfficeOffer,
     description: 'Sekretariat przygotuje ofertę szkoleniową z programem, terminem i ceną kursu.',
   },
   {

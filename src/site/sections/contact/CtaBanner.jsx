@@ -2,11 +2,12 @@ import { useId } from 'react'
 import { CtaAction, CtaGlow } from '@/site/sections/contact/CtaParts.jsx'
 import { cn } from '@/lib/utils'
 import { FOR_COMPANIES_PATH } from '@/site/routes.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // Domyślna treść to oferta dla firm (Figma: Section / CTA final, type=Business banner); podstrony mogą podać własną.
 const DEFAULT_TITLE = 'Szkolisz zespół?'
 const DEFAULT_DESCRIPTION = 'Zobacz ofertę szkoleń dla firm'
-const DEFAULT_ACTION = { label: 'Oferta dla firm', href: FOR_COMPANIES_PATH }
+const DEFAULT_ACTION = { label: CTA_LABELS.viewCompanies, href: FOR_COMPANIES_PATH }
 
 /**
  * Figma: Section / CTA final, type=Business banner (grupa „07 Conversion” w indeksie sekcji): pasek na całą

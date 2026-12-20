@@ -24,10 +24,13 @@ export default function CourseContact({ title }) {
               Kontakt
             </Badge>
             <h2 id="course-contact-title" className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
-              Zapisz się na {title}
+              Zapisz się na kurs {title}
             </h2>
             <p className="text-body-md text-muted-foreground">
               To pierwszy krok zapisu. Potem sekretariat umówi z Tobą rozmowę wstępną online.
+            </p>
+            <p className="text-body-md text-muted-foreground">
+              Masz pytanie przed zapisem? Napisz je w polu Dodatkowe informacje.
             </p>
           </div>
           <GoogleRating />

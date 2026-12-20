@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils'
 import { ENROLLMENT_DEADLINE, ENROLLMENT_SEASON } from '@/site/enrollment.js'
 import { getHeaderCta } from '@/site/header-cta.js'
 import { getLongCourse } from '@/site/long-courses.js'
+import { NEAREST_SHORT_COURSE, startLabel } from '@/site/short-course-content.js'
 import {
   ABOUT_PATH,
   ADMISSIONS_PATH,
@@ -25,8 +26,8 @@ import {
   BLOG_PATH,
   CONTACT_PATH,
   SHORT_COURSES_PATH,
-  SHORT_COURSE_PATH,
   longCoursePath,
+  shortCoursePath,
 } from '@/site/routes.js'
 import { SHORT_COURSES } from '@/site/short-courses.js'
 import alarmIcon from '@/assets/icons/alarm-24.svg'
@@ -35,6 +36,7 @@ import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 import closeIcon from '@/assets/icons/close.svg'
 import dehazeIcon from '@/assets/icons/dehaze.svg'
 import menuBookIcon from '@/assets/icons/menu-book.svg'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // Na desktopie Kursy otwierają mega menu (`mega`), a Rekrutacja dropdown z linkami (`items`), jak Header / Menu panel
 // kind=megas i kind=kind4 w Figmie. W menu mobilnym te pozycje są przyciskami ze strzałką, które otwierają widok
@@ -84,8 +86,8 @@ const ANNUAL_MENU = [
   return { title: course.title, description, href: longCoursePath(slug), color: course.category, icon: course.icon }
 })
 
-// Katalog: kolor brand, ikona menu_book. Blender 3D należy do kierunku Grafika 3D, więc ma jego kolor i ikonę.
-const course3d = getLongCourse('grafika-3d')
+// Katalog: kolor brand, ikona menu_book. Najbliższy kurs bierze kolor i ikonę ze swojej karty na liście kursów.
+const nearest = SHORT_COURSES.find(({ slug }) => slug === NEAREST_SHORT_COURSE.slug)
 const SHORT_MENU = [
   {
     title: 'Katalog kursów',
@@ -95,11 +97,11 @@ const SHORT_MENU = [
     icon: menuBookIcon,
   },
   {
-    title: 'Blender 3D od podstaw',
-    description: 'Najbliższy kurs, start 9.01.2027',
-    href: SHORT_COURSE_PATH,
-    color: course3d.category,
-    icon: course3d.icon,
+    title: NEAREST_SHORT_COURSE.title,
+    description: `Najbliższy kurs, start ${startLabel(NEAREST_SHORT_COURSE)}`,
+    href: shortCoursePath(NEAREST_SHORT_COURSE.slug),
+    color: nearest.category,
+    icon: nearest.icon,
   },
 ]
 
@@ -177,7 +179,7 @@ function CoursesMenu() {
             </div>
           </div>
           <NavigationMenuLink href={CTA_HREF} className={cn(CTA_CLASS, 'shrink-0')}>
-            Zapytaj o kurs
+            {CTA_LABELS.askCourse}
           </NavigationMenuLink>
         </div>
       </div>

@@ -17,7 +17,7 @@ export default function CourseListHero({ breadcrumb }) {
       lead={LEAD}
       proof={<AppLogoGrid />}
       fitContent
-      certificateLabel="Certyfikat z hologramem"
+      certificateLabel="Certyfikat Publishing School"
     />
   )
 }

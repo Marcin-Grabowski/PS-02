@@ -6,6 +6,7 @@ import { ENROLLMENT_BADGE } from '@/site/enrollment.js'
 import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { PHONES, SEKRETARIAT_EMAIL } from '@/lib/contact.js'
 import { GoogleRating } from '@/components/ui/google-rating.jsx'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 export default function Hero() {
   return (
@@ -40,7 +41,7 @@ export default function Hero() {
                 Zobacz kursy roczne
               </a>
               <a href="#contact" className={cn(buttonVariants({ variant: 'outline' }), 'max-sm:w-full')}>
-                Zapytaj o kurs
+                {CTA_LABELS.askCourse}
               </a>
             </div>
             <p className="max-w-148 text-body-md text-foreground">

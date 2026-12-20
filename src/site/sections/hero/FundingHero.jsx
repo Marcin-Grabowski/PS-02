@@ -28,7 +28,7 @@ export default function FundingHero({ breadcrumb }) {
           Placówka kształcenia ustawicznego w rejestrach państwowych
         </p>
       }
-      certificateLabel="Certyfikat z hologramem"
+      certificateLabel="Dyplom lub certyfikat Publishing School"
       // Figma: w tym hero plakietka nie ma dodatkowych 24 px nad sobą.
       contentClassName="lg:pt-0"
     />

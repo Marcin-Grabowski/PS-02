@@ -5,6 +5,7 @@ import { CardCourse } from '@/components/ui/card/card-course.jsx'
 import { TRAINING_TOPICS } from '@/lib/training-topics.js'
 import { cn } from '@/lib/utils'
 import { SHORT_COURSES_PATH } from '@/site/routes.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 /**
  * Figma: Section / Training topics (8476:16325), karty to Card / Course bez linku, plakietki i meta.
@@ -44,7 +45,7 @@ export default function TrainingTopics() {
       </div>
 
       <a href={SHORT_COURSES_PATH} className={cn(buttonVariants({ variant: 'outline' }), 'max-sm:w-full')}>
-        Zobacz pełną listę kursów
+        {CTA_LABELS.viewShort}
       </a>
     </section>
   )

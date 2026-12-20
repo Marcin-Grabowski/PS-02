@@ -8,6 +8,7 @@ import FacultySection from '@/site/sections/content/FacultySection.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { FACULTY_PATH, CONTACT_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 const BREADCRUMB = [
   { label: 'Kadra', href: FACULTY_PATH },
@@ -30,12 +31,12 @@ const HIGHLIGHTS = [
 ]
 
 // Figma: Section / CTA final (6673:94153), treść z makiety. Ta strona nie ma sekcji Contact, więc
-// „Zadaj pytanie” prowadzi na podstronę Kontakt.
+// „Zapytaj o kurs” prowadzi na podstronę Kontakt.
 const CTA = {
   title: 'Chcesz uczyć się u tych osób?',
   description: 'Poznaj kursy krótkie i sprawdź, kto prowadzi wybraną edycję.',
   primary: { label: 'Zobacz kursy', href: SHORT_COURSES_PATH },
-  secondary: { label: 'Zadaj pytanie', href: CONTACT_PATH },
+  secondary: { label: CTA_LABELS.askCourse, href: CONTACT_PATH },
 }
 
 /**

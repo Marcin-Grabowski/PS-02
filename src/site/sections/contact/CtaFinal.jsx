@@ -3,12 +3,13 @@ import { PHONES } from '@/lib/contact.js'
 import { FOR_COMPANIES_PATH } from '@/site/routes.js'
 import { CtaAction, CtaGlow } from '@/site/sections/contact/CtaParts.jsx'
 import { cn } from '@/lib/utils'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // Domyślna treść to strona główna; podstrony (np. Rekrutacja) podają własną przez propsy.
 const DEFAULT_TITLE = 'Kurs w Twoim terminie'
 const DEFAULT_DESCRIPTION = 'Ustal harmonogram dla siebie albo zespołu, bez czekania na start grupy.'
-const DEFAULT_PRIMARY = { label: 'Ustal termin kursu', href: '#contact' }
-const DEFAULT_SECONDARY = { label: 'Oferta dla firm', href: FOR_COMPANIES_PATH }
+const DEFAULT_PRIMARY = { label: CTA_LABELS.askTerm, href: '#contact' }
+const DEFAULT_SECONDARY = { label: CTA_LABELS.viewCompanies, href: FOR_COMPANIES_PATH }
 
 /**
  * Figma: Section / CTA final, type=Dark (grupa „07 Conversion” w indeksie sekcji): duże pudełko

@@ -11,6 +11,8 @@ import Contact from '@/site/sections/contact/Contact.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { ENROLLMENT_SEASON } from '@/site/enrollment.js'
 import { ABOUT_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
+import { SHORT_COURSES } from '@/site/short-courses.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // Okruszki z Figmy („Strona główna › Kursy krótkie”); „Strona główna” dokłada PageBreadcrumb.
 const BREADCRUMB = [
@@ -19,7 +21,7 @@ const BREADCRUMB = [
 
 // Figma: Section / Media split (media=left, content=list), ta sama sekcja co SchoolIntro na stronie głównej,
 // z własnym zdjęciem i punktami. Plakietka „Default” w makiecie to niewypełniony tekst zastępczy, więc jest
-// „Publishing School” jak na stronie głównej. „Poznaj szkołę” prowadzi na podstronę O szkole.
+// „Publishing School” jak na stronie głównej. „Zobacz, jak uczymy” prowadzi na podstronę O szkole.
 const INTRO = {
   image: workspaceTabletDrawing,
   badge: 'Publishing School',
@@ -29,9 +31,9 @@ const INTRO = {
   items: [
     'Uczą doświadczeni praktycy: graficy, programiści, poligrafowie i projektanci.',
     'Online pracujesz na własnym komputerze, w Krakowie na komputerach Mac.',
-    'Po kursie dostajesz certyfikat z hologramem szkoły.',
+    'Po kursie dostajesz certyfikat Publishing School.',
   ],
-  cta: { label: 'Poznaj szkołę', href: ABOUT_PATH },
+  cta: { label: CTA_LABELS.viewTeaching, href: ABOUT_PATH },
 }
 
 // Figma: Section / Media split (media=right, content=list-2col, bez przycisku). Plakietka „Default” to tekst
@@ -55,17 +57,21 @@ const CTA = {
   title: 'Nie ma terminu, który Ci pasuje?',
   description:
     'Zapisz się na listę rezerwową albo napisz do sekretariatu. Damy znać, gdy pojawi się nowy termin. Dla grup i firm ustalamy go indywidualnie.',
-  primary: { label: 'Zapytaj o termin', href: '#contact' },
-  secondary: { label: 'Zobacz kursy roczne', href: '/#long-courses' },
+  primary: { label: CTA_LABELS.askTerm, href: '#contact' },
+  secondary: { label: CTA_LABELS.viewAnnual, href: '/#long-courses' },
 }
 
 /**
  * Podstrona Lista kursów krótkich (Figma: Section / Hero): okruszki, Hero, lista kursów z filtrami,
  * MediaSplit, CtaFinal, CtaBanner (oferta dla firm, domyślna treść) i MediaSplit o kursach rocznych
- * (zdjęcie po prawej, lista w 2 kolumnach) oraz Contact z formularzem. Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
+ * (zdjęcie po prawej, lista w 2 kolumnach) oraz Contact z formularzem (z `?kurs=<slug>` nagłówek i wiadomość dotyczą kursu). Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function CourseList() {
   usePageTitle('Kursy krótkie')
+
+  // Karta kursu bez podstrony prowadzi tu z `?kurs=<slug>#contact`: formularz dostaje nazwę kursu w nagłówku
+  // i w wiadomości. Nieznany slug jest ignorowany.
+  const inquiry = SHORT_COURSES.find(({ slug }) => slug === new URLSearchParams(window.location.search).get('kurs'))
 
   return (
     <>
@@ -78,7 +84,11 @@ export default function CourseList() {
       <MediaSplit {...ANNUAL} className="lg:pt-24" />
       <CtaBanner />
       {/* Globalna sekcja Contact (Figma: type=general, z oceną Google pod leadem), ostatnia przed stopką. */}
-      <Contact showRating />
+      <Contact
+        showRating
+        title={inquiry && `Zapytaj o kurs: ${inquiry.title}`}
+        initialMessage={inquiry && `Dzień dobry, proszę o informację o najbliższym terminie kursu ${inquiry.title}.`}
+      />
     </>
   )
 }

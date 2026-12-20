@@ -10,6 +10,7 @@ import Contact from '@/site/sections/contact/Contact.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { ENROLLMENT_SEASON } from '@/site/enrollment.js'
 import { ADMISSIONS_PATH } from '@/site/routes.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // Nowa wersja hero (Figma: Centered trust, wzorzec shadcnblocks hero7). `false` przywraca poprzednią;
 // oba pliki zostają.
@@ -20,13 +21,13 @@ const BREADCRUMB = [
 ]
 
 // CTA final i Annual courses to sekcje ze strony głównej (CtaFinal, LongCourses) z tekstem z Figmy dla tej
-// podstrony. Oba przyciski prowadzą do sekcji niżej na tej samej stronie: „Zadaj pytanie” do formularza,
+// podstrony. Oba przyciski prowadzą do sekcji niżej na tej samej stronie: „Zapytaj o kurs” do formularza,
 // „Zobacz kursy roczne” do programów kierunków rocznych.
 const CTA = {
   title: 'Masz pytania o zapis?',
   description: 'Zadzwoń albo napisz. Telefon odbieramy codziennie od 9:00 do 20:00.',
-  primary: { label: 'Zadaj pytanie', href: '#contact' },
-  secondary: { label: 'Zobacz kursy roczne', href: '#long-courses' },
+  primary: { label: CTA_LABELS.askCourse, href: '#contact' },
+  secondary: { label: CTA_LABELS.viewAnnual, href: '#long-courses' },
 }
 
 const ANNUAL_COURSES = {

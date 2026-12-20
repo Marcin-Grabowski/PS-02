@@ -12,10 +12,9 @@ export const BLOG_PATH = '/blog'
 export const PRIVACY_PATH = '/polityka-prywatnosci'
 export const COMPLAINTS_PATH = '/procedura-reklamacyjna'
 export const SHORT_COURSES_PATH = '/kursy-krotkie'
-export const COURSE_PENDING_PATH = `${SHORT_COURSES_PATH}/w-budowie`
 export const ARTICLE_PENDING_PATH = `${BLOG_PATH}/w-budowie`
-// Wzór podstrony kursu krótkiego; na razie jedyny kurs (Blender 3D od podstaw).
-export const SHORT_COURSE_PATH = `${SHORT_COURSES_PATH}/blender-3d-od-podstaw`
+// Podstrona kursu krótkiego: /kursy-krotkie/<slug>.
+export const shortCoursePath = (slug) => `${SHORT_COURSES_PATH}/${slug}`
 // Artykuł bloga: /blog/<slug>.
 export const blogPostPath = (slug) => `${BLOG_PATH}/${slug}`
 export const longCoursePath = (slug) => `/kursy-roczne/${slug}`

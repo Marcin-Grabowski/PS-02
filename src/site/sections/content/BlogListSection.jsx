@@ -4,6 +4,7 @@ import { FilteredList } from '@/components/ui/filtered-list.jsx'
 import { ARTICLE_PENDING_PATH } from '@/site/routes.js'
 import { BLOG_POSTS, formatPostDate } from '@/site/blog-posts.js'
 import { CATEGORY_FILTERS, SHORT_COURSE_CATEGORIES } from '@/site/short-courses.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 const FILTERS = [{ label: 'Wszystkie' }, ...CATEGORY_FILTERS]
 
@@ -52,7 +53,7 @@ export default function BlogListSection() {
           items={POSTS}
           getKey={(post) => post.title}
           renderItem={renderPost}
-          moreLabel={(count) => `Pokaż kolejne artykuły (${count})`}
+          moreLabel={CTA_LABELS.showMore}
         />
       </div>
     </section>

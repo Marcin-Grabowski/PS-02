@@ -62,7 +62,7 @@ export function CardCourse({
   return (
     <Card
       href={href || undefined}
-      aria-label={href ? `${linkLabel} kursu ${title}` : undefined}
+      aria-label={href ? `${linkLabel}: ${title}` : undefined}
       data-slot="card-course"
       className={cn(
         'group relative flex flex-col gap-8 rounded-2xl bg-card p-6 shadow-sm',

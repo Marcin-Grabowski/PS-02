@@ -1,7 +1,7 @@
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
-import { ARTICLE_PENDING_PATH, BLOG_PATH, COURSE_PENDING_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
+import { ARTICLE_PENDING_PATH, BLOG_PATH } from '@/site/routes.js'
 
 function PendingPage({ section, listPath, pagePath, listAnchor, description, backLabel }) {
   const title = 'Strona w budowie'
@@ -20,14 +20,6 @@ function PendingPage({ section, listPath, pagePath, listAnchor, description, bac
         </div>
       </section>
     </>
-  )
-}
-
-export function PendingCourse() {
-  return (
-    <PendingPage section="Kursy krótkie" listPath={SHORT_COURSES_PATH} pagePath={COURSE_PENDING_PATH}
-      listAnchor="course-list" description="Przygotowujemy szczegółowy opis tego kursu."
-      backLabel="Wróć do listy kursów" />
   )
 }
 

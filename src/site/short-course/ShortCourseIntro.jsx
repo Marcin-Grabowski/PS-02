@@ -3,12 +3,12 @@ import ShortCourseHero from '@/site/sections/hero/ShortCourseHero.jsx'
 import ShortCourseSocialProof from '@/site/sections/proof/ShortCourseSocialProof.jsx'
 
 /** Blok „Wprowadzenie”: okruszki, Hero i Social proof. Zwraca fragment (bez własnego elementu). */
-export default function ShortCourseIntro({ title, lead, breadcrumb }) {
+export default function ShortCourseIntro({ course, breadcrumb }) {
   return (
     <>
       <PageBreadcrumb items={breadcrumb} />
-      <ShortCourseHero title={title} lead={lead} />
-      <ShortCourseSocialProof />
+      <ShortCourseHero course={course} />
+      <ShortCourseSocialProof course={course} />
     </>
   )
 }

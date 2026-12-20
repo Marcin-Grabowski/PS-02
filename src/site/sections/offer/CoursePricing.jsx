@@ -4,6 +4,7 @@ import { PHONES } from '@/lib/contact.js'
 import { ANNUAL_PRICE, ENROLLMENT_END_YEAR, ENROLLMENT_START_YEAR } from '@/site/enrollment.js'
 import { FUNDING_PATH } from '@/site/routes.js'
 import { PricingAnnualPayment } from '@/components/ui/pricing-annual-payment.jsx'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // Kwoty są w enrollment.js.
 // Treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero), a lista
@@ -65,7 +66,7 @@ const FUNDING = {
   href: FUNDING_PATH,
   note: (
     <>
-      Zapytaj sekretariat: <ContactLink href={PHONES[0].href}>{PHONES[0].label}</ContactLink>
+      {CTA_LABELS.askOffice}: <ContactLink href={PHONES[0].href}>{PHONES[0].label}</ContactLink>
     </>
   ),
 }

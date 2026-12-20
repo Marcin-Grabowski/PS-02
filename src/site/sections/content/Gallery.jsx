@@ -7,6 +7,7 @@ import { CardGallery } from '@/components/ui/card/card-gallery.jsx'
 import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
 import { GRADUATE_WORK_PATH } from '@/site/routes.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // UWAGA: treść zastępcza z Figmy. To grafiki stockowe i inicjały wymyślone na potrzeby makiety, nie
 // prawdziwe prace absolwentów. Przed publikacją podmienić każdą pozycję na realną pracę: obraz,
@@ -69,7 +70,7 @@ export default function Gallery() {
       </div>
 
       <a {...linkProps(GRADUATE_WORK_PATH)} className={cn(buttonVariants({ variant: 'outline' }))}>
-        Zobacz więcej prac
+        {CTA_LABELS.viewGraduateWork}
       </a>
     </section>
   )

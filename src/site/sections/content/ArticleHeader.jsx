@@ -8,15 +8,14 @@ import { SHORT_COURSE_CATEGORIES } from '@/site/short-courses.js'
 import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 
 /**
- * Nagłówek artykułu (jedyny h1 strony): powrót do bloga, plakietka działu, tytuł, autor, data i czas czytania,
- * akapity wstępu (`intro`) i okładka. Tytuł i wstęp stoją w kolumnie jak treść (ArticleBody), okładka ma
- * szerokość kontenera. Okładka jest ozdobna, gdy `imageAlt` jest pusty.
+ * Nagłówek artykułu (jedyny h1 strony): powrót do bloga, plakietka działu, tytuł, autor, data i czas czytania.
+ * Stoi w tej samej kolumnie (do 768 px, przy lewej krawędzi kontenera) co treść (ArticleContent).
  */
-export default function ArticleHeader({ title, category, author, date, readMinutes, intro, image, imageAlt }) {
+export default function ArticleHeader({ title, category, author, date, readMinutes }) {
   return (
     <section aria-labelledby="article-title" className="section-gutter flex flex-col items-center pb-8 lg:pb-12">
       <div className="section-container flex flex-col gap-8">
-        <div className="mx-auto flex w-full max-w-3xl flex-col items-start gap-6">
+        <div className="flex w-full max-w-3xl flex-col items-start gap-6">
           <a href={BLOG_PATH} className={cn(buttonVariants({ variant: 'link', size: 'link' }), 'max-lg:min-h-11')}>
             <Icon src={chevronRightIcon} className="rotate-180" />
             Wszystkie artykuły
@@ -35,20 +34,7 @@ export default function ArticleHeader({ title, category, author, date, readMinut
               {author} · <time dateTime={date}>{formatPostDate(date)}</time> · {readMinutes} min czytania
             </p>
           </div>
-          <div className="flex flex-col gap-4 text-body-md">
-            {intro.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
         </div>
-        <img
-          src={image}
-          alt={imageAlt}
-          width="1600"
-          height="900"
-          fetchPriority="high"
-          className="aspect-video w-full rounded-3xl object-cover lg:aspect-21/9"
-        />
       </div>
     </section>
   )

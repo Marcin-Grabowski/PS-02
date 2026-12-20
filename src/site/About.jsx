@@ -18,6 +18,7 @@ import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { PHONES } from '@/lib/contact.js'
 import { ABOUT_PATH, CONTACT_PATH } from '@/site/routes.js'
+import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // Okruszki z Figmy („Strona główna › O szkole”); „Strona główna” dokłada PageBreadcrumb.
 const BREADCRUMB = [
@@ -59,20 +60,20 @@ const DOCUMENTS = {
     {
       icon: workspacePremiumIcon,
       title: 'Po kursie krótkim',
-      description: 'Dostajesz certyfikat z hologramem szkoły. Wysyłamy go pocztą po kursie.',
+      description: 'Dostajesz certyfikat Publishing School. Wysyłamy go pocztą po kursie.',
     },
   ],
   cta: null,
 }
 
 // Figma: Section / CTA final — Pomoc w wyborze kursu (ta sama sekcja co CtaFinal na stronie głównej).
-// Figma nie podaje adresu przycisku „Zadaj pytanie”, a ta strona nie ma formularza, więc prowadzi do
-// podstrony Kontakt, jak „Kontakt” w stopce. „Zadzwoń” to pierwszy telefon szkoły (jak w makiecie).
+// Figma nie podaje adresu przycisku „Zapytaj o kurs”, a ta strona nie ma formularza, więc prowadzi do
+// podstrony Kontakt, jak „Kontakt” w stopce. „Zadzwoń” z numerem to pierwszy telefon szkoły.
 const CTA = {
   title: 'Pomożemy wybrać kurs',
   description: 'Sekretariat pomoże wybrać kurs, sprawdzić najbliższy termin i możliwości finansowania.',
-  primary: { label: 'Zadaj pytanie', href: CONTACT_PATH },
-  secondary: { label: 'Zadzwoń', href: PHONES[0].href },
+  primary: { label: CTA_LABELS.askCourse, href: CONTACT_PATH },
+  secondary: { label: CTA_LABELS.call, href: PHONES[0].href },
 }
 
 /**

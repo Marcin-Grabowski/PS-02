@@ -9,13 +9,12 @@
     { "source": "/prace-absolwentow", "destination": "/index.html" },
     { "source": "/kontakt", "destination": "/index.html" },
     { "source": "/blog/w-budowie", "destination": "/index.html" },
-    { "source": "/kursy-krotkie/w-budowie", "destination": "/index.html" },
     { "source": "/blog", "destination": "/index.html" },
     { "source": "/blog/:slug", "destination": "/index.html" },
     { "source": "/polityka-prywatnosci", "destination": "/index.html" },
     { "source": "/procedura-reklamacyjna", "destination": "/index.html" },
     { "source": "/kursy-krotkie", "destination": "/index.html" },
-    { "source": "/kursy-krotkie/blender-3d-od-podstaw", "destination": "/index.html" },
+    { "source": "/kursy-krotkie/:slug", "destination": "/index.html" },
     { "source": "/strona-glowna", "destination": "/index.html" }
   ]
 }
