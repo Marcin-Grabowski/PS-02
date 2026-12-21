@@ -1,8 +1,8 @@
 # Zakres prac do ukończenia projektu
 
-Stan na 12.12.2026. Repozytorium: PS-02 (Vite + React 19, Tailwind 4, shadcn/Base UI, hosting Vercel z gałęzi `main`).
+Stan na 21.12.2026 (zaktualizowany po audycie projektu; stan z 12.12 jest w historii gita). Repozytorium: PS-02 (Vite + React 19, Tailwind 4, shadcn/Base UI, hosting Vercel z gałęzi `main`).
 Lista powstała z przeglądu kodu, makiet Figmy (PS Hi-Fi) i dokumentacji w `PS-redesign/docs` (roadmapa, backlog B1–B55, mapa strony).
-Znaczniki: `[ ]` do zrobienia, `[~]` zrobione częściowo. Wymagania zewnętrzne (decyzje, treści) oznaczono **„blokuje”**.
+Znaczniki: `[ ]` do zrobienia, `[~]` zrobione częściowo, `[x]` zrobione. Wymagania zewnętrzne (decyzje, treści) oznaczono **„blokuje”**.
 
 ## Beta 14.12.2026 (poniedziałek): zakres minimalny
 
@@ -10,17 +10,17 @@ Do terminu zostają dwa dni (sobota 12.12 i niedziela 13.12). Przy takim czasie 
 prawdziwego bloga ani 30 stron kursów krótkich; reszta dokumentu to zakres do pełnego wydania.
 
 **P0, bez tego beta nie wychodzi**
-- [ ] Przegląd mobile (390 i 320 px) wszystkich 14 tras na ekranie i poprawki błędów układu (pkt 3).
-- [ ] Terminy: usunąć lub zastąpić daty z przeszłości (18.07.2026, zgłoszenia do 7.07.2026) albo oznaczyć jako przykład. Jedno źródło dla menu, kursu, sekcji Kursy krótkie i listy (pkt 1).
+- [~] Przegląd mobile (390 i 320 px) wszystkich tras na ekranie i poprawki błędów układu (pkt 3). Automatycznie sprawdzone 21.12: brak poziomego przewijania przy 320 px na 17 trasach, menu mobilne działa; porównanie z ramkami Mobile nadal do zrobienia.
+- [~] Terminy: daty z lipca 2026 usunięte z kodu, kursy krótkie mają terminy w styczniu 2027. Zostaje jedno źródło dla menu, kursu, sekcji Kursy krótkie i listy (termin jest dziś w `short-course-pages.js` i osobno w tekstach treści kursu) oraz wariant „termin minął”.
 - [ ] Formularze w becie: komunikat sukcesu nie może obiecywać e-maila („Potwierdzenie wysłaliśmy…”), dopóki nie ma n8n. Albo podłączyć wysyłkę (B1), albo zmienić treść na demonstracyjną.
-- [ ] Strona 404 zamiast powrotu na stronę główną (pkt 2).
-- [ ] Beta nie może się indeksować: `noindex` w `index.html` i `robots.txt`, do wydania produkcyjnego. Dodać też meta description i Open Graph.
-- [ ] Sprawdzić wdrożenie na Vercelu po pushu: wszystkie trasy (w tym `/blog`) otwierają się z odświeżenia i z linku bezpośredniego.
-- [ ] Oznaczyć w becie treści zastępcze (blog, opinie, zdjęcia) albo je ukryć, żeby nikt nie wziął ich za prawdziwe.
+- [x] Strona 404 (`NotFound.jsx`). Nieznany adres, także nieistniejący slug kursu lub artykułu, zwraca HTTP 404 (`dist/404.html`, reguły ze slugami w `vercel.json` generuje `npm run sync:routes`).
+- [x] Beta nie indeksuje się: `noindex, nofollow` w `index.html` (usunąć przy wydaniu produkcyjnym, issue #5); są meta description i Open Graph z `og-image.jpg`. `robots.txt` zostaje z `Allow: /`, bo `noindex` działa tylko wtedy, gdy robot może wczytać stronę.
+- [x] Wdrożenie na Vercelu sprawdzone 21.12.2026: build READY, wszystkie trasy (w tym `/blog`, kursy i artykuły) otwierają się z linku bezpośredniego.
+- [~] Treści zastępcze (blog, opinie, zdjęcia) mogą zostać w becie (decyzja właściciela, 21.12); oznaczanie lub ukrywanie odłożone do wydania.
 
 **P1, jeśli starczy czasu**
-- [ ] Sticky CTA na mobile (`7055:36704`) i linki „Przejdź do treści”.
-- [ ] Strony „Polityka prywatności” i „Procedura reklamacyjna” (przynajmniej treść tymczasowa) zamiast wyłączonych linków.
+- [x] Sticky CTA na mobile (`sticky-cta.jsx`, `EnrollmentBar`) i link „Przejdź do treści” są w kodzie; zgodność z ramką Figmy do sprawdzenia w pkt 3.
+- [x] Strony „Polityka prywatności” i „Procedura reklamacyjna” są (`/polityka-prywatnosci`, `/procedura-reklamacyjna`), a linki w stopce, banerze cookies i formularzu do nich prowadzą. Treść tymczasowa (pkt 1).
 - [ ] Spójność danych kursów (Blender), zdjęcia powtórzone na blogu i w opiniach.
 
 **Poza betą (po 14.12):** czat (pkt 4), n8n i prawdziwa wysyłka (pkt 5), prawdziwy blog i artykuły, strony 30 kursów, lightbox, testy i CI, analityka, migracja domeny, CMS.
@@ -34,8 +34,7 @@ Dofinansowanie, Dla firm, O szkole, Kadra, Prace absolwentów, Kontakt, Blog), n
 okruszki, formularz kontaktowy (typy: general, course-annual, course-short, business), listy z filtrami,
 karuzela opinii, karty (kurs, artykuł, opinia, galeria), linki społecznościowe w stopce. `vite build` i `oxlint` bez błędów.
 
-Nie zweryfikowano w przeglądarce (rozszerzenie Chrome niedostępne podczas przeglądu): wygląd wszystkich zmian
-z ostatnich dni, w tym cała wersja mobilna.
+Zweryfikowano 21.12 w bezgłowym Chromium (1440 i 320 px): wszystkie trasy ładują się bez błędów konsoli, kotwice i menu działają, axe-core nie zgłasza naruszeń WCAG 2.1 A/AA. Nadal bez porównania wyglądu z makietami Figmy.
 
 ## 1. Treści i dane (blokuje: właściciel / szkoła)
 
@@ -56,10 +55,10 @@ z ostatnich dni, w tym cała wersja mobilna.
 
 ## 2. Strony i funkcje do zbudowania (desktop)
 
-- [ ] **404.** Nieznany adres pokazuje dziś stronę główną (fallback w `App.jsx`). Dodać stronę 404 (i właściwy kod odpowiedzi na Vercelu).
+- [x] **404.** Zrobione (patrz Beta, P0).
 - [ ] Strony „Dziękujemy” po zapisie i po zapytaniu (`/dziekujemy/`, `/dla-firm/dziekujemy/`) albo potwierdzenie w miejscu (dziś jest w formularzu).
-- [ ] Polityka prywatności i procedura reklamacyjna (linki w stopce i zgodzie formularza są wyłączone: `linkProps()`).
-- [ ] Lightbox galerii prac absolwentów (Figma: Carousel / Lightbox, Gallery / Lightbox); dziś brak `Dialog`.
+- [x] Polityka prywatności i procedura reklamacyjna: strony i aktywne linki (patrz Beta, P1).
+- [x] Lightbox galerii prac absolwentów (`gallery-lightbox.jsx`, użyty w `GraduateWorkSection`); porównanie z Figmą (Carousel / Lightbox, Gallery / Lightbox) do zrobienia.
 - [ ] Strona artykułu bloga i paginacja/„Pokaż kolejne” na prawdziwych danych.
 - [ ] Wyróżniony kurs w mega menu i „Najbliższe terminy” bez dat (N2), wymaga danych z punktu 1.
 - [ ] Rozjazdy adresów z mapą strony: `/dofinansowanie` w kodzie vs `/dofinansowania/` w dokumentacji, brak końcowego ukośnika, wzór kursu krótkiego pod `/kursy-krotkie/blender-3d-od-podstaw`.
@@ -105,14 +104,14 @@ z ostatnich dni, w tym cała wersja mobilna.
 
 ## 6. SEO, wydajność, dostępność, jakość
 
-- [ ] `index.html` ma tylko `<title>`: dodać meta description, canonical, Open Graph, Twitter, `theme-color`; osobne tytuły i opisy dla podstron (dziś tylko `<title>`); dane strukturalne (organizacja, kursy, artykuły).
-- [ ] `robots.txt`, `sitemap.xml`; `public/` zawiera tylko favicon (brak ikon PWA/apple-touch, obrazu OG).
+- [~] SEO: `index.html` ma title, description, Open Graph z obrazem, Twitter Card i `theme-color`; artykuły bloga dostają przez `usePageMeta` własny opis, canonical, Open Graph i dane strukturalne. Pozostałe podstrony mają tylko własny tytuł (`usePageTitle`): zostają ich opisy i canonical oraz dane strukturalne organizacji i kursów.
+- [~] `robots.txt` jest. Brak `sitemap.xml`. W `public/` są favicony, ikony PWA i apple-touch, `og-image.jpg` i `site.webmanifest`.
 - [ ] SPA bez renderowania po stronie serwera: ocenić wpływ na indeksowanie (prerender/SSG dla stron treści i bloga).
-- [ ] Wydajność: paczka JS 760 KB, brak dzielenia kodu; obrazy do 650 KB bez `srcset`/WebP/AVIF; lazy loading poza ekranem (karty bloga już `loading="lazy"`). Cele: Core Web Vitals na mobile.
-- [ ] Dostępność (WCAG 2.2 AA): brak linku „Przejdź do treści”, przegląd kontrastu, fokus i kolejność tabulatora, nazwy dostępne (B21, B33, B35), czytnik ekranu, ruch zredukowany (`motion-reduce` jest w kartach, sprawdzić resztę).
-- [ ] Testy: brak testów i CI (w `package.json` tylko `dev`, `build`, `lint`, `preview`). Dodać testy formularzy, routingu, dostępności (axe) i smoke e2e; workflow GitHub Actions (lint + build).
+- [~] Wydajność: główny plik JS ma 456 kB (562 kB przed optymalizacją, 760 kB na początku); strony i menu kursów ładują się leniwie, bez ostrzeżenia Vite. Zostają obrazy do 650 KB bez `srcset`/WebP/AVIF i pomiar Core Web Vitals na mobile.
+- [~] Dostępność (WCAG 2.2 AA): są link „Przejdź do treści”, `prefers-reduced-motion` w CSS i axe-core bez naruszeń A/AA na 17 trasach (1440 i 320 px); karty nie mają już `aria-label` zasłaniającego widoczny tekst (2.5.3). Zostają: test czytnikiem ekranu (VoiceOver), zoom 200%, weryfikacja kryteriów WCAG 2.2 (B21, B33, B35).
+- [ ] Testy: w repozytorium nadal brak testów i CI (w `package.json` tylko `dev`, `build`, `lint`, `preview`, `sync:routes`). Smoke e2e i axe uruchomiono ręcznie 21.12 poza repozytorium. Dodać testy formularzy, routingu i dostępności (axe) oraz workflow GitHub Actions (lint + build).
 - [ ] Przeglądarki i urządzenia: Safari/iOS, Chrome/Android, Firefox; skrajne szerokości.
-- [ ] Higiena repo: README jest szablonem Vite; 22 pliki `.playwright-mcp` są śledzone mimo wpisu w `.gitignore`; pakiet `cn` i import `cn` ze shadcn (`@/lib/utils` działa, ale sprawdzić zależność); `shadcn` i `tw-animate-css` w `dependencies` (B13); `version` 0.0.0.
+- [~] Higiena repo: README opisuje projekt; pliki `.playwright-mcp` odpięte od gita; nieużywane `clsx` i `tailwind-merge` usunięte; `cn` importowane przez `@/lib/utils`. Zostają: decyzja, czy zostać przy paczce `cn`; `shadcn` i `tw-animate-css` w `dependencies` (B13, `shadcn/tailwind.css` jest importowane w CSS); `version` 0.0.0.
 - [ ] Zgodność dokumentacji z repo: `PS-redesign/docs` opisuje aplikację Next.js (App Router, Server Actions, `proxy.ts`), a PS-02 to Vite z własnym routerem. Ustalić, które repo jest docelowe, i uaktualnić backlog (część pozycji B10, B14, B23, B24 nie dotyczy PS-02).
 - [ ] Figma: porządki z B9, B26, B36–B39, B45 (cienie przycisków, Rating, `text-4xl`, duplikaty, ukryte warstwy „(stara)”).
 
