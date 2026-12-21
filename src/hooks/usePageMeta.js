@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT } from '@/lib/site-meta.js'
 
 /** Znajduje albo dokłada element <head> (meta, link) i zwraca go razem z poprzednią wartością atrybutu. */
 function ensureHeadTag(selector, tag, attrs, key) {
@@ -17,9 +18,10 @@ function ensureHeadTag(selector, tag, attrs, key) {
  * Opis, adres kanoniczny, Open Graph i dane strukturalne podstrony (SEO). Tytuł karty ustawia usePageTitle.
  * Ustawia je efekt w przeglądarce, więc roboty bez JavaScriptu (np. podgląd linku w komunikatorze) ich nie widzą;
  * to ograniczenie aplikacji bez renderowania po stronie serwera. Przy odmontowaniu przywraca poprzedni stan.
- * - `description`, `type` (og:type, domyślnie „website”), `jsonLd` (obiekt schema.org, opcjonalny).
+ * - `description`, `type` (og:type, domyślnie „website”), `jsonLd` (obiekt schema.org, opcjonalny),
+ * - `image` (adres obrazu podglądu, domyślnie DEFAULT_OG_IMAGE z lib/site-meta.js; bez obrazu tagów nie ma).
  */
-export function usePageMeta({ title, description, type = 'website', jsonLd }) {
+export function usePageMeta({ title, description, type = 'website', image = DEFAULT_OG_IMAGE, jsonLd }) {
   useEffect(() => {
     const url = `${window.location.origin}${window.location.pathname}`
     const tags = [
@@ -31,6 +33,14 @@ export function usePageMeta({ title, description, type = 'website', jsonLd }) {
       ensureHeadTag('meta[property="og:url"]', 'meta', { property: 'og:url' }, 'content'),
     ]
     const values = [description, url, type, title, description, url]
+    if (image) {
+      const src = new URL(image, window.location.origin).href
+      tags.push(
+        ensureHeadTag('meta[property="og:image"]', 'meta', { property: 'og:image' }, 'content'),
+        ensureHeadTag('meta[property="og:image:alt"]', 'meta', { property: 'og:image:alt' }, 'content'),
+      )
+      values.push(src, DEFAULT_OG_IMAGE_ALT)
+    }
     tags.forEach(({ node }, index) => node.setAttribute(node.tagName === 'LINK' ? 'href' : 'content', values[index]))
 
     let script
@@ -48,5 +58,5 @@ export function usePageMeta({ title, description, type = 'website', jsonLd }) {
         else node.setAttribute(node.tagName === 'LINK' ? 'href' : 'content', previous ?? '')
       })
     }
-  }, [title, description, type, jsonLd])
+  }, [title, description, type, image, jsonLd])
 }
