@@ -69,6 +69,10 @@ const FIELDS = {
   },
 }
 
+// Tymczasowo: `submitForm` niczego nie wysyła (zob. src/lib/submit-form.js), więc komunikat nie obiecuje potwierdzenia.
+// Po podłączeniu wysyłki wrócić do „Dziękujemy…” i opisać następny krok.
+const BETA_NOTICE = 'To wersja testowa: zgłoszenie nie zostało wysłane i nie dostaniesz potwierdzenia e-mailem.'
+
 /**
  * Treści i reguły zależne od typu formularza (Figma: Contact form, `type`). Na razie `general`,
  * `course-annual`, `course-short` (kurs + termin, telefon opcjonalny) i `business` (wycena dla firm).
@@ -84,11 +88,11 @@ export const COPY = {
     note: 'Telefon odbieramy codziennie od 9:00 do 20:00.',
     consentPurpose: 'odpowiedzi na wiadomość',
     consentMissing: 'Zaznacz zgodę. Bez niej nie możemy odpowiedzieć na wiadomość.',
-    successTitle: 'Dziękujemy za wiadomość',
+    successTitle: 'Formularz działa w wersji testowej',
     successBody: (
       <>
-        Potwierdzenie wysłaliśmy na Twój e-mail. Jeśli sprawa jest pilna, zadzwoń:{' '}
-        <ContactLink href={PHONE.href}>{PHONE.label}</ContactLink>, codziennie od 9:00 do 20:00.
+        {BETA_NOTICE} Napisz lub zadzwoń: <ContactLink href={PHONE.href}>{PHONE.label}</ContactLink>, codziennie od
+        9:00 do 20:00.
       </>
     ),
     fields: ['name', 'company', 'email', 'phone', 'message'],
@@ -103,9 +107,8 @@ export const COPY = {
     note: 'Następny krok: 2 zdjęcia legitymacyjne wyślesz mailem.',
     consentPurpose: 'przeprowadzenia rekrutacji i kontaktu w jej sprawie',
     consentMissing: 'Zaznacz zgodę. Bez niej nie możemy przyjąć zgłoszenia.',
-    successTitle: 'Dziękujemy za zgłoszenie',
-    successBody:
-      'Potwierdzenie wysłaliśmy na Twój e-mail. Teraz wyślij 2 zdjęcia legitymacyjne na adres z potwierdzenia. Potem sekretariat zadzwoni, żeby umówić rozmowę wstępną online.',
+    successTitle: 'Formularz działa w wersji testowej',
+    successBody: `${BETA_NOTICE} Żeby się zapisać, zadzwoń do sekretariatu.`,
     hasCourse: true,
     fields: ['name', 'company', 'email', 'phone', 'message'],
     phone: { label: 'Telefon', hint: 'Zadzwonimy, żeby umówić rozmowę wstępną.', required: true },
@@ -118,9 +121,8 @@ export const COPY = {
     note: 'Miejsce jest Twoje, gdy opłacisz kurs.',
     consentPurpose: 'obsługi zgłoszenia na kurs',
     consentMissing: 'Zaznacz zgodę. Bez niej nie możemy przyjąć zgłoszenia.',
-    successTitle: 'Dziękujemy za zgłoszenie',
-    successBody:
-      'Potwierdzenie wysłaliśmy na Twój e-mail razem z informacją o wpłacie. Miejsce jest Twoje, gdy opłacisz kurs.',
+    successTitle: 'Formularz działa w wersji testowej',
+    successBody: `${BETA_NOTICE} Żeby się zapisać, zadzwoń do sekretariatu.`,
     hasCourse: true,
     fields: ['term', 'name', 'company', 'email', 'phone', 'message'],
     phone: { label: 'Telefon (opcjonalnie)', hint: 'Podaj, jeśli wolisz rozmowę telefoniczną.', required: false },
@@ -133,9 +135,8 @@ export const COPY = {
     note: 'Zapytanie nie zobowiązuje do zamówienia szkolenia.',
     consentPurpose: 'przygotowania wyceny szkolenia',
     consentMissing: 'Zaznacz zgodę. Bez niej nie możemy przygotować wyceny.',
-    successTitle: 'Dziękujemy za zapytanie',
-    successBody:
-      'Potwierdzenie wysłaliśmy na Twój e-mail. Skontaktujemy się w sprawie potrzeb zespołu i szczegółów szkolenia.',
+    successTitle: 'Formularz działa w wersji testowej',
+    successBody: `${BETA_NOTICE} Żeby zamówić wycenę, zadzwoń lub napisz do nas.`,
     fields: ['topic', 'message', 'participants', 'company', 'email', 'phone'],
     messageMissing: 'Opisz krótko, czego ma się nauczyć zespół.',
     message: {

@@ -12,7 +12,7 @@ prawdziwego bloga ani 30 stron kursów krótkich; reszta dokumentu to zakres do 
 **P0, bez tego beta nie wychodzi**
 - [~] Przegląd mobile (390 i 320 px) wszystkich tras na ekranie i poprawki błędów układu (pkt 3). Automatycznie sprawdzone 21.12: brak poziomego przewijania przy 320 px na 17 trasach, menu mobilne działa; porównanie z ramkami Mobile nadal do zrobienia.
 - [~] Terminy: daty z lipca 2026 usunięte z kodu, kursy krótkie mają terminy w styczniu 2027. Zostaje jedno źródło dla menu, kursu, sekcji Kursy krótkie i listy (termin jest dziś w `short-course-pages.js` i osobno w tekstach treści kursu) oraz wariant „termin minął”.
-- [ ] Formularze w becie: komunikat sukcesu nie może obiecywać e-maila („Potwierdzenie wysłaliśmy…”), dopóki nie ma n8n. Albo podłączyć wysyłkę (B1), albo zmienić treść na demonstracyjną.
+- [x] Formularze w becie: komunikat sukcesu nie obiecuje e-maila, tylko informuje, że to wersja testowa i zgłoszenie nie zostało wysłane (`BETA_NOTICE` w `contact-form-config.jsx`). Po podłączeniu wysyłki (B1) wrócić do „Dziękujemy…”.
 - [x] Strona 404 (`NotFound.jsx`). Nieznany adres, także nieistniejący slug kursu lub artykułu, zwraca HTTP 404 (`dist/404.html`, reguły ze slugami w `vercel.json` generuje `npm run sync:routes`).
 - [x] Beta nie indeksuje się: `noindex, nofollow` w `index.html` (usunąć przy wydaniu produkcyjnym, issue #5); są meta description i Open Graph z `og-image.jpg`. `robots.txt` zostaje z `Allow: /`, bo `noindex` działa tylko wtedy, gdy robot może wczytać stronę.
 - [x] Wdrożenie na Vercelu sprawdzone 21.12.2026: build READY, wszystkie trasy (w tym `/blog`, kursy i artykuły) otwierają się z linku bezpośredniego.
@@ -96,7 +96,7 @@ Zweryfikowano 21.12 w bezgłowym Chromium (1440 i 320 px): wszystkie trasy ładu
 
 ## 5. Formularze, integracje i konwersja
 
-- [ ] Rzeczywista wysyłka formularzy przez n8n (B1, B2): `submitForm` tylko czeka sekundę, a komunikat sukcesu mówi o wysłaniu. Do czasu integracji nie obiecywać potwierdzenia e-mailem.
+- [ ] Rzeczywista wysyłka formularzy przez n8n (B1, B2): `submitForm` tylko czeka sekundę, a komunikat sukcesu mówi o wysłaniu. Komunikat sukcesu już nie obiecuje potwierdzenia (wersja testowa).
 - [ ] Ochrona formularzy: honeypot, limit częstotliwości, ewentualnie CAPTCHA (B55).
 - [ ] Pola z listą wyboru bez JavaScript (B54); statyczny fallback albo świadome ograniczenie.
 - [ ] Pomiar konwersji: dziś brak analityki. Zdarzenia: wysłanie formularza (po typie), kliknięcia telefonu/e-maila, CTA „Zapisz się”, „Zapytaj o kurs”. Dodanie analityki uruchamia obowiązek banera cookies i polityki cookies.
