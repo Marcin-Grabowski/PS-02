@@ -1,7 +1,7 @@
 import CourseAudience from '@/site/sections/content/CourseAudience.jsx'
-import CourseLearn from '@/site/sections/content/CourseLearn.jsx'
+import CourseLearn from '@/site/course/CourseLearn.jsx'
 import CourseProgram from '@/site/sections/content/CourseProgram.jsx'
-import CourseCareerPaths from '@/site/sections/content/CourseCareerPaths.jsx'
+import CourseCareerPaths from '@/site/course/CourseCareerPaths.jsx'
 import { getLongCourse } from '@/site/long-courses.js'
 import { getLongCourseContent } from '@/site/long-course-content.js'
 

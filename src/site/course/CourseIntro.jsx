@@ -1,6 +1,6 @@
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
-import CourseHero from '@/site/sections/hero/CourseHero.jsx'
-import CourseSocialProof from '@/site/sections/proof/CourseSocialProof.jsx'
+import CourseHero from '@/site/course/CourseHero.jsx'
+import CourseSocialProof from '@/site/course/CourseSocialProof.jsx'
 
 /**
  * Blok „Wprowadzenie” podstrony kursu: okruszki, hero i social proof. Zwraca fragment (bez własnego

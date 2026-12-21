@@ -1,6 +1,6 @@
-import ShortCoursePricing from '@/site/sections/offer/ShortCoursePricing.jsx'
-import ShortCourseFaq from '@/site/sections/offer/ShortCourseFaq.jsx'
-import ShortCourseContact from '@/site/sections/contact/ShortCourseContact.jsx'
+import ShortCoursePricing from '@/site/short-course/ShortCoursePricing.jsx'
+import ShortCourseFaq from '@/site/short-course/ShortCourseFaq.jsx'
+import ShortCourseContact from '@/site/short-course/ShortCourseContact.jsx'
 
 /**
  * Blok „Oferta i zapisy”: cena, FAQ i sekcja kontaktu z formularzem zapisu (tytuł i terminy kursu). Zwraca fragment (bez własnego elementu),

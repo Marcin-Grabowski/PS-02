@@ -26,8 +26,8 @@ npm run lint     # oxlint
 |---|---|
 | `App.jsx` | powłoka strony (nagłówek, `main`, stopka) i wybór podstrony po adresie |
 | `site/` | podstrony (`Home.jsx`, `About.jsx`, ...), dane kursów i bloga (`*.js`), adresy w `routes.js` |
-| `site/sections/` | sekcje podstron pogrupowane wg typu: `hero`, `content`, `offer`, `proof`, `contact`, `layout` |
-| `site/course/`, `site/short-course/` | złożenie strony kursu rocznego i krótkiego z sekcji |
+| `site/sections/` | sekcje współdzielone przez wiele stron, pogrupowane wg typu: `hero`, `content`, `offer`, `proof`, `contact`, `layout` |
+| `site/course/`, `site/short-course/` | wszystko, co należy tylko do strony kursu rocznego albo krótkiego: bloki strony i ich sekcje (hero, FAQ, cena, kontakt...) |
 | `components/ui/` | komponenty Design Systemu (przyciski, karty, pola formularza, nawigacja) |
 | `components/cookie/` | baner zgód i ustawienia cookies |
 | `hooks/`, `lib/` | hooki (tytuł i meta strony, twarde spacje) i funkcje pomocnicze |

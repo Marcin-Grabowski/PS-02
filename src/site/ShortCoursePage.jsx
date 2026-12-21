@@ -1,5 +1,5 @@
 import ShortCourseIntro from '@/site/short-course/ShortCourseIntro.jsx'
-import ShortCourseAnchorNav from '@/site/sections/layout/ShortCourseAnchorNav.jsx'
+import ShortCourseAnchorNav from '@/site/short-course/ShortCourseAnchorNav.jsx'
 import ShortCourseContent from '@/site/short-course/ShortCourseContent.jsx'
 import ShortCourseOffer from '@/site/short-course/ShortCourseOffer.jsx'
 import EnrollmentBar from '@/site/sections/layout/EnrollmentBar.jsx'

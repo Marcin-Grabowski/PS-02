@@ -1,7 +1,7 @@
-import ShortCourseAudience from '@/site/sections/content/ShortCourseAudience.jsx'
-import ShortCourseOutcomes from '@/site/sections/content/ShortCourseOutcomes.jsx'
-import ShortCourseProgram from '@/site/sections/content/ShortCourseProgram.jsx'
-import ShortCourseInstructor from '@/site/sections/content/ShortCourseInstructor.jsx'
+import ShortCourseAudience from '@/site/short-course/ShortCourseAudience.jsx'
+import ShortCourseOutcomes from '@/site/short-course/ShortCourseOutcomes.jsx'
+import ShortCourseProgram from '@/site/short-course/ShortCourseProgram.jsx'
+import ShortCourseInstructor from '@/site/short-course/ShortCourseInstructor.jsx'
 
 /**
  * Blok „Treść kursu”: dla kogo, czego się nauczysz, program i prowadzący. Zwraca fragment (bez własnego

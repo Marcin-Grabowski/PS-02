@@ -1,5 +1,5 @@
 import CourseIntro from '@/site/course/CourseIntro.jsx'
-import CourseAnchorNav from '@/site/sections/layout/CourseAnchorNav.jsx'
+import CourseAnchorNav from '@/site/course/CourseAnchorNav.jsx'
 import CourseContent from '@/site/course/CourseContent.jsx'
 import CourseOffer from '@/site/course/CourseOffer.jsx'
 import EnrollmentBar from '@/site/sections/layout/EnrollmentBar.jsx'
