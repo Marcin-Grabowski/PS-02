@@ -4,24 +4,24 @@ import { cn } from '@/lib/utils'
 
 /**
  * Blok „error1” z shadcn (beste.dev/r-base/error1), dostosowany do projektu: zwykłe <a> zamiast next/link,
- * przyciski z buttonVariants (design system), typografia z tokenów, opcjonalna grafika nad kodem błędu.
+ * przyciski z buttonVariants (design system; w cn(), bo dopiero ono scala konfliktujące klasy), typografia z tokenów, opcjonalny element graficzny (`media`) nad kodem błędu.
  */
 export function Error1({
   code,
   heading,
   description,
-  image,
+  media,
   buttons = [],
   linksLabel,
   links = [],
   className,
 }) {
   return (
-    <section className={cn('section-gutter flex w-full justify-center pb-16 lg:pb-24', className)}>
+    <section
+      className={cn('section-gutter flex w-full justify-center', className)}
+    >
       <div className="section-container flex max-w-2xl flex-col items-center text-center">
-        {image && (
-          <img src={image.src} alt={image.alt ?? ''} width={image.width} height={image.height} className="mb-6 h-auto w-full max-w-sm" />
-        )}
+        {media && <div className="mb-8 flex flex-col items-center gap-2">{media}</div>}
 
         {code && <p className="text-h1 text-muted-foreground">{code}</p>}
 
@@ -32,7 +32,7 @@ export function Error1({
         {buttons.length > 0 && (
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {buttons.map((button) => (
-              <a key={button.label} href={button.href} className={buttonVariants({ variant: button.variant })}>
+              <a key={button.label} href={button.href} className={cn(buttonVariants({ variant: button.variant }))}>
                 {button.icon && <button.icon aria-hidden="true" />}
                 {button.label}
               </a>
