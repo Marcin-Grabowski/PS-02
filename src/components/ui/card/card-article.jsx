@@ -33,7 +33,6 @@ export function CardArticle({
   return (
     <Card
       href={href || undefined}
-      aria-label={href ? `${linkLabel}: ${title}` : undefined}
       data-slot="card-article"
       className={cn(
         'group flex flex-col overflow-clip rounded-3xl bg-card text-foreground shadow-sm',
