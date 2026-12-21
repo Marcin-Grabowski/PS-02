@@ -1,4 +1,5 @@
 import { ContactLink } from '@/components/ui/contact-link.jsx'
+import { FOR_COMPANIES_PATH } from '@/site/routes.js'
 import EnrollmentMethods from '@/site/sections/offer/EnrollmentMethods.jsx'
 import calculatorImage from '@/assets/funding/workspace-budget-calculator.jpg'
 import officeImage from '@/assets/long-course/career-media.jpg'
@@ -7,65 +8,98 @@ import meetingImage from '@/assets/admissions/people-reviewing-study-materials.j
 import designerImage from '@/assets/long-course/hero-media.jpg'
 import projectImage from '@/assets/short-course/learn-media.jpg'
 
-// Teksty z Figmy (Funding / Paths panel) i copy-decku („Ścieżki finansowania”), kolejność zakładek z Figmy.
+// Kolejność zakładek odpowiada makiecie Funding / Paths panel.
 // Zdjęcie przy „Urząd pracy” jest z Figmy. Pozostałe zakładki mają w makiecie to samo zdjęcie sali, więc zamiast
 // niego każda dostaje inne zdjęcie, które już jest na stronie; do podmiany, gdy będą docelowe.
 const PATHS = [
   {
     value: 'urzad',
     tab: 'Urząd pracy',
-    title: 'Szukam pracy albo jestem bez pracy',
+    title: 'Szukam pracy i chcę zdobyć nowe umiejętności',
     description:
-      'Zarejestruj się w urzędzie pracy i zapytaj doradcę o dofinansowanie kursu albo bon szkoleniowy. W Krakowie to Grodzki Urząd Pracy. Do wniosku przygotujemy ofertę z programem, terminem i ceną kursu.',
+      'Zanim zapiszesz się na kurs, zapytaj w swoim urzędzie pracy o finansowanie szkolenia. Powiedz doradcy, jakiej pracy szukasz i który kurs pomoże Ci ją podjąć.',
+    steps: [
+      'Dowiedz się, kiedy można złożyć wniosek i jakie dokumenty do niego dołączyć.',
+      <>
+        Podaj nam nazwę kursu. W ofercie uwzględnimy program, liczbę godzin, termin i cenę.{' '}
+        <ContactLink inverse href="#contact">Poproś o ofertę do wniosku</ContactLink>.
+      </>,
+    ],
     image: { src: calculatorImage, width: 1440, height: 960 },
   },
   {
     value: 'kfs',
     tab: 'KFS',
-    title: 'Pracuję na etacie',
+    title: 'Chcę skorzystać z KFS w pracy',
     description:
-      'Pracodawca składa wniosek o środki z Krajowego Funduszu Szkoleniowego w urzędzie pracy właściwym dla siedziby firmy. Ty wybierasz kurs, a my przygotowujemy ofertę do wniosku.',
+      'Jeśli chcesz wykorzystać kurs w obecnej pracy, porozmawiaj z pracodawcą o Krajowym Funduszu Szkoleniowym. To firma składa wniosek o środki na szkolenie pracownika.',
+    steps: [
+      'Wskaż konkretne zadanie, które chcesz wykonywać po kursie, np. samodzielne przygotowanie katalogu do druku.',
+      <>
+        Pracodawca może dołączyć ją do wniosku po sprawdzeniu warunków naboru w swoim urzędzie pracy.{' '}
+        <ContactLink inverse href="#contact">Poproś o ofertę dla pracodawcy</ContactLink>.
+      </>,
+    ],
     image: { src: officeImage, width: 1440, height: 960 },
   },
   {
     value: 'pozyczka',
     tab: 'Pożyczka',
-    title: 'Chcę zapłacić sam(-a), ale nie od razu',
-    description: (
+    title: 'Chcę rozłożyć koszt kursu na raty',
+    description:
+      'Pożyczka na kształcenie z programu BGK ma oprocentowanie 0%. Przed zapisem sprawdź, kto przyjmuje wnioski w Twoim regionie i kiedy przypada pierwsza rata.',
+    steps: [
+      'Porównaj cenę wybranego kursu z kwotą, którą możesz miesięcznie przeznaczyć na spłatę.',
       <>
-        Możesz wziąć nieoprocentowaną pożyczkę na kształcenie. Może z niej skorzystać każda osoba, która podnosi
-        kwalifikacje, a część kwoty może zostać umorzona. Pożyczki udziela konsorcjum Agencji Rozwoju Regionalnego w
-        Starachowicach i Fundacji Fundusz Współpracy na podstawie umowy z Bankiem Gospodarstwa Krajowego. Szczegóły:{' '}
-        <ContactLink inverse href="https://pozyczkinaksztalcenie.pl">
-          pozyczkinaksztalcenie.pl
-        </ContactLink>
-        .
-      </>
-    ),
+        U wybranego partnera zapytaj też o możliwość umorzenia części pożyczki.{' '}
+        <ContactLink inverse href="https://www.bgk.pl/produkty/pozyczka-na-ksztalcenie/">Sprawdź warunki i listę partnerów na stronie BGK</ContactLink>.
+      </>,
+    ],
     image: { src: laptopImage, width: 1920, height: 1278 },
   },
   {
     value: 'pracodawca',
     tab: 'Pracodawca',
-    title: 'Mój pracodawca chce za mnie zapłacić',
+    title: 'Chcę, żeby firma opłaciła mój kurs',
     description:
-      'Pracodawca może pokryć koszt kursu w całości albo w części. Jeśli tworzy dla Ciebie nowe stanowisko albo przechodzi restrukturyzację, może dostać na to pieniądze z urzędu pracy. Szkolisz cały zespół? Zobacz ofertę dla firm.',
+      'Jeśli firma ma budżet szkoleniowy, ustal z przełożonym, czy pokryje całą cenę kursu, czy jej część. Do rozmowy przyda Ci się program i przykład zadania, przy którym wykorzystasz nowe umiejętności.',
+    steps: [
+      'Uzgodnij termin zajęć i poproś dział księgowości o dane do faktury.',
+      <>
+        Jeśli podobnych umiejętności potrzebuje kilka osób, sprawdź ofertę dla zespołu.{' '}
+        <ContactLink inverse href={FOR_COMPANIES_PATH}>Zobacz szkolenia dla firm</ContactLink>.
+      </>,
+    ],
     image: { src: meetingImage, width: 1439, height: 963 },
   },
   {
     value: 'koszty-firmy',
     tab: 'Koszty firmy',
-    title: 'Prowadzę działalność gospodarczą',
+    title: 'Prowadzę firmę i chcę rozliczyć kurs',
     description:
-      'Opłatę za kurs możesz wliczyć w koszty firmy. Obniżasz w ten sposób zysk, a więc i podatek. Poproś o fakturę na firmę, a szczegóły potwierdź z księgowym.',
+      'Wybierasz kurs do pracy nad zleceniami? Pokaż program osobie prowadzącej Twoją księgowość i ustal, czy przy Twojej formie opodatkowania możesz uwzględnić wydatek w kosztach.',
+    steps: [
+      'Wskaż związek kursu z usługą, którą świadczysz, np. przygotowaniem plików do druku dla klientów.',
+      <>
+        Podaj nazwę kursu i ustal z sekretariatem, kiedy przekazać dane do faktury.{' '}
+        <ContactLink inverse href="#contact">Zapytaj o fakturę na firmę</ContactLink>.
+      </>,
+    ],
     image: { src: designerImage, width: 2500, height: 1875 },
   },
   {
     value: 'sponsor',
     tab: 'Sponsor',
-    title: 'Ktoś zapłaci za kurs w zamian za moją pracę',
+    title: 'Mam sponsora, który opłaci kurs w zamian za projekt',
     description:
-      'Sponsor, np. firma albo organizacja, opłaca Twój kurs, a Ty w zamian wykonujesz dla niego projekty graficzne. Fakturę za kurs wystawiamy na sponsora.',
+      'Możesz zaproponować firmie lub organizacji konkretny projekt, np. plakat wydarzenia. Ustalcie, jaką część ceny kursu sponsor pokryje w zamian za Twoją pracę.',
+    steps: [
+      'Przed zapisem uzgodnijcie, co dostarczysz, w jakim terminie i kiedy sponsor opłaci kurs.',
+      <>
+        Napisz, który kurs wybierasz i kto go opłaci. Sekretariat wystawi fakturę na sponsora.{' '}
+        <ContactLink inverse href="#contact">Zapytaj o fakturę dla sponsora</ContactLink>.
+      </>,
+    ],
     image: { src: projectImage, width: 1600, height: 1066 },
   },
 ]
@@ -79,7 +113,7 @@ export default function FundingPaths() {
     <EnrollmentMethods
       badge="Ścieżki finansowania"
       title="Skąd wziąć pieniądze na kurs?"
-      description="Wybierz sytuację, która Cię opisuje. Przy każdej ścieżce piszemy, od czego zacząć i co przygotuje szkoła."
+      description="Wybierz sposób finansowania, który rozważasz. Sprawdź, z kim porozmawiać przed zapisem i jakie informacje o kursie przygotować."
       tabsLabel="Ścieżka finansowania"
       tabsSurface="light"
       mobileSelect

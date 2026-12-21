@@ -7,7 +7,7 @@ import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import { getLongCourse } from '@/site/long-courses.js'
 import { BLOG_PATH, blogPostPath, longCoursePath } from '@/site/routes.js'
-import placeholder from '@/assets/blog/placeholder-dark.svg'
+import { getLongCourseContent } from '@/site/long-course-content.js'
 
 /**
  * Szablon artykułu bloga, jeden dla wszystkich wpisów (dane: site/blog-articles.js): okruszki, nagłówek
@@ -55,7 +55,7 @@ export default function BlogArticle({ article }) {
       <MediaSplit
         id="article-course"
         mediaSide="right"
-        image={placeholder}
+        image={getLongCourseContent(course).images?.career}
         title={cta?.title ?? `Kurs ${relatedCourse.title}`}
         description={cta ? `Poznaj nasz kurs ${relatedCourse.title} i ${cta.text}` : relatedCourse.lead}
         cta={{ label: `Zobacz kurs ${relatedCourse.title}`, href: longCoursePath(course) }}

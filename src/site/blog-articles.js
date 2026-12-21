@@ -1,4 +1,9 @@
-import placeholder from '@/assets/blog/placeholder-dark.svg'
+import coverPackaging from '@/assets/blog/cover-packaging.jpg'
+import coverAiHands from '@/assets/blog/cover-ai-hands.jpg'
+import coverWeb2d3d from '@/assets/blog/cover-web-2d-3d.jpg'
+import coverHabits from '@/assets/blog/cover-habits-wireframe.jpg'
+import coverFuture3d from '@/assets/blog/cover-future-3d.jpg'
+import coverPortfolio from '@/assets/blog/cover-portfolio.jpg'
 import { normalizePath } from '@/site/routes.js'
 
 // Artykuły bloga: treść przeniesiona dosłownie ze starego serwisu (publishingschool.pl), bez miękkich łączników
@@ -10,7 +15,8 @@ import { normalizePath } from '@/site/routes.js'
 //   albo lista punktów { list: [napisy] }; `tags` (opcjonalne): napisy na pasku pod tekstem; `course`: slug kursu rocznego, do którego prowadzi
 //   zakończenie, opcjonalne `cta` to nagłówek i dalszy ciąg zdania „Poznaj nasz kurs <nazwa> i …”; bez `cta` zakończenie
 //   pokazuje nazwę i opis kursu z danych kursów (long-courses.js).
-// TYMCZASOWE: okładka to ciemne pole zastępcze do czasu zdjęć z banku, a autor to nazwa robocza.
+// Okładki: zdjęcia z Unsplash (licencja Unsplash), źródła: packaging = unsplash:xudcDDtjY2c, ai-hands = unsplash:FHgWFzDDAOs, web-2d-3d = unsplash:xihqiK6rD9k, habits-wireframe = unsplash:v9FQR4tbIq8, future-3d = unsplash:d2w-_1LJioQ, portfolio = unsplash:g-pKprPg5yw.
+// TYMCZASOWE: autor to nazwa robocza.
 export const BLOG_ARTICLES = [
   {
     slug: 'projektowanie-opakowan-dlaczego-wyglad-produktu-ma-znaczenie',
@@ -20,7 +26,7 @@ export const BLOG_ARTICLES = [
     author: 'Bolesław Chrobry',
     date: '2026-11-26',
     readMinutes: 4,
-    image: placeholder,
+    image: coverPackaging,
     imageAlt: '',
     intro: [
       'Czy zdarzyło Ci się kiedyś kupić produkt tylko dlatego, że przyciągnął Cię jego wygląd? Ładna etykieta, ciekawa kolorystyka albo oryginalne pudełko potrafią skutecznie zwrócić uwagę, nawet jeśli wcześniej nie znaliśmy danej marki. To właśnie siła dobrego projektu opakowania.',
@@ -72,7 +78,7 @@ export const BLOG_ARTICLES = [
     author: 'Bolesław Chrobry',
     date: '2026-11-21',
     readMinutes: 3,
-    image: placeholder,
+    image: coverAiHands,
     imageAlt: '',
     intro: [
       'Sztuczna inteligencja potrafi dziś tworzyć naprawdę imponujące obrazy. Realistyczne portrety, fantastyczne krajobrazy czy grafiki przypominające profesjonalne sesje zdjęciowe. Jeszcze kilka lat temu takie efekty wymagały sporo pracy grafika. A dziś? Wystarczy odpowiednio sformułowany prompt i kilkanaście sekund oczekiwania.',
@@ -126,7 +132,7 @@ export const BLOG_ARTICLES = [
     author: 'Bolesław Chrobry',
     date: '2026-11-19',
     readMinutes: 4,
-    image: placeholder,
+    image: coverWeb2d3d,
     imageAlt: '',
     intro: [
       'Sztuczna inteligencja coraz śmielej wkracza do świata kreatywnego. Potrafi generować obrazy, tworzyć grafiki, przygotowywać projekty stron internetowych, a nawet pisać fragmenty kodu. Nic więc dziwnego, że wiele osób zadaje sobie pytanie: czy w czasach AI warto jeszcze uczyć się grafiki komputerowej 2D i 3D oraz projektowania stron?',
@@ -174,7 +180,7 @@ export const BLOG_ARTICLES = [
     author: 'Bolesław Chrobry',
     date: '2026-01-13',
     readMinutes: 5,
-    image: placeholder,
+    image: coverHabits,
     imageAlt: '',
     intro: [
       'W pracy nad projektami graficznymi bardzo łatwo uwierzyć, że kluczem do lepszych efektów są kolejne narzędzia, nowe funkcje albo „ten jeden” tutorial, który wszystko odmieni. W rzeczywistości największą różnicę robią drobne, codzienne nawyki, które często wydają się zbyt mało spektakularne, by zwracać na nie uwagę. A jednak to one decydują o tym, czy projekt jest tylko poprawny, czy naprawdę przemyślany.',
@@ -301,7 +307,7 @@ export const BLOG_ARTICLES = [
     author: 'Bolesław Chrobry',
     date: '2025-07-18',
     readMinutes: 5,
-    image: placeholder,
+    image: coverFuture3d,
     imageAlt: '',
     intro: [
       'Grafika 3D od lat fascynuje zarówno twórców, jak i odbiorców treści cyfrowych. Od prostych modeli w grach z lat 90., przez realistyczne animacje w kinie, aż po zastosowania w medycynie i inżynierii. Jej rozwój był dynamiczny i nieprzewidywalny. Dziś jednak jesteśmy na progu kolejnej rewolucji. Przyszłość grafiki 3D nie tylko zmienia to, jak postrzegamy świat wirtualny, ale również to, jak funkcjonujemy w świecie rzeczywistym.',
@@ -367,7 +373,7 @@ export const BLOG_ARTICLES = [
     author: 'Bolesław Chrobry',
     date: '2025-05-20',
     readMinutes: 4,
-    image: placeholder,
+    image: coverPortfolio,
     imageAlt: '',
     intro: [
       'Poradnik dla osób chcących wejść na rynek pracy lub zdobywać zlecenia',

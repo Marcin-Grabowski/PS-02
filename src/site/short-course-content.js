@@ -7,9 +7,15 @@ import rocketLaunchIcon from '@/assets/icons/rocket-launch.svg'
 import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
 import searchIcon from '@/assets/icons/search.svg'
 import workIcon from '@/assets/icons/work.svg'
-import heroMedia from '@/assets/short-course/hero-media.jpg'
+import blenderHero from '@/assets/short-course/blender-hero.jpg'
+import blenderOutcomes from '@/assets/short-course/blender-outcomes.jpg'
+import drukHero from '@/assets/short-course/druk-hero.jpg'
+import drukOutcomes from '@/assets/short-course/druk-outcomes.jpg'
+import indesignHero from '@/assets/short-course/indesign-hero.jpg'
+import indesignOutcomes from '@/assets/short-course/indesign-outcomes.jpg'
+import barwaHero from '@/assets/short-course/barwa-hero.jpg'
+import barwaOutcomes from '@/assets/short-course/barwa-outcomes.jpg'
 import instructorMedia from '@/assets/short-course/instructor-media.jpg'
-import learnMedia from '@/assets/short-course/learn-media.jpg'
 import { normalizePath, shortCoursePath } from '@/site/routes.js'
 
 // Treść podstron kursów krótkich, jak long-course-content.js dla rocznych. Klucz to `slug` (ten sam co w short-courses.js).
@@ -165,13 +171,13 @@ const BLENDER = {
       answer: `Kliknij „Zapisz się na kurs” albo wypełnij formularz na tej stronie. Zgłoszenia i wpłaty przyjmujemy do ${blender.deadline}, a całą kwotę ${blender.price.total} wpłacasz przed rozpoczęciem kursu.`,
     },
   ],
-  images: { hero: heroMedia, outcomes: learnMedia, instructor: instructorMedia },
+  images: { hero: blenderHero, outcomes: blenderOutcomes, instructor: instructorMedia },
 }
 
 // Trzy kolejne kursy. Teksty napisane na podstawie ogłoszeń szkoły (terminy, godziny, ceny, tematy, prowadzący);
 // to, czego ogłoszenia nie podają, jest oznaczone „do potwierdzenia ze szkołą”. Kursy nie mają zdjęcia prowadzącego
-// (`images.instructor: null`), więc sekcja z prowadzącym jest bez zdjęcia. Zdjęcia Hero i „Czego się nauczysz” to te same
-// pliki co w kursie Blender, do podmiany.
+// (`images.instructor: null`), więc sekcja z prowadzącym jest bez zdjęcia. Zdjęcia Hero i „Czego się nauczysz” każdego kursu to osobne zdjęcia z Unsplash
+// (źródła: blender = egWTpKFu8rU, LpbyDENbQQg; druk = Tzm3Oyu_6sk, EgB66PkGZbQ; indesign = V9zInThgKa4, RJhFuru-0uw; barwa = PtabTe6iJ_8, fxv5qihaqGE).
 
 const FIRMS_NOTE = 'Kurs dla firmy lub zespołu zorganizujemy osobno.'
 
@@ -308,7 +314,7 @@ const DRUK = {
       note: FIRMS_NOTE,
     },
   ],
-  images: { hero: heroMedia, outcomes: learnMedia, instructor: null },
+  images: { hero: drukHero, outcomes: drukOutcomes, instructor: null },
 }
 
 const indesign = {
@@ -452,7 +458,7 @@ const INDESIGN = {
       note: FIRMS_NOTE,
     },
   ],
-  images: { hero: heroMedia, outcomes: learnMedia, instructor: null },
+  images: { hero: indesignHero, outcomes: indesignOutcomes, instructor: null },
 }
 
 const barwa = {
@@ -589,7 +595,7 @@ const BARWA = {
       note: FIRMS_NOTE,
     },
   ],
-  images: { hero: heroMedia, outcomes: learnMedia, instructor: null },
+  images: { hero: barwaHero, outcomes: barwaOutcomes, instructor: null },
 }
 
 export const SHORT_COURSE_CONTENT = [BLENDER, DRUK, INDESIGN, BARWA]

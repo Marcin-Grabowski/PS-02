@@ -1,12 +1,16 @@
-import websiteGalleryMonitor from '@/assets/short-courses/website-gallery-monitor.jpg'
-import workspaceTabletDrawing from '@/assets/short-courses/workspace-tablet-drawing.png'
-import blenderHero from '@/assets/short-course/hero-media.jpg'
-import teamColorSwatches from '@/assets/images/people-team-color-swatches.png'
-import teamWireframes from '@/assets/for-companies/team-wireframes-sticky-notes.jpg'
-import studyMaterials from '@/assets/admissions/people-reviewing-study-materials.jpg'
+import listUxPortfolio from '@/assets/blog/list-ux-portfolio.jpg'
+import listBlenderScene from '@/assets/blog/list-blender-scene.jpg'
+import listDtpChecklist from '@/assets/blog/list-dtp-checklist.jpg'
+import listBrandMaterials from '@/assets/blog/list-brand-materials.jpg'
+import listFigmaWebflow from '@/assets/blog/list-figma-webflow.jpg'
+import list3dLight from '@/assets/blog/list-3d-light.jpg'
+import listIndesignStyles from '@/assets/blog/list-indesign-styles.jpg'
+import listChooseCourse from '@/assets/blog/list-choose-course.jpg'
+import listCaseStudy from '@/assets/blog/list-case-study.jpg'
 import { BLOG_ARTICLES } from '@/site/blog-articles.js'
 import { blogPostPath } from '@/site/routes.js'
 
+// Zdjęcia zajawek: Unsplash (licencja Unsplash), każdy wpis ma inne.
 // TYMCZASOWE wpisy do czasu podpięcia bloga (obecny blog działa na publishingschool.pl/blog, 414 wpisów).
 // Tytuły, zajawki i zdjęcia są zastępcze; kształt wpisu to to, czego potrzebuje CardArticle, więc dane z bloga
 // wystarczy zmapować do tej postaci.
@@ -20,7 +24,7 @@ export const BLOG_POSTS = [
     category: 'web-i-ux',
     date: '2026-12-08',
     readMinutes: 7,
-    image: teamWireframes,
+    image: listUxPortfolio,
   },
   {
     title: 'Blender od zera: pierwsza scena w trzech krokach',
@@ -28,7 +32,7 @@ export const BLOG_POSTS = [
     category: 'grafika-3d',
     date: '2026-12-02',
     readMinutes: 6,
-    image: blenderHero,
+    image: listBlenderScene,
   },
   {
     title: 'Plik do drukarni bez poprawek: lista kontrolna DTP',
@@ -36,7 +40,7 @@ export const BLOG_POSTS = [
     category: 'dtp-i-druk',
     date: '2026-11-25',
     readMinutes: 5,
-    image: teamColorSwatches,
+    image: listDtpChecklist,
   },
   {
     title: 'Spójne materiały reklamowe: od brandbooka do posta',
@@ -44,7 +48,7 @@ export const BLOG_POSTS = [
     category: 'grafika-i-marketing',
     date: '2026-11-18',
     readMinutes: 6,
-    image: workspaceTabletDrawing,
+    image: listBrandMaterials,
   },
   {
     title: 'Figma czy Webflow: czym zacząć pierwszą stronę',
@@ -52,7 +56,7 @@ export const BLOG_POSTS = [
     category: 'web-i-ux',
     date: '2026-11-11',
     readMinutes: 5,
-    image: websiteGalleryMonitor,
+    image: listFigmaWebflow,
   },
   {
     title: 'Światło w grafice 3D: trzy ustawienia, które robią różnicę',
@@ -60,7 +64,7 @@ export const BLOG_POSTS = [
     category: 'grafika-3d',
     date: '2026-11-04',
     readMinutes: 6,
-    image: blenderHero,
+    image: list3dLight,
   },
   {
     title: 'InDesign: style i siatka, które oszczędzają godziny pracy',
@@ -68,7 +72,7 @@ export const BLOG_POSTS = [
     category: 'dtp-i-druk',
     date: '2026-10-28',
     readMinutes: 8,
-    image: teamColorSwatches,
+    image: listIndesignStyles,
   },
   {
     title: 'Jak wybrać kurs grafiki, gdy zaczynasz od zera',
@@ -76,7 +80,7 @@ export const BLOG_POSTS = [
     category: 'grafika-i-marketing',
     date: '2026-10-21',
     readMinutes: 4,
-    image: studyMaterials,
+    image: listChooseCourse,
   },
   {
     title: 'Case study w portfolio: co pokazać, a co pominąć',
@@ -84,7 +88,7 @@ export const BLOG_POSTS = [
     category: 'web-i-ux',
     date: '2026-10-14',
     readMinutes: 6,
-    image: teamWireframes,
+    image: listCaseStudy,
   },
   // Prawdziwe artykuły (blog-articles.js): karta prowadzi na stronę wpisu.
   ...BLOG_ARTICLES.map(({ slug, title, description, category, date, readMinutes, image }) => ({
