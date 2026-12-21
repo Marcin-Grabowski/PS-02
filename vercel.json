@@ -16,5 +16,6 @@
     { "source": "/kursy-roczne/:slug(grafika-3d|grafika-dtp|web-designer-ui-ux|graphic-designer)", "destination": "/index.html" },
     { "source": "/kursy-krotkie/:slug(blender-3d-od-podstaw|techniki-drukowania|indesign-zaawansowany|zarzadzanie-barwa)", "destination": "/index.html" },
     { "source": "/blog/:slug(projektowanie-opakowan-dlaczego-wyglad-produktu-ma-znaczenie|dlaczego-ai-czasami-rysuje-nam-szesc-palcow|grafika-2d-3d-i-projektowanie-stron-www-to-nadal-umiejetnosci-z-przyszloscia|male-nawyki-ktore-realnie-poprawiaja-jakosc-projektow-graficznych|przyszlosc-grafiki-3d-dokad-zmierzamy|jak-zbudowac-swoje-pierwsze-portfolio-graficzne)", "destination": "/index.html" }
-  ]
+  ],
+  "trailingSlash": false
 }
