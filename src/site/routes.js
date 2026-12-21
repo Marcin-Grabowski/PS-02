@@ -17,7 +17,12 @@ export const ARTICLE_PENDING_PATH = `${BLOG_PATH}/w-budowie`
 export const shortCoursePath = (slug) => `${SHORT_COURSES_PATH}/${slug}`
 // Artykuł bloga: /blog/<slug>.
 export const blogPostPath = (slug) => `${BLOG_PATH}/${slug}`
-export const longCoursePath = (slug) => `/kursy-roczne/${slug}`
+// Katalog kursów rocznych (bez własnej strony, stąd nazwa bez końcówki _PATH: sync-vercel dopisuje reguły tylko dla *_PATH).
+export const LONG_COURSES_ROOT = '/kursy-roczne'
+export const longCoursePath = (slug) => `${LONG_COURSES_ROOT}/${slug}`
 
 /** Adres bez ukośnika na końcu, żeby `/rekrutacja` i `/rekrutacja/` były tą samą stroną. */
 export const normalizePath = (pathname) => pathname.replace(/\/$/, '')
+
+/** Czy `pathname` leży pod katalogiem `root` (np. /blog/abc pod /blog); sam `root` nie. */
+export const isUnder = (pathname, root) => normalizePath(pathname).startsWith(`${root}/`)

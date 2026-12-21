@@ -5,7 +5,8 @@ import ShortCourseOffer from '@/site/short-course/ShortCourseOffer.jsx'
 import EnrollmentBar from '@/site/sections/layout/EnrollmentBar.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { SHORT_COURSES_PATH, shortCoursePath } from '@/site/routes.js'
-import { getShortCourse } from '@/site/short-course-content.js'
+import NotFound from '@/site/NotFound.jsx'
+import { findShortCourse, getShortCourse } from '@/site/short-course-content.js'
 
 /**
  * Wzór podstrony kursu krótkiego (Figma: Page / Kurs krótki — wzór), złożony z trzech bloków (folder short-course/)
@@ -14,7 +15,7 @@ import { getShortCourse } from '@/site/short-course-content.js'
  * bloki są fragmentami, więc tego nie zmieniają. Zwraca same sekcje (bez <main>), a okruszki są pierwszym
  * elementem strony. Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
-export default function ShortCoursePage({ slug }) {
+function ShortCourseView({ slug }) {
   const course = getShortCourse(slug)
   usePageTitle(`${course.title} – kurs krótki`)
 
@@ -35,4 +36,10 @@ export default function ShortCoursePage({ slug }) {
       />
     </>
   )
+}
+
+/** Strona kursu krótkiego dla adresu `pathname`; nieznany slug to 404. */
+export default function ShortCoursePage({ pathname }) {
+  const course = findShortCourse(pathname)
+  return course ? <ShortCourseView slug={course.slug} /> : <NotFound />
 }

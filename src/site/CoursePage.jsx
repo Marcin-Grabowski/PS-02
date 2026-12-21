@@ -5,7 +5,8 @@ import CourseOffer from '@/site/course/CourseOffer.jsx'
 import EnrollmentBar from '@/site/sections/layout/EnrollmentBar.jsx'
 import { ANNUAL_PRICE } from '@/site/enrollment.js'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
-import { getLongCourse } from '@/site/long-courses.js'
+import NotFound from '@/site/NotFound.jsx'
+import { findLongCourse, getLongCourse } from '@/site/long-courses.js'
 import { getLongCourseContent } from '@/site/long-course-content.js'
 import { longCoursePath } from '@/site/routes.js'
 
@@ -17,7 +18,7 @@ import { longCoursePath } from '@/site/routes.js'
  * sekcje (bez <main>), a okruszki są pierwszym elementem strony, jak w Figmie.
  * Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
-export default function CoursePage({ slug }) {
+function CourseView({ slug }) {
   const { title, lead, category } = getLongCourse(slug)
   const { images, focus, includes, beginnerAnswer } = getLongCourseContent(slug)
   usePageTitle(`${title} – kurs roczny`)
@@ -36,4 +37,10 @@ export default function CoursePage({ slug }) {
       <EnrollmentBar price={`${ANNUAL_PRICE.monthly} ${ANNUAL_PRICE.monthlyUnit}`} note={ANNUAL_PRICE.monthlyNote} />
     </>
   )
+}
+
+/** Strona kursu rocznego dla adresu `pathname`; nieznany slug to 404. Wyszukiwanie leży tu, a nie w App.jsx, żeby dane kursów były w chunku strony. */
+export default function CoursePage({ pathname }) {
+  const course = findLongCourse(pathname)
+  return course ? <CourseView slug={course.slug} /> : <NotFound />
 }

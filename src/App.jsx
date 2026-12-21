@@ -3,9 +3,6 @@ import { useNbsp } from '@/hooks/useNbsp.js'
 import CookieConsent from '@/components/cookie/CookieConsent.jsx'
 import Header from '@/site/sections/layout/Header.jsx'
 import Footer from '@/site/sections/layout/Footer.jsx'
-import { findBlogArticle } from '@/site/blog-articles.js'
-import { findLongCourse } from '@/site/long-courses.js'
-import { findShortCourse } from '@/site/short-course-content.js'
 import {
   ABOUT_PATH,
   ARTICLE_PENDING_PATH,
@@ -19,7 +16,9 @@ import {
   GRADUATE_WORK_PATH,
   ADMISSIONS_PATH,
   HOME_PATH,
+  LONG_COURSES_ROOT,
   SHORT_COURSES_PATH,
+  isUnder,
   normalizePath,
 } from '@/site/routes.js'
 
@@ -83,10 +82,13 @@ function JumpToHash() {
 function App() {
   useNbsp()
   const { pathname } = window.location
-  const course = findLongCourse(pathname)
-  const shortCourse = findShortCourse(pathname)
+  // Adresy z slugiem (kurs, artykuł) rozpoznaje po prefiksie, a sam slug sprawdza dopiero strona (i pokazuje 404),
+  // dzięki czemu dane kursów i bloga nie trafiają do głównego pliku JS.
   const StaticPage = STATIC_PAGES[normalizePath(pathname)]
-  const article = findBlogArticle(pathname)
+  const DynamicPage = isUnder(pathname, LONG_COURSES_ROOT) ? CoursePage
+    : isUnder(pathname, SHORT_COURSES_PATH) ? ShortCoursePage
+    : isUnder(pathname, BLOG_PATH) ? BlogArticle
+    : undefined
   // Strona główna to tylko „/” i /strona-glowna; każdy inny nieznany adres dostaje stronę 404.
   const isHome = ['', HOME_PATH].includes(normalizePath(pathname))
 
@@ -104,7 +106,7 @@ function App() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Suspense fallback={<div className="min-h-svh" aria-hidden="true" />}>
-          {course ? <CoursePage slug={course.slug} /> : shortCourse ? <ShortCoursePage slug={shortCourse.slug} /> : article ? <BlogArticle article={article} /> : StaticPage ? <StaticPage /> : isHome ? <Home /> : <NotFound />}
+          {StaticPage ? <StaticPage /> : DynamicPage ? <DynamicPage pathname={pathname} /> : isHome ? <Home /> : <NotFound />}
           <JumpToHash />
         </Suspense>
       </main>
