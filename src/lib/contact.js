@@ -3,10 +3,8 @@
 export const SEKRETARIAT_EMAIL = 'sekretariat@publishingschool.pl'
 export const DIRECTOR_EMAIL = 'krystyna@publishingschool.pl'
 export const ADDRESS = 'ul. Kosynierów 15B, II piętro, 31-572 Kraków'
-export const PHONE_HOURS = 'Codziennie 9:00–20:00'
 // Pinezka szkoły w Mapach Google (link do otwarcia w nowej karcie, mapy nie osadzamy).
 export const MAPS_URL = 'https://maps.app.goo.gl/dQ4zpGyA7ycAJicn7'
-export const SECRETARIAT_HOURS = 'Sekretariat: pon–pt, 12:30–18:30'
 
 export const PHONES = [
   { label: '+48 504 068 626', href: 'tel:+48504068626' },

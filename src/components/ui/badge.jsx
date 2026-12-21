@@ -1,12 +1,5 @@
 import { cva } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
-import { Icon } from '@/components/ui/icon.jsx'
-import dotMask from '@/assets/icons/badge-dot.svg'
-
-/** Kropka 10×10 w ramce 12×12, kolorowana kolorem tekstu badge'a (zwykła Icon z mniejszą maską). */
-export function BadgeDot() {
-  return <Icon src={dotMask} size={12} className="mask-size-[10px_10px]" />
-}
 
 /**
  * Badge z Figmy: variant default (pełne tło), secondary (jasne tło), outline (ramka 1 px), ghost

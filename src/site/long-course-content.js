@@ -37,7 +37,7 @@ import webCareer from '@/assets/long-course/web-designer-ui-ux/career.jpg'
 const SCHEDULE =
   'Zajęcia w soboty i niedziele, dwa razy w miesiącu. Wybierasz formę nauki: online na żywo z grupą albo stacjonarnie w Krakowie.'
 
-export const LONG_COURSE_CONTENT = {
+const LONG_COURSE_CONTENT = {
   'grafika-3d': {
     focus: 'Modelowanie i animacja 3D',
     includes: ['Naukę modelowania i animacji 3D od podstaw.', 'Pracę nad portfolio grafika 3D.'],

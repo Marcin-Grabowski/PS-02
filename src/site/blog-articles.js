@@ -481,7 +481,7 @@ export const BLOG_ARTICLES = [
   },
 ]
 
-export const getBlogArticle = (slug) => BLOG_ARTICLES.find((article) => article.slug === slug)
+const getBlogArticle = (slug) => BLOG_ARTICLES.find((article) => article.slug === slug)
 
 /** Artykuł dla adresu /blog/<slug> albo undefined (lista bloga i zaślepka „w budowie” to inne strony). */
 export function findBlogArticle(pathname) {

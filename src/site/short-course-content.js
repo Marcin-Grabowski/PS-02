@@ -598,7 +598,7 @@ const BARWA = {
   images: { hero: barwaHero, outcomes: barwaOutcomes, instructor: null },
 }
 
-export const SHORT_COURSE_CONTENT = [BLENDER, DRUK, INDESIGN, BARWA]
+const SHORT_COURSE_CONTENT = [BLENDER, DRUK, INDESIGN, BARWA]
 
 export const getShortCourse = (slug) => SHORT_COURSE_CONTENT.find((course) => course.slug === slug)
 
