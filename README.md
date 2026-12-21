@@ -18,6 +18,7 @@ npm run dev      # serwer deweloperski
 npm run build    # build produkcyjny do dist/
 npm run preview  # podgląd buildu
 npm run lint     # oxlint
+npm run sync:routes  # vercel.json z adresów w routes.js
 ```
 
 ## Struktura `src/`
@@ -35,8 +36,8 @@ npm run lint     # oxlint
 
 ## Dodawanie podstrony
 
-Adres trzeba wpisać w trzech miejscach: stała w `src/site/routes.js`, wpis w `STATIC_PAGES` w `src/App.jsx`
-i reguła w `vercel.json` (tam nie da się użyć stałych).
+Stała `*_PATH` w `src/site/routes.js` i wpis w `STATIC_PAGES` w `src/App.jsx`. Potem `npm run sync:routes`
+przepisuje reguły w `vercel.json`; `npm run build` kończy się błędem, gdy plik jest nieaktualny.
 
 ## Beta
 

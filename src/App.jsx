@@ -1,25 +1,8 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { useNbsp } from '@/hooks/useNbsp.js'
 import CookieConsent from '@/components/cookie/CookieConsent.jsx'
 import Header from '@/site/sections/layout/Header.jsx'
 import Footer from '@/site/sections/layout/Footer.jsx'
-import Home from '@/site/Home.jsx'
-import CoursePage from '@/site/CoursePage.jsx'
-import AboutPage from '@/site/About.jsx'
-import Admissions from '@/site/Admissions.jsx'
-import Funding from '@/site/Funding.jsx'
-import ForCompanies from '@/site/ForCompanies.jsx'
-import CourseList from '@/site/CourseList.jsx'
-import ShortCoursePage from '@/site/ShortCoursePage.jsx'
-import Faculty from '@/site/Faculty.jsx'
-import GraduateWork from '@/site/GraduateWork.jsx'
-import ContactPage from '@/site/ContactPage.jsx'
-import Blog from '@/site/Blog.jsx'
-import PrivacyPolicy from '@/site/PrivacyPolicy.jsx'
-import NotFound from '@/site/NotFound.jsx'
-import { PendingArticle } from '@/site/PendingPage.jsx'
-import Complaints from '@/site/Complaints.jsx'
-import BlogArticle from '@/site/BlogArticle.jsx'
 import { findBlogArticle } from '@/site/blog-articles.js'
 import { findLongCourse } from '@/site/long-courses.js'
 import { findShortCourse } from '@/site/short-course-content.js'
@@ -40,8 +23,27 @@ import {
   normalizePath,
 } from '@/site/routes.js'
 
-// Podstrony statyczne: adres (bez ukośnika na końcu) → strona. Nowa podstrona to wpis w routes.js, jeden tutaj
-// i jeden w vercel.json.
+// Podstrony ładują się dopiero po wejściu na ich adres (osobne pliki JS), żeby pierwsza wizyta nie pobierała całego serwisu.
+const Home = lazy(() => import('@/site/Home.jsx'))
+const CoursePage = lazy(() => import('@/site/CoursePage.jsx'))
+const AboutPage = lazy(() => import('@/site/About.jsx'))
+const Admissions = lazy(() => import('@/site/Admissions.jsx'))
+const Funding = lazy(() => import('@/site/Funding.jsx'))
+const ForCompanies = lazy(() => import('@/site/ForCompanies.jsx'))
+const CourseList = lazy(() => import('@/site/CourseList.jsx'))
+const ShortCoursePage = lazy(() => import('@/site/ShortCoursePage.jsx'))
+const Faculty = lazy(() => import('@/site/Faculty.jsx'))
+const GraduateWork = lazy(() => import('@/site/GraduateWork.jsx'))
+const ContactPage = lazy(() => import('@/site/ContactPage.jsx'))
+const Blog = lazy(() => import('@/site/Blog.jsx'))
+const PrivacyPolicy = lazy(() => import('@/site/PrivacyPolicy.jsx'))
+const NotFound = lazy(() => import('@/site/NotFound.jsx'))
+const Complaints = lazy(() => import('@/site/Complaints.jsx'))
+const BlogArticle = lazy(() => import('@/site/BlogArticle.jsx'))
+const PendingArticle = lazy(() => import('@/site/PendingPage.jsx').then((module) => ({ default: module.PendingArticle })))
+
+// Podstrony statyczne: adres (bez ukośnika na końcu) → strona. Nowa podstrona to stała *_PATH w routes.js i wpis
+// tutaj; vercel.json generuje `npm run sync:routes` (build sprawdza, czy jest aktualny).
 const STATIC_PAGES = {
   [ARTICLE_PENDING_PATH]: PendingArticle,
   [ADMISSIONS_PATH]: Admissions,
@@ -55,6 +57,22 @@ const STATIC_PAGES = {
   [BLOG_PATH]: Blog,
   [PRIVACY_PATH]: PrivacyPolicy,
   [COMPLAINTS_PATH]: Complaints,
+}
+
+/**
+ * Sekcje rysuje dopiero React (a podstrona doładowuje się leniwie), więc przy wejściu z innej strony
+ * (np. /#contact) przeglądarka nie znajduje jeszcze celu kotwicy. Ten komponent leży w tym samym Suspense co
+ * podstrona, więc montuje się dopiero, gdy jej sekcje są na stronie, i wtedy powtarza skok do kotwicy: replace,
+ * a nie scrollIntoView, bo przenosi też punkt, od którego rusza klawisz Tab (WCAG 2.4.3), i nie dokłada wpisu
+ * w historii. Po odświeżeniu i przy „Wstecz” nie skaczemy, żeby nie nadpisać pozycji, którą przywraca przeglądarka.
+ */
+function JumpToHash() {
+  useEffect(() => {
+    const { hash } = window.location
+    const [navigation] = performance.getEntriesByType('navigation')
+    if (hash && navigation?.type === 'navigate') window.location.replace(hash)
+  }, [])
+  return null
 }
 
 /**
@@ -72,16 +90,6 @@ function App() {
   // Strona główna to tylko „/” i /strona-glowna; każdy inny nieznany adres dostaje stronę 404.
   const isHome = ['', HOME_PATH].includes(normalizePath(pathname))
 
-  // Sekcje rysuje dopiero React, więc przy wejściu z innej strony (np. /#contact) przeglądarka nie znajduje
-  // jeszcze celu kotwicy. Po pierwszym renderze powtarzamy skok do niej: replace, a nie scrollIntoView, bo
-  // przenosi też punkt, od którego rusza klawisz Tab (WCAG 2.4.3), i nie dokłada wpisu w historii. Po
-  // odświeżeniu i przy „Wstecz” nie skaczemy, żeby nie nadpisać pozycji, którą przywraca przeglądarka.
-  useEffect(() => {
-    const { hash } = window.location
-    const [navigation] = performance.getEntriesByType('navigation')
-    if (hash && navigation?.type === 'navigate') window.location.replace(hash)
-  }, [])
-
   return (
     <>
       {/* Widoczny dopiero po wejściu klawiszem Tab (WCAG 2.4.1). */}
@@ -95,7 +103,10 @@ function App() {
       <CookieConsent />
       <Header />
       <main id="main" tabIndex={-1}>
-        {course ? <CoursePage slug={course.slug} /> : shortCourse ? <ShortCoursePage slug={shortCourse.slug} /> : article ? <BlogArticle article={article} /> : StaticPage ? <StaticPage /> : isHome ? <Home /> : <NotFound />}
+        <Suspense fallback={<div className="min-h-svh" aria-hidden="true" />}>
+          {course ? <CoursePage slug={course.slug} /> : shortCourse ? <ShortCoursePage slug={shortCourse.slug} /> : article ? <BlogArticle article={article} /> : StaticPage ? <StaticPage /> : isHome ? <Home /> : <NotFound />}
+          <JumpToHash />
+        </Suspense>
       </main>
       <Footer />
     </>

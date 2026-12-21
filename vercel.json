@@ -1,20 +1,20 @@
 {
   "rewrites": [
-    { "source": "/kursy-roczne/:slug", "destination": "/index.html" },
-    { "source": "/rekrutacja", "destination": "/index.html" },
-    { "source": "/dofinansowanie", "destination": "/index.html" },
-    { "source": "/dla-firm", "destination": "/index.html" },
     { "source": "/o-szkole", "destination": "/index.html" },
-    { "source": "/kadra", "destination": "/index.html" },
-    { "source": "/prace-absolwentow", "destination": "/index.html" },
-    { "source": "/kontakt", "destination": "/index.html" },
+    { "source": "/rekrutacja", "destination": "/index.html" },
     { "source": "/blog/w-budowie", "destination": "/index.html" },
     { "source": "/blog", "destination": "/index.html" },
-    { "source": "/blog/:slug", "destination": "/index.html" },
-    { "source": "/polityka-prywatnosci", "destination": "/index.html" },
     { "source": "/procedura-reklamacyjna", "destination": "/index.html" },
+    { "source": "/kontakt", "destination": "/index.html" },
+    { "source": "/kadra", "destination": "/index.html" },
+    { "source": "/dla-firm", "destination": "/index.html" },
+    { "source": "/dofinansowanie", "destination": "/index.html" },
+    { "source": "/prace-absolwentow", "destination": "/index.html" },
+    { "source": "/strona-glowna", "destination": "/index.html" },
+    { "source": "/polityka-prywatnosci", "destination": "/index.html" },
     { "source": "/kursy-krotkie", "destination": "/index.html" },
+    { "source": "/kursy-roczne/:slug", "destination": "/index.html" },
     { "source": "/kursy-krotkie/:slug", "destination": "/index.html" },
-    { "source": "/strona-glowna", "destination": "/index.html" }
+    { "source": "/blog/:slug", "destination": "/index.html" }
   ]
 }
