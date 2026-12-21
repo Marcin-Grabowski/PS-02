@@ -98,7 +98,7 @@ const QUESTIONS = [
  * docs/superpowers/plans/2026-12-10-podstrona-dla-firm.md. Tytuł karty jest roboczy, do zatwierdzenia.
  */
 export default function ForCompanies() {
-  usePageTitle('Szkolenia graficzne dla firm')
+  usePageTitle('Szkolenia dla firm')
 
   return (
     <>

@@ -45,7 +45,7 @@ const CTA = {
  * z kartami CardTeacher (FacultySection), oraz CtaFinal. Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function Faculty() {
-  usePageTitle('Kadra')
+  usePageTitle('Kadra dydaktyczna')
 
   return (
     <>

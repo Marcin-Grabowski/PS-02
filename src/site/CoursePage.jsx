@@ -20,7 +20,7 @@ import { longCoursePath } from '@/site/routes.js'
 export default function CoursePage({ slug }) {
   const { title, lead, category } = getLongCourse(slug)
   const { images, focus, includes, beginnerAnswer } = getLongCourseContent(slug)
-  usePageTitle(`${title} — kurs roczny`)
+  usePageTitle(`${title} – kurs roczny`)
   const breadcrumb = [
     // Strona „Kursy roczne” jeszcze nie istnieje: element jest nieaktywny (disabled) na pokaz.
     { label: 'Kursy roczne', disabled: true },

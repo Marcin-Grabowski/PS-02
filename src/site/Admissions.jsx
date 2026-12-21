@@ -71,7 +71,7 @@ const FAQ = {
  * Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function Admissions() {
-  usePageTitle('Rekrutacja')
+  usePageTitle('Rekrutacja i zapisy')
 
   return (
     <>

@@ -1,0 +1,10 @@
+{
+  "name": "Publishing School",
+  "short_name": "Publishing School",
+  "lang": "pl",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#b04090",
+  "background_color": "#ffffff",
+  "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+}

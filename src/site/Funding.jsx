@@ -58,7 +58,7 @@ const FAQ = {
  * plan: docs/superpowers/plans/2026-12-10-podstrona-dofinansowanie.md. Tytuł karty z copy-decku.
  */
 export default function Funding() {
-  usePageTitle('Dofinansowanie kursu grafiki: urząd pracy, KFS')
+  usePageTitle('Dofinansowanie kursów')
 
   return (
     <>

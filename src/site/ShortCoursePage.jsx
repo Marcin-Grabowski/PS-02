@@ -16,7 +16,7 @@ import { getShortCourse } from '@/site/short-course-content.js'
  */
 export default function ShortCoursePage({ slug }) {
   const course = getShortCourse(slug)
-  usePageTitle(`${course.title} — kurs krótki`)
+  usePageTitle(`${course.title} – kurs krótki`)
 
   const breadcrumb = [
     { label: 'Kursy krótkie', href: SHORT_COURSES_PATH },

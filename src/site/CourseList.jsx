@@ -67,7 +67,7 @@ const CTA = {
  * (zdjęcie po prawej, lista w 2 kolumnach) oraz Contact z formularzem (z `?kurs=<slug>` nagłówek i wiadomość dotyczą kursu). Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function CourseList() {
-  usePageTitle('Kursy krótkie')
+  usePageTitle('Kursy grafiki komputerowej')
 
   // Karta kursu bez podstrony prowadzi tu z `?kurs=<slug>#contact`: formularz dostaje nazwę kursu w nagłówku
   // i w wiadomości. Nieznany slug jest ignorowany.

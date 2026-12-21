@@ -32,7 +32,7 @@ const CTA = {
  * Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
  */
 export default function GraduateWork() {
-  usePageTitle('Prace absolwentów')
+  usePageTitle('Prace słuchaczy')
 
   return (
     <>
