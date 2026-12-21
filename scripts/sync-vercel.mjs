@@ -1,11 +1,26 @@
 // Generuje rewrites w vercel.json z adresów w src/site/routes.js (jedno źródło tras).
 //   node scripts/sync-vercel.mjs          zapisuje vercel.json
 //   node scripts/sync-vercel.mjs --check  kończy się błędem, gdy vercel.json jest nieaktualny (używa tego `npm run build`)
-// Dynamiczne adresy (z :slug) są tu, bo w routes.js są funkcjami, a Vercel potrzebuje wzorca.
+// Adresy ze slugiem (kurs, artykuł) dostają regułę tylko dla istniejących slugów, które skrypt czyta z plików danych.
+// Dzięki temu nieistniejący adres (np. /blog/nie-ma) nie jest przepisywany na index.html, tylko dostaje prawdziwe
+// HTTP 404 (dist/404.html), a nie „200 z ekranem 404”. Nowy kurs lub artykuł wymaga `npm run sync:routes`;
+// build sprawdza, czy vercel.json jest aktualny.
 import { readFileSync, writeFileSync } from 'node:fs'
 import * as routes from '../src/site/routes.js'
 
-const DYNAMIC = ['/kursy-roczne/:slug', '/kursy-krotkie/:slug', '/blog/:slug']
+// Slugi czytamy z kodu źródłowego (regex), bo pliki danych importują obrazy i nie da się ich załadować w Node.
+const slugsOf = (relativePath) =>
+  [...readFileSync(new URL(relativePath, import.meta.url), 'utf8').matchAll(/\bslug: '([a-z0-9-]+)'/g)].map((match) => match[1])
+const slugRule = (root, relativePath) => {
+  const slugs = slugsOf(relativePath)
+  if (new Set(slugs).size !== slugs.length) throw new Error(`Powtórzony slug w ${relativePath}`)
+  return slugs.length ? [`${root}/:slug(${slugs.join('|')})`] : []
+}
+const DYNAMIC = [
+  ...slugRule(routes.LONG_COURSES_ROOT, '../src/site/long-courses.js'),
+  ...slugRule(routes.SHORT_COURSES_PATH, '../src/site/short-course-pages.js'),
+  ...slugRule(routes.BLOG_PATH, '../src/site/blog-articles.js'),
+]
 const STATIC = Object.entries(routes)
   .filter(([name, value]) => name.endsWith('_PATH') && typeof value === 'string')
   .map(([, value]) => value)
