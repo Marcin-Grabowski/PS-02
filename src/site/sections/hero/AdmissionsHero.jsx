@@ -1,59 +1,43 @@
-import { GoogleRating } from '@/components/ui/google-rating.jsx'
-import { Icon } from '@/components/ui/icon.jsx'
-import schoolIcon from '@/assets/icons/school.svg'
-import paymentsIcon from '@/assets/icons/payments.svg'
+import { buttonVariants } from '@/components/ui/button.jsx'
+import { cn } from '@/lib/utils'
+import { CTA_LABELS } from '@/site/cta-labels.js'
+import { ENROLLMENT_SEASON } from '@/site/enrollment.js'
+import CenteredHero from '@/site/sections/hero/CenteredHero.jsx'
 import { ENROLLMENT_DEADLINE } from '@/site/enrollment.js'
 
-// Dane, które się zmieniają (termin naboru, raty), są tu na górze pliku. Treść pochodzi z Figmy.
-// Termin naboru jest w enrollment.js (tam też uwaga z audytu UX, R05).
-export const HEADING = `Nabór na kursy roczne trwa do ${ENROLLMENT_DEADLINE}`
-export const LEAD = 'Na kursy krótkie zapisujesz się na wybrany termin. Szczegóły zapisów znajdziesz poniżej.'
-export const SUMMARY = [
-  { icon: schoolIcon, label: 'Bez doświadczenia w grafice' },
-  { icon: paymentsIcon, label: 'Kurs roczny w 11 ratach 0%' },
-]
+// Nagłówek i lead to teksty robocze z makiety (zmienia się je tutaj). Termin naboru jest w enrollment.js.
+const HEADING = `Nabór na kursy roczne trwa do ${ENROLLMENT_DEADLINE}`
+const LEAD = 'Na kursy krótkie zapisujesz się na wybrany termin. Szczegóły zapisów znajdziesz poniżej.'
 
 /**
- * Figma: Section / Hero (wariant centered): ocena Google, nagłówek, lead i pasek „Zapisy w skrócie”
- * z dwiema cechami. Okruszki ma osobna sekcja PageBreadcrumb (jej odstępy zastępują górny padding),
- * dlatego sekcja nie ma pt.
+ * Hero strony Rekrutacja: treść i to, czym różni się od pozostałych. Układ jest w CenteredHero. Dwa przyciski
+ * (Figma ma show-buttons wyłączone, tu włączone): „Wybierz kierunek” przewija do programów kursów rocznych,
+ * „Zapytaj o kurs” do formularza; na mobile są jeden pod drugim, na całą szerokość. Plakietka nad nagłówkiem
+ * jest krótsza niż domyślna, bo ta mówiłaby to samo co nagłówek („Nabór na kursy roczne … do …”).
  */
-export default function AdmissionsHero() {
+export default function AdmissionsHero({ breadcrumb }) {
   return (
-    <section
-      aria-labelledby="admissions-hero-title"
-      className="section-gutter flex flex-col items-center pb-16 lg:pb-24"
-    >
-      <div className="section-container flex flex-col items-center gap-8">
-        <div className="flex w-full max-w-210.5 flex-col items-center gap-6 text-center">
-          <GoogleRating className="text-foreground" />
-          <div className="flex w-full flex-col items-center gap-4">
-            {/* hyphens-auto + wrap-break-word: przy 320 px długi wyraz się dzieli, a nie wypycha strony (WCAG 1.4.10). */}
-            <h1 id="admissions-hero-title" className="text-h1 text-foreground hyphens-auto wrap-break-word max-sm:hyphens-manual max-sm:text-[36px] max-sm:leading-11 max-sm:tracking-[-0.8px]">
-              {HEADING}
-            </h1>
-            <p className="max-w-180 text-body-md text-muted-foreground">{LEAD}</p>
-          </div>
-        </div>
-
-        <div className="flex flex-col items-center gap-4 pt-12">
-          {/* <p id="admissions-summary-title" className="text-body-sm text-muted-foreground">
-            Zapisy w skrócie
-          </p> */}
-          {/* Figma ma stałą wysokość 24 px z overflow-clip; tu jej nie ma, żeby zawinięty wiersz się nie ucinał. */}
-          <ul
-            aria-labelledby="admissions-summary-title"
-            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3"
-          >
-            {SUMMARY.map(({ icon, label }) => (
-              <li key={label} className="flex items-start gap-1 text-body-md text-foreground">
-                <Icon src={icon} className="text-icon-brand" />
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
+    <CenteredHero
+      id="admissions-hero-title"
+      breadcrumb={breadcrumb}
+      badge={`Kursy roczne ${ENROLLMENT_SEASON}`}
+      title={HEADING}
+      lead={LEAD}
+      certificateLabel="Dyplom lub certyfikat Publishing School"
+      actions={
+        <>
+          <a href="#long-courses" className={cn(buttonVariants())}>
+            {CTA_LABELS.chooseCourse}
+          </a>
+          <a href="#contact" className={cn(buttonVariants({ variant: 'outline' }))}>
+            {CTA_LABELS.askCourse}
+          </a>
+        </>
+      }
+      // Figma: tu nad rejestrami jest 96 px (na liście kursów 64 px).
+      proofClassName="lg:pt-24"
+      // Ocena i liczba opinii w body/sm (14 px) tylko w tym hero; gwiazdki (role="img") bez zmian.
+      ratingClassName="whitespace-nowrap [&_span:not([role=img])]:text-body-sm"
+    />
   )
 }

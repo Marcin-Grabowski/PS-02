@@ -1,6 +1,4 @@
-import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import AdmissionsHero from '@/site/sections/hero/AdmissionsHero.jsx'
-import AdmissionsHeroShadcn from '@/site/sections/hero/AdmissionsHeroShadcn.jsx'
 import EnrollmentMethods from '@/site/sections/offer/EnrollmentMethods.jsx'
 import FundingSteps from '@/site/sections/offer/FundingSteps.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
@@ -11,10 +9,6 @@ import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { ENROLLMENT_SEASON } from '@/site/enrollment.js'
 import { ADMISSIONS_PATH } from '@/site/routes.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
-
-// Nowa wersja hero (Figma: Centered trust, wzorzec shadcnblocks hero7). `false` przywraca poprzednią;
-// oba pliki zostają.
-const SHADCN_HERO = true
 
 const BREADCRUMB = [
   { label: 'Rekrutacja', href: ADMISSIONS_PATH },
@@ -75,15 +69,7 @@ export default function Admissions() {
 
   return (
     <>
-      {/* Nowe hero ma okruszki w środku (i wypełnia cały ekran), poprzednie dostaje je osobno. */}
-      {SHADCN_HERO ? (
-      <AdmissionsHeroShadcn breadcrumb={BREADCRUMB} />
-      ) : (
-        <>
-          <PageBreadcrumb items={BREADCRUMB} />
-          <AdmissionsHero />
-        </>
-      )}
+      <AdmissionsHero breadcrumb={BREADCRUMB} />
       <EnrollmentMethods tabsSurface="light" mobileSelect mobileStart />
       <FundingSteps mobileStart />
       <CtaFinal {...CTA} />
