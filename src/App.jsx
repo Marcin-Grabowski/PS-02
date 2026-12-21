@@ -16,6 +16,7 @@ import GraduateWork from '@/site/GraduateWork.jsx'
 import ContactPage from '@/site/ContactPage.jsx'
 import Blog from '@/site/Blog.jsx'
 import PrivacyPolicy from '@/site/PrivacyPolicy.jsx'
+import NotFound from '@/site/NotFound.jsx'
 import { PendingArticle } from '@/site/PendingPage.jsx'
 import Complaints from '@/site/Complaints.jsx'
 import BlogArticle from '@/site/BlogArticle.jsx'
@@ -34,6 +35,7 @@ import {
   CONTACT_PATH,
   GRADUATE_WORK_PATH,
   ADMISSIONS_PATH,
+  HOME_PATH,
   SHORT_COURSES_PATH,
   normalizePath,
 } from '@/site/routes.js'
@@ -67,6 +69,8 @@ function App() {
   const shortCourse = findShortCourse(pathname)
   const StaticPage = STATIC_PAGES[normalizePath(pathname)]
   const article = findBlogArticle(pathname)
+  // Strona główna to tylko „/” i /strona-glowna; każdy inny nieznany adres dostaje stronę 404.
+  const isHome = ['', HOME_PATH].includes(normalizePath(pathname))
 
   // Sekcje rysuje dopiero React, więc przy wejściu z innej strony (np. /#contact) przeglądarka nie znajduje
   // jeszcze celu kotwicy. Po pierwszym renderze powtarzamy skok do niej: replace, a nie scrollIntoView, bo
@@ -91,7 +95,7 @@ function App() {
       <CookieConsent />
       <Header />
       <main id="main" tabIndex={-1}>
-        {course ? <CoursePage slug={course.slug} /> : shortCourse ? <ShortCoursePage slug={shortCourse.slug} /> : article ? <BlogArticle article={article} /> : StaticPage ? <StaticPage /> : <Home />}
+        {course ? <CoursePage slug={course.slug} /> : shortCourse ? <ShortCoursePage slug={shortCourse.slug} /> : article ? <BlogArticle article={article} /> : StaticPage ? <StaticPage /> : isHome ? <Home /> : <NotFound />}
       </main>
       <Footer />
     </>
