@@ -64,7 +64,7 @@ export default function CourseEnrollment({ category }) {
         <ol className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
           {STEPS.map((step) => (
             <li key={step.number} className="flex">
-              <CardInfo background="plain" category={category} {...step} className="w-full" />
+              <CardInfo background="white" category={category} {...step} className="w-full" />
             </li>
           ))}
         </ol>

@@ -1,11 +1,8 @@
 import { COPY } from '@/components/contact-form-config.jsx'
 import accountBalanceIcon from '@/assets/icons/account-balance.svg'
 import businessCenterIcon from '@/assets/icons/business-center.svg'
-import deployedCodeIcon from '@/assets/icons/deployed-code.svg'
 import handshakeIcon from '@/assets/icons/handshake.svg'
-import rocketLaunchIcon from '@/assets/icons/rocket-launch.svg'
 import savingsIcon from '@/assets/icons/savings.svg'
-import workIcon from '@/assets/icons/work.svg'
 // Zdjęcie tymczasowe: w Figmie (media/team-color-wheel-desk) ma znak wodny „Unsplash+”, więc na razie jest
 // czyste zdjęcie z kursów krótkich. Po wyborze właściwego podmień ten import (plan, „Do decyzji” 1).
 import matchingImage from '@/assets/short-courses/workspace-tablet-drawing.png'
@@ -34,18 +31,18 @@ const MATCHING_ITEMS = [
 
 const COOPERATION_STEPS = [
   {
-    icon: rocketLaunchIcon,
-    title: '1. Zapytanie',
+    number: 1,
+    title: 'Zapytanie',
     description: 'Opisz temat, potrzeby zespołu i orientacyjną liczbę osób. Formularz zajmie ok. 2 minuty.',
   },
   {
-    icon: deployedCodeIcon,
-    title: '2. Program i wycena',
+    number: 2,
+    title: 'Program i wycena',
     description: 'Proponujemy zakres, poziom, formę, termin i cenę. Wycena jest bezpłatna i niezobowiązująca.',
   },
   {
-    icon: workIcon,
-    title: '3. Realizacja szkolenia',
+    number: 3,
+    title: 'Realizacja szkolenia',
     description: 'Zespół ćwiczy na praktycznych zadaniach. Każdy uczestnik dostaje certyfikat.',
   },
 ]
