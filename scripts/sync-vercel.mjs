@@ -14,7 +14,7 @@ const file = new URL('../vercel.json', import.meta.url)
 const config = JSON.parse(readFileSync(file, 'utf8'))
 const rules = [...STATIC, ...DYNAMIC].map((source) => `    { "source": "${source}", "destination": "/index.html" }`)
 // Reguły w jednej linii każda, jak w ręcznie pisanym pliku; reszta konfiguracji (poza rewrites) zostaje bez zmian.
-const { rewrites, ...rest } = config
+const { rewrites: _previous, ...rest } = config
 const next = `${JSON.stringify({ rewrites: '__REWRITES__', ...rest }, null, 2).replace('"__REWRITES__"', `[\n${rules.join(',\n')}\n  ]`)}\n`
 
 if (process.argv.includes('--check')) {
