@@ -2,80 +2,7 @@
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
-const defaultProps = {
-  heading: "Privacy Policy",
-  updated: "November 18, 2026",
-  intro:
-    "This policy explains what personal data we collect when you use our product and website, why we collect it, and the choices you have. We keep it as short as we can.",
-  contactEmail: "privacy@example.com",
-  sections: [
-    {
-      id: "information-we-collect",
-      title: "Information we collect",
-      paragraphs: [
-        "We collect the information you give us when you create an account, such as your name, email address and password, and the content you add to your workspace.",
-        "We also collect some information automatically when you use the product:",
-      ],
-      list: [
-        "Device and browser details, such as operating system and language",
-        "Log data, such as IP address, pages visited and the time of each request",
-        "Usage events, such as which features you open, used to improve the product",
-      ],
-    },
-    {
-      id: "how-we-use-information",
-      title: "How we use information",
-      paragraphs: [
-        "We use your information to run and secure your account, provide support, send service messages such as receipts and security alerts, and understand how the product is used so we can improve it.",
-        "We only send product news or marketing emails if you have opted in, and every one includes a link to unsubscribe.",
-      ],
-    },
-    {
-      id: "sharing",
-      title: "Sharing and subprocessors",
-      paragraphs: [
-        "We do not sell your personal data. We share it only with service providers who help us run the product, such as hosting, payments and email delivery, and only as much as they need to do that work.",
-        "Each provider is bound by a data processing agreement. We keep an up-to-date list of subprocessors and give notice before adding a new one.",
-      ],
-    },
-    {
-      id: "retention",
-      title: "Data retention",
-      paragraphs: [
-        "We keep your account data for as long as your account is open. When you delete your account, we remove your workspace content within 30 days and remove backups within 90 days.",
-        "We may keep billing records for longer where the law requires it.",
-      ],
-    },
-    {
-      id: "your-rights",
-      title: "Your rights",
-      paragraphs: [
-        "Depending on where you live, you may have the right to access, correct, export or delete your personal data, and to object to or restrict certain processing.",
-        "You can do most of this from your account settings. For anything else, email us and we will reply within 30 days.",
-      ],
-    },
-    {
-      id: "security",
-      title: "Security",
-      paragraphs: [
-        "Data is encrypted in transit and at rest. Access to production systems is limited to a small group of staff, protected by single sign-on and two-factor authentication, and logged.",
-      ],
-    },
-    {
-      id: "changes",
-      title: "Changes to this policy",
-      paragraphs: [
-        "If we make a material change, we will email account owners and post a notice in the product at least 14 days before it takes effect. The date at the top of this page shows when it was last updated.",
-      ],
-    },
-  ],
-};
-
-const Legal1 = (props) => {
-  const { heading, updated, intro, contactEmail, sections, className, navigationLabel = "On this page" } = {
-    ...defaultProps,
-    ...props,
-  };
+const LegalDocument = ({ heading, updated, intro, contactEmail, sections, className, navigationLabel = "Spis treści" }) => {
   const [activeId, setActiveId] = useState(sections[0]?.id);
 
   useEffect(() => {
@@ -104,7 +31,7 @@ const Legal1 = (props) => {
               {heading}
             </h1>
             {updated && <p className="mt-4 text-sm text-muted-foreground">
-              Last updated {updated}
+              Ostatnia aktualizacja: {updated}
             </p>}
             <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
               {intro}
@@ -181,4 +108,4 @@ const Legal1 = (props) => {
   );
 };
 
-export { Legal1 };
+export { LegalDocument };

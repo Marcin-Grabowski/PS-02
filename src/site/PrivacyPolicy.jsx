@@ -1,4 +1,4 @@
-import { Legal1 } from '@/components/legal1.jsx'
+import { LegalDocument } from '@/components/legal-document.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import { PRIVACY_PATH } from '@/site/routes.js'
@@ -46,7 +46,7 @@ export default function PrivacyPolicy() {
   return (
     <>
       <PageBreadcrumb items={[{ label: title, href: PRIVACY_PATH }]} />
-      <Legal1
+      <LegalDocument
         className="section-gutter py-8 max-sm:pt-0 md:py-12"
         heading={title}
         updated={null}
