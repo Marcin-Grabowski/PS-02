@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
-import { buttonVariants } from '@/components/ui/button.jsx'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Icon } from '@/components/ui/icon.jsx'
 import { Logo } from '@/components/ui/logo.jsx'
 import {
@@ -11,13 +10,11 @@ import {
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu.jsx'
 import { Separator } from '@/components/ui/separator.jsx'
-import { Wrapper } from '@/components/ui/wrapper.jsx'
 import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
-import { ENROLLMENT_DEADLINE, ENROLLMENT_SEASON } from '@/site/enrollment.js'
+import { CTA_CLASS, FOCUS_CLASS } from '@/site/sections/layout/header-styles.js'
+import { ENROLLMENT_DEADLINE } from '@/site/enrollment.js'
 import { getHeaderCta } from '@/site/header-cta.js'
-import { getLongCourse } from '@/site/long-courses.js'
-import { NEAREST_SHORT_COURSE, startLabel } from '@/site/short-course-pages.js'
 import {
   ABOUT_PATH,
   ADMISSIONS_PATH,
@@ -25,18 +22,11 @@ import {
   FOR_COMPANIES_PATH,
   BLOG_PATH,
   CONTACT_PATH,
-  SHORT_COURSES_PATH,
-  longCoursePath,
-  shortCoursePath,
 } from '@/site/routes.js'
-import { SHORT_COURSES } from '@/site/short-courses.js'
-import alarmIcon from '@/assets/icons/alarm-24.svg'
 import chevronLeftIcon from '@/assets/icons/chevron-left.svg'
 import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 import closeIcon from '@/assets/icons/close.svg'
 import dehazeIcon from '@/assets/icons/dehaze.svg'
-import menuBookIcon from '@/assets/icons/menu-book.svg'
-import { CTA_LABELS } from '@/site/cta-labels.js'
 
 // Na desktopie Kursy otwierają mega menu (`mega`), a Rekrutacja dropdown z linkami (`items`), jak Header / Menu panel
 // kind=megas i kind=kind4 w Figmie. W menu mobilnym te pozycje są przyciskami ze strzałką, które otwierają widok
@@ -57,10 +47,16 @@ const NAV_LINKS = [
   { label: 'Kontakt', href: CONTACT_PATH },
 ]
 
+// Zawartość menu „Kursy” (dane kursów, ikony) leży w osobnym pliku JS, żeby nie powiększać głównego. Pobiera się
+// w tle, gdy przeglądarka jest bezczynna, i od razu na hover lub fokus przycisku „Kursy”, więc przy otwarciu menu
+// jest już na miejscu.
+const loadCoursesMenu = () => import('@/site/sections/layout/CoursesMenu.jsx')
+const CoursesMenu = lazy(() => loadCoursesMenu().then((module) => ({ default: module.CoursesMenu })))
+const MobileCoursesNav = lazy(() => loadCoursesMenu().then((module) => ({ default: module.MobileCoursesNav })))
+
 const MENU_ID = 'site-menu'
 
-const FOCUS_CLASS =
-  'outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring'
+
 
 // Figma: Header / Navigation link (default → hover w kolorze color/text/link-hover, focus: obwódka 2 px color/ring).
 const NAV_LINK_CLASS = cn(
@@ -71,121 +67,11 @@ const NAV_LINK_CLASS = cn(
 // Figma: CTA w nagłówku to Button primary z cieniem shadow/sm (sam komponent Button jest bez cienia).
 // Figma ma wszędzie „Zapytaj o kurs”. Celowe odstępstwo: tekst i cel przycisku w pasku i w menu mobilnym zależą od
 // podstrony (header-cta.js). CTA_HREF (podstrona Kontakt) zostaje dla przycisku w banerze mega menu „Kursy”.
-const CTA_CLASS = cn(buttonVariants(), 'shadow-sm')
-const CTA_HREF = CONTACT_PATH
-
-// Figma: Header / Menu panel kind=megas. Kursy roczne w kolejności z makiety (siatka 2 × 2, wierszami); tytuł,
-// kolor kategorii, ikona kierunku i adres z long-courses.js (jak na kartach kursów), krótkie opisy z makiety.
-const ANNUAL_MENU = [
-  { slug: 'grafika-3d', description: 'Modelowanie, animacja, wizualizacje' },
-  { slug: 'web-designer-ui-ux', description: 'Badania UX, Figma, strony www' },
-  { slug: 'grafika-dtp', description: 'Skład i przygotowanie do druku' },
-  { slug: 'graphic-designer', description: 'Identyfikacja i reklama' },
-].map(({ slug, description }) => {
-  const course = getLongCourse(slug)
-  return { title: course.title, description, href: longCoursePath(slug), color: course.category, icon: course.icon }
-})
-
-// Katalog: kolor brand, ikona menu_book. Najbliższy kurs bierze kolor i ikonę ze swojej karty na liście kursów.
-const nearest = SHORT_COURSES.find(({ slug }) => slug === NEAREST_SHORT_COURSE.slug)
-const SHORT_MENU = [
-  {
-    title: 'Katalog kursów',
-    description: `${SHORT_COURSES.length} kursów`,
-    href: SHORT_COURSES_PATH,
-    color: 'brand',
-    icon: menuBookIcon,
-  },
-  {
-    title: NEAREST_SHORT_COURSE.title,
-    description: `Najbliższy kurs, start ${startLabel(NEAREST_SHORT_COURSE)}`,
-    href: shortCoursePath(NEAREST_SHORT_COURSE.slug),
-    color: nearest.category,
-    icon: nearest.icon,
-  },
-]
-
-const COURSE_GROUPS = [
-  { label: 'Kursy roczne', items: ANNUAL_MENU },
-  { label: 'Kursy krótkie', items: SHORT_MENU },
-]
 
 // Położenie panelu (Figma: oba 8 px pod nagłówkiem): mega menu od lewej krawędzi kontenera, dropdown 10 px w lewo
 // od przycisku Rekrutacja.
 const panelPosition = (containerRef) => (value) =>
   value === 'Kursy' ? { anchor: containerRef } : { alignOffset: -10 }
-
-/**
- * Figma: Header / Menu item (button=false): Art-icon md, tytuł body/md/semibold, opis body/sm; hover color/bg/muted.
- * `as`: NavigationMenuLink w panelu desktop, zwykłe `a` w menu mobilnym (tam nie ma NavigationMenu).
- */
-function MenuItem({ title, description, href, color, icon, iconSize, as: Link = NavigationMenuLink, onClick }) {
-  return (
-    <Link
-      href={href}
-      onClick={onClick}
-      className={cn('flex items-start gap-3 rounded-2xl px-3 py-4 transition-colors hover:bg-muted', FOCUS_CLASS)}
-    >
-      <Wrapper type="soft" color={color} size="md">
-        <Icon src={icon} size={iconSize} />
-      </Wrapper>
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="text-body-md font-semibold">{title}</span>
-        <span className="text-body-sm text-muted-foreground">{description}</span>
-      </span>
-    </Link>
-  )
-}
-
-/** Figma: Header / Menu panel kind=megas: Kursy roczne i Kursy krótkie, pod separatorem wiersz z CTA (Menu item button=true). */
-function CoursesMenu() {
-  return (
-    <NavigationMenuContent className="w-(--anchor-width)">
-      <div className="flex gap-4 p-6">
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
-          <p className="px-3 text-xs font-medium">Kursy roczne</p>
-          <ul className="grid grid-cols-2 gap-4">
-            {ANNUAL_MENU.map((item) => (
-              <li key={item.title}>
-                <MenuItem {...item} />
-              </li>
-            ))}
-          </ul>
-        </div>
-        {/* Figma: 411 px, czyli 1/3 wnętrza panelu 1280 px; na węższym ekranie kolumna zwęża się razem z panelem. */}
-        <div className="flex w-1/3 min-w-0 flex-col gap-4">
-          <p className="pl-3 text-xs font-medium">Kursy krótkie</p>
-          <ul className="flex flex-col gap-4">
-            {SHORT_MENU.map((item) => (
-              <li key={item.title}>
-                <MenuItem {...item} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <Separator />
-      <div className="p-6">
-        <div className="flex items-start gap-2 px-3 py-4">
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <Wrapper type="soft" color="brand" size="md">
-              <Icon src={alarmIcon} />
-            </Wrapper>
-            <div className="flex min-w-0 flex-col gap-1">
-              <p className="text-body-md font-semibold">
-                Nabór na kursy roczne {ENROLLMENT_SEASON} trwa. Nie wiesz, który kierunek wybrać? Zapytaj sekretariat.
-              </p>
-              <p className="text-body-sm text-muted-foreground">Identyfikacja i reklama</p>
-            </div>
-          </div>
-          <NavigationMenuLink href={CTA_HREF} className={cn(CTA_CLASS, 'shrink-0')}>
-            {CTA_LABELS.askCourse}
-          </NavigationMenuLink>
-        </div>
-      </div>
-    </NavigationMenuContent>
-  )
-}
 
 /**
  * Figma: Header (viewport=desktop 1480 i mobile 360, menu=closed oraz mobile menu=list).
@@ -210,6 +96,16 @@ export default function Header() {
   const backRef = useRef(null)
   const containerRef = useRef(null)
   const returnFocusTo = useRef(null)
+
+  // Menu „Kursy” pobiera się w tle, gdy przeglądarka jest bezczynna (Safari nie ma requestIdleCallback, stąd timeout).
+  useEffect(() => {
+    if ('requestIdleCallback' in window) {
+      const id = requestIdleCallback(loadCoursesMenu)
+      return () => cancelIdleCallback(id)
+    }
+    const id = setTimeout(loadCoursesMenu, 1500)
+    return () => clearTimeout(id)
+  }, [])
 
   const closeMenu = () => {
     setOpen(false)
@@ -295,8 +191,12 @@ export default function Header() {
                 <NavigationMenuItem key={label} value={label}>
                   {mega ? (
                     <>
-                      <NavigationMenuTrigger className={NAV_LINK_CLASS}>{label}</NavigationMenuTrigger>
-                      <CoursesMenu />
+                      <NavigationMenuTrigger className={NAV_LINK_CLASS} onPointerEnter={loadCoursesMenu} onFocus={loadCoursesMenu}>
+                        {label}
+                      </NavigationMenuTrigger>
+                      <Suspense fallback={null}>
+                        <CoursesMenu />
+                      </Suspense>
                     </>
                   ) : items ? (
                     <>
@@ -349,20 +249,9 @@ export default function Header() {
             {submenuLink?.mega ? (
               // Figma: mobile menu=mega: grupy Kursy roczne i Kursy krótkie, pozycje jak w mega menu desktop.
               <>
-                <nav aria-label={submenu} className="flex flex-col gap-3 px-2 py-3">
-                  {COURSE_GROUPS.map((group) => (
-                    <div key={group.label} className="flex flex-col gap-2">
-                      <p className="pl-3 text-xs font-medium">{group.label}</p>
-                      <ul>
-                        {group.items.map((item) => (
-                          <li key={item.title}>
-                            <MenuItem {...item} as="a" onClick={closeMenu} />
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </nav>
+                <Suspense fallback={null}>
+                  <MobileCoursesNav label={submenu} onNavigate={closeMenu} />
+                </Suspense>
                 <Separator />
               </>
             ) : submenuLink ? (
