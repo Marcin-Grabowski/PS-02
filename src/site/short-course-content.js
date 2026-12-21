@@ -16,14 +16,14 @@ import indesignOutcomes from '@/assets/short-course/indesign-outcomes.jpg'
 import barwaHero from '@/assets/short-course/barwa-hero.jpg'
 import barwaOutcomes from '@/assets/short-course/barwa-outcomes.jpg'
 import instructorMedia from '@/assets/short-course/instructor-media.jpg'
-import { normalizePath, shortCoursePath } from '@/site/routes.js'
+import { getShortCoursePage } from '@/site/short-course-pages.js'
 
 // Treść podstron kursów krótkich, jak long-course-content.js dla rocznych. Klucz to `slug` (ten sam co w short-courses.js).
 // Kwoty, terminy, godziny i termin zgłoszeń są zapisane raz, w polach niżej; teksty składają się z nich szablonami,
 // więc zmiana w polu zmienia całą stronę. Kwoty mają spację niełamliwą (U+00A0), jak w enrollment.js.
 //
-// Pola kursu:
-// - `title`, `lead`, `cardDescription` (opis karty na stronie głównej), `hours` (godziny dydaktyczne), `place` ('online');
+// Pola kursu (`slug`, `title` i `date` pochodzą z short-course-pages.js):
+// - `lead`, `cardDescription` (opis karty na stronie głównej), `hours` (godziny dydaktyczne), `place` ('online');
 // - `date` (RRRR-MM-DD pierwszych zajęć, do wyboru najbliższego kursu), `dates` (do plakietki), `datesShort` (RR.MM, do formularza),
 //   `terms` (opcje pola „Termin” w formularzu), `deadline` (zgłoszenia i wpłaty do);
 // - `price` { total, unit }, `scheduleLead` (opis zajęć w sekcji ceny), `certificate` { title, note }, `proof` (4 karty pod Hero);
@@ -32,13 +32,11 @@ import { normalizePath, shortCoursePath } from '@/site/routes.js'
 // - `images` { hero, outcomes, instructor }; `images.instructor: null` oznacza sekcję z prowadzącym bez zdjęcia; `faq[].note` to dopisek z linkiem do oferty dla firm.
 
 const blender = {
-  slug: 'blender-3d-od-podstaw',
-  title: 'Blender 3D od podstaw',
+  ...getShortCoursePage('blender-3d-od-podstaw'),
   lead: 'Kurs online dla początkujących. W trzy dni budujesz scenę 3D: model, tekstury, światło i render do portfolio.',
   cardDescription: 'Od pierwszego uruchomienia programu do gotowego renderu własnej sceny 3D.',
   hours: 14,
   place: 'online',
-  date: '2027-01-09',
   dates: '9, 10 i 16 stycznia 2027',
   datesShort: '9, 10 i 16.01.2027',
   deadline: '29.12.2026',
@@ -182,13 +180,11 @@ const BLENDER = {
 const FIRMS_NOTE = 'Kurs dla firmy lub zespołu zorganizujemy osobno.'
 
 const druk = {
-  slug: 'techniki-drukowania',
-  title: 'Techniki drukowania',
+  ...getShortCoursePage('techniki-drukowania'),
   lead: 'Kurs online o tym, jak powstaje druk. Poznasz techniki druku i pracę drukarni, a potem sprawdzisz, jak zamówić wydruk i porównać oferty.',
   cardDescription: 'Wybierz właściwą drukarnię i najkorzystniejszy kosztorys. Poznaj techniki druku i pracę drukarni.',
   hours: 12,
   place: 'online',
-  date: '2027-01-13',
   dates: '13, 15 i 16 stycznia 2027',
   datesShort: '13, 15 i 16.01.2027',
   deadline: '8.01.2027',
@@ -318,13 +314,11 @@ const DRUK = {
 }
 
 const indesign = {
-  slug: 'indesign-zaawansowany',
-  title: 'InDesign zaawansowany',
+  ...getShortCoursePage('indesign-zaawansowany'),
   lead: 'Kurs online dla osób, które składają publikacje wielostronicowe. W czterech spotkaniach pracujesz nad przygotowaniem do druku, automatyzacją i publikacjami interaktywnymi.',
   cardDescription: 'Usprawnij skład publikacji dzięki stylom i GREP. Pracuj z grafiką oraz przygotuj dokumenty do drukowania.',
   hours: 16,
   place: 'online',
-  date: '2027-01-15',
   dates: '15, 16, 22 i 23 stycznia 2027',
   datesShort: '15, 16, 22 i 23.01.2027',
   deadline: '10.01.2027',
@@ -462,13 +456,11 @@ const INDESIGN = {
 }
 
 const barwa = {
-  slug: 'zarzadzanie-barwa',
-  title: 'Zarządzanie barwą',
+  ...getShortCoursePage('zarzadzanie-barwa'),
   lead: 'Kurs online o tym, jak kolor przechodzi z ekranu na wydruk. Poznasz profile ICC, kalibrację monitora i zasady przygotowania plików do druku.',
   cardDescription: 'Oddaj do druku pliki bez niespodzianek w kolorze. Poznaj RGB i CMYK, profile ICC i proofing.',
   hours: 11,
   place: 'online',
-  date: '2027-01-16',
   dates: '16 i 17 stycznia 2027',
   datesShort: '16 i 17.01.2027',
   // do potwierdzenia ze szkołą: ogłoszenie ma „poniedziałek 10.01.2027”, a 10.01.2027 to niedziela
@@ -601,18 +593,3 @@ const BARWA = {
 const SHORT_COURSE_CONTENT = [BLENDER, DRUK, INDESIGN, BARWA]
 
 export const getShortCourse = (slug) => SHORT_COURSE_CONTENT.find((course) => course.slug === slug)
-
-/** Kurs krótki, którego podstroną jest `pathname` (z ukośnikiem na końcu lub bez), albo undefined. */
-export function findShortCourse(pathname) {
-  const path = normalizePath(pathname)
-  return SHORT_COURSE_CONTENT.find(({ slug }) => path === shortCoursePath(slug))
-}
-
-/** Kurs z podstroną o najwcześniejszym terminie (RRRR-MM-DD porównuje się jako tekst). */
-export const NEAREST_SHORT_COURSE = [...SHORT_COURSE_CONTENT].sort((a, b) => a.date.localeCompare(b.date))[0]
-
-/** Pierwszy dzień zajęć jako D.MM.RRRR, np. „9.01.2027”. */
-export const startLabel = ({ date }) => {
-  const [year, month, day] = date.split('-')
-  return `${Number(day)}.${month}.${year}`
-}

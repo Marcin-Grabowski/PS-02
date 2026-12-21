@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils'
 import { ENROLLMENT_DEADLINE, ENROLLMENT_SEASON } from '@/site/enrollment.js'
 import { getHeaderCta } from '@/site/header-cta.js'
 import { getLongCourse } from '@/site/long-courses.js'
-import { NEAREST_SHORT_COURSE, startLabel } from '@/site/short-course-content.js'
+import { NEAREST_SHORT_COURSE, startLabel } from '@/site/short-course-pages.js'
 import {
   ABOUT_PATH,
   ADMISSIONS_PATH,

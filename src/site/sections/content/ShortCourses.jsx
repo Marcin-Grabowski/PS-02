@@ -2,11 +2,12 @@ import menuBookIcon from '@/assets/icons/menu-book.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { CardCourse } from '@/components/ui/card/card-course.jsx'
 import { SHORT_COURSES_PATH, shortCoursePath } from '@/site/routes.js'
-import { NEAREST_SHORT_COURSE } from '@/site/short-course-content.js'
+import { getShortCourse } from '@/site/short-course-content.js'
+import { NEAREST_SHORT_COURSE } from '@/site/short-course-pages.js'
 import { SHORT_COURSE_CATEGORIES, SHORT_COURSES } from '@/site/short-courses.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
-const NEAREST = NEAREST_SHORT_COURSE
+const NEAREST = getShortCourse(NEAREST_SHORT_COURSE.slug)
 const { category: NEAREST_CATEGORY, icon: NEAREST_ICON } = SHORT_COURSES.find(({ slug }) => slug === NEAREST.slug)
 
 /**

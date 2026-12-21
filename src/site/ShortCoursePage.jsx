@@ -6,7 +6,8 @@ import EnrollmentBar from '@/site/sections/layout/EnrollmentBar.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import { SHORT_COURSES_PATH, shortCoursePath } from '@/site/routes.js'
 import NotFound from '@/site/NotFound.jsx'
-import { findShortCourse, getShortCourse } from '@/site/short-course-content.js'
+import { getShortCourse } from '@/site/short-course-content.js'
+import { findShortCourse } from '@/site/short-course-pages.js'
 
 /**
  * Wzór podstrony kursu krótkiego (Figma: Page / Kurs krótki — wzór), złożony z trzech bloków (folder short-course/)

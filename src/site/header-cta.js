@@ -1,5 +1,5 @@
 import { findLongCourse } from '@/site/long-courses.js'
-import { findShortCourse } from '@/site/short-course-content.js'
+import { findShortCourse } from '@/site/short-course-pages.js'
 import {
   ADMISSIONS_PATH,
   CONTACT_PATH,
