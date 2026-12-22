@@ -1,3 +1,4 @@
+import { HERO_SIZES } from '@/lib/avif.js'
 import { cn } from '@/lib/utils'
 
 /**
@@ -8,7 +9,8 @@ import { cn } from '@/lib/utils'
  * `contentClassName` dokłada klasy kolumnie z tekstem (np. wspólna minimalna wysokość hero kursów).
  * `className` nadpisuje odstępy sekcji (Kadra: pod hero zaczyna się nagłówek listy, więc dół to 48 px).
  * `badges` to plakietki nad nagłówkiem, a `children` to, co stoi pod leadem (cena, przyciski); bez nich nie
- * zostają puste wiersze. `image` to { src, width, height }; zdjęcie jest ozdobne (alt pusty).
+ * zostają puste wiersze. `image` to { src, width, height, avif }; `avif` to opcjonalny gotowy
+ * `srcSet` wariantów AVIF, a `src` jest wtedy zapasem. Zdjęcie jest ozdobne (alt pusty).
  */
 export default function SplitHero({ id, title, lead, image, badges, children, className, contentClassName }) {
   return (
@@ -35,14 +37,17 @@ export default function SplitHero({ id, title, lead, image, badges, children, cl
         </div>
 
         <div className="relative aspect-4/3 self-center overflow-hidden lg:aspect-auto lg:min-h-117 lg:self-stretch rounded-3xl shadow-md">
-          <img
-            src={image.src}
-            alt=""
-            width={image.width}
-            height={image.height}
-            fetchPriority="high"
-            className="absolute inset-0 size-full object-cover"
-          />
+          <picture className="contents">
+            {image.avif && <source type="image/avif" srcSet={image.avif} sizes={HERO_SIZES} />}
+            <img
+              src={image.src}
+              alt=""
+              width={image.width}
+              height={image.height}
+              fetchPriority="high"
+              className="absolute inset-0 size-full object-cover"
+            />
+          </picture>
         </div>
       </div>
     </section>

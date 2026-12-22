@@ -1,4 +1,8 @@
 import heroMedia from '@/assets/images/hero-media.jpg'
+import heroMedia800 from '@/assets/images/hero-media-800.avif'
+import heroMedia1200 from '@/assets/images/hero-media-1200.avif'
+import heroMedia1600 from '@/assets/images/hero-media-1600.avif'
+import { HERO_SIZES, avifSrcSet } from '@/lib/avif.js'
 import { Badge } from '@/components/ui/badge.jsx'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { cn } from '@/lib/utils'
@@ -7,6 +11,8 @@ import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { PHONES, SEKRETARIAT_EMAIL } from '@/lib/contact.js'
 import { GoogleRating } from '@/components/ui/google-rating.jsx'
 import { CTA_LABELS } from '@/site/cta-labels.js'
+
+const HERO_AVIF = avifSrcSet(heroMedia800, heroMedia1200, heroMedia1600, 1600)
 
 export default function Hero() {
   return (
@@ -55,14 +61,17 @@ export default function Hero() {
         </div>
 
         <div className="relative aspect-4/3 self-center overflow-hidden lg:aspect-auto lg:min-h-117 lg:self-stretch rounded-3xl">
-          <img
-            src={heroMedia}
-            alt=""
-            width="1920"
-            height="1278"
-            fetchPriority="high"
-            className="absolute inset-0 size-full object-cover"
-          />
+          <picture className="contents">
+            <source type="image/avif" srcSet={HERO_AVIF} sizes={HERO_SIZES} />
+            <img
+              src={heroMedia}
+              alt=""
+              width="1920"
+              height="1278"
+              fetchPriority="high"
+              className="absolute inset-0 size-full object-cover"
+            />
+          </picture>
         </div>
       </div>
     </section>

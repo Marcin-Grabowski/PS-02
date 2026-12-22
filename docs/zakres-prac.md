@@ -104,10 +104,10 @@ Zweryfikowano 21.12 w bezgłowym Chromium (1440 i 320 px): wszystkie trasy ładu
 
 ## 6. SEO, wydajność, dostępność, jakość
 
-- [~] SEO: `index.html` ma title, description, Open Graph z obrazem, Twitter Card i `theme-color`; artykuły bloga dostają przez `usePageMeta` własny opis, canonical, Open Graph i dane strukturalne. Pozostałe podstrony mają tylko własny tytuł (`usePageTitle`): zostają ich opisy i canonical oraz dane strukturalne organizacji i kursów.
-- [~] `robots.txt` jest. Brak `sitemap.xml`. W `public/` są favicony, ikony PWA i apple-touch, `og-image.jpg` i `site.webmanifest`.
+- [~] SEO: każda podstrona ma własny tytuł, opis, canonical i Open Graph (`page-meta.js`, `useSeo`) od stałego adresu `SITE_URL` (dziś adres bety); `/strona-glowna` przekierowuje na `/`. Dane strukturalne: organizacja i witryna w `index.html`, `Article` i `BreadcrumbList` na artykułach bloga. Zostają: domena produkcyjna, usunięcie `noindex`, przekierowania ze starego serwisu, dane `Course`/`Offer`, teksty `alt`; strona 404 nie ma własnego opisu ani `noindex` poza betą. Po publikacji sprawdzić przekierowanie (308) i validator.schema.org.
+- [x] `robots.txt` i `sitemap.xml` generuje `npm run sync:routes` (build sprawdza, czy są aktualne). W `public/` są favicony, ikony PWA i apple-touch, `og-image.jpg` i `site.webmanifest`.
 - [ ] SPA bez renderowania po stronie serwera: ocenić wpływ na indeksowanie (prerender/SSG dla stron treści i bloga).
-- [~] Wydajność: główny plik JS ma 456 kB (562 kB przed optymalizacją, 760 kB na początku); strony i menu kursów ładują się leniwie, bez ostrzeżenia Vite. Zostają obrazy do 650 KB bez `srcset`/WebP/AVIF i pomiar Core Web Vitals na mobile.
+- [~] Wydajność: główny plik JS ma 501 kB i Vite ostrzega o rozmiarze (od nowej konfiguracji `cn()`; wcześniej 456 kB, 562 kB przed optymalizacją, 760 kB na początku); strony i menu kursów ładują się leniwie. Zdjęcia hero strony głównej i kursów mają warianty AVIF w `srcset` (JPG jako zapas). Zostają: rozmiar paczki JS, pozostałe zdjęcia bez AVIF i pomiar Core Web Vitals na mobile.
 - [~] Dostępność (WCAG 2.2 AA): są link „Przejdź do treści”, `prefers-reduced-motion` w CSS i axe-core bez naruszeń A/AA na 17 trasach (1440 i 320 px); karty nie mają już `aria-label` zasłaniającego widoczny tekst (2.5.3). Zostają: test czytnikiem ekranu (VoiceOver), zoom 200%, weryfikacja kryteriów WCAG 2.2 (B21, B33, B35).
 - [ ] Testy: w repozytorium nadal brak testów i CI (w `package.json` tylko `dev`, `build`, `lint`, `preview`, `sync:routes`). Smoke e2e i axe uruchomiono ręcznie 21.12 poza repozytorium. Dodać testy formularzy, routingu i dostępności (axe) oraz workflow GitHub Actions (lint + build).
 - [ ] Przeglądarki i urządzenia: Safari/iOS, Chrome/Android, Firefox; skrajne szerokości.

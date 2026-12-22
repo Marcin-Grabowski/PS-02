@@ -1,6 +1,6 @@
 // Adresy podstron w jednym miejscu: strony, nagłówek, stopka i okruszki importują stąd, a nie z siebie nawzajem.
 // Nowa podstrona to stała *_PATH tutaj i wpis w App.jsx; vercel.json powstaje z tych stałych (npm run sync:routes).
-export const HOME_PATH = '/strona-glowna'
+export const HOME_PATH = '/'
 export const ABOUT_PATH = '/o-szkole'
 export const ADMISSIONS_PATH = '/rekrutacja'
 export const FUNDING_PATH = '/dofinansowanie'

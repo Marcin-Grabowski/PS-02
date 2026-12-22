@@ -1,3 +1,4 @@
+import { avifSrcSet } from '@/lib/avif.js'
 import campaignIcon from '@/assets/icons/campaign.svg'
 import codeXmlIcon from '@/assets/icons/code-xml.svg'
 import deployedCodeIcon from '@/assets/icons/deployed-code.svg'
@@ -12,15 +13,27 @@ import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
 import videocamIcon from '@/assets/icons/videocam.svg'
 import workIcon from '@/assets/icons/work.svg'
 import g3dHero from '@/assets/long-course/grafika-3d/hero.jpg'
+import g3dHero800 from '@/assets/long-course/grafika-3d/hero-800.avif'
+import g3dHero1200 from '@/assets/long-course/grafika-3d/hero-1200.avif'
+import g3dHeroFull from '@/assets/long-course/grafika-3d/hero-1486.avif'
 import g3dLearn from '@/assets/long-course/grafika-3d/learn.jpg'
 import g3dCareer from '@/assets/long-course/grafika-3d/career.jpg'
 import dtpHero from '@/assets/long-course/grafika-dtp/hero.jpg'
+import dtpHero800 from '@/assets/long-course/grafika-dtp/hero-800.avif'
+import dtpHero1200 from '@/assets/long-course/grafika-dtp/hero-1200.avif'
+import dtpHeroFull from '@/assets/long-course/grafika-dtp/hero-1486.avif'
 import dtpLearn from '@/assets/long-course/grafika-dtp/learn.jpg'
 import dtpCareer from '@/assets/long-course/grafika-dtp/career.jpg'
 import gdHero from '@/assets/long-course/graphic-designer/hero.jpg'
+import gdHero800 from '@/assets/long-course/graphic-designer/hero-800.avif'
+import gdHero1200 from '@/assets/long-course/graphic-designer/hero-1200.avif'
+import gdHeroFull from '@/assets/long-course/graphic-designer/hero-1486.avif'
 import gdLearn from '@/assets/long-course/graphic-designer/learn.jpg'
 import gdCareer from '@/assets/long-course/graphic-designer/career.jpg'
 import webHero from '@/assets/long-course/web-designer-ui-ux/hero.jpg'
+import webHero800 from '@/assets/long-course/web-designer-ui-ux/hero-800.avif'
+import webHero1200 from '@/assets/long-course/web-designer-ui-ux/hero-1200.avif'
+import webHeroFull from '@/assets/long-course/web-designer-ui-ux/hero-1486.avif'
 import webLearn from '@/assets/long-course/web-designer-ui-ux/learn.jpg'
 import webCareer from '@/assets/long-course/web-designer-ui-ux/career.jpg'
 
@@ -42,7 +55,7 @@ const LONG_COURSE_CONTENT = {
     focus: 'Modelowanie i animacja 3D',
     includes: ['Naukę modelowania i animacji 3D od podstaw.', 'Pracę nad portfolio grafika 3D.'],
     beginnerAnswer: 'Tak. Zaczynasz od zera: poznajesz programy 3D i budujesz pierwsze sceny krok po kroku.',
-    images: { hero: g3dHero, learn: g3dLearn, career: g3dCareer },
+    images: { hero: g3dHero, heroAvif: avifSrcSet(g3dHero800, g3dHero1200, g3dHeroFull, 1486), learn: g3dLearn, career: g3dCareer },
     audience: {
       lead: 'Dla osób, które chcą tworzyć modele, sceny i animacje 3D. Nie potrzebujesz doświadczenia: każdego programu uczymy od podstaw, a każde zajęcia to praca przy komputerze.',
       items: [
@@ -167,7 +180,7 @@ const LONG_COURSE_CONTENT = {
     focus: 'Skład i przygotowanie do druku',
     includes: ['Naukę składu i przygotowania publikacji do druku od podstaw.', 'Pracę nad portfolio grafika DTP.'],
     beginnerAnswer: 'Tak. Zaczynasz od zera: poznajesz programy graficzne i zasady składu tekstu.',
-    images: { hero: dtpHero, learn: dtpLearn, career: dtpCareer },
+    images: { hero: dtpHero, heroAvif: avifSrcSet(dtpHero800, dtpHero1200, dtpHeroFull, 1486), learn: dtpLearn, career: dtpCareer },
     audience: {
       lead: 'Dla osób, które chcą przygotowywać publikacje do druku. Nie potrzebujesz doświadczenia: InDesigna, Photoshopa i Illustratora uczymy od podstaw, a o drukarni uczysz się przy konkretnych projektach.',
       items: [
@@ -279,7 +292,7 @@ const LONG_COURSE_CONTENT = {
     focus: 'Reklama do internetu i druku',
     includes: ['Naukę projektowania reklamy do internetu i druku od podstaw.', 'Pracę nad portfolio graphic designera.'],
     beginnerAnswer: 'Tak. Zaczynasz od zera: poznajesz programy graficzne na prostych projektach reklamowych.',
-    images: { hero: gdHero, learn: gdLearn, career: gdCareer },
+    images: { hero: gdHero, heroAvif: avifSrcSet(gdHero800, gdHero1200, gdHeroFull, 1486), learn: gdLearn, career: gdCareer },
     audience: {
       lead: 'Dla osób, które chcą projektować reklamę do internetu i druku. Nie potrzebujesz doświadczenia: programów graficznych uczymy od podstaw, a tekstów reklamowych uczysz się razem z grafiką.',
       items: [
@@ -412,7 +425,7 @@ const LONG_COURSE_CONTENT = {
   },
 
   'web-designer-ui-ux': {
-    images: { hero: webHero, learn: webLearn, career: webCareer },
+    images: { hero: webHero, heroAvif: avifSrcSet(webHero800, webHero1200, webHeroFull, 1486), learn: webLearn, career: webCareer },
     program: {
       lead: `200 godzin dydaktycznych w 7 modułach. ${SCHEDULE}`,
       modules: [

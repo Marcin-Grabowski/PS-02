@@ -30,7 +30,7 @@ function CourseView({ slug }) {
 
   return (
     <>
-      <CourseIntro title={title} lead={lead} breadcrumb={breadcrumb} image={images?.hero} focus={focus} />
+      <CourseIntro title={title} lead={lead} breadcrumb={breadcrumb} image={images?.hero} imageAvif={images?.heroAvif} focus={focus} />
       <CourseAnchorNav />
       <CourseContent title={title} slug={slug} />
       <CourseOffer title={title} category={category} includes={includes} beginnerAnswer={beginnerAnswer} />

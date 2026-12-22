@@ -1,3 +1,4 @@
+import { avifSrcSet } from '@/lib/avif.js'
 import cubeIcon from '@/assets/icons/deployed-code.svg'
 import designServicesIcon from '@/assets/icons/design-services.svg'
 import menuBookIcon from '@/assets/icons/menu-book.svg'
@@ -8,12 +9,24 @@ import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
 import searchIcon from '@/assets/icons/search.svg'
 import workIcon from '@/assets/icons/work.svg'
 import blenderHero from '@/assets/short-course/blender-hero.jpg'
+import blenderHero800 from '@/assets/short-course/blender-hero-800.avif'
+import blenderHero1200 from '@/assets/short-course/blender-hero-1200.avif'
+import blenderHeroFull from '@/assets/short-course/blender-hero-1600.avif'
 import blenderOutcomes from '@/assets/short-course/blender-outcomes.jpg'
 import drukHero from '@/assets/short-course/druk-hero.jpg'
+import drukHero800 from '@/assets/short-course/druk-hero-800.avif'
+import drukHero1200 from '@/assets/short-course/druk-hero-1200.avif'
+import drukHeroFull from '@/assets/short-course/druk-hero-1600.avif'
 import drukOutcomes from '@/assets/short-course/druk-outcomes.jpg'
 import indesignHero from '@/assets/short-course/indesign-hero.jpg'
+import indesignHero800 from '@/assets/short-course/indesign-hero-800.avif'
+import indesignHero1200 from '@/assets/short-course/indesign-hero-1200.avif'
+import indesignHeroFull from '@/assets/short-course/indesign-hero-1600.avif'
 import indesignOutcomes from '@/assets/short-course/indesign-outcomes.jpg'
 import barwaHero from '@/assets/short-course/barwa-hero.jpg'
+import barwaHero800 from '@/assets/short-course/barwa-hero-800.avif'
+import barwaHero1200 from '@/assets/short-course/barwa-hero-1200.avif'
+import barwaHeroFull from '@/assets/short-course/barwa-hero-1600.avif'
 import barwaOutcomes from '@/assets/short-course/barwa-outcomes.jpg'
 import instructorMedia from '@/assets/short-course/instructor-media.jpg'
 import { getShortCoursePage } from '@/site/short-course-pages.js'
@@ -169,7 +182,7 @@ const BLENDER = {
       answer: `Kliknij „Zapisz się na kurs” albo wypełnij formularz na tej stronie. Zgłoszenia i wpłaty przyjmujemy do ${blender.deadline}, a całą kwotę ${blender.price.total} wpłacasz przed rozpoczęciem kursu.`,
     },
   ],
-  images: { hero: blenderHero, outcomes: blenderOutcomes, instructor: instructorMedia },
+  images: { hero: blenderHero, heroAvif: avifSrcSet(blenderHero800, blenderHero1200, blenderHeroFull, 1600), outcomes: blenderOutcomes, instructor: instructorMedia },
 }
 
 // Trzy kolejne kursy. Teksty napisane na podstawie ogłoszeń szkoły (terminy, godziny, ceny, tematy, prowadzący);
@@ -310,7 +323,7 @@ const DRUK = {
       note: FIRMS_NOTE,
     },
   ],
-  images: { hero: drukHero, outcomes: drukOutcomes, instructor: null },
+  images: { hero: drukHero, heroAvif: avifSrcSet(drukHero800, drukHero1200, drukHeroFull, 1600), outcomes: drukOutcomes, instructor: null },
 }
 
 const indesign = {
@@ -452,7 +465,7 @@ const INDESIGN = {
       note: FIRMS_NOTE,
     },
   ],
-  images: { hero: indesignHero, outcomes: indesignOutcomes, instructor: null },
+  images: { hero: indesignHero, heroAvif: avifSrcSet(indesignHero800, indesignHero1200, indesignHeroFull, 1600), outcomes: indesignOutcomes, instructor: null },
 }
 
 const barwa = {
@@ -587,7 +600,7 @@ const BARWA = {
       note: FIRMS_NOTE,
     },
   ],
-  images: { hero: barwaHero, outcomes: barwaOutcomes, instructor: null },
+  images: { hero: barwaHero, heroAvif: avifSrcSet(barwaHero800, barwaHero1200, barwaHeroFull, 1600), outcomes: barwaOutcomes, instructor: null },
 }
 
 const SHORT_COURSE_CONTENT = [BLENDER, DRUK, INDESIGN, BARWA]

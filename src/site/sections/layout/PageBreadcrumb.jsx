@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -6,10 +7,29 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb.jsx'
+import { SITE_URL } from '@/lib/site-meta.js'
 import { cn } from '@/lib/utils'
 import { HOME_PATH } from '@/site/routes.js'
 
 const HOME_CRUMB = { label: 'Strona główna', href: HOME_PATH }
+
+/**
+ * BreadcrumbList (schema.org) dla widocznych okruszków; ukrytych Google nie chce w danych. Pozycje `disabled`
+ * wypadają, a bieżąca strona (ostatnia) nie ma `item`.
+ */
+const breadcrumbJsonLd = (crumbs) => {
+  const items = crumbs.filter(({ disabled }) => !disabled)
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(({ label, href }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: label,
+      ...(index < items.length - 1 && { item: `${SITE_URL}${href}` }),
+    })),
+  })
+}
 
 /**
  * Pasek okruszków nad treścią podstrony (każda podstrona poza stroną główną). „Strona główna” jest zawsze
@@ -22,6 +42,17 @@ const HOME_CRUMB = { label: 'Strona główna', href: HOME_PATH }
  */
 export default function PageBreadcrumb({ items, visible = false, className }) {
   const crumbs = [HOME_CRUMB, ...items]
+  // Napis, a nie obiekt: `items` to nowa tablica przy każdym renderze, więc efekt rusza tylko przy zmianie treści.
+  const jsonLd = visible ? breadcrumbJsonLd(crumbs) : null
+
+  useEffect(() => {
+    if (!jsonLd) return
+    const script = document.createElement('script')
+    script.type = 'application/ld+json'
+    script.textContent = jsonLd
+    document.head.append(script)
+    return () => script.remove()
+  }, [jsonLd])
   return (
     <div
       className={cn(

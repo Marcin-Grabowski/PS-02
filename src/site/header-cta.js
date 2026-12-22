@@ -5,7 +5,6 @@ import {
   CONTACT_PATH,
   FOR_COMPANIES_PATH,
   FUNDING_PATH,
-  HOME_PATH,
   SHORT_COURSES_PATH,
   normalizePath,
 } from '@/site/routes.js'
@@ -21,7 +20,6 @@ const SHORT_ENROLL = { ...ENROLL, recruitment: false }
 // '' to strona główna pod `/` po normalizacji.
 const PAGES = {
   '': ASK_HERE,
-  [HOME_PATH]: ASK_HERE,
   [ADMISSIONS_PATH]: ASK_HERE,
   [FUNDING_PATH]: ASK_HERE,
   [SHORT_COURSES_PATH]: ASK_HERE,

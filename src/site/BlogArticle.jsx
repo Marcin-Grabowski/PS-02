@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { SITE_URL } from '@/lib/site-meta.js'
 import { usePageMeta } from '@/hooks/usePageMeta.js'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import ArticleContent from '@/site/sections/content/ArticleContent.jsx'
@@ -34,7 +35,7 @@ function ArticleView({ article }) {
       datePublished: date,
       author: { '@type': 'Person', name: author },
       publisher: { '@type': 'Organization', name: 'Publishing School' },
-      mainEntityOfPage: `${window.location.origin}${blogPostPath(slug)}`,
+      mainEntityOfPage: `${SITE_URL}${blogPostPath(slug)}`,
     }),
     [slug, title, description, date, author],
   )

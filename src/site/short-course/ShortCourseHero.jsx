@@ -23,7 +23,7 @@ export default function ShortCourseHero({ course }) {
       id="short-course-hero-title"
       title={title}
       lead={lead}
-      image={{ src: images.hero, ...IMAGE_SIZE }}
+      image={{ src: images.hero, avif: images.heroAvif, ...IMAGE_SIZE }}
       badges={
         <>
           <Badge variant="ghost" color="neutral">

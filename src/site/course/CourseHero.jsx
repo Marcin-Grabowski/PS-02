@@ -19,14 +19,14 @@ const IMAGE = { src: heroMedia, width: '2500', height: '1875' }
 const IMAGE_SIZE = { width: '1486', height: '1120' }
 
 /** Figma: Section / Hero (wariant kursu): treść (badge, nagłówek, lead, cena, przyciski) i zdjęcie. Układ jest w SplitHero. */
-export default function CourseHero({ title, lead, image }) {
+export default function CourseHero({ title, lead, image, imageAvif }) {
   return (
     <SplitHero
       contentClassName="lg:min-h-122"
       id="course-hero-title"
       title={title}
       lead={lead}
-      image={image ? { src: image, ...IMAGE_SIZE } : IMAGE}
+      image={image ? { src: image, avif: imageAvif, ...IMAGE_SIZE } : IMAGE}
       badges={
         <>
           {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}

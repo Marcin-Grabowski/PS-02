@@ -26,6 +26,49 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Publishing School — szkoła grafiki komputerowej" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Dane strukturalne (schema.org). Kontakt i profile jak w src/lib/contact.js i Footer.jsx; adresy od SITE_URL
+         (build to sprawdza). Bez ocen i opinii: te w serwisie są zastępcze. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "EducationalOrganization",
+            "@id": "https://psone-mocha.vercel.app/#organization",
+            "name": "Publishing School",
+            "url": "https://psone-mocha.vercel.app/",
+            "logo": "https://psone-mocha.vercel.app/icon-192.png",
+            "foundingDate": "1998",
+            "email": "sekretariat@publishingschool.pl",
+            "telephone": [
+              "+48504068626",
+              "+48124116566"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "ul. Kosynierów 15B, II piętro",
+              "postalCode": "31-572",
+              "addressLocality": "Kraków",
+              "addressCountry": "PL"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/company/9482298",
+              "https://www.facebook.com/publishingschoolpl"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://psone-mocha.vercel.app/#website",
+            "url": "https://psone-mocha.vercel.app/",
+            "name": "Publishing School",
+            "inLanguage": "pl-PL",
+            "publisher": {
+              "@id": "https://psone-mocha.vercel.app/#organization"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

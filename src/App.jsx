@@ -15,7 +15,6 @@ import {
   CONTACT_PATH,
   GRADUATE_WORK_PATH,
   ADMISSIONS_PATH,
-  HOME_PATH,
   LONG_COURSES_ROOT,
   SHORT_COURSES_PATH,
   isUnder,
@@ -89,8 +88,8 @@ function App() {
     : isUnder(pathname, SHORT_COURSES_PATH) ? ShortCoursePage
     : isUnder(pathname, BLOG_PATH) ? BlogArticle
     : undefined
-  // Strona główna to tylko „/” (także jako /index.html) i /strona-glowna; każdy inny nieznany adres dostaje stronę 404.
-  const isHome = ['', '/index.html', HOME_PATH].includes(normalizePath(pathname))
+  // Strona główna to tylko „/” (także jako /index.html); każdy inny nieznany adres dostaje stronę 404.
+  const isHome = ['', '/index.html'].includes(normalizePath(pathname))
 
   return (
     <>
