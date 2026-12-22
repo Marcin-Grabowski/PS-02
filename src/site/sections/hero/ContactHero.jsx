@@ -113,7 +113,7 @@ export default function ContactHero() {
             <Badge variant="ghost" color="neutral" className="whitespace-normal">
               {BADGE}
             </Badge>
-            <h1 id="contact-hero-title" className="text-h1 text-foreground wrap-break-word sm:text-balance max-sm:text-[36px] max-sm:leading-11 max-sm:tracking-[-0.8px]">
+            <h1 id="contact-hero-title" className="text-h1 text-foreground wrap-break-word sm:text-balance max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)">
               Skontaktuj się z nami
             </h1>
             <p className="text-body-md text-muted-foreground">{LEAD}</p>

@@ -79,7 +79,7 @@ export default function FundingOptions({
           {/* Mobile: 30/36, -0.6 px (Figma Semantic=Mobile); od sm token h2 z DS. */}
           <h2
             id={titleId}
-            className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)"
+            className="text-(length:--text-h2-mobile) leading-(--text-h2-mobile--line-height) font-semibold tracking-(--text-h2-mobile--letter-spacing) sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)"
           >
             {title}
           </h2>

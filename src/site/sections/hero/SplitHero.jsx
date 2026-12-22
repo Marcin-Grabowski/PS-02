@@ -23,7 +23,7 @@ export default function SplitHero({ id, title, lead, image, badges, children, cl
               {/* Mobile (Figma 7051:21765): h1 36/44, -0.8 px; od sm token h1 z DS. */}
               <h1
                 id={id}
-                className="text-[36px] leading-11 font-semibold tracking-[-0.8px] wrap-break-word sm:text-h1 sm:leading-(--text-h1--line-height) sm:tracking-(--text-h1--letter-spacing)"
+                className="text-(length:--text-h1-mobile) leading-(--text-h1-mobile--line-height) font-semibold tracking-(--text-h1-mobile--letter-spacing) wrap-break-word sm:text-h1 sm:leading-(--text-h1--line-height) sm:tracking-(--text-h1--letter-spacing)"
               >
                 {title}
               </h1>

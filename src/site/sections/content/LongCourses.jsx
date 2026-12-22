@@ -37,7 +37,7 @@ export default function LongCourses({
           <h2
             id="long-courses-title"
             className={cn(
-              'max-w-210.5 text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)',
+              'max-w-210.5 text-(length:--text-h2-mobile) leading-(--text-h2-mobile--line-height) font-semibold tracking-(--text-h2-mobile--letter-spacing) sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)',
               titleClassName,
             )}
           >

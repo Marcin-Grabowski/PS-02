@@ -26,7 +26,7 @@ export default function ArticleHeader({ title, category, author, date, readMinut
             </Badge>
             <h1
               id="article-title"
-              className="text-h1 wrap-break-word text-balance max-sm:text-[36px] max-sm:leading-11 max-sm:tracking-[-0.8px]"
+              className="text-h1 wrap-break-word text-balance max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)"
             >
               {title}
             </h1>

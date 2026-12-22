@@ -30,10 +30,10 @@ export default function ShortCourses() {
             Kursy krótkie
           </Badge>
           {/* Mobile (Figma 8084:11611): h2 30/36, opis 18/28; od sm tokeny DS. */}
-          <h2 id="short-courses-title" className="max-w-210.5 text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
+          <h2 id="short-courses-title" className="max-w-210.5 text-(length:--text-h2-mobile) leading-(--text-h2-mobile--line-height) font-semibold tracking-(--text-h2-mobile--letter-spacing) sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
             Jeden program albo temat, kilka dni nauki
           </h2>
-          <p className="max-w-156 text-[18px] leading-7 sm:text-body-md">
+          <p className="max-w-156 text-lg leading-7 sm:text-body-md">
             Nie musisz zapisywać się na cały rok. Wybierz program albo narzędzie i sprawdź najbliższy termin.
           </p>
         </div>

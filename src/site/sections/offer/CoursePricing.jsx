@@ -102,7 +102,7 @@ export default function CoursePricing({
           <Badge variant="ghost" color="neutral">
             Cena i organizacja
           </Badge>
-          <h2 id={`${id}-title`} className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing) text-balance">
+          <h2 id={`${id}-title`} className="text-(length:--text-h2-mobile) leading-(--text-h2-mobile--line-height) font-semibold tracking-(--text-h2-mobile--letter-spacing) sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing) text-balance">
             {HEADING}
           </h2>
           <p className="max-w-156 text-body-md">{lead}</p>

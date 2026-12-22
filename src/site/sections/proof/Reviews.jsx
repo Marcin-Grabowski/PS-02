@@ -100,7 +100,7 @@ export default function Reviews({
       <div className="section-container flex flex-col items-center gap-8 lg:gap-12">
         <div className="flex w-full max-w-156 flex-col items-start gap-4 text-left text-foreground sm:items-center sm:text-center">
           <p className="text-xs font-light text-brand uppercase max-sm:self-center">Opinie</p>
-          <h2 id={titleId} className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
+          <h2 id={titleId} className="text-(length:--text-h2-mobile) leading-(--text-h2-mobile--line-height) font-semibold tracking-(--text-h2-mobile--letter-spacing) sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
             Opinie słuchaczy w Google
           </h2>
           <p className="text-body-md">Tak o zajęciach piszą słuchacze kursów rocznych i krótkich.</p>

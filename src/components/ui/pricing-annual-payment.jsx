@@ -113,12 +113,12 @@ export function PricingAnnualPayment({
           >
             <h3 className="text-body-md">{payment.title}</h3>
             <div className="flex flex-col">
-              <p className="text-h2 max-sm:text-[30px] max-sm:leading-9 max-sm:tracking-[-0.6px]">
+              <p className="text-h2 max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:tracking-(--text-h2-mobile--letter-spacing)">
                 {payment.price}
                 {payment.unit && (
                   <>
                     {' '}
-                    <span className="text-body-md font-normal tracking-normal max-sm:text-[30px] max-sm:leading-9 max-sm:font-semibold max-sm:tracking-[-0.6px]">{payment.unit}</span>
+                    <span className="text-body-md font-normal tracking-normal max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:font-semibold max-sm:tracking-(--text-h2-mobile--letter-spacing)">{payment.unit}</span>
                   </>
                 )}
               </p>

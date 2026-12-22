@@ -20,8 +20,12 @@ export function Logo({ className, ...props }) {
   return (
     <a
       href="/"
+      data-slot="logo"
       aria-label="Publishing School, strona główna"
-      className={cn('relative block shrink-0 overflow-clip', className)}
+      className={cn(
+        'relative block shrink-0 overflow-clip rounded-xs outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring',
+        className,
+      )}
       {...props}
     >
       {PARTS.map(({ src, inset }) => (

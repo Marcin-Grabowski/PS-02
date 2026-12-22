@@ -49,7 +49,7 @@ export default function ArticleShare({ tags = [] }) {
           ))}
         </ul>
       )}
-      <div className="flex items-center gap-2 sm:ml-auto">
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:ml-auto">
         <Button variant="outline" onClick={copyLink} className="max-lg:min-h-11">
           <Icon src={contentCopyIcon} />
           {copied ? 'Skopiowano' : 'Kopiuj link'}

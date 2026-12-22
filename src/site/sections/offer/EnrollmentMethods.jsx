@@ -88,7 +88,7 @@ export default function EnrollmentMethods({
           </Badge>
           <h2
             id="enrollment-methods-title"
-            className={cn('text-h2 text-balance', mobileStart && 'max-sm:text-wrap max-sm:text-[30px] max-sm:leading-9 max-sm:tracking-[-0.6px]')}
+            className={cn('text-h2 text-balance', mobileStart && 'max-sm:text-wrap max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:tracking-(--text-h2-mobile--letter-spacing)')}
           >
             {title}
           </h2>

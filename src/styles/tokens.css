@@ -1,6 +1,6 @@
 /*
  * Tokeny z Figmy (plik PS-Hi-Fi). Nazwy odpowiadają zmiennym z Figmy,
- * np. typography/h1/* → --text-h1, component/button/primary/bg/hover → --color-btn-primary-hover.
+ * np. typography/h1/* → --text-h1 (typografia w rem: px z Figmy / 16), component/button/primary/bg/hover → --color-btn-primary-hover.
  * Skala odstępów (gap/*, padding/*, spacing/*) pokrywa się ze skalą Tailwinda (1 = 4 px),
  * a radius/full z rounded-full. Wartości, które shadcn liczy po swojemu (ring, radius/3xl),
  * są nadpisane na końcu pliku.
@@ -106,28 +106,37 @@
   --color-cat-marketing-accent: #7928ca;
   --color-cat-marketing-accent-foreground: #ffffff;
 
-  --text-h1: 48px;
-  --text-h1--line-height: 56px;
-  --text-h1--letter-spacing: -1px;
+  --text-h1: 3rem;
+  --text-h1--line-height: 3.5rem;
+  --text-h1--letter-spacing: -0.0625rem;
   --text-h1--font-weight: 600;
-  --text-h2: 40px;
-  --text-h2--line-height: 48px;
-  --text-h2--letter-spacing: -0.9px;
+  --text-h2: 2.5rem;
+  --text-h2--line-height: 3rem;
+  --text-h2--letter-spacing: -0.05625rem;
   --text-h2--font-weight: 600;
-  --text-h3: 30px;
-  --text-h3--line-height: 36px;
-  --text-h3--letter-spacing: -0.6px;
+  --text-h3: 1.875rem;
+  --text-h3--line-height: 2.25rem;
+  --text-h3--letter-spacing: -0.0375rem;
   --text-h3--font-weight: 600;
-  --text-h4: 24px;
-  --text-h4--line-height: 32px;
-  --text-h4--letter-spacing: -0.5px;
+  --text-h4: 1.5rem;
+  --text-h4--line-height: 2rem;
+  --text-h4--letter-spacing: -0.03125rem;
   --text-h4--font-weight: 600;
-  --text-subtitle: 20px;
-  --text-subtitle--line-height: 28px;
-  --text-body-md: 16px;
-  --text-body-md--line-height: 24px;
-  --text-body-sm: 14px;
-  --text-body-sm--line-height: 20px;
+  --text-subtitle: 1.25rem;
+  --text-subtitle--line-height: 1.75rem;
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.25rem;
+
+  /* Typografia mobile (Figma: tryb Semantic=Mobile). Używane jako text-(length:--text-h1-mobile), bo cn()
+     bierze własne nazwy w rodzaju text-h1-mobile za kolor i je usuwa. */
+  --text-h1-mobile: 2.25rem;
+  --text-h1-mobile--line-height: 2.75rem;
+  --text-h1-mobile--letter-spacing: -0.05rem;
+  --text-h2-mobile: 1.875rem;
+  --text-h2-mobile--line-height: 2.25rem;
+  --text-h2-mobile--letter-spacing: -0.0375rem;
 }
 
 

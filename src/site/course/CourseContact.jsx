@@ -23,7 +23,7 @@ export default function CourseContact({ title }) {
             <Badge variant="ghost" color="neutral">
               Kontakt
             </Badge>
-            <h2 id="course-contact-title" className="text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
+            <h2 id="course-contact-title" className="text-(length:--text-h2-mobile) leading-(--text-h2-mobile--line-height) font-semibold tracking-(--text-h2-mobile--letter-spacing) sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
               Zapisz się na kurs {title}
             </h2>
             <p className="text-body-md text-muted-foreground">

@@ -43,7 +43,7 @@ export default function ProcessSteps({ badge, title, description, steps, cta, mo
               niż kolumna, więc się dzieli (WCAG 1.4.10). */}
           <h2
             id={titleId}
-            className={cn('max-w-210.5 text-h2 text-balance hyphens-auto wrap-break-word', mobileStart && 'max-sm:hyphens-manual max-sm:text-wrap max-sm:text-[30px] max-sm:leading-9 max-sm:tracking-[-0.6px]')}
+            className={cn('max-w-210.5 text-h2 text-balance hyphens-auto wrap-break-word', mobileStart && 'max-sm:hyphens-manual max-sm:text-wrap max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:tracking-(--text-h2-mobile--letter-spacing)')}
           >
             {title}
           </h2>

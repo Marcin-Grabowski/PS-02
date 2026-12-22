@@ -4,7 +4,8 @@ import { cn } from '@/lib/utils'
 
 /**
  * Blok „error1” z shadcn (beste.dev/r-base/error1), dostosowany do projektu: zwykłe <a> zamiast next/link,
- * przyciski z buttonVariants (design system; w cn(), bo dopiero ono scala konfliktujące klasy), typografia z tokenów, opcjonalny element graficzny (`media`) nad kodem błędu.
+ * przyciski z buttonVariants (design system; w cn(), bo dopiero ono scala konfliktujące klasy), typografia
+ * z tokenów i opcjonalny element graficzny (`media`) nad kodem błędu.
  */
 export function Error1({
   code,
@@ -17,17 +18,15 @@ export function Error1({
   className,
 }) {
   return (
-    <section
-      className={cn('section-gutter flex w-full justify-center', className)}
-    >
+    <section className={cn('section-gutter flex w-full justify-center', className)}>
       <div className="section-container flex max-w-2xl flex-col items-center text-center">
         {media && <div className="mb-8 flex flex-col items-center gap-2">{media}</div>}
 
-        {code && <p className="text-h1 text-muted-foreground">{code}</p>}
+        {code && <p className="text-h1 text-muted-foreground max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)">{code}</p>}
 
-        {heading && <h1 className="mt-4 text-h2">{heading}</h1>}
+        {heading && <h1 className="mt-4 text-h2 max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:tracking-(--text-h2-mobile--letter-spacing)">{heading}</h1>}
 
-        {description && <p className="mt-4 max-w-xl text-subtitle text-muted-foreground">{description}</p>}
+        {description && <p className="mt-4 max-w-xl text-subtitle text-muted-foreground max-sm:text-lg max-sm:leading-7">{description}</p>}
 
         {buttons.length > 0 && (
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -46,9 +45,9 @@ export function Error1({
             <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-3">
               {links.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className="group/error1 inline-flex items-center gap-1.5 text-body-md text-foreground transition-colors hover:text-link-hover">
+                  <a href={link.href} className="group/error1 inline-flex items-center gap-1.5 rounded-xs text-body-md text-foreground outline-none hover:text-link-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring max-sm:min-h-11">
                     {link.label}
-                    <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover/error1:translate-x-0.5" />
+                    <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover/error1:translate-x-0.5 motion-reduce:transition-none" />
                   </a>
                 </li>
               ))}

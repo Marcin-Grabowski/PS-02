@@ -25,7 +25,7 @@ export default function TrainingTopics() {
           </Badge>
           <h2
             id={titleId}
-            className="max-w-210.5 text-4xl font-semibold text-balance wrap-break-word max-sm:text-[30px] max-sm:leading-9 max-sm:tracking-[-0.6px] max-sm:text-wrap"
+            className="max-w-210.5 text-4xl font-semibold text-balance wrap-break-word max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:tracking-(--text-h2-mobile--letter-spacing) max-sm:text-wrap"
           >
             Czego ma się nauczyć Twój zespół?
           </h2>

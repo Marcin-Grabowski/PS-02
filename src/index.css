@@ -76,3 +76,37 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Powiększony tekst na wąskim ekranie (WCAG 1.4.4, 1.4.10). Próg w em liczy się od czcionki przeglądarki,
+   więc przy domyślnych 16 px reguła działa dopiero poniżej 320 px, a przy 32 px już na telefonie:
+   wtedy długie słowa się łamią, przyciski zawijają tekst, a elementy flex i grid mogą się zwęzić. */
+@media (width < 20em) {
+  body {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  body * {
+    min-width: 0;
+  }
+  /* break-word z klas nie zwęża kolumn flex i grid, anywhere tak. */
+  .wrap-break-word {
+    overflow-wrap: anywhere;
+  }
+  /* Zwężone logo zachowuje proporcje. */
+  [data-slot='logo'] {
+    height: auto;
+    aspect-ratio: 10 / 3;
+    max-width: 100%;
+  }
+  .whitespace-nowrap,
+  [data-slot='badge'] {
+    white-space: normal;
+  }
+  .group\/button {
+    height: auto;
+    min-height: 3rem;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}

@@ -37,7 +37,7 @@ export default function ShortCourseHero({ course }) {
     >
       <div className="flex flex-col items-start">
         {/* Mobile: cena 30/36 (Figma 7051:21765); od sm token h2. */}
-        <p className="text-[30px] leading-9 font-semibold tracking-[-0.6px] text-brand sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">{price.total}</p>
+        <p className="text-(length:--text-h2-mobile) leading-(--text-h2-mobile--line-height) font-semibold tracking-(--text-h2-mobile--letter-spacing) text-brand sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">{price.total}</p>
         <p className="text-body-md text-neutral-500">{price.unit}, za cały kurs</p>
       </div>
 

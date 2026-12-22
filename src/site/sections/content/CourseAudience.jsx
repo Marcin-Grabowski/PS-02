@@ -56,7 +56,7 @@ export default function CourseAudience({ title, category, lead = LEAD, items = A
           <Badge variant="ghost" color="neutral">
             Dla kogo
           </Badge>
-          <h2 id="course-audience-title" className="max-w-210.5 text-[30px] leading-9 font-semibold tracking-[-0.6px] sm:text-4xl sm:tracking-normal">
+          <h2 id="course-audience-title" className="max-w-210.5 text-(length:--text-h2-mobile) leading-(--text-h2-mobile--line-height) font-semibold tracking-(--text-h2-mobile--letter-spacing) sm:text-4xl sm:tracking-normal">
             Dla kogo jest kurs {title}?
           </h2>
           <p className="max-w-156 text-body-md">{lead}</p>

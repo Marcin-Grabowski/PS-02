@@ -101,7 +101,7 @@ export default function ComplaintRules() {
       <div className="section-container flex flex-col gap-8 lg:gap-12">
         <h2
           id="complaint-rules-title"
-          className="text-[30px] leading-9 font-semibold tracking-[-0.6px] text-balance sm:text-center sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)"
+          className="text-(length:--text-h2-mobile) leading-(--text-h2-mobile--line-height) font-semibold tracking-(--text-h2-mobile--letter-spacing) text-balance sm:text-center sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)"
         >
           Pełne zasady reklamacji
         </h2>

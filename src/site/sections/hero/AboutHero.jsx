@@ -32,7 +32,7 @@ export default function AboutHero() {
             {/* Figma: prawy padding 80 px ma tylko nagłówek z leadem, lista punktów jest szersza. */}
             <div className="flex flex-col gap-4 lg:pr-20">
               {/* Mobile: h1 36/44, -0.8 px (jak na stronach kursów); przy 320 px wyrazy mieszczą się w całości. */}
-              <h1 id="about-hero-title" className="text-h1 wrap-break-word max-sm:text-[36px] max-sm:leading-11 max-sm:tracking-[-0.8px]">
+              <h1 id="about-hero-title" className="text-h1 wrap-break-word max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)">
                 {TITLE}
               </h1>
               <p className="text-body-md">{LEAD}</p>
