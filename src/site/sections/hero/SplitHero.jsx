@@ -34,7 +34,7 @@ export default function SplitHero({ id, title, lead, image, badges, children, cl
           {children}
         </div>
 
-        <div className="relative aspect-4/3 self-center overflow-hidden rounded-3xl shadow-md">
+        <div className="relative aspect-4/3 self-center overflow-hidden lg:aspect-auto lg:min-h-117 lg:self-stretch rounded-3xl shadow-md">
           <img
             src={image.src}
             alt=""

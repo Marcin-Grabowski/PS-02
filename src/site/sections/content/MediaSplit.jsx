@@ -73,7 +73,7 @@ export default function MediaSplit({
         {hasImage && (
           <div
             className={cn(
-              'relative aspect-4/3 overflow-hidden rounded-3xl lg:aspect-auto lg:h-117',
+              'relative aspect-4/3 overflow-hidden rounded-3xl lg:aspect-auto lg:min-h-117 lg:self-stretch',
               // Ramka z overflow-hidden ucięłaby obrys linku, więc fokus (WCAG 2.4.7) rysuje ramka.
               mediaHref &&
                 'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-focus-visible:outline-solid',

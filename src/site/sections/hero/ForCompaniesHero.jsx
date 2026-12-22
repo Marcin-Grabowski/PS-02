@@ -67,7 +67,7 @@ export default function ForCompaniesHero({ breadcrumb, quoteHref }) {
             </div>
           </div>
 
-          <div className="relative aspect-4/3 self-center overflow-hidden rounded-3xl shadow-md max-sm:rounded-none max-sm:shadow-none">
+          <div className="relative aspect-4/3 self-center overflow-hidden lg:aspect-auto lg:min-h-117 lg:self-stretch rounded-3xl shadow-md max-sm:rounded-none max-sm:shadow-none">
             <img
               src={teamImage}
               alt=""
