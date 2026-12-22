@@ -2,7 +2,7 @@ import AppLogoGrid from '@/site/sections/hero/AppLogoGrid.jsx'
 import CenteredHero from '@/site/sections/hero/CenteredHero.jsx'
 import GraduateWorkSection from '@/site/sections/content/GraduateWorkSection.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
-import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useSeo } from '@/hooks/useSeo.js'
 import { CONTACT_PATH, GRADUATE_WORK_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
@@ -29,10 +29,10 @@ const CTA = {
 
 /**
  * Podstrona Prace absolwentów: hero (z okruszkami, jak na liście kursów: bez wysokości ekranu i oceny Google, zakładki przy dolnej krawędzi pierwszego ekranu) galeria prac (GraduateWorkSection) i CtaFinal.
- * Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
+ * Tytuł karty (WCAG 2.4.2 A) ustawia useSeo (teksty w page-meta.js).
  */
 export default function GraduateWork() {
-  usePageTitle('Prace słuchaczy')
+  useSeo(GRADUATE_WORK_PATH)
 
   return (
     <>

@@ -2,7 +2,7 @@ import mapImage from '@/assets/contact/map-krakow-kosynierow.png'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import ContactHero from '@/site/sections/hero/ContactHero.jsx'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
-import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useSeo } from '@/hooks/useSeo.js'
 import { MAPS_URL } from '@/lib/contact.js'
 import SchoolDetails from '@/site/sections/contact/SchoolDetails.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
@@ -36,10 +36,10 @@ const PLACE_ITEMS = [
  *   ciasteczek Google i nie przechwytuje przewijania ani klawiatury.
  * - Section / School details (8526:98): SchoolDetails;
  * - Section / CTA final (6026:26433): CtaFinal z tekstem z makiety, `lg:pb-24` bo to ostatnia sekcja przed stopką.
- * Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
+ * Tytuł karty (WCAG 2.4.2 A) ustawia useSeo (teksty w page-meta.js).
  */
 export default function ContactPage() {
-  usePageTitle('Kontakt')
+  useSeo(CONTACT_PATH)
 
   return (
     <>

@@ -4,7 +4,7 @@ import CourseContent from '@/site/course/CourseContent.jsx'
 import CourseOffer from '@/site/course/CourseOffer.jsx'
 import EnrollmentBar from '@/site/sections/layout/EnrollmentBar.jsx'
 import { ANNUAL_PRICE } from '@/site/enrollment.js'
-import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useSeo } from '@/hooks/useSeo.js'
 import NotFound from '@/site/NotFound.jsx'
 import { findLongCourse, getLongCourse } from '@/site/long-courses.js'
 import { getLongCourseContent } from '@/site/long-course-content.js'
@@ -16,12 +16,12 @@ import { longCoursePath } from '@/site/routes.js'
  * kotwic między pierwszym a drugim. Menu zostaje poza blokami, bo jako przypięte (sticky) musi być
  * bezpośrednim dzieckiem <main>; bloki są fragmentami, więc tego nie zmieniają. Wzór zwraca same
  * sekcje (bez <main>), a okruszki są pierwszym elementem strony, jak w Figmie.
- * Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
+ * Tytuł karty (WCAG 2.4.2 A) ustawia useSeo.
  */
 function CourseView({ slug }) {
   const { title, lead, category } = getLongCourse(slug)
   const { images, focus, includes, beginnerAnswer } = getLongCourseContent(slug)
-  usePageTitle(`${title} – kurs roczny`)
+  useSeo(longCoursePath(slug), { title: `${title} – kurs roczny`, description: lead })
   const breadcrumb = [
     // Strona „Kursy roczne” jeszcze nie istnieje: element jest nieaktywny (disabled) na pokaz.
     { label: 'Kursy roczne', disabled: true },

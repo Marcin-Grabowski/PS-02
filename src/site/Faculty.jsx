@@ -6,7 +6,7 @@ import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import SplitHero from '@/site/sections/hero/SplitHero.jsx'
 import FacultySection from '@/site/sections/content/FacultySection.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
-import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useSeo } from '@/hooks/useSeo.js'
 import { FACULTY_PATH, CONTACT_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
@@ -42,10 +42,10 @@ const CTA = {
 /**
  * Podstrona Kadra: okruszki, hero w układzie hero kursu (bez plakietek, ceny i przycisków; prezentacja dyrektora) i osobna
  * sekcja z listą prowadzących, która ma własny nagłówek i opis (wyjątek od wzorca Hero + lista kart),
- * z kartami CardTeacher (FacultySection), oraz CtaFinal. Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
+ * z kartami CardTeacher (FacultySection), oraz CtaFinal. Tytuł karty (WCAG 2.4.2 A) ustawia useSeo (teksty w page-meta.js).
  */
 export default function Faculty() {
-  usePageTitle('Kadra dydaktyczna')
+  useSeo(FACULTY_PATH)
 
   return (
     <>

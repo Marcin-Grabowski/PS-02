@@ -2,7 +2,7 @@ import AppLogoGrid from '@/site/sections/hero/AppLogoGrid.jsx'
 import CenteredHero from '@/site/sections/hero/CenteredHero.jsx'
 import BlogCoursePaths from '@/site/sections/content/BlogCoursePaths.jsx'
 import BlogListSection from '@/site/sections/content/BlogListSection.jsx'
-import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useSeo } from '@/hooks/useSeo.js'
 import { BLOG_PATH } from '@/site/routes.js'
 
 // Okruszki: „Strona główna › Blog” (mapa strony); „Strona główna” dokłada PageBreadcrumb.
@@ -19,10 +19,10 @@ const HERO = {
 /**
  * Podstrona Blog (lista artykułów), od góry: okruszki i hero (jak na liście kursów, bez wysokości ekranu i oceny
  * Google), sekcja „od artykułu do kursu” (BlogCoursePaths) i, na samym dole, lista artykułów z filtrami
- * (BlogListSection). Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
+ * (BlogListSection). Tytuł karty (WCAG 2.4.2 A) ustawia useSeo (teksty w page-meta.js).
  */
 export default function Blog() {
-  usePageTitle('Blog')
+  useSeo(BLOG_PATH)
 
   return (
     <>

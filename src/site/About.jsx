@@ -15,7 +15,7 @@ import Reviews from '@/site/sections/proof/Reviews.jsx'
 import FundingOptions from '@/site/sections/offer/FundingOptions.jsx'
 import AnnualCourses from '@/site/sections/content/AnnualCourses.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
-import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useSeo } from '@/hooks/useSeo.js'
 import { PHONES } from '@/lib/contact.js'
 import { ABOUT_PATH, CONTACT_PATH } from '@/site/routes.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
@@ -80,10 +80,10 @@ const CTA = {
  * Podstrona O szkole (Figma: Page / O nas), wszystkie sekcje w kolejności z Figmy: okruszki, Hero,
  * SocialProof, HowLearn, Awards, Teachers, Gallery, Reviews (na razie ta sama treść i opinie zastępcze
  * co na stronie głównej), Dokumenty (FundingOptions), AnnualCourses i CtaFinal (bez Contact, którego
- * strona nie ma). Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
+ * strona nie ma). Tytuł karty (WCAG 2.4.2 A) ustawia useSeo (teksty w page-meta.js).
  */
 export default function AboutPage() {
-  usePageTitle('O szkole')
+  useSeo(ABOUT_PATH)
 
   return (
     <>

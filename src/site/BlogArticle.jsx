@@ -6,6 +6,7 @@ import ArticleHeader from '@/site/sections/content/ArticleHeader.jsx'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import NotFound from '@/site/NotFound.jsx'
+import { PAGE_META } from '@/site/page-meta.js'
 import { findBlogArticle } from '@/site/blog-articles.js'
 import { getLongCourse } from '@/site/long-courses.js'
 import { BLOG_PATH, blogPostPath, longCoursePath } from '@/site/routes.js'
@@ -21,7 +22,9 @@ function ArticleView({ article }) {
   const { slug, title, description, category, author, date, readMinutes, intro, sections, tags, image, imageAlt, course, cta } = article
   const relatedCourse = getLongCourse(course)
 
-  usePageTitle(title)
+  const meta = PAGE_META[blogPostPath(slug)]
+  const metaTitle = meta?.title ?? title
+  usePageTitle(metaTitle)
   const jsonLd = useMemo(
     () => ({
       '@context': 'https://schema.org',
@@ -35,7 +38,7 @@ function ArticleView({ article }) {
     }),
     [slug, title, description, date, author],
   )
-  usePageMeta({ title, description, type: 'article', jsonLd })
+  usePageMeta({ title: metaTitle, description: meta?.description ?? description, type: 'article', jsonLd })
 
   return (
     <>

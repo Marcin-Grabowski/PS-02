@@ -5,7 +5,7 @@ import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import LongCourses from '@/site/sections/content/LongCourses.jsx'
 import Faq from '@/site/sections/content/Faq.jsx'
 import Contact from '@/site/sections/contact/Contact.jsx'
-import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useSeo } from '@/hooks/useSeo.js'
 import { ENROLLMENT_SEASON } from '@/site/enrollment.js'
 import { ADMISSIONS_PATH } from '@/site/routes.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
@@ -62,10 +62,10 @@ const FAQ = {
 /**
  * Podstrona Rekrutacja (Figma), wszystkie sekcje ze szkicu: okruszki, Hero, EnrollmentMethods,
  * FundingSteps, CtaFinal, LongCourses, Faq i Contact (z oceną Google i przyciskiem telefonu).
- * Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
+ * Tytuł karty (WCAG 2.4.2 A) ustawia useSeo (teksty w page-meta.js).
  */
 export default function Admissions() {
-  usePageTitle('Rekrutacja i zapisy')
+  useSeo(ADMISSIONS_PATH)
 
   return (
     <>

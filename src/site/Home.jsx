@@ -1,3 +1,4 @@
+import { useSeo } from '@/hooks/useSeo.js'
 import Hero from '@/site/sections/hero/Hero.jsx'
 import SocialProof from '@/site/sections/proof/SocialProof.jsx'
 import LongCourses from '@/site/sections/content/LongCourses.jsx'
@@ -8,8 +9,9 @@ import SchoolIntro from '@/site/sections/content/SchoolIntro.jsx'
 import Reviews from '@/site/sections/proof/Reviews.jsx'
 import Contact from '@/site/sections/contact/Contact.jsx'
 
-/** Strona główna: kolejność sekcji z Figmy. Tytuł karty (WCAG 2.4.2 A) to <title> z index.html. */
+/** Strona główna: kolejność sekcji z Figmy. Tytuł i opis: page-meta.js (i index.html dla robotów bez JS). */
 export default function Home() {
+  useSeo('/')
   return (
     <>
       <Hero />

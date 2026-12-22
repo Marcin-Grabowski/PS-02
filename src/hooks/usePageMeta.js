@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT } from '@/lib/site-meta.js'
+import { HOME_PATH } from '@/site/routes.js'
 
 /** Znajduje albo dokłada element <head> (meta, link) i zwraca go razem z poprzednią wartością atrybutu. */
 function ensureHeadTag(selector, tag, attrs, key) {
@@ -23,7 +24,9 @@ function ensureHeadTag(selector, tag, attrs, key) {
  */
 export function usePageMeta({ title, description, type = 'website', image = DEFAULT_OG_IMAGE, jsonLd }) {
   useEffect(() => {
-    const url = `${window.location.origin}${window.location.pathname}`
+    // „/strona-glowna” to ta sama strona co „/”, więc adres kanoniczny ma jeden.
+    const { origin, pathname } = window.location
+    const url = `${origin}${pathname === HOME_PATH ? '/' : pathname}`
     const tags = [
       ensureHeadTag('meta[name="description"]', 'meta', { name: 'description' }, 'content'),
       ensureHeadTag('link[rel="canonical"]', 'link', { rel: 'canonical' }, 'href'),

@@ -8,7 +8,7 @@ import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import CtaBanner from '@/site/sections/contact/CtaBanner.jsx'
 import Contact from '@/site/sections/contact/Contact.jsx'
-import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useSeo } from '@/hooks/useSeo.js'
 import { ENROLLMENT_SEASON } from '@/site/enrollment.js'
 import { ABOUT_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
 import { SHORT_COURSES } from '@/site/short-courses.js'
@@ -64,10 +64,10 @@ const CTA = {
 /**
  * Podstrona Lista kursów krótkich (Figma: Section / Hero): okruszki, Hero, lista kursów z filtrami,
  * MediaSplit, CtaFinal, CtaBanner (oferta dla firm, domyślna treść) i MediaSplit o kursach rocznych
- * (zdjęcie po prawej, lista w 2 kolumnach) oraz Contact z formularzem (z `?kurs=<slug>` nagłówek i wiadomość dotyczą kursu). Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
+ * (zdjęcie po prawej, lista w 2 kolumnach) oraz Contact z formularzem (z `?kurs=<slug>` nagłówek i wiadomość dotyczą kursu). Tytuł karty (WCAG 2.4.2 A) ustawia useSeo (teksty w page-meta.js).
  */
 export default function CourseList() {
-  usePageTitle('Kursy grafiki komputerowej')
+  useSeo(SHORT_COURSES_PATH)
 
   // Karta kursu bez podstrony prowadzi tu z `?kurs=<slug>#contact`: formularz dostaje nazwę kursu w nagłówku
   // i w wiadomości. Nieznany slug jest ignorowany.

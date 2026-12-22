@@ -3,7 +3,7 @@ import { CardInfo } from '@/components/ui/card/card-info.jsx'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import ComplaintRules from '@/site/sections/content/ComplaintRules.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
-import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useSeo } from '@/hooks/useSeo.js'
 import { SEKRETARIAT_EMAIL } from '@/lib/contact.js'
 import { COMPLAINTS_PATH, CONTACT_PATH } from '@/site/routes.js'
 
@@ -39,7 +39,7 @@ const CTA = {
  * nagłówek z trzema krokami (CardInfo), pełne zasady (ComplaintRules) i CTA final.
  */
 export default function Complaints() {
-  usePageTitle('Procedura reklamacyjna')
+  useSeo(COMPLAINTS_PATH)
 
   return (
     <>
@@ -52,7 +52,7 @@ export default function Complaints() {
             </Badge>
             <h1
               id="complaints-title"
-              className="max-w-210.5 text-h1 hyphens-auto wrap-break-word max-sm:hyphens-manual sm:text-balance max-sm:text-[36px] max-sm:leading-11 max-sm:tracking-[-0.8px]"
+              className="max-w-210.5 text-h1 hyphens-auto wrap-break-word max-sm:hyphens-manual sm:text-balance max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)"
             >
               Procedura reklamacyjna
             </h1>

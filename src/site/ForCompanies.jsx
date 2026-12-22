@@ -13,7 +13,7 @@ import Contact from '@/site/sections/contact/Contact.jsx'
 import ForCompaniesHero from '@/site/sections/hero/ForCompaniesHero.jsx'
 import FundingOptions from '@/site/sections/offer/FundingOptions.jsx'
 import ProcessSteps from '@/site/sections/offer/ProcessSteps.jsx'
-import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useSeo } from '@/hooks/useSeo.js'
 import { FOR_COMPANIES_PATH, FUNDING_PATH } from '@/site/routes.js'
 
 const BREADCRUMB = [
@@ -98,7 +98,7 @@ const QUESTIONS = [
  * docs/superpowers/plans/2026-12-10-podstrona-dla-firm.md. Tytuł karty jest roboczy, do zatwierdzenia.
  */
 export default function ForCompanies() {
-  usePageTitle('Szkolenia dla firm')
+  useSeo(FOR_COMPANIES_PATH)
 
   return (
     <>

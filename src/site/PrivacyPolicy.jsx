@@ -1,5 +1,5 @@
 import { LegalDocument } from '@/components/legal-document.jsx'
-import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useSeo } from '@/hooks/useSeo.js'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import { PRIVACY_PATH } from '@/site/routes.js'
 
@@ -42,7 +42,7 @@ const sections = [
 ]
 
 export default function PrivacyPolicy() {
-  usePageTitle(title)
+  useSeo(PRIVACY_PATH)
   return (
     <>
       <PageBreadcrumb items={[{ label: title, href: PRIVACY_PATH }]} />

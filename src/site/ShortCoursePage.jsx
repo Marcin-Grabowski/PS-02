@@ -3,7 +3,7 @@ import ShortCourseAnchorNav from '@/site/short-course/ShortCourseAnchorNav.jsx'
 import ShortCourseContent from '@/site/short-course/ShortCourseContent.jsx'
 import ShortCourseOffer from '@/site/short-course/ShortCourseOffer.jsx'
 import EnrollmentBar from '@/site/sections/layout/EnrollmentBar.jsx'
-import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useSeo } from '@/hooks/useSeo.js'
 import { SHORT_COURSES_PATH, shortCoursePath } from '@/site/routes.js'
 import NotFound from '@/site/NotFound.jsx'
 import { getShortCourse } from '@/site/short-course-content.js'
@@ -14,11 +14,11 @@ import { findShortCourse } from '@/site/short-course-pages.js'
  * i menu kotwic między pierwszym a drugim. Treść kursu o danym `slug` jest w short-course-content.js, jak
  * w CoursePage. Menu zostaje poza blokami, bo jako przypięte (sticky) musi być bezpośrednim dzieckiem <main>;
  * bloki są fragmentami, więc tego nie zmieniają. Zwraca same sekcje (bez <main>), a okruszki są pierwszym
- * elementem strony. Tytuł karty (WCAG 2.4.2 A) ustawia usePageTitle.
+ * elementem strony. Tytuł karty (WCAG 2.4.2 A) ustawia useSeo.
  */
 function ShortCourseView({ slug }) {
   const course = getShortCourse(slug)
-  usePageTitle(`${course.title} – kurs krótki`)
+  useSeo(shortCoursePath(slug), { title: `${course.title} – kurs krótki`, description: `${course.title}: kurs krótki w Publishing School. Sprawdź program, termin i cenę.` })
 
   const breadcrumb = [
     { label: 'Kursy krótkie', href: SHORT_COURSES_PATH },

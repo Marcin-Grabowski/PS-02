@@ -5,7 +5,7 @@ import SchoolRegisters from '@/site/sections/content/SchoolRegisters.jsx'
 import CtaFinal from '@/site/sections/contact/CtaFinal.jsx'
 import Faq from '@/site/sections/content/Faq.jsx'
 import Contact from '@/site/sections/contact/Contact.jsx'
-import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useSeo } from '@/hooks/useSeo.js'
 import { FUNDING_PATH } from '@/site/routes.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
@@ -58,7 +58,7 @@ const FAQ = {
  * plan: docs/superpowers/plans/2026-12-10-podstrona-dofinansowanie.md. Tytuł karty z copy-decku.
  */
 export default function Funding() {
-  usePageTitle('Dofinansowanie kursów')
+  useSeo(FUNDING_PATH)
 
   return (
     <>
