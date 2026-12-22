@@ -13,7 +13,7 @@ export default function Hero() {
     <section className="section-gutter flex flex-col items-center gap-2 pt-24 pb-12 sm:pb-16 lg:pt-40 lg:pb-24">
       <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div className="flex flex-col items-start justify-center gap-8 lg:gap-6 lg:py-8">
-          <div className="flex w-full flex-col gap-6">
+          <div className="flex w-full flex-col gap-6 lg:pr-20">
             <div className="flex flex-col items-start">
               {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
               <Badge variant="ghost" color="neutral" className="whitespace-normal">
