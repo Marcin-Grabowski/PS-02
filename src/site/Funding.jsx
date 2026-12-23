@@ -13,7 +13,7 @@ const BREADCRUMB = [
   { label: 'Dofinansowanie', href: FUNDING_PATH },
 ]
 
-// Figma: Section / CTA final. „Zobacz kursy” prowadzi tam, gdzie „Kursy” w nagłówku strony.
+// Figma: Section / CTA final. "Zobacz kursy" leads where "Kursy" in the page header does.
 const CTA = {
   title: 'Nie wiesz, które dofinansowanie wybrać?',
   description: 'Zadzwoń albo napisz. Telefon odbieramy codziennie od 9:00 do 20:00.',
@@ -21,9 +21,10 @@ const CTA = {
   secondary: { label: 'Zobacz kursy', href: '/#long-courses' },
 }
 
-// Figma: Section / Text + accordion. Tytuł, lead, dopisek i odpowiedź 1 są z makiety; odpowiedzi 2–4 makieta
-// chowa w zwiniętych pozycjach, więc są z copy-decku. Do zatwierdzenia przez szkołę: odpowiedź 2 (czy każda
-// ścieżka dotyczy też kursów krótkich). Z odpowiedzi 3 wypadł „numer wpisu do RIS” (RIS a BUR: do potwierdzenia, patrz SchoolRegisters.jsx).
+// Figma: Section / Text + accordion. Title, lead, note and answer 1 are from the mockup; the mockup hides answers 2–4
+// in collapsed items, so they come from the copy deck. To be approved by the school: answer 2 (whether every path also
+// covers short courses). "numer wpisu do RIS" was dropped from answer 3 (RIS vs BUR: to be confirmed, see
+// SchoolRegisters.jsx).
 const FAQ = {
   title: 'Pytania o finansowanie kursu',
   description:
@@ -54,8 +55,8 @@ const FAQ = {
 }
 
 /**
- * Podstrona Dofinansowanie (Figma: Page / Dofinansowanie), sekcje w kolejności z makiety;
- * plan: docs/superpowers/plans/2026-12-10-podstrona-dofinansowanie.md. Tytuł karty z copy-decku.
+ * The Dofinansowanie page (Figma: Page / Dofinansowanie), sections in mockup order; plan:
+ * docs/superpowers/plans/2026-12-10-podstrona-dofinansowanie.md. The tab title is from the copy deck.
  */
 export default function Funding() {
   useSeo(FUNDING_PATH)

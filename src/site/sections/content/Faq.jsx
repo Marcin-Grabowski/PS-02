@@ -4,15 +4,15 @@ import { buttonVariants } from '@/components/ui/button.jsx'
 import { cn } from '@/lib/utils'
 
 /**
- * Figma: Section / Text + accordion (6673:96326), surface=light. Od lg dwie kolumny po 1fr z odstępem
- * 32 px (nadtytuł, nagłówek i lead po lewej, Accordion po prawej), niżej jedna kolumna. Padding
- * pionowy 48 px. Pierwsze pytanie jest otwarte, jak w makiecie. To wzór FAQ dla całego serwisu
- * (Rekrutacja, strony kursów rocznych), więc zmieniają się tylko treść i `id`.
- * `items`: [{ question, answer }]; `id` (np. „faq”, cel linku w menu kotwic) i `className` (np. anchor-top)
- * trafiają na <section>. Wariantu dark (karta z gradientem) i kafelków z Panel / Text + accordion
- * ten wzór nie ma; ciemny akordeon na gradiencie jest tylko na stronach kursów (CourseProgram).
- * `cta` ({ label, href }, przycisk obrysowany) i `note` (dopisek pod nim) są opcjonalne: ma je FAQ
- * na podstronie Dofinansowanie (6673:96174).
+ * Figma: Section / Text + accordion (6673:96326), surface=light. From lg two 1fr columns with a 32 px gap
+ * (eyebrow, heading and lead on the left, Accordion on the right), one column below. Vertical padding 48 px. The
+ * first question is open, as in the mockup. This is the FAQ pattern for the whole site (Rekrutacja, annual course
+ * pages), so only the content and `id` change.
+ * `items`: [{ question, answer }]; `id` (e.g. "faq", an anchor menu target) and `className` (e.g. anchor-top) go
+ * to the <section>. This pattern has no dark variant (card with a gradient) and no tiles from Panel / Text +
+ * accordion; the dark accordion on a gradient is only on course pages (CourseProgram).
+ * `cta` ({ label, href }, outline button) and `note` (a line under it) are optional: the FAQ on the Dofinansowanie
+ * page has them (6673:96174).
  */
 export default function Faq({ id, className, title, description, items, cta, note }) {
   return (
@@ -31,7 +31,7 @@ export default function Faq({ id, className, title, description, items, cta, not
           </h2>
           <p className="text-body-md text-muted-foreground">{description}</p>
           {cta && (
-            // cn: bez scalenia klas `border-transparent` z bazy wygrywa z kolorem obramowania wariantu.
+            // cn: without merging classes, `border-transparent` from the base beats the variant's border color.
             <a href={cta.href} className={cn(buttonVariants({ variant: 'outline' }))}>
               {cta.label}
             </a>

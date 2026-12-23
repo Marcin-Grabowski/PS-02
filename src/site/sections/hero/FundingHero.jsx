@@ -1,13 +1,14 @@
 import CenteredHero from '@/site/sections/hero/CenteredHero.jsx'
 
-// Nagłówek, zdanie o placówce i rejestry są z Figmy. W miejscu leadu makieta ma niewypełniony tekst „lead”,
-// więc jest zdanie z copy-decku (PS-redesign, docs/strategy/copy-deck.md, „Dofinansowanie”, Meta): nagłówek nie
-// nazywa źródeł pieniędzy, a lead nazywa te, których szuka czytelnik i wyszukiwarka.
+// The heading, the sentence about the institution and the registers are from Figma. Where the lead goes, the mockup
+// has unfilled "lead" text, so it is a sentence from the copy deck (PS-redesign, docs/strategy/copy-deck.md,
+// "Dofinansowanie", Meta): the heading does not name the sources of money, and the lead names the ones readers and
+// search engines look for.
 const LEAD =
   'Kurs grafiki może opłacić urząd pracy, pracodawca z KFS, sponsor albo nieoprocentowana pożyczka. Sprawdź swoją ścieżkę i to, co przygotuje szkoła.'
 
-// Figma łamie nagłówek na dwa wiersze, a bez <br> cały zmieściłby się w jednym. Spacja przed <br> rozdziela
-// wyrazy dla czytnika ekranu.
+// Figma breaks the heading into two lines, and without <br> it would all fit on one. The space before <br> separates
+// the words for screen readers.
 const HEADING = (
   <>
     Dofinansowanie <br />
@@ -15,7 +16,7 @@ const HEADING = (
   </>
 )
 
-/** Hero strony Dofinansowanie: treść i odstęp nad plakietką. Układ jest w CenteredHero. */
+/** Hero of the Dofinansowanie page: content and spacing above the badge. The layout is in CenteredHero. */
 export default function FundingHero({ breadcrumb }) {
   return (
     <CenteredHero

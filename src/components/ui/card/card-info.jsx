@@ -3,19 +3,20 @@ import { cn } from '@/lib/utils'
 import { Icon } from '@/components/ui/icon.jsx'
 import { Wrapper } from '@/components/ui/wrapper.jsx'
 
-/** Tło karty zależy od tła sekcji: on-gradient na ciemnej, white (ramka 1 px bez cienia; mobile z cieniem shadow/sm) na jasnej. */
+/** The card background depends on the section background: on-gradient on a dark one, white (1 px border, no shadow;
+   shadow/sm on mobile) on a light one. */
 const cardInfoVariants = cva('flex flex-col gap-5 rounded-2xl p-6', {
   variants: {
     background: {
       'on-gradient': 'bg-on-gradient text-white',
-      // Figma: na jasnej sekcji karta jest bez tła i cienia, z ramką 1 px (Section / Audience 8468:15861);
-      // na mobile zostaje biała karta z cieniem.
-      // Figma (Section / Enrollment, Funding i Cooperation steps): karta kroku bez tła, ramki i cienia, wyśrodkowana,
-      // tytuł 18/28; na mobile zostaje biała karta z cieniem, tekst do lewej.
+      // Figma: on a light section the card has no background or shadow, only a 1 px border (Section / Audience
+      // 8468:15861); on mobile it stays a white card with a shadow.
+      // Figma (Section / Enrollment, Funding and Cooperation steps): step card with no background, border or shadow,
+      // centered, title 18/28; on mobile it stays a white card with a shadow, text left aligned.
       plain:
         'items-center rounded-xl text-center text-foreground max-sm:items-start max-sm:rounded-2xl max-sm:bg-card max-sm:text-left max-sm:shadow-sm [&_h3]:text-lg',
       white: 'rounded-xl border border-border text-foreground max-sm:rounded-2xl max-sm:border-0 max-sm:bg-card max-sm:shadow-sm',
-      // Figma (Section / Audience): karta bez tła i cienia, z ramką 1 px i zaokrągleniem 12 px.
+      // Figma (Section / Audience): card with no background or shadow, 1 px border and 12 px radius.
       outline: 'rounded-xl border border-border text-foreground',
     },
   },
@@ -25,14 +26,14 @@ const cardInfoVariants = cva('flex flex-col gap-5 rounded-2xl p-6', {
 })
 
 /**
- * Card z Figmy (Background=On gradient albo White; inne tła dojdą z sekcjami, które ich używają):
- * ikona w Wrapperze (soft, brand, md), tytuł (subtitle/semibold) i opis (body/md/regular).
- * `icon` to adres pliku SVG. Zamiast ikony może być `number` (karta kroku zapisu: liczba h4/medium
- * w tym samym Wrapperze); jest ozdobą (aria-hidden), bo kolejność kroków niesie lista uporządkowana.
- * `description` może zawierać linki. Tytuł to h3, więc karta wchodzi do sekcji z nagłówkiem h2.
- * `iconSize` to rozmiar ikony w px (domyślnie 24; 32 w kartach tematów szkoleń).
- * `category` to kolor ramki ikony albo numeru (kategoria kursu); bez niej kolor marki.
- * Szerokość wyznacza rodzic.
+ * Card from Figma (Background=On gradient or White; other backgrounds will come with the sections that use them):
+ * icon in a Wrapper (soft, brand, md), title (subtitle/semibold) and description (body/md/regular).
+ * `icon` is an SVG file URL. Instead of an icon there can be a `number` (sign-up step card: h4/medium number in
+ * the same Wrapper); it is decorative (aria-hidden), because the order of steps comes from the ordered list.
+ * `description` may contain links. The title is an h3, so the card belongs in a section with an h2 heading.
+ * `iconSize` is the icon size in px (default 24; 32 in training topic cards).
+ * `category` is the color of the icon or number box (course category); without it, the brand color.
+ * The parent sets the width.
  */
 export function CardInfo({ background, category = 'brand', icon, iconSize = 24, number, title, description, className, ...props }) {
   return (

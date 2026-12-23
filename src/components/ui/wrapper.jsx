@@ -2,14 +2,14 @@ import { cva } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 /**
- * Wrapper z Figmy: kwadratowa ramka na ikonę (type × color × size).
- * Ikona (<Icon />) dziedziczy kolor tekstu ramki, więc kolor ustawia się tylko tutaj.
- * Zaimplementowane są kolory brand, inverse i neutral oraz cztery kategorie kursów
- * (type=soft); kolory statusów (error, success, …) dojdą razem z sekcjami, które ich używają.
+ * Wrapper from Figma: a square icon box (type × color × size). The icon (<Icon />) inherits the box's text color,
+ * so the color is set only here.
+ * Implemented colors: brand, inverse, neutral and the four course categories (type=soft); status colors (error,
+ * success, …) will come with the sections that use them.
  */
 const wrapperVariants = cva('inline-flex shrink-0 items-center justify-center', {
   variants: {
-    // Figma: size/control/sm|md|lg (32, 40, 48 px) i 56 px; radius/lg dla xs i sm, radius/xl dla md i lg
+    // Figma: size/control/sm|md|lg (32, 40, 48 px) and 56 px; radius/lg for xs and sm, radius/xl for md and lg
     size: {
       xs: 'size-8 rounded-lg',
       sm: 'size-10 rounded-lg',

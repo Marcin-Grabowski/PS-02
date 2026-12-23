@@ -7,8 +7,8 @@ import videocamIcon from '@/assets/icons/videocam.svg'
 import learnMedia from '@/assets/long-course/learn-media.jpg'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 
-// Treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero);
-// kolor ikon to kategoria Web i UX, bo to treść kursu Web Designer UI/UX. Globe jest narysowany na 32 px.
+// Default content (Web Designer UI/UX); the other annual courses pass their own from long-course-content.js. The icon
+// color is the Web i UX category. Globe is drawn at 32 px.
 const CARDS = [
   { icon: screenshotMonitorIcon, title: 'Figma', description: 'interfejsy i prototypy' },
   { icon: descriptionIcon, title: 'WordPress', description: 'strony CMS i SEO' },
@@ -26,12 +26,12 @@ const DESCRIPTION =
   'Program łączy projektowanie interfejsów z tworzeniem stron. Przy UX, w Figmie i w Webflow korzystasz też z narzędzi AI. Z projektów z zajęć budujesz portfolio.'
 
 /**
- * Props (`title`, `description`, `cards`, `category`) pozwalają podać treść innego kursu rocznego; domyślne to Web Designer UI/UX.
- * Figma: Section / Media split (media=left, content=cards). W Figmie plakietka ma tekst zastępczy
- * „Default”, więc jako etykieta jest nazwa linku z menu kotwic (jak „Dla kogo” w CourseAudience).
- * id „czego-sie-nauczysz” to cel drugiego linku w CourseAnchorNav. Sekcja ma tylko 48 px paddingu
- * u góry, więc anchor-top zostawia po przewinięciu miejsce pod nagłówkiem i paskiem menu (80 + 72 px
- * + 8 px oddechu). Padding dolny to 96 px od lg (padding/section/y).
+ * Props (`title`, `description`, `cards`, `category`) take the content of another annual course; the defaults are
+ * Web Designer UI/UX. Figma: Section / Media split (media=left, content=cards). In Figma the badge has the
+ * placeholder text "Default", so the label is the anchor menu link name (like "Dla kogo" in CourseAudience). The
+ * id "outcomes" is the target of the second link in CourseAnchorNav. The section has only 48 px top padding, so
+ * anchor-top leaves room below the header and menu bar after scrolling (80 + 72 px + 8 px of breathing room).
+ * Bottom padding is 96 px from lg (padding/section/y).
  */
 export default function CourseLearn({
   category = 'web-i-ux',

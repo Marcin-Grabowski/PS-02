@@ -16,9 +16,9 @@ import {
 } from './routes.js'
 
 /**
- * Tytuły i meta description podstron (SEO), po adresie. Do tytułu usePageTitle dokłada „ | Publishing School”,
- * więc sam tytuł ma mieć ok. 40 znaków, a opis 120–160. Bez cen i terminów, żeby opisy się nie dezaktualizowały.
- * Strona główna („/”) ma te same teksty także w index.html: przy zmianie zmień oba.
+ * Page titles and meta descriptions (SEO), by URL. usePageTitle appends " | Publishing School" to the title, so
+ * the title itself should be about 40 characters and the description 120–160. No prices or dates, so descriptions
+ * do not go stale. The home page ("/") has the same text in index.html too: when changing one, change both.
  */
 export const PAGE_META = {
   '/': {
@@ -104,7 +104,7 @@ export const PAGE_META = {
     description: 'Jak kolor przechodzi z ekranu na wydruk: profile ICC, kalibracja monitora i przygotowanie plików do druku. Kurs online.',
   },
 
-  // Artykuły: tylko krótszy tytuł karty i ewentualnie opis; nagłówek H1 i treść zostają z blog-articles.js.
+  // Articles: only a shorter tab title and possibly a description; the H1 heading and body stay from blog-articles.js.
   [blogPostPath('projektowanie-opakowan-dlaczego-wyglad-produktu-ma-znaczenie')]: {
     title: 'Projektowanie opakowań – po co wygląd?',
   },

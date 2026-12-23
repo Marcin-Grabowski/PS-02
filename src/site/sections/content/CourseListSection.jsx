@@ -5,7 +5,7 @@ import { FilteredList } from '@/components/ui/filtered-list.jsx'
 import { SHORT_COURSE_CATEGORIES, SHORT_COURSE_FILTERS, SHORT_COURSES } from '@/site/short-courses.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
-// Termin w zapisie z Figmy („6.02.2027”): dzień bez zera, miesiąc z zerem.
+// Date in the Figma format ("6.02.2027"): day without a leading zero, month with one.
 function termLabel(date, dateText) {
   if (!date) return 'Termin do ustalenia'
   const [year, month, day] = date.split('-')
@@ -36,9 +36,9 @@ function renderCourse({ title, description, category, icon, date, dateText, hour
 }
 
 /**
- * Figma: Section / List / Courses (6501:125660; makiety 7605:200506 i 8527:1018): lista kursów krótkich
- * z filtrami, po 6 kart. Nagłówek jest w makiecie ukryty, więc h2 widzi tylko czytnik ekranu (WCAG 1.3.1 A;
- * karty mają h3). Dane kursów: site/short-courses.js. `id` pozwala linkować do listy.
+ * Figma: Section / List / Courses (6501:125660; mockups 7605:200506 and 8527:1018): the short course list with
+ * filters, 6 cards at a time. The heading is hidden in the mockup, so the h2 is for screen readers only (WCAG
+ * 1.3.1 A; cards have h3). Course data: site/short-courses.js. `id` allows linking to the list.
  */
 export default function CourseListSection() {
   const titleId = useId()

@@ -3,9 +3,9 @@ import checkIcon from '@/assets/icons/check.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { Icon } from '@/components/ui/icon.jsx'
 
-// Figma pokazuje opis tylko pierwszego modułu. Opisy modułów 2–7 są tymczasowe: złożone z tekstów,
-// które strona już ma (kafelki w CourseLearn, cena w CoursePricing); zastąpić treścią programu.
-// Numer jest w tytule („1. UI i UX • 38 godzin”), bo w Figmie warstwa number jest wyłączona.
+// Figma shows the description of the first module only. Descriptions of modules 2–7 are temporary: assembled from copy
+// the site already has (CourseLearn tiles, price in CoursePricing); replace with the program content. The number is in
+// the title ("1. UI i UX • 38 godzin"), because the number layer is turned off in Figma.
 const LEAD = '200 godzin dydaktycznych w 7 modułach. Zajęcia w soboty i niedziele, dwa razy w miesiącu.'
 
 const MODULES = [
@@ -29,7 +29,7 @@ const MODULES = [
   },
 ]
 
-/** Treść modułu: opis i opcjonalna lista z ptaszkami (Accordion / Item: show-description, show-list). */
+/** Module content: description and an optional checklist (Accordion / Item: show-description, show-list). */
 function ModuleContent({ description, listTitle, items = [] }) {
   return (
     <div className="flex flex-col gap-4">
@@ -52,17 +52,17 @@ function ModuleContent({ description, listTitle, items = [] }) {
 }
 
 /**
- * Figma: Section / Text + accordion, surface=dark, jako sekcja „Program kursu” (Accordion theme=dark).
- * Domyślna treść to kurs roczny; inne kursy podają własne propsy:
- * - `badge` (nadtytuł, np. nazwa kursu), `heading` (h2), `lead`;
- * - `modules`: lista { title, subtitle, description, listTitle, items }; `subtitle` (np. dzień) i lista
- *   z ptaszkami są opcjonalne.
- * Od lg dwie kolumny po 1fr z odstępem 32 px (nadtytuł, nagłówek i lead po lewej, Accordion po prawej),
- * niżej jedna kolumna. Padding pionowy 48 px, od lg 96 px (padding/section/y), gradient marki z jasną
- * plamą w lewym górnym rogu, jak w CtaFinal i Dofinansowania. Pierwszy moduł jest otwarty, jak w makiecie.
- * Nadtytuł to nazwa kursu. id „program” to cel trzeciego linku w CourseAnchorNav; anchor-top ustawia
- * nagłówek ok. 160 px pod górą okna (pod nagłówkiem strony i paskiem menu): 112 + 48 px paddingu
- * na mobile, 64 + 96 px od lg.
+ * Figma: Section / Text + accordion, surface=dark, as the "Program kursu" section (Accordion theme=dark). The
+ * default content is an annual course; other courses pass their own props:
+ * - `badge` (eyebrow, e.g. the course name), `heading` (h2), `lead`;
+ * - `modules`: a list of { title, subtitle, description, listTitle, items }; `subtitle` (e.g. the day) and the
+ *   checklist are optional.
+ * From lg two 1fr columns with a 32 px gap (eyebrow, heading and lead on the left, Accordion on the right), one
+ * column below. Vertical padding 48 px, 96 px from lg (padding/section/y), brand gradient with a light glow in the
+ * top left corner, as in CtaFinal and Dofinansowania. The first module is open, as in the mockup.
+ * The eyebrow is the course name. The id "program" is the target of the third link in CourseAnchorNav; anchor-top
+ * puts the heading about 160 px below the top of the window (below the page header and menu bar): 112 + 48 px
+ * padding on mobile, 64 + 96 px from lg.
  */
 export default function CourseProgram({ badge, heading = 'Program kursu', lead = LEAD, modules = MODULES }) {
   return (
@@ -88,7 +88,7 @@ export default function CourseProgram({ badge, heading = 'Program kursu', lead =
         <Accordion theme="dark" defaultValue={[0]}>
           {modules.map(({ title, subtitle, ...content }, index) => (
             <AccordionItem key={title} value={index}>
-              {/* Mobile: pole dotyku min. 44 px; ujemny margines zostawia układ karty bez zmian. */}
+              {/* Mobile: touch target at least 44 px; the negative margin leaves the card layout unchanged. */}
               <AccordionTrigger className="max-sm:-my-3 max-sm:py-3">
                 <span className="flex min-w-0 flex-1 flex-col gap-2">
                   {title}

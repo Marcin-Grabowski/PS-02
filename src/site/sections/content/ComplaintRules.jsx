@@ -4,8 +4,8 @@ import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { Icon } from '@/components/ui/icon.jsx'
 import { ADDRESS, SEKRETARIAT_EMAIL } from '@/lib/contact.js'
 
-// Pełna treść procedury (publishingschool.pl/procedura-reklamacyjna/) zredagowana prostszym językiem.
-// Zmiana brzmienia zasad wymaga akceptacji szkoły.
+// The full text of the procedure (publishingschool.pl/procedura-reklamacyjna/) edited into plainer language. Changing
+// the wording of the rules requires the school's approval.
 const RULES = [
   {
     title: 'Kiedy i jak złożyć reklamację',
@@ -63,7 +63,7 @@ const RULES = [
   },
 ]
 
-/** Karta jak w „Dane szkoły” (SchoolDetails): biała, z cieniem od md. */
+/** Card as in "Dane szkoły" (SchoolDetails): white, shadow from md. */
 function RuleCard({ title, paragraphs = [], items }) {
   const titleId = useId()
 
@@ -94,7 +94,7 @@ function RuleCard({ title, paragraphs = [], items }) {
   )
 }
 
-/** Pełne zasady reklamacji: karty w dwóch kolumnach od `md`, na mobile jedna pod drugą. */
+/** The full complaint rules: cards in two columns from `md`, stacked on mobile. */
 export default function ComplaintRules() {
   return (
     <section aria-labelledby="complaint-rules-title" className="section-gutter flex flex-col items-center py-12">

@@ -10,11 +10,11 @@ import { getShortCourse } from '@/site/short-course-content.js'
 import { findShortCourse } from '@/site/short-course-pages.js'
 
 /**
- * Wzór podstrony kursu krótkiego (Figma: Page / Kurs krótki — wzór), złożony z trzech bloków (folder short-course/)
- * i menu kotwic między pierwszym a drugim. Treść kursu o danym `slug` jest w short-course-content.js, jak
- * w CoursePage. Menu zostaje poza blokami, bo jako przypięte (sticky) musi być bezpośrednim dzieckiem <main>;
- * bloki są fragmentami, więc tego nie zmieniają. Zwraca same sekcje (bez <main>), a okruszki są pierwszym
- * elementem strony. Tytuł karty (WCAG 2.4.2 A) ustawia useSeo.
+ * Short course page template (Figma: Page / Kurs krótki — wzór), made of three blocks (short-course/ folder) and
+ * an anchor menu between the first and second. The content of the course with the given `slug` is in
+ * short-course-content.js, as in CoursePage. The menu stays outside the blocks because, being sticky, it must be a
+ * direct child of <main>; the blocks are fragments, so they do not change that. Returns only sections (no <main>),
+ * and breadcrumbs are the first element of the page. The tab title (WCAG 2.4.2 A) is set by useSeo.
  */
 function ShortCourseView({ slug }) {
   const course = getShortCourse(slug)
@@ -39,7 +39,7 @@ function ShortCourseView({ slug }) {
   )
 }
 
-/** Strona kursu krótkiego dla adresu `pathname`; nieznany slug to 404. */
+/** Short course page for `pathname`; an unknown slug is a 404. */
 export default function ShortCoursePage({ pathname }) {
   const course = findShortCourse(pathname)
   return course ? <ShortCourseView slug={course.slug} /> : <NotFound />

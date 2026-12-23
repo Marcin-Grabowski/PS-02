@@ -1,7 +1,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-/** Figma: Textarea (min. 96 px, reszta jak Input). Rośnie razem z treścią (`field-sizing-content`). */
+/** Figma: Textarea (min. 96 px, otherwise like Input). Grows with its content (`field-sizing-content`). */
 function Textarea({
   className,
   ...props

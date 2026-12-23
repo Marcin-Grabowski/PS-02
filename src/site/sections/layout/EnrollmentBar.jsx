@@ -3,8 +3,8 @@ import { useElementVisible } from '@/hooks/useElementVisible.js'
 import { cn } from '@/lib/utils'
 
 /**
- * Pasek zapisu na stronach kursów: przypięty do dołu okna poniżej `lg`. Znika, gdy widać formularz
- * (`invisible`, więc nie łapie fokusu). Miejsce na pasek w stopce i przy przewijaniu rezerwuje index.css.
+ * Sign-up bar on course pages: pinned to the bottom of the window below `lg`. Disappears when the form is visible
+ * (`invisible`, so it does not catch focus). index.css reserves room for the bar in the footer and when scrolling.
  */
 export default function EnrollmentBar({ price, note }) {
   const formVisible = useElementVisible('enrollment-form')

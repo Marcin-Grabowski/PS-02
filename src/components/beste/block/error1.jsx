@@ -3,9 +3,9 @@ import { buttonVariants } from '@/components/ui/button.jsx'
 import { cn } from '@/lib/utils'
 
 /**
- * Blok „error1” z shadcn (beste.dev/r-base/error1), dostosowany do projektu: zwykłe <a> zamiast next/link,
- * przyciski z buttonVariants (design system; w cn(), bo dopiero ono scala konfliktujące klasy), typografia
- * z tokenów i opcjonalny element graficzny (`media`) nad kodem błędu.
+ * The "error1" block from shadcn (beste.dev/r-base/error1), adapted to the project: plain <a> instead of
+ * next/link, buttons from buttonVariants (design system; inside cn(), because only cn() merges conflicting
+ * classes), typography from the tokens, and an optional graphic (`media`) above the error code.
  */
 export function Error1({
   code,

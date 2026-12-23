@@ -4,11 +4,11 @@ import paymentsIcon from '@/assets/icons/payments.svg'
 import workspacePremiumIcon from '@/assets/icons/workspace-premium.svg'
 import SocialProof from '@/site/sections/proof/SocialProof.jsx'
 
-// Figma: Section / Social proof (6511:50446). W makiecie wszystkie cztery karty mają domyślną ikonę globe,
-// więc ikony dobrane do treści są tymczasowe, do potwierdzenia z projektantem. Teksty kart są w `course.proof`.
+// Figma: Section / Social proof (6511:50446). In the mockup all four cards have the default globe icon, so the icons
+// matched to the content are temporary, to be confirmed with the designer. Card texts are in `course.proof`.
 const ICONS = [alarmIcon, calendarIcon, paymentsIcon, workspacePremiumIcon]
 
-/** Figma: Section / Social proof na podstronie kursu krótkiego (między Hero a menu kotwic). */
+/** Figma: Section / Social proof on the short course page (between the Hero and the anchor menu). */
 export default function ShortCourseSocialProof({ course }) {
   return <SocialProof items={course.proof.map((item, index) => ({ ...item, icon: ICONS[index] }))} />
 }

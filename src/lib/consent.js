@@ -1,9 +1,10 @@
-// Wybór z okna cookies, zapisany w przeglądarce. Strona nie ma dziś opcjonalnych kategorii (analityki ani reklam),
-// więc zapis służy tylko temu, żeby okno nie wracało. Po dodaniu kategorii podbij VERSION: okno zapyta od nowa.
+// The choice from the cookie dialog, stored in the browser. The site has no optional categories today (no analytics or
+// ads), so storing it only keeps the dialog from coming back. After adding a category, bump VERSION: the dialog will
+// ask again.
 const KEY = 'ps-consent'
 const VERSION = 1
 
-// try/catch: przy zablokowanej pamięci przeglądarki okno po prostu pokaże się ponownie.
+// try/catch: with browser storage blocked, the dialog simply shows again.
 export function hasConsent() {
   try {
     return JSON.parse(localStorage.getItem(KEY))?.version === VERSION
@@ -16,6 +17,6 @@ export function saveConsent(decision) {
   try {
     localStorage.setItem(KEY, JSON.stringify({ version: VERSION, decision, date: new Date().toISOString() }))
   } catch {
-    // bez zapisu
+    // not saved
   }
 }

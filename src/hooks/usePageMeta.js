@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, SITE_URL } from '@/lib/site-meta.js'
 import { normalizePath } from '@/site/routes.js'
 
-/** Znajduje albo dokłada element <head> (meta, link) i zwraca go razem z poprzednią wartością atrybutu. */
+/** Finds or adds a <head> element (meta, link) and returns it with the previous attribute value. */
 function ensureHeadTag(selector, tag, attrs, key) {
   let node = document.head.querySelector(selector)
   const created = !node
@@ -16,15 +16,16 @@ function ensureHeadTag(selector, tag, attrs, key) {
 }
 
 /**
- * Opis, adres kanoniczny, Open Graph i dane strukturalne podstrony (SEO). Tytuł karty ustawia usePageTitle.
- * Ustawia je efekt w przeglądarce, więc roboty bez JavaScriptu (np. podgląd linku w komunikatorze) ich nie widzą;
- * to ograniczenie aplikacji bez renderowania po stronie serwera. Przy odmontowaniu przywraca poprzedni stan.
- * - `description`, `type` (og:type, domyślnie „website”), `jsonLd` (obiekt schema.org, opcjonalny),
- * - `image` (adres obrazu podglądu, domyślnie DEFAULT_OG_IMAGE z lib/site-meta.js; bez obrazu tagów nie ma).
+ * Page description, canonical URL, Open Graph and structured data (SEO). The tab title is set by usePageTitle. An
+ * effect sets them in the browser, so bots without JavaScript (e.g. a messenger link preview) do not see them;
+ * this is a limitation of an app without server-side rendering. On unmount it restores the previous state.
+ * - `description`, `type` (og:type, default "website"), `jsonLd` (schema.org object, optional),
+ * - `image` (preview image URL, default DEFAULT_OG_IMAGE from lib/site-meta.js; without an image the image tags
+ *   are not set).
  */
 export function usePageMeta({ title, description, type = 'website', image = DEFAULT_OG_IMAGE, jsonLd }) {
   useEffect(() => {
-    // Zawsze SITE_URL, nie bieżący host: kopia serwisu pod innym adresem nie może wskazywać sama siebie.
+    // Always SITE_URL, not the current host: a copy of the site at another address must not point to itself.
     const path = normalizePath(window.location.pathname)
     const url = `${SITE_URL}${path === '/index.html' || !path ? '/' : path}`
     const tags = [

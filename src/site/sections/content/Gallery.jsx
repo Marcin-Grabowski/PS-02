@@ -9,9 +9,9 @@ import { cn } from '@/lib/utils'
 import { GRADUATE_WORK_PATH } from '@/site/routes.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
-// UWAGA: treść zastępcza z Figmy. To grafiki stockowe i inicjały wymyślone na potrzeby makiety, nie
-// prawdziwe prace absolwentów. Przed publikacją podmienić każdą pozycję na realną pracę: obraz,
-// opis `alt` (co jest na obrazie), autora i kurs.
+// NOTE: placeholder content from Figma. These are stock graphics and initials invented for the mockup, not real
+// graduate work. Before publishing replace every entry with real work: image, `alt` description (what is in the
+// image), author and course.
 const WORKS = [
   {
     image: galleryPlaceholder1,
@@ -34,11 +34,10 @@ const WORKS = [
 ]
 
 /**
- * Figma: Section / Gallery (Section / Cards: cards=gallery, 3 kolumny): plakietka, nagłówek, lead,
- * trzy karty Card / Gallery (w kodzie CardGallery) i przycisk secondary pod spodem; ta sama budowa
- * co Teachers. Padding z Figmy: 48 px góra i dół. Wersji mobile w Figmie nie ma, więc karty od lg
- * stoją w trzech kolumnach, a niżej jedna pod drugą. Przycisk prowadzi na podstronę Prace absolwentów
- * (Figma: Page / Galeria).
+ * Figma: Section / Gallery (Section / Cards: cards=gallery, 3 columns): badge, heading, lead, three Card / Gallery
+ * cards (CardGallery in code) and a secondary button below; the same structure as Teachers. Padding from Figma: 48
+ * px top and bottom. There is no mobile version in Figma, so from lg the cards are in three columns, stacked
+ * below. The button leads to the Prace absolwentów page (Figma: Page / Galeria).
  */
 export default function Gallery() {
   return (

@@ -15,10 +15,11 @@ import work14 from '@/assets/graduate-work/work-14.jpg'
 import work15 from '@/assets/graduate-work/work-15.jpg'
 import work16 from '@/assets/graduate-work/work-16.jpg'
 
-// UWAGA: treść zastępcza z Figmy (List / Gallery, 6706:54965). To grafiki stockowe i wymyślone nazwiska,
-// nie prawdziwe prace absolwentów (dwie pozycje mają w makiecie autora „Materiał przykładowy”).
-// Przed publikacją podmienić każdą pozycję na realną pracę: obraz, opis `alt`, autora i obszar.
-// `title` to nazwa pracy z makiety (i klucz na liście), `category` to dział z SHORT_COURSE_CATEGORIES.
+// NOTE: placeholder content from Figma (List / Gallery, 6706:54965). These are stock graphics and invented names, not
+// real graduate work (two entries have the author "Materiał przykładowy" in the mockup). Before publishing replace
+// every entry with real work: image, `alt` description, author and field.
+// `title` is the work's name from the mockup (and the list key), `category` is a department from
+// SHORT_COURSE_CATEGORIES.
 export const GRADUATE_WORKS = [
   {
     title: 'Zakupy w miniaturze',

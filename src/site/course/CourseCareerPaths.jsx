@@ -2,9 +2,9 @@ import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
 import careerMedia from '@/assets/long-course/career-media.jpg'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 
-// Treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero);
-// kolor ikon to kategoria Web i UX, bo to treść kursu Web Designer UI/UX. W Figmie wszystkie cztery
-// karty mają tę samą ikonę screenshot_monitor, więc tu też; własne ikony dojdą, gdy projekt je poda.
+// Default content (Web Designer UI/UX); the other annual courses pass their own from long-course-content.js. The icon
+// color is the Web i UX category. In Figma all four cards have the same screenshot_monitor icon, so they do here too;
+// own icons will come when the design provides them.
 const CARDS = [
   { icon: screenshotMonitorIcon, title: 'Web designer', description: 'Strony i wdrożenia CMS' },
   { icon: screenshotMonitorIcon, title: 'Projektant UI', description: 'Interfejsy i prototypy' },
@@ -23,19 +23,20 @@ const CARDS = [
 const DESCRIPTION =
   'Umiejętności z programu odpowiadają zadaniom web designera, projektanta UI i grafika tworzącego materiały do internetu. Zatrudnienie zależy także od portfolio i doświadczenia.'
 
-// Mobile (Figma 8532:4417): karta 72 px (radius xl, padding 16, ikona 40 px, oba wiersze 14/20, bez cienia).
+// Mobile (Figma 8532:4417): 72 px card (radius xl, padding 16, 40 px icon, both lines 14/20, no shadow).
 const MOBILE_CARD =
   'w-full max-sm:h-auto max-sm:shadow-none max-sm:[&_p]:text-sm max-sm:[&_p]:leading-5'
 
 /**
- * Props (`description`, `cards`, `category`) pozwalają podać treść innego kursu rocznego; domyślne to Web Designer UI/UX.
- * Figma: „career-paths” (6655:56192), czyli Section / Media split (media=left, content=cards), jak CourseLearn, ale karty bez ramki.
- * W Figmie plakietka ma tekst zastępczy „Default”, więc jako etykieta jest nazwa linku z menu kotwic.
- * id „sciezki-zawodowe” to cel czwartego linku w CourseAnchorNav. Padding: 96 px u góry od lg
- * (padding/section/y), 48 px na dole. Scroll-mt ustawia treść ok. 160 px pod górą okna (pod
- * nagłówkiem i paskiem menu): 112 + 48 px paddingu na mobile, 64 + 96 px od lg.
- * Audyt R07 (P2): sekcja nie pokazuje konkretnych projektów ani prowadzących; rozważyć podpisany
- * przykład projektu lub kadrę. Zastrzeżenie o portfolio i doświadczeniu jest już w opisie.
+ * Props (`description`, `cards`, `category`) take the content of another annual course; the defaults are Web
+ * Designer UI/UX.
+ * Figma: "career-paths" (6655:56192), i.e. Section / Media split (media=left, content=cards), like CourseLearn,
+ * but cards without a border. In Figma the badge has the placeholder text "Default", so the label is the anchor
+ * menu link name. The id "career-paths" is the target of the fourth link in CourseAnchorNav. Padding: 96 px top
+ * from lg (padding/section/y), 48 px bottom. Scroll-mt puts the content about 160 px below the top of the window
+ * (below the header and menu bar): 112 + 48 px padding on mobile, 64 + 96 px from lg.
+ * Audit R07 (P2): the section shows no specific projects or teachers; consider a captioned sample project or
+ * staff. The disclaimer about portfolio and experience is already in the description.
  */
 export default function CourseCareerPaths({ category = 'web-i-ux', description = DESCRIPTION, cards = CARDS, image = careerMedia }) {
   return (

@@ -3,14 +3,14 @@ import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
 
 /**
- * Wspólne części wariantów sekcji CTA final z Figmy (CtaFinal: Dark, CtaBanner: Business banner), żeby
- * przycisk i poświata miały jedno źródło.
+ * Shared parts of the CTA final section variants from Figma (CtaFinal: Dark, CtaBanner: Business banner), so the
+ * button and glow have a single source.
  */
 
 /**
- * Przycisk z linkiem; bez `href` jest wyłączony (strona docelowa jeszcze nie istnieje).
- * `cn` jest konieczne: scala sprzeczne klasy z buttonVariants (np. border-transparent i kolor ramki),
- * tak jak robi to komponent Button.
+ * A link button; without `href` it is disabled (the target page does not exist yet). `cn` is required: it merges
+ * conflicting classes from buttonVariants (e.g. border-transparent and the border color), as the Button component
+ * does.
  */
 export function CtaAction({ label, href, variant }) {
   return (
@@ -21,8 +21,8 @@ export function CtaAction({ label, href, variant }) {
 }
 
 /**
- * Figma: decoration-top, rozmyta magentowa poświata w lewym górnym rogu ciemnego tła. Rodzic musi mieć
- * `relative` i `overflow-hidden`, a treść obok `relative`, żeby leżała nad poświatą.
+ * Figma: decoration-top, a blurred magenta glow in the top left corner of the dark background. The parent must
+ * have `relative` and `overflow-hidden`, and the content next to it `relative`, so it sits above the glow.
  */
 export function CtaGlow() {
   return (

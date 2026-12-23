@@ -5,8 +5,8 @@ import workIcon from '@/assets/icons/work.svg'
 import { Badge } from '@/components/ui/badge.jsx'
 import { CardInfo } from '@/components/ui/card/card-info.jsx'
 
-// Domyślna treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero);
-// zmienia się tylko nazwa kursu w nagłówku. Kurs krótki przekazuje własny lead i karty.
+// The default content is for the Web Designer course; other courses pass their own lead and cards
+// (long-course-content.js and short courses).
 const LEAD =
   'Dla osób, które zaczynają projektować strony lub chcą uporządkować samodzielnie zdobytą wiedzę. Kierunkowych programów uczymy od podstaw.'
 const AUDIENCE = [
@@ -33,16 +33,19 @@ const AUDIENCE = [
 ]
 
 /**
- * Figma: Section / Audience (8468:15861; wariant Section / Cards: basic, 4 kolumny, Card w kodzie to CardInfo
- * z tłem white).
- * `category` to kolor ikon (kategoria kursu); bez niej kolor marki. Padding z Figmy: góra 160 px (padding/section/y-under-nav), dół 48 px. Od sm nagłówek
- * ma styl text-4xl/semibold (36/40), a nie h2 (40/48) jak pozostałe sekcje, bo tak jest w Figmie.
- * Od sm karty są bez tła i cienia, z ramką 1 px i tekstem do lewej (Figma 8468:15861); mobile zostaje białą kartą z cieniem.
- * Mobile (Figma 8511:2, Section / Audience / Mobile): py-12, tekst do lewej, nadtytuł medium, h2 30/36,
- * odstęp między kartami 16 px.
- * id „dla-kogo” to cel pierwszego linku w menu kotwic (CourseAnchorNav, ShortCourseAnchorNav). Od lg padding
- * 160 px zostawia po przewinięciu do sekcji miejsce pod nagłówkiem i paskiem menu (80 + 72 px + 8 px oddechu);
- * na mobile robi to anchor-top. Ta sama sekcja służy kursom rocznym (domyślny `lead` i `items`) i krótkim.
+ * Figma: Section / Audience (8468:15861; the Section / Cards: basic variant, 4 columns, Card in code is CardInfo
+ * with a white background).
+ * `category` is the icon color (course category); without it, the brand color. Padding from Figma: 160 px top
+ * (padding/section/y-under-nav), 48 px bottom. From sm the heading is text-4xl/semibold (36/40), not h2 (40/48)
+ * like other sections, because that is how Figma has it.
+ * From sm the cards have no background or shadow, a 1 px border and left aligned text (Figma 8468:15861); on
+ * mobile they stay white cards with a shadow.
+ * Mobile (Figma 8511:2, Section / Audience / Mobile): py-12, text left aligned, eyebrow medium, h2 30/36, 16 px
+ * gap between cards.
+ * The id "audience" is the target of the first link in the anchor menu (CourseAnchorNav, ShortCourseAnchorNav).
+ * From lg the 160 px padding leaves room below the header and menu bar after scrolling to the section (80 + 72 px
+ * + 8 px of breathing room); on mobile anchor-top does this. The same section serves annual courses and short
+ * ones.
  */
 export default function CourseAudience({ title, category, lead = LEAD, items = AUDIENCE }) {
   return (

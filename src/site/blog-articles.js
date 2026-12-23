@@ -6,17 +6,21 @@ import coverFuture3d from '@/assets/blog/cover-future-3d.jpg'
 import coverPortfolio from '@/assets/blog/cover-portfolio.jpg'
 import { normalizePath } from '@/site/routes.js'
 
-// Artykuły bloga: treść przeniesiona dosłownie ze starego serwisu (publishingschool.pl), bez miękkich łączników
-// z kopiowania i ze śródtytułami jako h2 (w źródle były od razu h3). Pierwszy śródtytuł powtarzający tytuł wpisu pominięty. Nowy wpis to nowy obiekt tej postaci:
-// - `slug`: adres /blog/<slug>; `description`: opis do wyszukiwarki i zajawka na liście;
-// - `category`: dział (SHORT_COURSE_CATEGORIES); `date`: RRRR-MM-DD; `readMinutes`: czas czytania;
-// - `image` i `imageAlt`: okładka (`imageAlt` pusty, gdy zdjęcie jest ozdobą);
-// - `intro`: akapity pod obrazem; `sections`: { title, paragraphs }, gdzie element `paragraphs` to akapit (napis)
-//   albo lista punktów { list: [napisy] }; `tags` (opcjonalne): napisy na pasku pod tekstem; `course`: slug kursu rocznego, do którego prowadzi
-//   zakończenie, opcjonalne `cta` to nagłówek i dalszy ciąg zdania „Poznaj nasz kurs <nazwa> i …”; bez `cta` zakończenie
-//   pokazuje nazwę i opis kursu z danych kursów (long-courses.js).
-// Okładki: zdjęcia z Unsplash (licencja Unsplash), źródła: packaging = unsplash:xudcDDtjY2c, ai-hands = unsplash:FHgWFzDDAOs, web-2d-3d = unsplash:xihqiK6rD9k, habits-wireframe = unsplash:v9FQR4tbIq8, future-3d = unsplash:d2w-_1LJioQ, portfolio = unsplash:g-pKprPg5yw.
-// TYMCZASOWE: autor to nazwa robocza.
+// Blog articles: content moved verbatim from the old site (publishingschool.pl), without soft hyphens left from
+// copying and with subheadings as h2 (h3 in the source). The first subheading repeating the post title is skipped. A
+// new post is a new object of this shape:
+// - `slug`: the URL /blog/<slug>; `description`: search engine description and list excerpt;
+// - `category`: department (SHORT_COURSE_CATEGORIES); `date`: YYYY-MM-DD; `readMinutes`: reading time;
+// - `image` and `imageAlt`: cover (`imageAlt` empty when the image is decorative);
+// - `intro`: paragraphs below the image; `sections`: { title, paragraphs }, where an item of `paragraphs` is a
+//   paragraph (string) or a bullet list { list: [strings] }; `tags` (optional): strings in the bar below the text;
+//   `course`: slug of the annual course the ending links to, optional `cta` is the heading and the rest of the
+//   sentence "Poznaj nasz kurs <name> i …"; without `cta` the ending shows the course name and description from the
+//   course data (long-courses.js).
+// Covers: photos from Unsplash (Unsplash license), sources: packaging = unsplash:xudcDDtjY2c, ai-hands =
+// unsplash:FHgWFzDDAOs, web-2d-3d = unsplash:xihqiK6rD9k, habits-wireframe = unsplash:v9FQR4tbIq8, future-3d =
+// unsplash:d2w-_1LJioQ, portfolio = unsplash:g-pKprPg5yw.
+// TEMPORARY: the author is a working name.
 export const BLOG_ARTICLES = [
   {
     slug: 'projektowanie-opakowan-dlaczego-wyglad-produktu-ma-znaczenie',
@@ -483,7 +487,7 @@ export const BLOG_ARTICLES = [
 
 const getBlogArticle = (slug) => BLOG_ARTICLES.find((article) => article.slug === slug)
 
-/** Artykuł dla adresu /blog/<slug> albo undefined (lista bloga i zaślepka „w budowie” to inne strony). */
+/** Article for the URL /blog/<slug> or undefined (the blog list and the "w budowie" placeholder are other pages). */
 export function findBlogArticle(pathname) {
   const [, root, slug] = normalizePath(pathname).split('/')
   return root === 'blog' ? getBlogArticle(slug) : undefined

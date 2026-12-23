@@ -4,9 +4,9 @@ import { Icon } from "@/components/ui/icon.jsx"
 import checkIcon from "@/assets/icons/check-20.svg"
 
 /**
- * Figma: Checkbox (type=checkbox; checked false | true; state default | focus | invalid | disabled).
- * Kontrolka 20 px, zaznaczona ma ramkę i ptaszek w kolorze marki. Obszar kliknięcia powiększa
- * `after:`, a w formularzu klika się cały wiersz z etykietą. Stan invalid włącza `aria-invalid`.
+ * Figma: Checkbox (type=checkbox; checked false | true; state default | focus | invalid | disabled). 20 px
+ * control; when checked, the border and tick are in the brand color. `after:` enlarges the click area, and in a
+ * form the whole row with the label is clickable. `aria-invalid` turns on the invalid state.
  */
 function Checkbox({
   className,

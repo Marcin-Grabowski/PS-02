@@ -8,8 +8,8 @@ import { CTA_LABELS } from '@/site/cta-labels.js'
 
 const FILTERS = [{ label: 'Wszystkie' }, ...CATEGORY_FILTERS]
 
-// Najpierw wpisy, które mają stronę (prawdziwe artykuły), potem zastępcze; w obu grupach od najnowszego.
-// Sortowanie raz, poza renderem.
+// First the entries that have a page (real articles), then the placeholders; newest first within each group. Sorted
+// once, outside render.
 const POSTS = [...BLOG_POSTS].sort((a, b) => Boolean(b.href) - Boolean(a.href) || b.date.localeCompare(a.date))
 
 function renderPost({ title, excerpt, category, date, readMinutes, image, href }) {
@@ -31,9 +31,10 @@ function renderPost({ title, excerpt, category, date, readMinutes, image, href }
 }
 
 /**
- * Lista artykułów bloga: filtry po dziale i karty po 6 (FilteredList, ten sam wzorzec co lista kursów
- * krótkich). Nagłówek h2 widzi tylko czytnik ekranu, bo hero ma już h1 (karty mają h3). `id` pozwala
- * linkować do listy. Dane: site/blog-posts.js (artykuły ze stronami są na początku listy, wpisy zastępcze po nich).
+ * Blog article list: department filters and cards in batches of 6 (FilteredList, the same pattern as the short
+ * course list). The h2 heading is for screen readers only, because the hero already has the h1 (cards have h3).
+ * `id` allows linking to the list. Data: site/blog-posts.js (articles with pages are at the top of the list,
+ * placeholders after them).
  */
 export default function BlogListSection() {
   const titleId = useId()

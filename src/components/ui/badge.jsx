@@ -2,11 +2,13 @@ import { cva } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 /**
- * Badge z Figmy: variant default (pełne tło), secondary (jasne tło), outline (ramka 1 px), ghost
- * (sam tekst, np. nadtytuł sekcji) lub destructive (błąd, tylko neutral), size default
- * (24 px, py-1) lub sm (20 px, py-0.5), tekst text-xs/regular; ghost to pogrubione wersaliki (compoundVariants), na jasnym tle w kolorze neutral, na ciemnym white. Kolor: 4 kategorie kursów, important,
- * info, neutral i white (tylko na ciemne tło; nie dla destructive).
- * Ramka outline to `outline` z ujemnym offsetem (nie `border`), żeby wysokość zostawała 24 / 20 px jak w Figmie.
+ * Badge from Figma: variant default (solid background), secondary (light background), outline (1 px border), ghost
+ * (text only, e.g. a section eyebrow) or destructive (error, neutral only), size default (24 px, py-1) or sm (20
+ * px, py-0.5), text text-xs/regular; ghost is bold uppercase (compoundVariants), neutral on a light background,
+ * white on a dark one. Color: 4 course categories, important, info, neutral and white (dark backgrounds only; not
+ * for destructive).
+ * The outline border is an `outline` with a negative offset (not a `border`), so the height stays 24 / 20 px as in
+ * Figma.
  */
 const badgeVariants = cva(
   'inline-flex items-center justify-center gap-1 rounded-full text-xs font-normal whitespace-nowrap',
@@ -23,7 +25,7 @@ const badgeVariants = cva(
         default: 'py-1',
         sm: 'py-0.5',
       },
-      // Kolor tekstu (…/fg); w default i destructive nadpisują go compoundVariants poniżej.
+      // Text color (…/fg); in default and destructive it is overridden by the compoundVariants below.
       color: {
         important: 'text-badge-important-foreground',
         info: 'text-badge-info-foreground',
@@ -36,7 +38,7 @@ const badgeVariants = cva(
       },
     },
     compoundVariants: [
-      // default: akcent + tekst na akcencie
+      // default: accent + text on accent
       { variant: 'default', color: 'grafika-3d', className: 'bg-cat-3d-accent text-cat-3d-accent-foreground' },
       { variant: 'default', color: 'dtp-i-druk', className: 'bg-cat-dtp-accent text-cat-dtp-accent-foreground' },
       { variant: 'default', color: 'web-i-ux', className: 'bg-cat-web-accent text-cat-web-accent-foreground' },
@@ -57,7 +59,7 @@ const badgeVariants = cva(
         className: 'bg-badge-neutral-accent text-badge-neutral-accent-foreground',
       },
       { variant: 'default', color: 'white', className: 'bg-badge-white-accent text-badge-white-accent-foreground' },
-      // secondary: jasne tło (tekst z koloru)
+      // secondary: light background (text from color)
       { variant: 'secondary', color: 'grafika-3d', className: 'bg-cat-3d' },
       { variant: 'secondary', color: 'dtp-i-druk', className: 'bg-cat-dtp' },
       { variant: 'secondary', color: 'web-i-ux', className: 'bg-cat-web' },
@@ -66,7 +68,7 @@ const badgeVariants = cva(
       { variant: 'secondary', color: 'info', className: 'bg-badge-info' },
       { variant: 'secondary', color: 'neutral', className: 'bg-badge-neutral' },
       { variant: 'secondary', color: 'white', className: 'bg-badge-white text-badge-white-accent-foreground' },
-      // outline: ramka w kolorze tekstu (neutral: osobny token border)
+      // outline: border in the text color (neutral: separate border token)
       { variant: 'outline', color: 'grafika-3d', className: 'outline-cat-3d-foreground' },
       { variant: 'outline', color: 'dtp-i-druk', className: 'outline-cat-dtp-foreground' },
       { variant: 'outline', color: 'web-i-ux', className: 'outline-cat-web-foreground' },
@@ -75,9 +77,9 @@ const badgeVariants = cva(
       { variant: 'outline', color: 'info', className: 'outline-badge-info-foreground' },
       { variant: 'outline', color: 'neutral', className: 'outline-badge-neutral-border' },
       { variant: 'outline', color: 'white', className: 'outline-badge-white-foreground' },
-      // ghost: zawsze pogrubione wersaliki, w obu rozmiarach
+      // ghost: always bold uppercase, in both sizes
       { variant: 'ghost', className: 'font-bold tracking-[0.5px] uppercase' },
-      // destructive: niezależny od koloru
+      // destructive: independent of color
       { variant: 'destructive', className: 'bg-badge-destructive text-badge-destructive-foreground' },
     ],
     defaultVariants: {

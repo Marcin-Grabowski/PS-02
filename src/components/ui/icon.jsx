@@ -1,11 +1,11 @@
 import { cn } from '@/lib/utils'
 
 /**
- * Ikona z Figmy (komponent Icon, domyślnie 24 px): plik SVG jako maska,
- * kolor bierze z tekstu rodzica (`bg-current`), tak jak „color/icon/*” w Figmie.
+ * Icon from Figma (Icon component, 24 px by default): an SVG file as a mask, the color comes from the parent's
+ * text (`bg-current`), like "color/icon/*" in Figma.
  */
 export function Icon({ src, size = 24, className, ...props }) {
-  // Cudzysłów jest konieczny: małe SVG Vite wstawia jako data URI ze spacjami.
+  // The quotes are required: Vite inlines small SVGs as data URIs containing spaces.
   const mask = `url("${src}")`
   return (
     <span

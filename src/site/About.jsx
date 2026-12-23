@@ -20,12 +20,12 @@ import { PHONES } from '@/lib/contact.js'
 import { ABOUT_PATH, CONTACT_PATH } from '@/site/routes.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
-// Okruszki z Figmy („Strona główna › O szkole”); „Strona główna” dokłada PageBreadcrumb.
+// Figma breadcrumbs ("Strona główna › O szkole"); PageBreadcrumb adds "Strona główna".
 const BREADCRUMB = [
   { label: 'O szkole', href: ABOUT_PATH },
 ]
 
-// Figma: Section / Social proof — Fakty o szkole (inne cztery fakty niż na stronie głównej).
+// Figma: Section / Social proof — facts about the school (four different facts than on the home page).
 const FACTS = [
   { icon: historyIcon, title: '28 lat', description: 'doświadczenia w nauczaniu grafiki' },
   { icon: workspacePremiumIcon, title: 'Orły Edukacji', description: '7 lat z rzędu, od 2019 roku' },
@@ -33,9 +33,9 @@ const FACTS = [
   { icon: verifiedIcon, title: 'RSPO 277460', description: 'wpis do Rejestru Szkół i Placówek' },
 ]
 
-// Figma: Section / Funding overview — Dokumenty (ta sama sekcja co FundingOptions na stronie głównej,
-// z innym tekstem i bez przycisku). Numery wpisów i opis dokumentów są z makiety; ich prawdziwość
-// potwierdza szkoła, nie kod.
+// Figma: Section / Funding overview — documents (the same section as FundingOptions on the home page, with different
+// text and no button). The registry numbers and the document description come from the mockup; the school, not the
+// code, confirms they are true.
 const DOCUMENTS = {
   badge: 'Dokumenty',
   title: 'Dokumenty i uprawnienia',
@@ -66,9 +66,9 @@ const DOCUMENTS = {
   cta: null,
 }
 
-// Figma: Section / CTA final — Pomoc w wyborze kursu (ta sama sekcja co CtaFinal na stronie głównej).
-// Figma nie podaje adresu przycisku „Zapytaj o kurs”, a ta strona nie ma formularza, więc prowadzi do
-// podstrony Kontakt, jak „Kontakt” w stopce. „Zadzwoń” z numerem to pierwszy telefon szkoły.
+// Figma: Section / CTA final — help choosing a course (the same section as CtaFinal on the home page). Figma gives no
+// URL for the "Zapytaj o kurs" button and this page has no form, so it leads to the Kontakt page, like "Kontakt" in
+// the footer. "Zadzwoń" with a number is the school's first phone.
 const CTA = {
   title: 'Pomożemy wybrać kurs',
   description: 'Sekretariat pomoże wybrać kurs, sprawdzić najbliższy termin i możliwości finansowania.',
@@ -77,10 +77,10 @@ const CTA = {
 }
 
 /**
- * Podstrona O szkole (Figma: Page / O nas), wszystkie sekcje w kolejności z Figmy: okruszki, Hero,
- * SocialProof, HowLearn, Awards, Teachers, Gallery, Reviews (na razie ta sama treść i opinie zastępcze
- * co na stronie głównej), Dokumenty (FundingOptions), AnnualCourses i CtaFinal (bez Contact, którego
- * strona nie ma). Tytuł karty (WCAG 2.4.2 A) ustawia useSeo (teksty w page-meta.js).
+ * The O szkole page (Figma: Page / O nas), all sections in Figma order: breadcrumbs, Hero, SocialProof, HowLearn,
+ * Awards, Teachers, Gallery, Reviews (for now the same content and placeholder reviews as on the home page),
+ * documents (FundingOptions), AnnualCourses and CtaFinal (without Contact, which the page does not have). The tab
+ * title (WCAG 2.4.2 A) is set by useSeo (copy in page-meta.js).
  */
 export default function AboutPage() {
   useSeo(ABOUT_PATH)
@@ -97,7 +97,8 @@ export default function AboutPage() {
       <Reviews />
       <FundingOptions {...DOCUMENTS} />
       <AnnualCourses />
-      {/* Figma: pod CTA jest stopka, więc padding dolny to 96 px (padding/section/y), a nie 48 jak na stronie głównej. */}
+      {/* Figma: the footer is below the CTA, so the bottom padding is 96 px (padding/section/y), not 48 as on the
+          home page. */}
       <CtaFinal {...CTA} className="lg:pb-24" />
     </>
   )

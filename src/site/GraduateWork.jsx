@@ -6,20 +6,20 @@ import { useSeo } from '@/hooks/useSeo.js'
 import { CONTACT_PATH, GRADUATE_WORK_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
-// Okruszek w makiecie to „Galeria”; tu jest „Prace absolwentów”, jak nagłówek i link w stopce.
+// The mockup breadcrumb says "Galeria"; here it is "Prace absolwentów", like the heading and the footer link.
 const BREADCRUMB = [
   { label: 'Prace absolwentów', href: GRADUATE_WORK_PATH },
 ]
 
-// Treść z Figmy (Page / Galeria). Układ i blok z programami jak w hero listy kursów (CourseListHero).
+// Copy from Figma (Page / Galeria). Layout and programs block as in the course list hero (CourseListHero).
 const HERO = {
   id: 'graduate-work-hero-title',
   title: 'Prace absolwentów',
   lead: 'Projekty dyplomowe i prace z portfolio absolwentów: grafika 3D, DTP, grafika reklamowa i web design.',
 }
 
-// Figma: Section / CTA final (6706:44972), treść z makiety. Ta strona nie ma sekcji Contact, więc
-// „Zapytaj o kurs” prowadzi na podstronę Kontakt; „Zobacz kursy krótkie” na listę kursów krótkich.
+// Figma: Section / CTA final (6706:44972), copy from the mockup. This page has no Contact section, so "Zapytaj o kurs"
+// leads to the Kontakt page and "Zobacz kursy krótkie" to the short course list.
 const CTA = {
   title: 'Nie wiesz, który kurs wybrać?',
   description: 'Zadzwoń albo napisz. Pomożemy wybrać kurs roczny albo krótki.',
@@ -28,8 +28,9 @@ const CTA = {
 }
 
 /**
- * Podstrona Prace absolwentów: hero (z okruszkami, jak na liście kursów: bez wysokości ekranu i oceny Google, zakładki przy dolnej krawędzi pierwszego ekranu) galeria prac (GraduateWorkSection) i CtaFinal.
- * Tytuł karty (WCAG 2.4.2 A) ustawia useSeo (teksty w page-meta.js).
+ * The Prace absolwentów page: hero (with breadcrumbs, as on the course list: without screen height or Google
+ * rating, tabs at the bottom edge of the first screen), the gallery (GraduateWorkSection) and CtaFinal.
+ * The tab title (WCAG 2.4.2 A) is set by useSeo (copy in page-meta.js).
  */
 export default function GraduateWork() {
   useSeo(GRADUATE_WORK_PATH)
@@ -38,7 +39,7 @@ export default function GraduateWork() {
     <>
       <CenteredHero {...HERO} breadcrumb={BREADCRUMB} proof={<AppLogoGrid />} fitContent />
       <GraduateWorkSection />
-      {/* Figma: padding góra 48 px, dół 96 px (padding/section/y), CTA jest ostatnie przed stopką. */}
+      {/* Figma: 48 px top and 96 px bottom padding (padding/section/y), the CTA is last before the footer. */}
       <CtaFinal {...CTA} className="lg:pb-24" />
     </>
   )

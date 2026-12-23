@@ -6,9 +6,9 @@ import indesign from '@/assets/apps/indesign.svg'
 import photoshopBg from '@/assets/apps/photoshop-bg.svg'
 import photoshopMark from '@/assets/apps/photoshop-mark.svg'
 
-// Figma: Adobe Apps (ikona 48 px w ramce 32 px). Photoshop i Illustrator to w Figmie dwie warstwy (tło
-// i litery), a położenia w % są z komponentu, więc skalują się razem z ramką. W makiecie wszystkie cztery
-// kafelki to niewypełniony „InDesign”; programy dobrane pod działy kursów (web, grafika, DTP).
+// Figma: Adobe Apps (48 px icon in a 32 px box). Photoshop and Illustrator are two layers in Figma (background and
+// letters), and the positions in % come from the component, so they scale with the box. In the mockup all four tiles
+// are an unfilled "InDesign"; the programs are chosen to match the course departments (web, graphics, DTP).
 const TILE_BG = 'left-[6.25%] top-[6.25%] w-[87.5%]'
 const APPS = [
   {
@@ -30,11 +30,11 @@ const APPS = [
 ]
 
 /**
- * Figma: Section / Hero, blok „Logos”: podpis i siatka kafelków aplikacji (Background=Logo tile),
- * 4 w rzędzie od `md`, węziej po 2. Ikony są ozdobne (alt=""), bo obok jest nazwa programu.
+ * Figma: Section / Hero, the "Logos" block: a caption and a grid of app tiles (Background=Logo tile), 4 in a row
+ * from `md`, 2 when narrower. Icons are decorative (alt=""), because the program name is next to them.
  *
- * Poniżej `sm` (Figma 9193:34819) cztery kafelki z samą ikoną stoją w jednym rzędzie, rozsunięte na całą
- * szerokość, a podpis jest do lewej. Nazwa programu zostaje dla czytników ekranu.
+ * Below `sm` (Figma 9193:34819) four icon-only tiles sit in one row, spread across the full width, and the caption
+ * is left aligned. The program name stays for screen readers.
  */
 export default function AppLogoGrid() {
   const captionId = useId()

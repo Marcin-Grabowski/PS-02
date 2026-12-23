@@ -12,7 +12,7 @@ import {
 
 const TITLE = 'Nie znaleziono strony'
 
-/** Strona 404: pokazywana pod każdym adresem, którego nie obsługuje router (App.jsx). */
+/** 404 page: shown at every URL the router does not handle (App.jsx). */
 export default function NotFound() {
   usePageTitle(`404 – ${TITLE}`)
 

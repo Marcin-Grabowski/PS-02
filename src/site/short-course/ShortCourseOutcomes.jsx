@@ -1,11 +1,11 @@
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 
-// Figma: Section / Media split (media=left, content=list), jak CourseLearn w kursie rocznym. W Figmie plakietka
-// ma tekst zastępczy „Default”, więc jest nazwa linku z menu kotwic. Zdjęcie (unsplash:rdMVDnroASk, media/3d-car-render
-// w Figmie) zmniejszone do 1600 px szerokości. Sekcja ma 48 px paddingu u góry, więc anchor-top zostawia po
-// przewinięciu miejsce pod nagłówkiem i paskiem menu; padding dolny to 96 px od lg (padding/section/y).
+// Figma: Section / Media split (media=left, content=list), like CourseLearn in the annual course. In Figma the badge
+// has the placeholder text "Default", so it is the anchor menu link name. The image (unsplash:rdMVDnroASk,
+// media/3d-car-render in Figma) is scaled down to 1600 px width. The section has 48 px top padding, so anchor-top
+// leaves room below the header and menu bar after scrolling; bottom padding is 96 px from lg (padding/section/y).
 
-/** Sekcja „Czego się nauczysz” kursu krótkiego: MediaSplit z treścią kursu. */
+/** "Czego się nauczysz" section of a short course: MediaSplit with the course content. */
 export default function ShortCourseOutcomes({ course }) {
   return (
     <MediaSplit

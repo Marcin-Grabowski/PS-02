@@ -1,7 +1,7 @@
 import { createCn } from 'cn/config'
 
-// Własne rozmiary tekstu z tokens.css. Bez tej listy cn() bierze np. text-h2 za kolor i usuwa go,
-// gdy obok stoi text-foreground. Nowy token --text-* trzeba dopisać tutaj.
+// Custom text sizes from tokens.css. Without this list cn() takes e.g. text-h2 for a color and drops it when
+// text-foreground stands next to it. A new --text-* token must be added here.
 export const cn = createCn({
   extend: { theme: { text: ['h1', 'h2', 'h3', 'h4', 'subtitle', 'body-md', 'body-sm'] } },
 })

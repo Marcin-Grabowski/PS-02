@@ -3,10 +3,11 @@ import { cn } from '@/lib/utils'
 import { slugify } from '@/lib/slugify.js'
 
 /**
- * Spis treści po prawej stronie artykułu (układ jak w bloku Legal z shadcn: przypięta lista kotwic z linią po lewej,
- * aktywna sekcja wyróżniona). Widoczny od `lg`; niżej artykuł czyta się od góry do dołu bez spisu.
- * Aktywną sekcję wskazuje IntersectionObserver (pierwsza widoczna w górnych 30% okna), a link dostaje
- * aria-current="location". Kotwice to slugify(tytuł), te same id nadaje ArticleContent.
+ * Table of contents on the right side of the article (laid out like the shadcn Legal block: a pinned list of
+ * anchors with a line on the left, the active section highlighted). Visible from `lg`; below that the article
+ * reads top to bottom without it. IntersectionObserver picks the active section (the first visible in the top 30%
+ * of the window), and its link gets aria-current="location". Anchors are slugify(title), ArticleContent assigns
+ * the same ids.
  */
 export default function ArticleToc({ sections }) {
   const ids = sections.map(({ title }) => slugify(title))

@@ -5,15 +5,15 @@ import { ENROLLMENT_SEASON } from '@/site/enrollment.js'
 import CenteredHero from '@/site/sections/hero/CenteredHero.jsx'
 import { ENROLLMENT_DEADLINE } from '@/site/enrollment.js'
 
-// Nagłówek i lead to teksty robocze z makiety (zmienia się je tutaj). Termin naboru jest w enrollment.js.
+// The heading and lead are working copy from the mockup (edit them here). The enrollment deadline is in enrollment.js.
 const HEADING = `Nabór na kursy roczne trwa do ${ENROLLMENT_DEADLINE}`
 const LEAD = 'Na kursy krótkie zapisujesz się na wybrany termin. Szczegóły zapisów znajdziesz poniżej.'
 
 /**
- * Hero strony Rekrutacja: treść i to, czym różni się od pozostałych. Układ jest w CenteredHero. Dwa przyciski
- * (Figma ma show-buttons wyłączone, tu włączone): „Wybierz kierunek” przewija do programów kursów rocznych,
- * „Zapytaj o kurs” do formularza; na mobile są jeden pod drugim, na całą szerokość. Plakietka nad nagłówkiem
- * jest krótsza niż domyślna, bo ta mówiłaby to samo co nagłówek („Nabór na kursy roczne … do …”).
+ * Hero of the Rekrutacja page: the content and what differs from the others. The layout is in CenteredHero. Two
+ * buttons (Figma has show-buttons off, here on): "Wybierz kierunek" scrolls to the annual course programs,
+ * "Zapytaj o kurs" to the form; on mobile they stack, full width. The badge above the heading is shorter than the
+ * default, because that one would say the same as the heading ("Nabór na kursy roczne … do …").
  */
 export default function AdmissionsHero({ breadcrumb }) {
   return (
@@ -34,9 +34,9 @@ export default function AdmissionsHero({ breadcrumb }) {
           </a>
         </>
       }
-      // Figma: tu nad rejestrami jest 96 px (na liście kursów 64 px).
+      // Figma: here there are 96 px above the registers (64 px on the course list).
       proofClassName="lg:pt-24"
-      // Ocena i liczba opinii w body/sm (14 px) tylko w tym hero; gwiazdki (role="img") bez zmian.
+      // Rating and review count in body/sm (14 px) in this hero only; stars (role="img") unchanged.
       ratingClassName="whitespace-nowrap [&_span:not([role=img])]:text-body-sm"
     />
   )

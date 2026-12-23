@@ -9,8 +9,9 @@ import menuBookIcon from '@/assets/icons/menu-book.svg'
 import rocketLaunchIcon from '@/assets/icons/rocket-launch.svg'
 import schoolIcon from '@/assets/icons/school.svg'
 
-// Treść pisana pod czytelnika bloga: ktoś, kto czyta o portfolio czy Blenderze, zwykle ma już cel. Karty
-// prowadzą od celu do kursu (nie od oferty do klienta). Opisy powtarzają fakty z podstron kursów i listy kursów.
+// Copy written for a blog reader: someone reading about a portfolio or Blender usually already has a goal. The cards
+// lead from the goal to a course (not from the offer to the customer). The descriptions repeat facts from the course
+// pages and the course list.
 const PATHS = [
   {
     icon: rocketLaunchIcon,
@@ -33,9 +34,9 @@ const PATHS = [
 ]
 
 /**
- * Sekcja konwersyjna na blogu: „od artykułu do kursu”. Trzy ścieżki według celu czytelnika (karty CardInfo
- * z linkiem do właściwej oferty) i pod nimi telefon dla niezdecydowanych. Ostatnia sekcja przed listą
- * artykułów, więc czytelnik, który przyszedł po wiedzę, widzi drogę do zajęć, zanim zacznie przewijać wpisy.
+ * Conversion section on the blog: "from article to course". Three paths by the reader's goal (CardInfo cards
+ * linking to the relevant offer) and below them a phone number for the undecided. The last section of the page,
+ * after the article list.
  */
 export default function BlogCoursePaths() {
   const titleId = useId()

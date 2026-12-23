@@ -14,8 +14,8 @@ import { HOME_PATH } from '@/site/routes.js'
 const HOME_CRUMB = { label: 'Strona główna', href: HOME_PATH }
 
 /**
- * BreadcrumbList (schema.org) dla widocznych okruszków; ukrytych Google nie chce w danych. Pozycje `disabled`
- * wypadają, a bieżąca strona (ostatnia) nie ma `item`.
+ * BreadcrumbList (schema.org) for visible breadcrumbs; Google does not want hidden ones in the data. `disabled`
+ * items are left out, and the current page (the last) has no `item`.
  */
 const breadcrumbJsonLd = (crumbs) => {
   const items = crumbs.filter(({ disabled }) => !disabled)
@@ -32,17 +32,17 @@ const breadcrumbJsonLd = (crumbs) => {
 }
 
 /**
- * Pasek okruszków nad treścią podstrony (każda podstrona poza stroną główną). „Strona główna” jest zawsze
- * pierwsza i dokłada ją komponent, więc `items` zaczyna się od pierwszego poziomu pod nią: lista
- * { label, href, disabled }; ostatni element to bieżąca strona (bez linku), a `disabled` (bez `href`)
- * oznacza stronę, której jeszcze nie ma. Odstępy (pt-20 nad paskiem, na mobile pt-24, czyli 96 px od góry i 16 px pod nagłówkiem
- * strony; 32 / 56 px pod nim, na mobile 0, dopóki okruszki są ukryte: po ich włączeniu usunąć max-sm:pb-0) są stąd, więc
- * pierwsza sekcja pod nim nie ma już górnego paddingu (pt-0). `visible` pokazuje okruszki (domyślnie ukryte). `className` nadpisuje odstępy, gdy hero w
- * Figmie ma inne (lista kursów: 96 px nad okruszkami).
+ * Breadcrumb bar above page content (every page except the home page). "Strona główna" is always first and the
+ * component adds it, so `items` starts at the first level below it: a list of { label, href, disabled }; the last
+ * element is the current page (no link), and `disabled` (without `href`) marks a page that does not exist yet. The
+ * spacing (pt-20 above the bar, pt-24 on mobile, i.e. 96 px from the top and 16 px below the page header; 32 / 56
+ * px below it, 0 on mobile while the breadcrumbs are hidden) comes from here, so the first section below has no
+ * top padding (pt-0). `visible` shows the breadcrumbs (hidden by default). `className` overrides the spacing when
+ * the hero in Figma has a different one (course list: 96 px above the breadcrumbs).
  */
 export default function PageBreadcrumb({ items, visible = false, className }) {
   const crumbs = [HOME_CRUMB, ...items]
-  // Napis, a nie obiekt: `items` to nowa tablica przy każdym renderze, więc efekt rusza tylko przy zmianie treści.
+  // A string, not an object: `items` is a new array on every render, so the effect runs only when the content changes.
   const jsonLd = visible ? breadcrumbJsonLd(crumbs) : null
 
   useEffect(() => {
@@ -57,13 +57,13 @@ export default function PageBreadcrumb({ items, visible = false, className }) {
     <div
       className={cn(
         'section-gutter flex flex-col items-center pt-20 pb-8 max-sm:pt-24 lg:pb-14',
-        // Widoczne okruszki mają 16 px odstępu pod nagłówkiem strony (80 px) także od `sm`, jak na mobile.
+        // Visible breadcrumbs have 16 px spacing below the page header (80 px) from `sm` too, as on mobile.
         visible ? 'sm:pt-24' : 'max-sm:pb-0',
         className,
       )}
     >
-      {/* Okruszki są domyślnie ukryte na wszystkich stronach (decyzja z 17.12); `visible` pokazuje je na wybranej
-          (artykuł bloga). Ukryte okruszki zostawiają odstępy, żeby treść nie weszła pod nagłówek. */}
+      {/* Breadcrumbs are hidden by default on all pages (decision of 17.12); `visible` shows them on a chosen one
+          (blog article). Hidden breadcrumbs keep their spacing, so content does not slide under the header. */}
       <div className={cn('section-container', !visible && 'hidden')}>
         <Breadcrumb>
           <BreadcrumbList className="max-sm:gap-y-5">

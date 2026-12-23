@@ -5,8 +5,8 @@ import editIcon from '@/assets/icons/edit.svg'
 import menuBookIcon from '@/assets/icons/menu-book.svg'
 import photoCameraIcon from '@/assets/icons/photo-camera.svg'
 
-// Tematy szkoleń dla firm w jednym miejscu: karty na /dla-firm i lista „Temat szkolenia” w formularzu wyceny.
-// `category` to kolor ikony (patrz Wrapper).
+// Company training topics in one place: the cards on /dla-firm and the "Temat szkolenia" list in the quote form.
+// `category` is the icon color (see Wrapper).
 export const TRAINING_TOPICS = [
   {
     title: 'Materiały marketingowe',

@@ -6,9 +6,8 @@ import { FUNDING_PATH } from '@/site/routes.js'
 import { PricingAnnualPayment } from '@/components/ui/pricing-annual-payment.jsx'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
-// Kwoty są w enrollment.js.
-// Treść jest na razie wspólna dla wszystkich czterech kursów rocznych (jak reszta CourseHero), a lista
-// „Cena obejmuje” pochodzi z kursu Web Designer UI/UX.
+// The amounts are in enrollment.js. The content is shared by the annual courses; in the "Cena obejmuje" list, which
+// defaults to the Web Designer UI/UX course, other courses swap two points (annualIncludes).
 const PAYMENTS = [
   {
     value: 'raty',
@@ -27,7 +26,7 @@ const PAYMENTS = [
   },
 ]
 
-/** Lista „Cena obejmuje”; [nauka, portfolio] to dwa punkty zależne od kursu. */
+/** The "Cena obejmuje" list; [learning, portfolio] are the two course-specific points. */
 export const annualIncludes = ([learning, portfolio]) => ({
   title: 'Cena obejmuje:',
   items: [
@@ -44,7 +43,7 @@ const INCLUDES = annualIncludes([
   'Pracę nad portfolio web designera.',
 ])
 
-// Zapis prowadzi do formularza z menu kotwic („Formularz”), a drugi przycisk do strony dofinansowania.
+// Sign-up leads to the form named in the anchor menu ("Formularz"), and the second button to the funding page.
 const ENROLL = {
   label: 'Zapisz się na kurs',
   href: '#enrollment-form',
@@ -76,12 +75,12 @@ const LEAD =
   `Zajęcia w soboty i niedziele, dwa razy w miesiącu, od końca września ${ENROLLMENT_START_YEAR} do końca czerwca ${ENROLLMENT_END_YEAR}. Online na żywo z grupą albo w Krakowie, w tej samej cenie.`
 
 /**
- * Figma: Section / Pricing z komponentem Pricing / Annual payment. Domyślna treść to kurs roczny;
- * kurs krótki podaje własne propsy (jedna płatność, więc bez zakładek):
- * - `id` (cel linku w menu kotwic; domyślnie „cena” z CourseAnchorNav), `lead`;
- * - `payments`, `includes`, `enroll`, `funding`: dane dla PricingAnnualPayment.
- * Padding 48 px u góry i na dole, a anchor-top ustawia treść ok. 160 px pod górą okna (pod nagłówkiem
- * i paskiem menu): 112 + 48 px paddingu.
+ * Figma: Section / Pricing with the Pricing / Annual payment component. The default content is an annual course; a
+ * short course passes its own props (a single payment, so no tabs):
+ * - `id` (anchor menu target; "pricing" by default, as in CourseAnchorNav), `lead`;
+ * - `payments`, `includes`, `enroll`, `funding`: data for PricingAnnualPayment.
+ * 48 px padding top and bottom, and anchor-top puts the content about 160 px below the top of the window (below
+ * the header and menu bar): 112 + 48 px padding.
  */
 export default function CoursePricing({
   id = 'pricing',

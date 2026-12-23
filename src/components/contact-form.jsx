@@ -16,7 +16,7 @@ import errorIcon from '@/assets/icons/error.svg'
 
 const PHONE = PHONES[0]
 
-/** Pole z etykietą, podpowiedzią i błędem; błąd zastępuje podpowiedź (jak Input state=invalid). */
+/** A field with a label, hint and error; the error replaces the hint (like Input state=invalid). */
 function FormField({ id, label, hint, error, control: Control = Input, ...controlProps }) {
   const hintId = `${id}-hint`
   const errorId = `${id}-error`
@@ -32,7 +32,7 @@ function FormField({ id, label, hint, error, control: Control = Input, ...contro
         {...controlProps}
       />
       {error ? (
-        // Bez role="alert": błędy zbiera podsumowanie, które dostaje fokus po wysłaniu.
+        // No role="alert": errors are collected by the summary, which receives focus after submit.
         <FieldError id={errorId} role={undefined} className="text-xs leading-4">
           {error}
         </FieldError>
@@ -45,7 +45,7 @@ function FormField({ id, label, hint, error, control: Control = Input, ...contro
   )
 }
 
-/** Podsumowanie błędów i błąd wysyłki (Figma: error-summary, send-error). Dostaje fokus po pojawieniu się. */
+/** Error summary and submit error (Figma: error-summary, send-error). Receives focus when it appears. */
 function Notice({ ref, children }) {
   return (
     <div
@@ -54,7 +54,7 @@ function Notice({ ref, children }) {
       tabIndex={-1}
       className="flex items-start gap-3 rounded-xl border border-error-border bg-page p-4 text-body-sm text-destructive outline-none"
     >
-      {/* Figma: glif 24 px w polu 20 px (ujemny margines zachowuje przesunięcie tekstu). */}
+      {/* Figma: 24 px glyph in a 20 px box (the negative margin keeps the text offset). */}
       <Icon src={errorIcon} size={24} className="-m-0.5" />
       <p className="min-w-0 flex-1">{children}</p>
     </div>
@@ -62,15 +62,15 @@ function Notice({ ref, children }) {
 }
 
 /**
- * Figma: Contact form (type=general | course-annual | course-short | business; state=default | error | sending | failed |
- * success).
- * Stany wynikają z `onSubmit`: obietnica spełniona → success, odrzucona → failed (dane zostają
- * w polach, przycisk „Wyślij ponownie”). Po nieudanej walidacji pokazuje podsumowanie błędów
- * i błędy pod polami. `onSubmit(values)` jest wymagane i musi zwracać obietnicę.
- * `showHeader` i `showNote` wyłączają nagłówek karty i notkę pod przyciskiem (sekcja ma własne).
- * `course` (course-annual i course-short) to nazwa kursu w polu „Kurs” tylko do odczytu; trafia też do
- * `onSubmit` razem z wartościami pól. `terms` (course-short) to lista terminów w polu „Termin”.
- * `initialMessage` (opcjonalny) wstępnie wypełnia pole wiadomości; użytkownik może go zmienić.
+ * Figma: Contact form (type=general | course-annual | course-short | business; state=default | error | sending |
+ * failed | success).
+ * The states follow from `onSubmit`: resolved promise → success, rejected → failed (the data stays in the fields,
+ * the button reads "Wyślij ponownie"). After failed validation it shows an error summary and errors under the
+ * fields. `onSubmit(values)` is required and must return a promise.
+ * `showHeader` and `showNote` turn off the card header and the note under the button (the section has its own).
+ * `course` (course-annual and course-short) is the course name in the read-only "Kurs" field; it is also passed to
+ * `onSubmit` with the field values. `terms` (course-short) is the list of dates in the "Termin" field.
+ * `initialMessage` (optional) prefills the message field; the user can change it.
  */
 export function ContactForm({
   type = 'general',
@@ -94,11 +94,12 @@ export function ContactForm({
   const failedRef = useRef(null)
   const successRef = useRef(null)
 
-  // Błędy pod polami są liczone na bieżąco po pierwszej próbie wysłania; podsumowanie jest zamrożone.
+  // Errors under the fields are recalculated live after the first submit attempt; the summary is frozen.
   const errors = submitted ? validate(values, copy) : {}
   const sending = status === 'sending'
 
-  // Po zmianie widoku fokus trafia na komunikat, żeby czytnik i klawiatura nie zostały w pustym miejscu.
+  // After the view changes, focus moves to the message so screen reader and keyboard users are not left in an empty
+  // spot.
   useEffect(() => {
     if (summary.length) summaryRef.current?.focus()
   }, [summary])
@@ -123,11 +124,11 @@ export function ContactForm({
     const invalid = Object.keys(validate(values, copy))
     setSummary(invalid)
     if (invalid.length) {
-      setStatus('idle') // znika stary błąd wysyłki, zostaje tylko podsumowanie błędów
+      setStatus('idle') // the old submit error disappears, only the error summary remains
       return
     }
     setStatus('sending')
-    // Tylko pola tego typu formularza i zgoda.
+    // Only the fields of this form type, plus consent.
     const data = Object.fromEntries([...copy.fields, 'consent'].map((field) => [field, values[field]]))
     try {
       await onSubmit(copy.hasCourse ? { ...data, course } : data)
@@ -153,7 +154,7 @@ export function ContactForm({
 
       {showHeader && (
         <div className="flex flex-col gap-2">
-          {/* h2: nagłówek karty pokazuje tylko podstrona Kontakt, tuż pod h1 (inne sekcje mają własny). */}
+          {/* h2: only the Kontakt page shows the card header, right under the h1 (other sections have their own). */}
           <h2 className="text-h4">{copy.title}</h2>
           <p className="text-body-md text-muted-foreground">{copy.lead}</p>
         </div>

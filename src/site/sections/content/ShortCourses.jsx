@@ -11,11 +11,11 @@ const NEAREST = getShortCourse(NEAREST_SHORT_COURSE.slug)
 const { category: NEAREST_CATEGORY, icon: NEAREST_ICON } = SHORT_COURSES.find(({ slug }) => slug === NEAREST.slug)
 
 /**
- * Figma: Section / Cards (9075:306667; wariant cards=course z 2 kartami: Card / Course + karta
- * „Wszystkie kursy krótkie” z plakietką „Katalog”). Termin i godziny są tymczasowe, dopóki nie ma danych
- * kursów. Karta Blendera prowadzi do jego podstrony, a karta katalogu na listę kursów krótkich.
- * Lead jest w makiecie body/md w kolorze tekstu; nagłówek ma tam styl text-4xl (36/40), a nie h2 (40/48)
- * jak pozostałe sekcje, więc zostaje h2 do potwierdzenia z projektantem.
+ * Figma: Section / Cards (9075:306667; the cards=course variant with 2 cards: Card / Course + the "Wszystkie kursy
+ * krótkie" card with the "Katalog" badge). Date and hours are temporary until there is course data. The Blender
+ * card leads to its page, and the catalog card to the short course list.
+ * In the mockup the lead is body/md in the text color; the heading there has the text-4xl style (36/40), not h2
+ * (40/48) like other sections, so it stays h2 pending confirmation with the designer.
  */
 export default function ShortCourses() {
   return (
@@ -29,7 +29,7 @@ export default function ShortCourses() {
           <Badge variant="ghost" color="neutral">
             Kursy krótkie
           </Badge>
-          {/* Mobile (Figma 8084:11611): h2 30/36, opis 18/28; od sm tokeny DS. */}
+          {/* Mobile (Figma 8084:11611): h2 30/36, description 18/28; from sm the DS tokens. */}
           <h2 id="short-courses-title" className="max-w-210.5 text-(length:--text-h2-mobile) leading-(--text-h2-mobile--line-height) font-semibold tracking-(--text-h2-mobile--letter-spacing) sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">
             Jeden program albo temat, kilka dni nauki
           </h2>

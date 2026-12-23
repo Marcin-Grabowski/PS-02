@@ -29,8 +29,8 @@ import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 import facebookIcon from '@/assets/images/facebook.svg'
 import linkedinGlyph from '@/assets/images/linkedin-glyph.svg'
 
-// Strony i profile, których jeszcze nie ma, nie mają `href`: link jest wyłączony (linkProps).
-// Kolejność kursów w stopce różni się od kolejności kart (Web Designer przed Grafiką DTP), jak w Figmie.
+// Pages and profiles that do not exist yet have no `href`: the link is disabled (linkProps).
+// The course order in the footer differs from the card order (Web Designer before Grafika DTP), as in Figma.
 const FOOTER_COURSE_SLUGS = ['grafika-3d', 'web-designer-ui-ux', 'grafika-dtp', 'graphic-designer']
 
 const NAV_GROUPS = [
@@ -67,19 +67,20 @@ const NAV_GROUPS = [
 const SOCIAL_LINK_CLASS =
   'flex size-8 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:min-w-11'
 
-// Linki prawne (caption): linia pod tekstem po najechaniu.
+// Legal links (caption): underline on hover.
 const TEXT_LINK_CLASS =
   'rounded-sm underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:text-disabled max-lg:inline-flex max-lg:min-h-11 max-lg:items-center'
 
-// Figma: Link variant=tertiary (kolor tekstu, na hover i active kolor link-hover z linią pod tekstem).
+// Figma: Link variant=tertiary (text color, link-hover color with a line under the text on hover and active).
 const FOOTER_LINK_CLASS = cn(buttonVariants({ variant: 'tertiary', size: 'link' }), 'justify-start max-lg:inline-flex max-lg:min-h-11 max-lg:items-center')
 
-// Profil na LinkedIn po identyfikatorze organizacji (z wyszukiwania), bez parametrów śledzących.
+// LinkedIn profile by organization id (from search), without tracking parameters.
 const LINKEDIN_URL = 'https://www.linkedin.com/company/9482298'
 const FACEBOOK_URL = 'https://www.facebook.com/publishingschoolpl'
 const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' }
 
-/** LinkedIn i Facebook (Figma: soclal icon). Na desktopie stoją pod opisem szkoły, na mobile w siatce nawigacji. */
+/** LinkedIn and Facebook (Figma: soclal icon). On desktop below the school description, on mobile in the navigation
+   grid. */
 function SocialLinks({ className }) {
   return (
     <ul aria-label="Media społecznościowe" className={cn('flex items-start gap-4', className)}>
@@ -100,8 +101,8 @@ function SocialLinks({ className }) {
 }
 
 /**
- * Kolumna linków (Figma: Column / *). Linki to Link variant=tertiary: na mobile body/sm bez strzałki,
- * na desktopie body/md z szewronem, który na hover i active zmienia się w strzałkę (jak w Figmie).
+ * Link column (Figma: Column / *). The links are Link variant=tertiary: on mobile body/sm without an arrow, on
+ * desktop body/md with a chevron that turns into an arrow on hover and active (as in Figma).
  */
 function NavGroup({ id, title, links, className }) {
   return (
@@ -129,12 +130,12 @@ function NavGroup({ id, title, links, className }) {
   )
 }
 
-// Figma (6655:56266): najpierw telefon stacjonarny, potem komórkowy.
+// Figma (6655:56266): the landline first, then the mobile.
 const DESKTOP_PHONES = [PHONES[1], PHONES[0]]
 
 /**
- * Figma: About (tylko desktop): pod opisem szkoły e-mail i telefony z ikonami po lewej, niżej LinkedIn i Facebook.
- * Mobile ma kontakt i adres w osobnym bloku pod opisem.
+ * Figma: About (desktop only): under the school description, e-mail and phones with icons on the left, LinkedIn
+ * and Facebook below. Mobile has contact and address in a separate block under the description.
  */
 function AboutContact() {
   const links = [
@@ -159,12 +160,13 @@ function AboutContact() {
 }
 
 /**
- * Figma: Section / Footer (breakpoint=desktop 1440 i mobile 360, jedyny stan expanded).
- * Od `lg` układ desktop z makiety 6655:56266 (opis szkoły z kontaktem i social media, trzy kolumny linków obok, separator
- * i notka prawna w jednym wierszu; między `lg` a `xl` kolumny linków stoją pod opisem szkoły),
- * poniżej układ mobile (te same bloki jeden pod drugim: opis, ikony, kontakt z adresem, trzy kolumny linków, notka prawna).
- * Desktop ma u góry linię 1 px w kolorze color/border/default na całą szerokość (mobile jej nie ma).
- * Stopka nie ma własnego tła: tło jest globalne.
+ * Figma: Section / Footer (breakpoint=desktop 1440 and mobile 360, the only state: expanded).
+ * From `lg` the desktop layout from mockup 6655:56266 (school description with contact and social media, three
+ * link columns next to it, a separator and the legal note on one line; between `lg` and `xl` the link columns sit
+ * below the school description), below that the mobile layout (the same blocks stacked: description, icons,
+ * contact with address, three link columns, legal note).
+ * Desktop has a 1 px line in color/border/default across the full width at the top (mobile does not).
+ * The footer has no background of its own: the background is global.
  */
 export default function Footer() {
   return (
@@ -176,7 +178,7 @@ export default function Footer() {
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col items-start justify-center lg:w-fit">
                   <Logo className="h-12 w-40 lg:h-16 lg:w-[214.4px]" />
-                  {/* Mobile (Figma 7037:123499): podpis do lewej, caption/medium; od lg jak desktop. */}
+                  {/* Mobile (Figma 7037:123499): caption left aligned, caption/medium; from lg as desktop. */}
                   <p className="w-full text-xs font-medium lg:text-center lg:text-base lg:font-semibold">Szkoła grafiki komputerowej</p>
                 </div>
                 <p className="text-body-md">
@@ -184,16 +186,19 @@ export default function Footer() {
                 </p>
               </div>
 
-              {/* Mobile: ikony stoją w siatce nawigacji (obok „Publishing School”), a na desktopie pod kontaktem w kolumnie About. */}
+              {/* Mobile: icons sit in the navigation grid (next to "Publishing School"), on desktop under the
+                  contact in the About column. */}
 
-              {/* Mobile: blok „Kontakt:” (podpis, e-mail, telefony), pod nim adres szkoły w body/sm. Telefon i e-mail jako linki.
-                  Desktop ma kontakt pod opisem (AboutContact), bez adresu (Figma 6655:56266). */}
+              {/* Mobile: the "Kontakt:" block (caption, e-mail, phones), with the school address below in body/sm.
+                  Phone and e-mail as links.
+                  Desktop has the contact under the description (AboutContact), without the address (Figma
+                  6655:56266). */}
               <div className="flex flex-col gap-4 lg:hidden">
                 <div>
                   <p id="footer-contact" className="flex h-6.5 items-center text-body-md">
                     Kontakt:
                   </p>
-                  {/* Figma: link-2 (pierwszy telefon) ma body/sm, pozostałe body/md. Tu wszystkie mają body/md. */}
+                  {/* Figma: link-2 (the first phone) is body/sm, the others body/md. Here all are body/md. */}
                   <ul aria-labelledby="footer-contact">
                     <li className="flex">
                       <a href={`mailto:${SEKRETARIAT_EMAIL}`} className={FOOTER_LINK_CLASS}>
@@ -209,7 +214,7 @@ export default function Footer() {
                     ))}
                   </ul>
                 </div>
-                {/* Mobile: adres w trzech wierszach jak w Figmie; od lg ulica i miasto w jednym. */}
+                {/* Mobile: the address on three lines as in Figma; from lg street and city on one. */}
                 <address className="text-body-sm not-italic">
                   <p>„Publishing School” Placówka Kształcenia Ustawicznego</p>
                   <p>

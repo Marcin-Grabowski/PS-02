@@ -40,16 +40,17 @@ const SOURCES = [
 const DEFAULT_CTA = { label: 'Sprawdź możliwe dofinansowania', href: FUNDING_PATH }
 
 /**
- * Figma: Section / Funding overview (ciemny gradient, nagłówek, cztery karty Card, przycisk
- * primary-inverse). Ten sam układ ma wariant Section / Funding overview — Dokumenty (strona O szkole:
- * inny tekst, bez przycisku), więc domyślna treść to strona główna, a podstrona podaje własną propsami:
- * `badge`, `title`, `description`, `items` (`icon`, `title`, `description` dla CardInfo) i `cta`
- * (`{ label, href }`; bez `href` przycisk jest wyłączony; `null` pomija przycisk).
- * Mobile (Figma 8522:85992): tekst do lewej, h2 30/36, karty co 16 px, przycisk na całą szerokość; od `sm` jak desktop.
- * Nazwę sekcji dla czytnika (`aria-labelledby`) daje `useId`, więc instancji może być dowolnie wiele.
- * `id` (opcjonalne) to kotwica, do której prowadzi link z zewnątrz (np. „Dofinansowanie” w stopce);
- * podaje je strona, która chce być celem linku; miejsce pod przypiętym nagłówkiem (80 px, WCAG 2.4.11)
- * zostawia scroll-padding z index.css.
+ * Figma: Section / Funding overview (dark gradient, heading, four Card cards, primary-inverse button). The Section
+ * / Funding overview — Dokumenty variant (O szkole page: different text, no button) has the same layout, so the
+ * default content is the home page and a page passes its own through props: `badge`, `title`, `description`,
+ * `items` (`icon`, `title`, `description` for CardInfo) and `cta` (`{ label, href }`; without `href` the button is
+ * disabled; `null` omits it).
+ * Mobile (Figma 8522:85992): text left aligned, h2 30/36, cards 16 px apart, full-width button; from `sm` as
+ * desktop.
+ * The section's accessible name (`aria-labelledby`) comes from `useId`, so there can be any number of instances.
+ * `id` (optional) is an anchor for links from outside (e.g. "Dofinansowanie" in the footer); the page that wants
+ * to be a link target passes it; scroll-padding from index.css leaves room below the pinned header (80 px, WCAG
+ * 2.4.11).
  */
 export default function FundingOptions({
   id,
@@ -76,7 +77,7 @@ export default function FundingOptions({
           <Badge variant="ghost" color="white">
             {badge}
           </Badge>
-          {/* Mobile: 30/36, -0.6 px (Figma Semantic=Mobile); od sm token h2 z DS. */}
+          {/* Mobile: 30/36, -0.6 px (Figma Semantic=Mobile); from sm the DS h2 token. */}
           <h2
             id={titleId}
             className="text-(length:--text-h2-mobile) leading-(--text-h2-mobile--line-height) font-semibold tracking-(--text-h2-mobile--letter-spacing) sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)"

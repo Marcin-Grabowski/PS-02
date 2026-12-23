@@ -4,11 +4,10 @@ import { GoogleRating } from '@/components/ui/google-rating.jsx'
 import { submitForm } from '@/lib/submit-form.js'
 
 /**
- * Figma: Section / Contact, type=course (nadtytuł, nagłówek z nazwą kursu, lead, Reviews / Google
- * rating i karta Contact form type=course-annual bez własnego nagłówka).
- * Padding góra 48 px, dół 96 px od lg (jak Contact na stronie głównej). id „formularz” to cel
- * ostatniego linku w CourseAnchorNav; anchor-top zostawia po przewinięciu miejsce pod nagłówkiem
- * strony i paskiem menu (112 + 48 px paddingu).
+ * Figma: Section / Contact, type=course (eyebrow, heading with the course name, lead, Reviews / Google / rating
+ * and the Contact form card type=course-annual without its own header). Padding 48 px top, 96 px bottom from lg
+ * (like Contact on the home page). The id "enrollment-form" is the target of the last link in CourseAnchorNav;
+ * anchor-top leaves room below the page header and menu bar after scrolling (112 + 48 px padding).
  */
 export default function CourseContact({ title }) {
   return (

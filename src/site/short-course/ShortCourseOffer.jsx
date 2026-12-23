@@ -3,8 +3,9 @@ import ShortCourseFaq from '@/site/short-course/ShortCourseFaq.jsx'
 import ShortCourseContact from '@/site/short-course/ShortCourseContact.jsx'
 
 /**
- * Blok „Oferta i zapisy”: cena, FAQ i sekcja kontaktu z formularzem zapisu (tytuł i terminy kursu). Zwraca fragment (bez własnego elementu),
- * a kolejność sekcji jest ta sama co linków w ShortCourseAnchorNav.
+ * The "offer and sign-up" block: price, FAQ and the contact section with the sign-up form (course title and
+ * dates). Returns a fragment (no element of its own), and the section order matches the links in
+ * ShortCourseAnchorNav.
  */
 export default function ShortCourseOffer({ course }) {
   return (

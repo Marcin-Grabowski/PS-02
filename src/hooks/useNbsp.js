@@ -15,8 +15,8 @@ function fix(root) {
 }
 
 /**
- * Jedno miejsce na twarde spacje w całym serwisie (treść z JSX i z plików danych): przetwarza węzły tekstowe
- * przy starcie i po każdej zmianie DOM. React porównuje własne wartości, więc nie nadpisuje poprawionych tekstów.
+ * The single place for non-breaking spaces across the site (content from JSX and data files): processes text nodes
+ * on start and after every DOM change. React compares its own values, so it does not overwrite the corrected text.
  */
 export function useNbsp() {
   useEffect(() => {

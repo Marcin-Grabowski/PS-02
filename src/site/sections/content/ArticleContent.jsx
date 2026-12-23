@@ -3,11 +3,12 @@ import ArticleShare from '@/site/sections/content/ArticleShare.jsx'
 import ArticleToc from '@/site/sections/content/ArticleToc.jsx'
 
 /**
- * Treść artykułu w układzie bloku „Blog content” (Creative Tim): wąska kolumna z obrazem, wstępem, śródtytułami h2
- * z akapitami i paskiem tagów i udostępniania na dole (ArticleShare); od `lg` po prawej spis treści (ArticleToc).
- * Styl z lokalnych tokenów: kolumna z tekstem zajmuje całą szerokość obok spisu (80 px odstępu), tekst body/md, śródtytuły h4 (od `sm` h3).
- * - `image` i `imageAlt` (pusty, gdy obraz jest ozdobą); `intro`: akapity bez nagłówka;
- * - `sections`: lista { title, paragraphs }; `tags`: opcjonalna lista napisów.
+ * Article body laid out like the "Blog content" block (Creative Tim): a narrow column with the image, intro, h2
+ * subheadings with paragraphs, and a tags and sharing bar at the bottom (ArticleShare); from `lg` a table of
+ * contents on the right (ArticleToc). Styled with local tokens: the text column takes the whole width next to the
+ * contents (80 px gap), text body/md, subheadings h4 (h3 from `sm`).
+ * - `image` and `imageAlt` (empty when the image is decorative); `intro`: paragraphs without a heading;
+ * - `sections`: a list of { title, paragraphs }; `tags`: optional list of strings.
  */
 export default function ArticleContent({ image, imageAlt, intro, sections, tags }) {
   return (

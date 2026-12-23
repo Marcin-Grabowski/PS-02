@@ -8,8 +8,8 @@ import { SHORT_COURSE_CATEGORIES } from '@/site/short-courses.js'
 import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 
 /**
- * Nagłówek artykułu (jedyny h1 strony): powrót do bloga, plakietka działu, tytuł, autor, data i czas czytania.
- * Stoi w tej samej kolumnie (do 768 px, przy lewej krawędzi kontenera) co treść (ArticleContent).
+ * Article header (the page's only h1): back to the blog, department badge, title, author, date and reading time.
+ * Sits in the same column (up to 768 px, at the left edge of the container) as the body (ArticleContent).
  */
 export default function ArticleHeader({ title, category, author, date, readMinutes }) {
   return (

@@ -11,10 +11,10 @@ const FILTERS = [{ label: 'Wszystkie' }, ...CATEGORY_FILTERS]
 const WORKS = GRADUATE_WORKS.map((work) => ({ ...work, course: SHORT_COURSE_CATEGORIES[work.category] }))
 
 /**
- * Figma: Section / List / Gallery (8433:56046): filtry po obszarze, po 6 kart, „Pokaż więcej” odsłania
- * wszystkie, „Pokaż mniej” zwija. Kliknięcie karty otwiera podgląd (GalleryLightbox); jak w prototypie
- * przewija on wszystkie prace, niezależnie od wybranego filtra.
- * h2 widzi tylko czytnik ekranu (WCAG 1.3.1 A). `id` pozwala linkować do sekcji.
+ * Figma: Section / List / Gallery (8433:56046): field filters, 6 cards at a time, "Pokaż więcej" reveals all,
+ * "Pokaż mniej" collapses. Clicking a card opens the preview (GalleryLightbox); as in the prototype, it pages
+ * through all works regardless of the selected filter. The h2 is for screen readers only (WCAG 1.3.1 A). `id`
+ * allows linking to the section.
  */
 export default function GraduateWorkSection() {
   const titleId = useId()

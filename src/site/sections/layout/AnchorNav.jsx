@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 
-// Przypięty nagłówek (80 px) i ten pasek (56 px) zasłaniają górne 136 px ekranu. „Bieżąca sekcja” to
-// pierwsza z listy, która sięga pasa między dolną krawędzią paska a środkiem ekranu.
+// The pinned header (80 px) and this bar (56 px) cover the top 136 px of the screen. The "current section" is the
+// first on the list that reaches the band between the bottom edge of the bar and the middle of the screen.
 const COVERED_TOP = 136
 
-// Figma: Anchor Nav / Link. default, hover (semibold, kolor link-hover), active (kolor link-hover) i focus
-// (obwódka 2 px color/ring, wewnątrz linku, bo menu przewija się poziomo i przycina to, co wystaje).
-// Stan disabled dojdzie razem z sekcją, która go użyje. Szerokość linku daje niewidoczna kopia napisu
-// w wadze regular (`before`), a widoczny napis jest wyśrodkowany nad nią, więc pogrubienie na hover
-// nie przesuwa sąsiednich linków.
+// Figma: Anchor Nav / Link. default, hover (semibold, link-hover color), active (link-hover color) and focus (2 px
+// color/ring outline, inside the link, because the menu scrolls horizontally and clips what sticks out). A disabled
+// state will come with the section that uses it. The link width comes from an invisible copy of the label in regular
+// weight (`before`), and the visible label is centered over it, so bolding on hover does not move the neighboring
+// links.
 const LINK_CLASS = cn(
   'relative flex items-center rounded-sm px-3 py-4 text-body-md whitespace-nowrap transition-colors',
   'before:invisible before:content-[attr(data-label)]',
@@ -18,18 +18,18 @@ const LINK_CLASS = cn(
 )
 
 /**
- * Figma: Section / Anchor nav (Anchor Nav: pasek 56 px na pełną szerokość, tło strony, dolna linia
- * color/border/default i cień shadow/sm, linki body/md/regular, odstęp między napisami 24 px, pasek 16 px nad i pod). Linki leżą w kontenerze strony
- * (max 1280 px, wyśrodkowanym, z marginesem 20 / 40 / 80 px), a pierwszy napis zaczyna się na jego lewej
- * krawędzi. Pole kliknięcia linku jest większe od napisu (12 × 16 px wokół), żeby miało 56 px wysokości.
- * `items` to lista { id, label }: `id` to id sekcji na stronie, do której link przewija.
- * - Pasek jest przyklejony pod stałym nagłówkiem (sticky top-20), więc musi być bezpośrednim dzieckiem
- *   <main>. 80 px „odstępu u góry” z Figmy to zapas pod nagłówek w prototypie, tu załatwia go top-20.
- * - Od `lg` pasek leży na górnym paddingu następnej sekcji (-mb-14), tak jak w Figmie, gdzie sekcje po
- *   nim mają padding/section/y-under-nav (160 px). Następna sekcja musi więc mieć u góry co najmniej 56 px.
- * - Linki, do których nie ma jeszcze sekcji o danym id, nic nie robią (adres dostaje tylko #id).
- * - Gdy linki nie mieszczą się w szerokości, menu przewija się poziomo.
- * - Na mobile (poniżej `sm`) menu jest ukryte.
+ * Figma: Section / Anchor nav (Anchor Nav: a 56 px full-width bar, page background, color/border/default bottom
+ * line and shadow/sm, body/md/regular links, 24 px between labels, 16 px of bar above and below). The links sit in
+ * the page container (max 1280 px, centered, with 20 / 40 / 80 px margins), and the first label starts at its left
+ * edge. A link's click area is larger than the label (12 × 16 px around), to make it 56 px high.
+ * `items` is a list of { id, label }: `id` is the id of the section on the page that the link scrolls to.
+ * - The bar sticks below the fixed header (sticky top-20), so it must be a direct child of <main>. The 80 px "top
+ *   spacing" in Figma is room for the header in the prototype; here top-20 handles it.
+ * - From `lg` the bar lies on the top padding of the next section (-mb-14), as in Figma, where sections after it
+ *   have padding/section/y-under-nav (160 px). So the next section must have at least 56 px on top.
+ * - Links with no section of that id yet do nothing (the URL just gets #id).
+ * - When the links do not fit the width, the menu scrolls horizontally.
+ * - On mobile (below `sm`) the menu is hidden.
  */
 export default function AnchorNav({ items }) {
   const [activeId, setActiveId] = useState(null)

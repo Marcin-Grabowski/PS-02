@@ -4,9 +4,10 @@ import { Icon } from '@/components/ui/icon.jsx'
 import { Wrapper } from '@/components/ui/wrapper.jsx'
 
 /**
- * Tło karty zależy od tła sekcji (nazwy z Figmy): grey na białej, white na szarej, on-gradient na
- * ciemnej; outline to karta z ramką bez tła (Media split). Mimo nazw grey to biała karta z cieniem shadow/sm (color/bg/card), a white to
- * color/bg/background (#fafafa, token page), bez cienia.
+ * The card background depends on the section background (names from Figma): grey on white, white on grey,
+ * on-gradient on dark; outline is a bordered card with no background (Media split). Despite the names, grey is a
+ * white card with shadow/sm (color/bg/card), and white is color/bg/background (#fafafa, the page token), without a
+ * shadow.
  */
 const cardStatVariants = cva('flex items-center gap-3 rounded-2xl p-3', {
   variants: {
@@ -14,10 +15,11 @@ const cardStatVariants = cva('flex items-center gap-3 rounded-2xl p-3', {
       grey: 'bg-card text-foreground shadow-sm',
       white: 'bg-page text-foreground',
       'on-gradient': 'bg-on-gradient text-white',
-      // Figma (Media split, content=cards): karta bez tła i cienia, z ramką 1 px, Wrapper sm i tekst body/sm.
+      // Figma (Media split, content=cards): card with no background or shadow, 1 px border, Wrapper sm and body/sm
+      // text.
       outline: 'rounded-xl border border-border p-4 text-foreground',
-      // Figma (Media split: Czego się nauczysz, Ścieżki zawodowe): bez ramki i paddingu (sam Wrapper sm i tekst).
-      // Mobile: karta 72 px (radius xl, padding 16, białe tło bez cienia), jak w Figmie 8532:4417.
+      // Figma (Media split: Czego się nauczysz, Ścieżki zawodowe): no border or padding (just the Wrapper sm and
+      // text). Mobile: 72 px card (radius xl, padding 16, white background, no shadow), as in Figma 8532:4417.
       plain: 'p-0 text-foreground max-sm:rounded-xl max-sm:bg-card max-sm:p-4',
     },
   },
@@ -27,13 +29,13 @@ const cardStatVariants = cva('flex items-center gap-3 rounded-2xl p-3', {
 })
 
 /**
- * Karta z jednym faktem o szkole (np. „28 lat” + „Uczymy grafiki od 1998 roku”). W Figmie ten
- * komponent nazywa się Card / Highlight: ikona w Wrapperze (soft, brand, md) i dwa wiersze tekstu
- * (body/md/semibold + caption/regular). `icon` to adres pliku SVG (`iconSize` w px, domyślnie 24, np.
- * 32 dla ikon narysowanych na 32 px, jak globe); bez niego karta nie ma ikony. `category` to kolor
- * Wrappera: brand (domyślnie) albo kategoria kursu (grafika-3d, dtp-i-druk, web-i-ux,
- * grafika-i-marketing). `compactOnMobile` daje na mobile wariant „Card / Highlight - mobile” z Figmy (Wrapper 40 px,
- * karta 64 px). Szerokość wyznacza rodzic (w Figmie karta ma domyślnie 240 px).
+ * A card with one fact about the school (e.g. "28 lat" + "Uczymy grafiki od 1998 roku"). In Figma this component
+ * is called Card / Highlight: an icon in a Wrapper (soft, brand, md) and two lines of text (body/md/semibold +
+ * caption/regular). `icon` is an SVG file URL (`iconSize` in px, default 24, e.g. 32 for icons drawn at 32 px,
+ * like globe); without it the card has no icon. `category` is the Wrapper color: brand (default) or a course
+ * category (grafika-3d, dtp-i-druk, web-i-ux, grafika-i-marketing). `compactOnMobile` gives the "Card / Highlight
+ * - mobile" variant from Figma on mobile (40 px Wrapper, 64 px card). The parent sets the width (in Figma the card
+ * is 240 px by default).
  */
 export function CardStat({
   background,

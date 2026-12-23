@@ -5,7 +5,7 @@ import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  // host: true = nasłuch po IPv4 i IPv6, żeby Safari (które dla localhost próbuje najpierw ::1) widziało serwer.
+  // host: true = listen on IPv4 and IPv6, so Safari (which tries ::1 first for localhost) sees the server.
   server: { host: true },
   resolve: {
     alias: {

@@ -1,5 +1,6 @@
-// Zdjęcie z Figmy (media/classroom-coding-lecture, unsplash:MWdcDtDTq9E) to podgląd Unsplash+ ze znakiem wodnym, więc tymczasowo
-// stoi tu zdjęcie sali, które już jest w repo. Do podmiany, gdy będzie licencja albo inne zdjęcie.
+// The image from Figma (media/classroom-coding-lecture, unsplash:MWdcDtDTq9E) is an Unsplash+ preview with a
+// watermark, so for now a classroom photo already in the repo stands here. To be replaced once there is a license or
+// another image.
 import lectureImage from '@/assets/admissions/people-classroom-lecture.jpg'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 import { ABOUT_PATH } from '@/site/routes.js'
@@ -12,11 +13,12 @@ const ITEMS = [
 ]
 
 /**
- * Figma: Section / School introduction na podstronie Dofinansowanie (Section / Media split, media=left,
- * content=list). Plakietka w makiecie to „Default” (tekst zastępczy), więc „Publishing School”.
+ * Figma: Section / School introduction on the Dofinansowanie page (Section / Media split, media=left,
+ * content=list). The badge in the mockup is "Default" (placeholder text), so "Publishing School".
  *
- * Do potwierdzenia ze szkołą przed publikacją: opis (z Figmy) powołuje się na RIS, a według Zielonej Linii
- * (stan na 10.12.2025) od 2026 r. jego rolę przejmuje Baza Usług Rozwojowych (BUR). Obecny stan niesprawdzony.
+ * To confirm with the school before publishing: the description (from Figma) refers to RIS, and according to
+ * Zielona Linia (as of 10.12.2025) the Baza Usług Rozwojowych (BUR) takes over its role from 2026. Current status
+ * not checked.
  */
 export default function SchoolRegisters() {
   return (

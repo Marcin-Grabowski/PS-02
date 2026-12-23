@@ -6,16 +6,16 @@ import contentCopyIcon from '@/assets/icons/content-copy.svg'
 import facebookIcon from '@/assets/images/facebook.svg'
 import linkedinGlyph from '@/assets/images/linkedin-glyph.svg'
 
-// Link do okna udostępniania serwisu: zwykły odnośnik, bez skryptów i ciasteczek serwisu na naszej stronie.
+// Link to the service's share window: a plain link, without that service's scripts or cookies on our page.
 const FACEBOOK_SHARE = 'https://www.facebook.com/sharer/sharer.php?u='
 const LINKEDIN_SHARE = 'https://www.linkedin.com/sharing/share-offsite/?url='
 const LINK_CLASS =
   'flex size-11 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring'
 
 /**
- * Pasek pod artykułem: tagi po lewej (tylko gdy artykuł je ma, `tags`), po prawej „Kopiuj link” i udostępnianie
- * na Facebooku i LinkedInie (ikony jak w stopce, cel dotykowy 44 px). Po skopiowaniu napis przycisku zmienia się
- * na „Skopiowano”, a czytnik ekranu dostaje komunikat (role="status").
+ * Bar under the article: tags on the left (only when the article has them, `tags`), "Kopiuj link" and Facebook and
+ * LinkedIn sharing on the right (icons as in the footer, 44 px touch target). After copying, the button label
+ * changes to "Skopiowano" and screen readers get a message (role="status").
  */
 export default function ArticleShare({ tags = [] }) {
   const [copied, setCopied] = useState(false)
@@ -32,7 +32,7 @@ export default function ArticleShare({ tags = [] }) {
       await navigator.clipboard.writeText(window.location.href)
       setCopied(true)
     } catch {
-      // Bez uprawnień do schowka przycisk nic nie zmienia; adres jest w pasku przeglądarki.
+      // Without clipboard permission the button changes nothing; the URL is in the browser's address bar.
     }
   }
 

@@ -9,13 +9,14 @@ import { ADDRESS, DIRECTOR_EMAIL, MAPS_URL, PHONES, SEKRETARIAT_EMAIL } from '@/
 import { submitForm } from '@/lib/submit-form.js'
 import { cn } from '@/lib/utils'
 
-// Treść z Figmy.
+// Copy from Figma.
 const BADGE = 'Odpowiadamy codziennie od 9:00 do 20:00'
 const LEAD = 'Zadzwoń, napisz albo przyjdź do szkoły w Krakowie. Wybierz sposób, który Ci odpowiada.'
 
-// Figma: contact-list, grupy z ikoną i nazwą. Sekretariat i Dyrektor mają ten sam telefon szkoły (+48 12 411 65 66)
-// i własny e-mail, drugi numer (komórkowy) jest w stopce i formularzu, ale nie w tej liście. Wiersz to tekst albo link: { label, href? }; `muted` to szary
-// tekst wierszy (grupa z adresem); `link` to osobny link pod wierszami ({ label, href }, nowa karta).
+// Figma: contact-list, groups with an icon and name. Sekretariat and Dyrektor share the school phone (+48 12 411 65
+// 66) and have their own e-mail; the second (mobile) number is in the footer and the form, but not in this list. A row
+// is text or a link: { label, href? }; `muted` is grey row text (the address group); `link` is a separate link below
+// the rows ({ label, href }, new tab).
 const SCHOOL_PHONE = PHONES.find(({ href }) => href === 'tel:+48124116566')
 
 const CONTACTS = [
@@ -38,15 +39,15 @@ const CONTACTS = [
   },
 ]
 
-// Link tertiary (jak w stopce) w kolorze tekstu wiersza. Wiersz ma 24 px, więc dwa linki jeden pod drugim mają
-// wystarczający cel (WCAG 2.5.8), a długi adres łamie się na wąskim ekranie (1.4.10). select-text znosi
-// select-none z Button, żeby numer i adres dało się zaznaczyć i skopiować.
+// Link tertiary (as in the footer) in the row's text color. A row is 24 px, so two links one under the other have a
+// big enough target (WCAG 2.5.8), and a long address breaks on a narrow screen (1.4.10). select-text undoes Button's
+// select-none, so the number and address can be selected and copied.
 const LINK_CLASS = cn(
   buttonVariants({ variant: 'tertiary', size: 'link' }),
   'h-auto min-h-6 pb-0 max-sm:min-h-11 text-left whitespace-normal wrap-anywhere text-inherit select-text',
 )
 
-/** Na wąskim ekranie adres e-mail łamie się po „@”, a nie w środku domeny. */
+/** On a narrow screen an e-mail address breaks after "@", not in the middle of the domain. */
 function breakAfterAt(text) {
   const [user, domain] = text.split('@')
   if (!domain) return text
@@ -61,7 +62,7 @@ function breakAfterAt(text) {
 function ContactItem({ icon, title, lines, muted = false, link }) {
   return (
     <li className="flex flex-col gap-2">
-      {/* Figma: Art-icon type=base (sama ikona 32 px w kolorze marki) i nazwa grupy. */}
+      {/* Figma: Art-icon type=base (a lone 32 px icon in the brand color) and the group name. */}
       <p className="flex items-center gap-2 text-foreground">
         <Icon src={icon} size={32} className="text-icon-brand" />
         {title}
@@ -71,7 +72,7 @@ function ContactItem({ icon, title, lines, muted = false, link }) {
           <p key={label}>
             {href ? (
               <a href={href} className={LINK_CLASS}>
-                {/* span: link jest inline-flex, więc bez niego części adresu byłyby osobnymi kolumnami. */}
+                {/* span: the link is inline-flex, so without it the address parts would be separate columns. */}
                 <span>{breakAfterAt(label)}</span>
               </a>
             ) : (
@@ -97,19 +98,21 @@ function ContactItem({ icon, title, lines, muted = false, link }) {
 }
 
 /**
- * Figma: Section / Hero na podstronie Kontakt (7624:56092): po lewej plakietka, nagłówek, lead i dane
- * kontaktowe, po prawej karta Contact form type=general. Poniżej `lg` kolumny stoją jedna pod drugą.
- * Okruszki ma osobna sekcja PageBreadcrumb, dlatego sekcja nie ma pt. id „contact” to cel przycisków
- * z kolejnych sekcji strony.
+ * Figma: Section / Hero on the Kontakt page (7624:56092): badge, heading, lead and contact details on the left,
+ * the Contact form card type=general on the right. Below `lg` the columns stack.
+ * Breadcrumbs are a separate PageBreadcrumb section, so the section has no pt. The id "contact" is the target of
+ * buttons in later sections of the page.
  */
 export default function ContactHero() {
   return (
     <section aria-labelledby="contact-hero-title" className="section-gutter flex flex-col items-center pb-12">
       <div className="section-container grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
-        {/* Figma (contact-info): padding 16 px góra i dół, 32 px od karty formularza, gdy kolumny stoją obok siebie. */}
+        {/* Figma (contact-info): 16 px top and bottom padding, 32 px from the form card when the columns are side
+            by side. */}
         <div className="flex min-w-0 flex-col gap-8 lg:py-4 lg:pr-8">
           <div className="flex flex-col items-start gap-4">
-            {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
+            {/* whitespace-normal: at 320 px the long badge wraps its text instead of pushing the page (WCAG
+                1.4.10). */}
             <Badge variant="ghost" color="neutral" className="whitespace-normal">
               {BADGE}
             </Badge>

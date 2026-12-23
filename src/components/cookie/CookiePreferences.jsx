@@ -4,7 +4,7 @@ import { cookieDialog } from '@/components/cookie/cookie-dialog.js'
 import { Button } from '@/components/ui/button.jsx'
 import { Switch } from '@/components/ui/switch.jsx'
 
-/** Jedna kategoria: nazwa, opis i przełącznik. */
+/** A single category: name, description and switch. */
 function CookieCategory({ title, description, ...switchProps }) {
   const id = useId()
   return (
@@ -22,7 +22,7 @@ function CookieCategory({ title, description, ...switchProps }) {
   )
 }
 
-/** Okno ustawień cookies. Otwiera je każdy <Dialog.Trigger handle={cookieDialog}>. */
+/** Cookie settings dialog. Opened by any <Dialog.Trigger handle={cookieDialog}>. */
 export default function CookiePreferences({ onSave, finalFocus }) {
   return (
     <Dialog.Root handle={cookieDialog}>

@@ -7,12 +7,12 @@ const ITEMS = [
 ]
 
 /**
- * Figma: Section / Awards (Section / Media split, media=left, content=list). Zamiast zdjęcia jest logo
- * Orły Edukacji (media/awards-orly-edukacji) na ciemnym tle #1f1d1e (w Figmie literał, bez zmiennej).
- * Logo ma 360 × 242 px w ramce 624 × 468 z odsunięciem 104 / 115 / 122 / 149 px (góra / prawo / dół /
- * lewo), tu w procentach szerokości ramki, żeby układ skalował się razem z kolumną. Logo jest ozdobne
- * (alt pusty), bo nazwa nagrody jest w nagłówku i na liście. Plakietka w Figmie ma tekst zastępczy
- * „Default”, więc jako etykieta jest „Nagrody”. Kolumna z tekstem ma tu padding 32 px, nie 24 px.
+ * Figma: Section / Awards (Section / Media split, media=left, content=list). Instead of a photo there is the Orły
+ * Edukacji logo (media/awards-orly-edukacji) on a dark #1f1d1e background (a literal in Figma, no variable). The
+ * logo is 360 × 242 px in a 624 × 468 box, inset 104 / 115 / 122 / 149 px (top / right / bottom / left), expressed
+ * here as percentages of the box width, so the layout scales with the column. The logo is decorative (empty alt),
+ * because the award name is in the heading and the list. In Figma the badge has the placeholder text "Default", so
+ * the label is "Nagrody". The text column has 32 px padding here, not 24 px.
  */
 export default function Awards() {
   return (

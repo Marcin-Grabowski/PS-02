@@ -9,21 +9,22 @@ import { cn } from '@/lib/utils'
 import { ENROLLMENT_BADGE } from '@/site/enrollment.js'
 
 /**
- * Figma: Section / Hero (Centered logos / Centered trust), jedna sekcja dla podstron Rekrutacja, Kursy
- * krótkie, Dofinansowanie, Galeria i Blog: okruszki, plakietka, nagłówek, lead, przyciski, blok dowodu,
- * rejestry i ocena Google. Jak ramka Viewport w makiecie, od `sm` wypełnia cały ekran.
+ * Figma: Section / Hero (Centered logos / Centered trust), one section for the Rekrutacja, Kursy krótkie,
+ * Dofinansowanie, Galeria and Blog pages: breadcrumbs, badge, heading, lead, buttons, proof block, registers and
+ * Google rating. Like the Viewport frame in the mockup, from `sm` it fills the whole screen.
  *
- * `fitContent` (Lista kursów, Galeria, Blog) nie wypełnia całego ekranu i od `sm` nie ma oceny Google. Od `lg`
- * hero ma tyle wysokości, żeby zakładki listy (48 px + padding sekcji 2 × 32 px = 112 px) stały przy dolnej
- * krawędzi pierwszego ekranu, a karty zaczynały się pod nim.
+ * `fitContent` (course list, Galeria, Blog) does not fill the screen and has no Google rating from `sm`. From `lg`
+ * the hero is just tall enough for the list tabs (48 px + 2 × 32 px section padding = 112 px) to sit at the bottom
+ * edge of the first screen, with the cards starting below it.
  *
- * Poniżej `sm` (Figma 9193:34819) treść jest wyrównana do lewej, rejestry stoją w kolumnie, pod nimi ocena Google,
- * a padding dolny to 48 px.
+ * Below `sm` (Figma 9193:34819) the content is left aligned, the registers are in a column with the Google rating
+ * below, and the bottom padding is 48 px.
  *
- * `actions` (show-buttons) to przyciski, `proof` (show-proof) to blok nad rejestrami, np. kafelki programów.
- * `badge` (plakietka nad nagłówkiem) domyślnie to plakietka naboru; podstrona może podać krótszą, gdy nagłówek mówi to samo.
- * `contentClassName` (plakietka z tekstem), `proofClassName` i `ratingClassName` nadpisują to, czym dana
- * strona różni się od pozostałych.
+ * `actions` (show-buttons) are the buttons, `proof` (show-proof) is the block above the registers, e.g. program
+ * tiles. `badge` (above the heading) is the enrollment badge by default; a page can pass a shorter one when the
+ * heading says the same.
+ * `contentClassName` (badge with text), `proofClassName` and `ratingClassName` override what makes a given page
+ * different from the others.
  */
 export default function CenteredHero({
   id,
@@ -47,26 +48,29 @@ export default function CenteredHero({
 
   return (
     <div className={cn('flex flex-col', fitContent ? 'lg:min-h-[calc(100svh-7rem)]' : 'sm:min-h-svh')}>
-      {/* Figma: 96 px nad okruszkami, 56 px pod nimi (domyślny odstęp PageBreadcrumb): plakietka zaczyna się 152 px od góry na każdej stronie z tym hero. */}
+      {/* Figma: 96 px above the breadcrumbs, 56 px below them (the PageBreadcrumb default): the badge starts 152
+          px from the top on every page with this hero. */}
       <PageBreadcrumb items={breadcrumb} className="lg:pt-24" />
       <section
         aria-labelledby={id}
         className={cn('section-gutter flex flex-1 flex-col items-center pb-16 max-sm:pb-12', !fitContent && 'lg:pb-24')}
       >
         <div className="section-container flex flex-col items-center gap-8">
-          {/* Bez dodatkowego odstępu nad plakietką: górny odstęp jest wspólny i pochodzi z PageBreadcrumb. */}
+          {/* No extra space above the badge: the top spacing is shared and comes from PageBreadcrumb. */}
           <div
             className={cn(
               'flex w-full max-w-210.5 flex-col items-center gap-6 text-center max-sm:items-start max-sm:text-left',
               contentClassName,
             )}
           >
-            {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
+            {/* whitespace-normal: at 320 px the long badge wraps its text instead of pushing the page (WCAG
+                1.4.10). */}
             <Badge variant="ghost" color="neutral" className="whitespace-normal">
               {badge}
             </Badge>
             <div className="flex w-full flex-col items-center gap-4 max-sm:items-start">
-              {/* hyphens-auto + wrap-break-word: przy 320 px długi wyraz się dzieli, a nie wypycha strony (WCAG 1.4.10). */}
+              {/* hyphens-auto + wrap-break-word: at 320 px a long word is hyphenated instead of pushing the page
+                  (WCAG 1.4.10). */}
               <h1 id={id} className="text-h1 text-foreground hyphens-auto wrap-break-word max-sm:hyphens-manual sm:text-balance max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)">
                 {title}
               </h1>
@@ -88,7 +92,8 @@ export default function CenteredHero({
             )}
           >
             {proof}
-            {/* Figma ma stałą wysokość 24 px z overflow-clip; tu jej nie ma, żeby zawinięty wiersz się nie ucinał. */}
+            {/* Figma has a fixed 24 px height with overflow-clip; here there is none, so a wrapped line is not cut
+                off. */}
             <ul
               aria-label="Uprawnienia szkoły"
               className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 max-sm:flex-col max-sm:items-start max-sm:gap-y-2"

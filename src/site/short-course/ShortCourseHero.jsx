@@ -10,10 +10,10 @@ const PHONE = PHONES[0]
 const IMAGE_SIZE = { width: '1437', height: '958' }
 
 /**
- * Figma: Section / Hero (wariant kursu krótkiego): badge z terminami, nagłówek, lead, cena, przyciski,
- * telefon i zdjęcie; dane kursu (terminy, cena, zdjęcie) pochodzą z short-course-content.js. Układ (kolumna treści i zdjęcie) jest w SplitHero, a okruszki to osobna sekcja PageBreadcrumb. Przyciski prowadzą do
- * kotwic #enrollment-form i #program, których na tej podstronie jeszcze nie ma (tak samo jak w Figmie,
- * gdzie scrollują do sekcji poniżej).
+ * Figma: Section / Hero (short course variant): badge with dates, heading, lead, price, buttons, phone and image;
+ * course data (dates, price, image) comes from short-course-content.js. The layout (content column and image) is
+ * in SplitHero, and breadcrumbs are a separate PageBreadcrumb section. The buttons lead to the anchors
+ * #enrollment-form and #program further down the page (as in Figma, where they scroll to the sections below).
  */
 export default function ShortCourseHero({ course }) {
   const { title, lead, dates, deadline, price, images } = course
@@ -36,7 +36,7 @@ export default function ShortCourseHero({ course }) {
       }
     >
       <div className="flex flex-col items-start">
-        {/* Mobile: cena 30/36 (Figma 7051:21765); od sm token h2. */}
+        {/* Mobile: price 30/36 (Figma 7051:21765); from sm the h2 token. */}
         <p className="text-(length:--text-h2-mobile) leading-(--text-h2-mobile--line-height) font-semibold tracking-(--text-h2-mobile--letter-spacing) text-brand sm:text-h2 sm:leading-(--text-h2--line-height) sm:tracking-(--text-h2--letter-spacing)">{price.total}</p>
         <p className="text-body-md text-neutral-500">{price.unit}, za cały kurs</p>
       </div>

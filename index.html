@@ -2,7 +2,7 @@
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
-    <!-- Favicon: public/favicon.ico (32×32) i PNG; apple-touch-icon 180×180; ikona 192×192 w site.webmanifest. -->
+    <!-- Favicon: public/favicon.ico (32×32) and PNG; apple-touch-icon 180×180; 192×192 icon in site.webmanifest. -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#b04090" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kursy grafiki komputerowej w Krakowie | Publishing School</title>
-    <!-- BETA - usunąć przy wydaniu produkcyjnym (issue #5) -->
+    <!-- BETA - remove for the production release (issue #5) -->
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content="Kursy grafiki komputerowej online i w Krakowie: roczne od podstaw do portfolio i krótkie z jednego programu. Zajęcia na żywo z praktykami." />
     <meta property="og:type" content="website" />
@@ -19,15 +19,15 @@
     <meta property="og:title" content="Kursy grafiki komputerowej w Krakowie | Publishing School" />
     <meta property="og:description" content="Kursy grafiki komputerowej online i w Krakowie: roczne od podstaw do portfolio i krótkie z jednego programu. Zajęcia na żywo z praktykami." />
     <meta property="og:url" content="https://psone-mocha.vercel.app/" />
-    <!-- Podgląd linku: public/og-image.jpg (1200×630). -->
+    <!-- Link preview: public/og-image.jpg (1200×630). -->
     <meta property="og:image" content="https://psone-mocha.vercel.app/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Publishing School — szkoła grafiki komputerowej" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- Dane strukturalne (schema.org). Kontakt i profile jak w src/lib/contact.js i Footer.jsx; adresy od SITE_URL
-         (build to sprawdza). Bez ocen i opinii: te w serwisie są zastępcze. -->
+    <!-- Structured data (schema.org). Contact details and profiles as in src/lib/contact.js and Footer.jsx; URLs
+         start with SITE_URL (the build checks this). No ratings or reviews: the ones on the site are placeholders. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

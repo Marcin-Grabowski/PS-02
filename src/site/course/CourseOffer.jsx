@@ -4,8 +4,8 @@ import CourseEnrollment from '@/site/course/CourseEnrollment.jsx'
 import CourseContact from '@/site/course/CourseContact.jsx'
 
 /**
- * Blok „Oferta i zapisy”: cena, FAQ, jak się zapisać i formularz. Zwraca fragment (bez własnego
- * elementu), a kolejność sekcji jest ta sama co linków w CourseAnchorNav.
+ * The "offer and sign-up" block: price, FAQ, how to sign up and the form. Returns a fragment (no element of its
+ * own), and the section order matches the links in CourseAnchorNav.
  */
 export default function CourseOffer({ title, category, includes, beginnerAnswer }) {
   return (

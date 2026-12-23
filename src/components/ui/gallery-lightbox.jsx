@@ -5,24 +5,23 @@ import { Button } from '@/components/ui/button.jsx'
 import { Icon } from '@/components/ui/icon.jsx'
 import { cn } from '@/lib/utils'
 
-// Button Icon secondary (48 px) na przyciemnieniu: jasne tło z Figmy pod konturem.
+// Button Icon secondary (48 px) on the dimmed backdrop: the light background from Figma under the outline.
 const CONTROL_CLASS = 'w-12 bg-background px-0 aria-disabled:opacity-40'
-// Prototyp: podgląd pojawia się przez przenikanie, 200 ms ease-out.
+// Prototype: the preview fades in, 200 ms ease-out.
 const FADE_CLASS =
   'transition-opacity duration-200 ease-out data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 motion-reduce:transition-none'
 
 /**
- * Figma: Gallery / Lightbox (7721:19075 desktop, 7721:19122 mobile): karta z podpisem (autor, obszar) i
- * zdjęciem wypełniającym podgląd, pod nią paginacja ‹ 1 / 16 ›. Zamyka kliknięcie w tło i Escape;
- * strzałki na klawiaturze przewijają. Przycisk „Zamknij” widać tylko po wejściu na niego klawiaturą
- * (makieta go nie ma). Koloru przyciemnienia w kodzie z Figmy nie ma: czerń 80%, żeby biały licznik
- * był czytelny.
- * - `items` to [{ image, alt, author, course }];
- * - `index` to numer otwartej pozycji, `null` zamyka; `onIndexChange(n | null)`.
+ * Figma: Gallery / Lightbox (7721:19075 desktop, 7721:19122 mobile): a card with a caption (author, field) and a
+ * photo filling the preview, with ‹ 1 / 16 › pagination below. Clicking the backdrop or pressing Escape closes it;
+ * keyboard arrows page through. The "Zamknij" button is visible only when reached by keyboard (the mockup has
+ * none). The Figma code has no backdrop color: 80% black, so the white counter is readable.
+ * - `items` is [{ image, alt, author, course }];
+ * - `index` is the number of the open item, `null` closes; `onIndexChange(n | null)`.
  */
 export function GalleryLightbox({ items, index, onIndexChange }) {
   const popupRef = useRef(null)
-  // Ostatnia otwarta pozycja zostaje w treści na czas zamykania.
+  // The last open item stays in the content while closing.
   const lastIndex = useRef(0)
   if (index !== null) lastIndex.current = index
   const current = index ?? lastIndex.current
@@ -41,7 +40,7 @@ export function GalleryLightbox({ items, index, onIndexChange }) {
     <Dialog.Root open={index !== null} onOpenChange={(open) => !open && onIndexChange(null)}>
       <Dialog.Portal>
         <Dialog.Backdrop className={cn('fixed inset-0 z-60 bg-black/80', FADE_CLASS)} />
-        {/* pointer-events-none: kliknięcie obok karty i przycisków trafia w tło i zamyka. */}
+        {/* pointer-events-none: clicks beside the card and buttons reach the backdrop and close it. */}
         <Dialog.Popup
           ref={popupRef}
           initialFocus={popupRef}

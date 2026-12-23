@@ -18,7 +18,7 @@ const BANK = [
   { label: 'SWIFT/BIC:', value: 'WBKPPLPP' },
 ]
 
-/** Karta z Figmy (Card / …): biała, z cieniem shadow/sm, tytuł body/md/semibold. Karty w rzędzie są równej wysokości. */
+/** Card from Figma (Card / …): white, shadow/sm, title body/md/semibold. Cards in a row are of equal height. */
 function DetailsCard({ titleId, title, children }) {
   return (
     <article
@@ -33,7 +33,7 @@ function DetailsCard({ titleId, title, children }) {
   )
 }
 
-/** Wiersze „etykieta: wartość” jako lista opisów: na mobile etykieta nad wartością, od md w jednej linii. */
+/** "Label: value" rows as a description list: on mobile the label above the value, from md on one line. */
 function DetailsList({ rows, className }) {
   return (
     <dl className={cn('flex flex-col text-body-sm', className)}>
@@ -47,7 +47,7 @@ function DetailsList({ rows, className }) {
   )
 }
 
-/** Uwaga pod treścią karty, przyklejona do dołu; ikona jest ozdobą. */
+/** Note under the card content, stuck to the bottom; the icon is decorative. */
 function Notice({ children }) {
   return (
     <p className="mt-auto flex items-start gap-2 border-t border-border pt-4 text-body-sm md:items-center">
@@ -58,8 +58,8 @@ function Notice({ children }) {
 }
 
 /**
- * Figma: Info (Default → hover): ikona content_copy, na hover w kolorze marki. Kopiuje numer konta bez spacji;
- * komunikat czyta czytnik ekranu (role=status).
+ * Figma: Info (Default → hover): content_copy icon, brand color on hover. Copies the account number without
+ * spaces; screen readers get the message (role=status).
  */
 function CopyAccountButton({ value }) {
   const [copied, setCopied] = useState(false)
@@ -92,9 +92,9 @@ function CopyAccountButton({ value }) {
 }
 
 /**
- * Figma: Section / School details (8526:98), po poprawkach WCAG (desktop 8526:45, mobile 8526:96): dwie karty
- * równej wysokości obok siebie, na mobile jedna pod drugą i bez cienia. Etykieta i wartość są w jednej linii
- * (na mobile etykieta nad wartością), numer konta ma obok przycisk kopiowania.
+ * Figma: Section / School details (8526:98), after the WCAG fixes (desktop 8526:45, mobile 8526:96): two cards of
+ * equal height side by side, stacked and without a shadow on mobile. Label and value are on one line (on mobile
+ * the label above the value), the account number has a copy button next to it.
  */
 export default function SchoolDetails() {
   return (

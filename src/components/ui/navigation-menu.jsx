@@ -6,17 +6,17 @@ import arrowUpIcon from '@/assets/icons/keyboard-arrow-up.svg'
 import { cn } from '@/lib/utils'
 
 /**
- * Nawigacja z rozwijanymi menu (shadcn navigation-menu na Base UI), dopasowana do Figmy:
- * Header / Navigation link (6176:35337) i Header / Menu panel (8993:801), prototyp: overlay otwierany najechaniem.
- * - przycisk ma wygląd linku z nagłówka (klasy przychodzą przez `className`), strzałka keyboard_arrow_down 24 px
- *   4 px od tekstu, po otwarciu keyboard_arrow_up i kolor color/text/link-hover;
- * - panel: color/bg/popover, radius/2xl 16, cień shadow/lg, 24 px pod przyciskiem (8 px pod nagłówkiem);
- *   wypełnienie panelu ustawia NavigationMenuContent;
- * - pod panelem przyciemnienie czarne 20% (overlay z prototypu); nagłówek (z-50) zostaje nad nim;
- * - `positioner(value)` zwraca props położenia dla otwartej pozycji (`value` z NavigationMenuItem), np. `anchor`
- *   (bez niego panel stoi przy przycisku) i `alignOffset`;
- * - otwiera się po najechaniu i kliknięciu; klawiaturę, Escape i przejście kursora do panelu obsługuje Base UI.
- * z-60: nad przypiętym nagłówkiem strony (z-50).
+ * Navigation with dropdown menus (shadcn navigation-menu on Base UI), matched to Figma: Header / Navigation link
+ * (6176:35337) and Header / Menu panel (8993:801), prototype: overlay opened on hover.
+ * - the trigger looks like a header link (classes come through `className`), a 24 px keyboard_arrow_down 4 px from
+ *   the text, keyboard_arrow_up and color/text/link-hover when open;
+ * - panel: color/bg/popover, radius/2xl 16, shadow/lg, 24 px below the button (8 px below the header);
+ *   NavigationMenuContent sets the panel padding;
+ * - a 20% black backdrop under the panel (overlay from the prototype); the header (z-50) stays above it;
+ * - `positioner(value)` returns positioning props for the open item (`value` from NavigationMenuItem), e.g.
+ *   `anchor` (without it the panel sits at the trigger) and `alignOffset`;
+ * - opens on hover and click; Base UI handles the keyboard, Escape and moving the cursor to the panel.
+ * z-60: above the pinned page header (z-50).
  */
 function NavigationMenu({ className, children, positioner, onValueChange, ...props }) {
   const [value, setValue] = useState(null)

@@ -27,14 +27,15 @@ import workspacePremiumIcon from '@/assets/icons/workspace-premium.svg'
 import { SHORT_COURSES_PATH, shortCoursePath } from '@/site/routes.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
-// Kursy krótkie z Figmy (List / Courses, 5299:118675), w kolejności filtra „Wszystkie”.
-// - `slug`: adres kursu i wartość `?kurs=` w formularzu; ten sam co w short-course-content.js;
-// - `date`: najbliższy termin (RRRR-MM-DD), tylko kursy z podstroną i potwierdzonym terminem; bez niego karta
-//   pokazuje „Termin do ustalenia”;
-// - `dateText`: napis na karcie zamiast daty, gdy zajęcia trwają kilka dni (`date` to pierwszy z nich, do sortowania);
-// - `hours`: godziny dydaktyczne;
-// - `href` i `linkLabel`: kurs z podstroną prowadzi do niej („Zobacz kurs”), pozostałe do formularza na liście
-//   z nazwą kursu w adresie („Zapytaj o termin”).
+// Short courses from Figma (List / Courses, 5299:118675), in the order of the "Wszystkie" filter.
+// - `slug`: course URL and the `?kurs=` value in the form; the same as in short-course-content.js;
+// - `date`: nearest date (YYYY-MM-DD), only courses with a page and a confirmed date; without it the card shows
+//   "Termin do ustalenia";
+// - `dateText`: text on the card instead of the date when the classes span several days (`date` is the first of them,
+//   for sorting);
+// - `hours`: teaching hours;
+// - `href` and `linkLabel`: a course with a page leads to it ("Zobacz kurs"), the others to the form on the list with
+//   the course name in the URL ("Zapytaj o termin").
 export const SHORT_COURSES = [
   {
     slug: 'webflow-od-podstaw',
@@ -406,7 +407,7 @@ export const SHORT_COURSES = [
   },
 ]
 
-// Działy w kolejności filtrów; nazwa jest też napisem plakietki na karcie.
+// Departments in filter order; the name is also the badge label on the card.
 export const SHORT_COURSE_CATEGORIES = {
   'dtp-i-druk': 'DTP i druk',
   'grafika-i-marketing': 'Grafika i marketing',
@@ -414,15 +415,15 @@ export const SHORT_COURSE_CATEGORIES = {
   'web-i-ux': 'Web design',
 }
 
-// Filtry po dziale (FilteredList), po jednym na dział; działają na każdej liście, której elementy mają
-// `category` (kursy krótkie, kadra).
+// Department filters (FilteredList), one per department; they work on any list whose items have a `category` (short
+// courses, staff).
 export const CATEGORY_FILTERS = Object.entries(SHORT_COURSE_CATEGORIES).map(([category, label]) => ({
   label,
   pick: (items) => items.filter((item) => item.category === category),
 }))
 
-// Filtry listy kursów. „Najbliższe” jest pierwsze (domyślne) i pokazuje wszystkie kursy: najpierw te z konkretnym
-// terminem, od najwcześniejszego, potem kursy z terminem do ustalenia w kolejności z danych.
+// Course list filters. "Najbliższe" is first (default) and shows all courses: first those with a specific date,
+// earliest first, then those with a date to be set, in data order.
 export const SHORT_COURSE_FILTERS = [
   {
     label: 'Najbliższe',

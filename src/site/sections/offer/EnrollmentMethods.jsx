@@ -6,8 +6,8 @@ import reviewingImage from '@/assets/admissions/people-reviewing-study-materials
 import lectureImage from '@/assets/admissions/people-classroom-lecture.jpg'
 import { cn } from '@/lib/utils'
 
-// Treść pochodzi z Figmy (Enrollment / Panel, path=roczne i krotkie). Zdjęcie ścieżki rocznej to
-// „people-reviewing-study-materials”, a krótkiej „people-classroom-lecture” (domyślne w komponencie).
+// Copy from Figma (Enrollment / Panel, path=roczne and krotkie). The annual path image is
+// "people-reviewing-study-materials", the short one "people-classroom-lecture" (the component default).
 const PATHS = [
   {
     value: 'roczne',
@@ -47,15 +47,17 @@ const DESCRIPTION =
   'Na kurs roczny zapisujesz się w 4 krokach, a płacisz dopiero po przyjęciu, na pierwszych zajęciach. Na kurs krótki wystarczy formularz i opłata przed startem.'
 
 /**
- * Figma: Section / Enrollment paths („Kroki zapisu”, ciemny gradient): nagłówek i komponent Enrollment / Panel
- * z zakładkami „Kursy roczne” i „Kursy krótkie”. Ukryta w Figmie ramka „panel / krotkie” (starsze zakładki
- * „Kurs roczny · 4 kroki”, przycisk „Zobacz kursy krótkie”) nie jest wdrożona. Układ jak w CoursePricing,
- * tło i dekoracja jak w FundingOptions.
+ * Figma: Section / Enrollment paths ("Kroki zapisu", dark gradient): heading and the Enrollment / Panel component
+ * with the "Kursy roczne" and "Kursy krótkie" tabs. The "panel / krotkie" frame hidden in Figma (older "Kurs
+ * roczny · 4 kroki" tabs, "Zobacz kursy krótkie" button) is not implemented. Layout as in CoursePricing,
+ * background and decoration as in FundingOptions.
  *
- * Ten sam układ ma Section / Funding paths (FundingPaths), więc domyślna treść to zapisy, a druga
- * sekcja podaje własną propsami: `badge`, `title`, `description`, `paths`, `tabsLabel`, `tabsSurface` i `mobileSelect` (EnrollmentPanel).
- * `mobileStart` (Figma 8266:23888, Dofinansowanie): poniżej `sm` nagłówek sekcji jest wyrównany do lewej, mniejszy (30/36).
- * `id` nagłówka jest stały, więc na jednej stronie ta sekcja może być tylko raz.
+ * Section / Funding paths (FundingPaths) has the same layout, so the default content is sign-up and the other
+ * section passes its own through props: `badge`, `title`, `description`, `paths`, `tabsLabel`, `tabsSurface` and
+ * `mobileSelect` (EnrollmentPanel).
+ * `mobileStart` (Figma 8266:23888, Dofinansowanie): below `sm` the section heading is left aligned and smaller
+ * (30/36).
+ * The heading `id` is fixed, so this section can appear only once per page.
  */
 export default function EnrollmentMethods({
   badge = 'Zapisy',

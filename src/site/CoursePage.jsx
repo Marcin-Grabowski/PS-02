@@ -11,19 +11,19 @@ import { getLongCourseContent } from '@/site/long-course-content.js'
 import { longCoursePath } from '@/site/routes.js'
 
 /**
- * Wzór podstrony kursu rocznego (Figma): jedna strona dla wszystkich czterech kursów, z osobnym tytułem i wprowadzeniem dla każdego kursu. Gdy któryś kurs dostanie własny układ lub treść,
- * dostaje własny plik w site/ i wpis w App.jsx. Wzór składa się z trzech bloków (folder course/) i menu
- * kotwic między pierwszym a drugim. Menu zostaje poza blokami, bo jako przypięte (sticky) musi być
- * bezpośrednim dzieckiem <main>; bloki są fragmentami, więc tego nie zmieniają. Wzór zwraca same
- * sekcje (bez <main>), a okruszki są pierwszym elementem strony, jak w Figmie.
- * Tytuł karty (WCAG 2.4.2 A) ustawia useSeo.
+ * Annual course page template (Figma): one page for all four courses, with a separate title and lead for each.
+ * When a course gets its own layout or content, it gets its own file in site/ and an entry in App.jsx. The
+ * template is three blocks (course/ folder) and an anchor menu between the first and second. The menu stays
+ * outside the blocks because, being sticky, it must be a direct child of <main>; the blocks are fragments, so they
+ * do not change that. The template returns only sections (no <main>), and breadcrumbs are the first element of the
+ * page, as in Figma. The tab title (WCAG 2.4.2 A) is set by useSeo.
  */
 function CourseView({ slug }) {
   const { title, lead, category } = getLongCourse(slug)
   const { images, focus, includes, beginnerAnswer } = getLongCourseContent(slug)
   useSeo(longCoursePath(slug), { title: `${title} – kurs roczny`, description: lead })
   const breadcrumb = [
-    // Strona „Kursy roczne” jeszcze nie istnieje: element jest nieaktywny (disabled) na pokaz.
+    // The "Kursy roczne" page does not exist yet: the item is disabled as a demonstration.
     { label: 'Kursy roczne', disabled: true },
     { label: title, href: longCoursePath(slug) },
   ]
@@ -39,7 +39,8 @@ function CourseView({ slug }) {
   )
 }
 
-/** Strona kursu rocznego dla adresu `pathname`; nieznany slug to 404. Wyszukiwanie leży tu, a nie w App.jsx, żeby dane kursów były w chunku strony. */
+/** Annual course page for `pathname`; an unknown slug is a 404. The lookup is here, not in App.jsx, so that the
+   course data stays in the page's chunk. */
 export default function CoursePage({ pathname }) {
   const course = findLongCourse(pathname)
   return course ? <CourseView slug={course.slug} /> : <NotFound />

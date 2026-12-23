@@ -4,19 +4,20 @@ import { cn } from '@/lib/utils'
 import { FOR_COMPANIES_PATH } from '@/site/routes.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
-// Domyślna treść to oferta dla firm (Figma: Section / CTA final, type=Business banner); podstrony mogą podać własną.
+// The default content is the company offer (Figma: Section / CTA final, type=Business banner); pages can pass their
+// own.
 const DEFAULT_TITLE = 'Szkolisz zespół?'
 const DEFAULT_DESCRIPTION = 'Zobacz ofertę szkoleń dla firm'
 const DEFAULT_ACTION = { label: CTA_LABELS.viewCompanies, href: FOR_COMPANIES_PATH }
 
 /**
- * Figma: Section / CTA final, type=Business banner (grupa „07 Conversion” w indeksie sekcji): pasek na całą
- * szerokość strony, na ciemnym gradiencie, z krótkim nagłówkiem po lewej i jednym przyciskiem po prawej.
- * Mniejszy odpowiednik CtaFinal (to samo tło i przycisk), na końcu strony tuż nad stopką. Na mobile
- * tekst i przycisk leżą jeden pod drugim, a przycisk ma pełną szerokość.
- * - `title`, `description`: dwa wiersze jednego nagłówka h2 (pytanie i zachęta);
- * - `action`: { label, href }; `href` jest opcjonalny (bez niego przycisk jest wyłączony);
- * - `className`: zmiana paddingu sekcji (Figma: 64 px góra i dół, padding/section/y-compact).
+ * Figma: Section / CTA final, type=Business banner (the "07 Conversion" group in the section index): a full page
+ * width bar on a dark gradient, with a short heading on the left and one button on the right. A smaller
+ * counterpart of CtaFinal (same background and button), at the end of the page right above the footer. On mobile
+ * the text and button stack, and the button is full width.
+ * - `title`, `description`: two lines of one h2 heading (question and invitation);
+ * - `action`: { label, href }; `href` is optional (without it the button is disabled);
+ * - `className`: changes the section padding (Figma: 64 px top and bottom, padding/section/y-compact).
  */
 export default function CtaBanner({
   title = DEFAULT_TITLE,
@@ -24,7 +25,7 @@ export default function CtaBanner({
   action = DEFAULT_ACTION,
   className,
 }) {
-  // useId, a nie stałe id: na jednej stronie jest też CtaFinal z własnym nagłówkiem.
+  // useId, not a fixed id: the same page also has CtaFinal with its own heading.
   const titleId = useId()
 
   return (

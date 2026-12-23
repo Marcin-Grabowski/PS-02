@@ -3,8 +3,8 @@ import { useEffect } from 'react'
 const SITE_NAME = 'Publishing School'
 
 /**
- * Tytuł karty podstrony (WCAG 2.4.2 A): „<title> | Publishing School”, sufiks dokłada hook. Ustawia go efekt,
- * a nie <title> z Reacta, bo ten dokładałby drugi <title> obok tego z index.html (tytuł strony głównej).
+ * Page tab title (WCAG 2.4.2 A): "<title> | Publishing School", the hook adds the suffix. An effect sets it, not a
+ * React <title>, because that would add a second <title> next to the one in index.html (the home page title).
  */
 export function usePageTitle(title) {
   useEffect(() => {

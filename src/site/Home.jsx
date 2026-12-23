@@ -9,7 +9,7 @@ import SchoolIntro from '@/site/sections/content/SchoolIntro.jsx'
 import Reviews from '@/site/sections/proof/Reviews.jsx'
 import Contact from '@/site/sections/contact/Contact.jsx'
 
-/** Strona główna: kolejność sekcji z Figmy. Tytuł i opis: page-meta.js (i index.html dla robotów bez JS). */
+/** Home page: section order from Figma. Title and description: page-meta.js (and index.html for bots without JS). */
 export default function Home() {
   useSeo('/')
   return (

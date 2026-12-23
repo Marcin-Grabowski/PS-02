@@ -10,11 +10,12 @@ const META = {
 }
 
 /**
- * Figma: Section / long_courses (nagłówek sekcji i siatka 2 × Card / Course, cards=course, columns=2);
- * na podstronie Rekrutacja to ta sama siatka jako Section / Annual courses z innym tekstem.
- * Domyślna treść i odstępy (py-24 od `lg`) to strona główna; podstrona podaje własne przez propsy:
- * `title`, `description`, `className` (np. `lg:py-12` zmniejsza padding) i `titleClassName`.
- * id „kursy-roczne” to cel linków do listy kursów rocznych; miejsce pod przypiętym nagłówkiem zostawia scroll-padding z index.css.
+ * Figma: Section / long_courses (section header and a grid of 2 × Card / Course, cards=course, columns=2); on the
+ * Rekrutacja page it is the same grid as Section / Annual courses with different copy.
+ * The default content and spacing (py-24 from `lg`) are the home page; a page passes its own through props:
+ * `title`, `description`, `className` (e.g. `lg:py-12` reduces the padding) and `titleClassName`.
+ * The id "long-courses" is the target of links to the annual course list; scroll-padding from index.css leaves
+ * room below the pinned header.
  */
 export default function LongCourses({
   title = 'Zmień zawód i zdobądź portfolio',
@@ -33,7 +34,7 @@ export default function LongCourses({
           <Badge variant="ghost" color="neutral">
             Kursy roczne
           </Badge>
-          {/* Mobile (Figma 8513:6417): h2 30/36, opis 16/24; od sm tokeny DS. */}
+          {/* Mobile (Figma 8513:6417): h2 30/36, description 16/24; from sm the DS tokens. */}
           <h2
             id="long-courses-title"
             className={cn(

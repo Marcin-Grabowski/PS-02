@@ -4,8 +4,8 @@ import { FUNDING_PATH } from '@/site/routes.js'
 import CoursePricing from '@/site/sections/offer/CoursePricing.jsx'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
-// Figma: Section / Pricing (7694:65645). Kurs krótki ma jedną płatność za całość, więc bez zakładek.
-// Kwota, godziny i opis zajęć pochodzą z short-course-content.js.
+// Figma: Section / Pricing (7694:65645). A short course has a single payment for the whole, so no tabs. Amount, hours
+// and class description come from short-course-content.js.
 const ENROLL = {
   label: 'Zapisz się na kurs',
   href: '#enrollment-form',
@@ -32,7 +32,8 @@ const FUNDING = {
   ),
 }
 
-/** Cena i organizacja kursu krótkiego: CoursePricing z treścią z Figmy. id „pricing” (domyślny w CoursePricing) to cel linku w ShortCourseAnchorNav. */
+/** Price and organization of a short course: CoursePricing with the Figma copy. The id "pricing" (CoursePricing's
+   default) is the target of a link in ShortCourseAnchorNav. */
 export default function ShortCoursePricing({ course }) {
   const payments = [
     {

@@ -6,19 +6,19 @@ import { cn } from '@/lib/utils'
 import checkIcon from '@/assets/icons/check.svg'
 
 /**
- * Figma: Enrollment / Panel (path=roczne | krotkie) na ciemnym tle. Zakładki przełączają ścieżkę zapisu:
- * po lewej tytuł, opis i lista kroków z ptaszkami, po prawej zdjęcie 4:3 (w Figmie 624 × 468 px).
- * Od `lg` dwie kolumny, na mobile tekst, a pod nim zdjęcie. Tytuł ścieżki to h3, więc komponent
- * wchodzi do sekcji z nagłówkiem h2. Kroki mają numer w treści („01. …”), dlatego to lista nieuporządkowana
- * (jak w Figmie), a nie <ol>: czytnik nie odczytuje numeru dwa razy.
- * Bez `steps` to Figma: Funding / Paths panel (sam tytuł i opis, 32 px odstępu od zdjęcia).
- * - `tabsSurface` (domyślnie „dark”): wygląd zakładek. „light” to nowe Tabs na wspólnej powierzchni
- *   magenta/100, którego używa Funding paths także na ciemnym tle;
- * - `paths`: lista { value, tab, title, description, steps, image }; `steps` to teksty albo elementy
- *   (np. z ContactLink do e-maila; lista jest stała, więc kluczem jest indeks), a `image`
- *   to { src, width, height } (zdjęcie ozdobne, alt pusty);
- * - `mobileSelect`: poniżej `sm` zamiast zakładek lista wyboru (Select variant="pill", jak w FilteredList), 16 px nad
- *   tytułem ścieżki, a tytuł w body/md/semibold (Figma: Funding / Mobile path picker).
+ * Figma: Enrollment / Panel (path=roczne | krotkie) on a dark background. Tabs switch the sign-up path: title,
+ * description and a checklist of steps on the left, a 4:3 photo on the right (624 × 468 px in Figma). Two columns
+ * from `lg`, on mobile the text with the photo below. The path title is an h3, so the component belongs in a
+ * section with an h2 heading. The steps have their number in the text ("01. …"), so the list is unordered (as in
+ * Figma), not an <ol>: screen readers do not read the number twice.
+ * Without `steps` it is Figma: Funding / Paths panel (title and description only, 32 px from the photo).
+ * - `tabsSurface` (default "dark"): tab appearance. "light" is the new Tabs on a shared magenta/100 surface, which
+ *   Funding paths uses even on a dark background;
+ * - `paths`: a list of { value, tab, title, description, steps, image }; `steps` are strings or elements (e.g.
+ *   with a ContactLink to an e-mail; the list is static, so the index is the key), and `image` is { src, width,
+ *   height } (decorative photo, empty alt);
+ * - `mobileSelect`: below `sm` a select replaces the tabs (Select variant="pill", as in FilteredList), 16 px above
+ *   the path title, and the title is body/md/semibold (Figma: Funding / Mobile path picker).
  */
 export function EnrollmentPanel({ paths, tabsLabel = 'Ścieżka zapisu', tabsSurface = 'dark', mobileSelect = false, className }) {
   const [active, setActive] = useState(paths[0].value)

@@ -1,4 +1,4 @@
 import { Dialog } from '@base-ui/react/dialog'
 
-// Łączy okno ustawień z przyciskami poza nim (baner, stopka): <Dialog.Trigger handle={cookieDialog}>.
+// Connects the settings dialog with buttons outside it (banner, footer): <Dialog.Trigger handle={cookieDialog}>.
 export const cookieDialog = Dialog.createHandle()

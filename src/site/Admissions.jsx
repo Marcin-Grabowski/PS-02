@@ -14,9 +14,9 @@ const BREADCRUMB = [
   { label: 'Rekrutacja', href: ADMISSIONS_PATH },
 ]
 
-// CTA final i Annual courses to sekcje ze strony głównej (CtaFinal, LongCourses) z tekstem z Figmy dla tej
-// podstrony. Oba przyciski prowadzą do sekcji niżej na tej samej stronie: „Zapytaj o kurs” do formularza,
-// „Zobacz kursy roczne” do programów kierunków rocznych.
+// CTA final and Annual courses are the home page sections (CtaFinal, LongCourses) with this page's Figma copy. Both
+// buttons lead to sections further down the same page: "Zapytaj o kurs" to the form, "Zobacz kursy roczne" to the
+// annual programs.
 const CTA = {
   title: 'Masz pytania o zapis?',
   description: 'Zadzwoń albo napisz. Telefon odbieramy codziennie od 9:00 do 20:00.',
@@ -30,9 +30,9 @@ const ANNUAL_COURSES = {
     `Trwa nabór na kursy roczne ${ENROLLMENT_SEASON}: Grafika 3D, Web Designer UI/UX, Grafika DTP i Graphic Designer. Sprawdź program, wybierz formę nauki i wyślij zgłoszenie.`,
 }
 
-// Figma: Section / Text + accordion. Pytania i odpowiedzi 1 oraz lead są z makiety; odpowiedzi 2–4 makieta
-// zostawia puste, więc są z copy-decku (Pytania przed zapisem: górna granica wieku, Online czy w Krakowie,
-// lista rezerwowa).
+// Figma: Section / Text + accordion. Question and answer 1 and the lead are from the mockup; the mockup leaves answers
+// 2–4 empty, so they come from the copy deck (Pytania przed zapisem: upper age limit, online or in Kraków, waiting
+// list).
 const FAQ = {
   title: 'Pytania o zapisy na kurs',
   description:
@@ -60,9 +60,9 @@ const FAQ = {
 }
 
 /**
- * Podstrona Rekrutacja (Figma), wszystkie sekcje ze szkicu: okruszki, Hero, EnrollmentMethods,
- * FundingSteps, CtaFinal, LongCourses, Faq i Contact (z oceną Google i przyciskiem telefonu).
- * Tytuł karty (WCAG 2.4.2 A) ustawia useSeo (teksty w page-meta.js).
+ * The Rekrutacja page (Figma), all sections from the outline: breadcrumbs, Hero, EnrollmentMethods, FundingSteps,
+ * CtaFinal, LongCourses, Faq and Contact (with the Google rating and a phone button). The tab title (WCAG 2.4.2 A)
+ * is set by useSeo (copy in page-meta.js).
  */
 export default function Admissions() {
   useSeo(ADMISSIONS_PATH)
@@ -73,7 +73,8 @@ export default function Admissions() {
       <EnrollmentMethods tabsSurface="light" mobileSelect mobileStart />
       <FundingSteps mobileStart />
       <CtaFinal {...CTA} />
-      {/* Figma: padding góra i dół 48 px (nad sekcją jest CTA, a nie sąsiad wymagający 96), nagłówek w stylu h2/medium. */}
+      {/* Figma: 48 px top and bottom padding (a CTA is above, not a neighbor needing 96), heading in h2/medium
+          style. */}
       <LongCourses {...ANNUAL_COURSES} className="lg:py-12" titleClassName="font-medium" />
       <Faq {...FAQ} />
       <Contact showRating />

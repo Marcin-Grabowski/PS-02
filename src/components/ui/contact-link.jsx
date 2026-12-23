@@ -1,11 +1,12 @@
 import { cn } from '@/lib/utils'
 
 /**
- * Telefon (`tel:`), e-mail (`mailto:`) albo adres strony w ciągłym tekście. Ma kolor tekstu rodzica, więc działa
- * na jasnym i ciemnym tle, a od zwykłego tekstu odróżnia go podkreślenie (WCAG 1.4.1); na hover
- * zmienia kolor na link-hover, a linia pogrubia się do 2 px (jak w Link tertiary); na ciemnym tle kolor zostaje, pogrubia się tylko linia. Numer telefonu się nie łamie, a długi adres e-mail może się złamać na wąskim
- * ekranie (reflow 320 px). `inverse` zmienia kolor fokusa na ciemnym tle.
- * W stopce i na listach te same dane mają własny styl (Link tertiary).
+ * A phone number (`tel:`), e-mail (`mailto:`) or web address within running text. It takes the parent's text
+ * color, so it works on light and dark backgrounds, and the underline sets it apart from plain text (WCAG 1.4.1);
+ * on hover the color changes to link-hover and the line thickens to 2 px (as in Link tertiary); on a dark
+ * background the color stays and only the line thickens. A phone number does not break, and a long e-mail address
+ * may break on a narrow screen (320 px reflow). `inverse` changes the focus color for dark backgrounds.
+ * In the footer and in lists the same data has its own style (Link tertiary).
  */
 export function ContactLink({ href, inverse = false, className, children, ...props }) {
   return (
@@ -14,7 +15,8 @@ export function ContactLink({ href, inverse = false, className, children, ...pro
       className={cn(
         'rounded-xs underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2',
         href.startsWith('tel:') ? 'whitespace-nowrap' : 'wrap-break-word',
-        // Hover jak w Link tertiary (stopka, lista kontaktów): kolor link-hover i linia 2 px; na ciemnym tle zmienia się tylko grubość linii.
+        // Hover as in Link tertiary (footer, contact list): link-hover color and a 2 px line; on a dark background
+        // only the line thickness changes.
         inverse
           ? 'hover:decoration-2 focus-visible:outline-ring-inverse'
           : 'hover:text-link-hover hover:decoration-2 focus-visible:outline-ring',

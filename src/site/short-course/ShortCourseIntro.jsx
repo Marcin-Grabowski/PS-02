@@ -2,7 +2,7 @@ import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import ShortCourseHero from '@/site/short-course/ShortCourseHero.jsx'
 import ShortCourseSocialProof from '@/site/short-course/ShortCourseSocialProof.jsx'
 
-/** Blok „Wprowadzenie”: okruszki, Hero i Social proof. Zwraca fragment (bez własnego elementu). */
+/** The "intro" block: breadcrumbs, Hero and Social proof. Returns a fragment (no element of its own). */
 export default function ShortCourseIntro({ course, breadcrumb }) {
   return (
     <>

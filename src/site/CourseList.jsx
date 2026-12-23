@@ -1,5 +1,5 @@
-// Źródło zdjęcia: unsplash:58c1dnakdRQ (media/workspace-tablet-drawing w Figmie).
-// Źródło zdjęcia: pixabay-2587219 (media/ui-website-gallery w Figmie).
+// Image source: unsplash:58c1dnakdRQ (media/workspace-tablet-drawing in Figma).
+// Image source: pixabay-2587219 (media/ui-website-gallery in Figma).
 import websiteGalleryMonitor from '@/assets/short-courses/website-gallery-monitor.jpg'
 import workspaceTabletDrawing from '@/assets/short-courses/workspace-tablet-drawing.png'
 import CourseListHero from '@/site/sections/hero/CourseListHero.jsx'
@@ -14,14 +14,14 @@ import { ABOUT_PATH, SHORT_COURSES_PATH } from '@/site/routes.js'
 import { SHORT_COURSES } from '@/site/short-courses.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
-// Okruszki z Figmy („Strona główna › Kursy krótkie”); „Strona główna” dokłada PageBreadcrumb.
+// Figma breadcrumbs ("Strona główna › Kursy krótkie"); PageBreadcrumb adds "Strona główna".
 const BREADCRUMB = [
   { label: 'Kursy krótkie', href: SHORT_COURSES_PATH },
 ]
 
-// Figma: Section / Media split (media=left, content=list), ta sama sekcja co SchoolIntro na stronie głównej,
-// z własnym zdjęciem i punktami. Plakietka „Default” w makiecie to niewypełniony tekst zastępczy, więc jest
-// „Publishing School” jak na stronie głównej. „Zobacz, jak uczymy” prowadzi na podstronę O szkole.
+// Figma: Section / Media split (media=left, content=list), the same section as SchoolIntro on the home page, with its
+// own image and bullet points. The "Default" badge in the mockup is unfilled placeholder text, so it reads "Publishing
+// School" as on the home page. "Zobacz, jak uczymy" leads to the O szkole page.
 const INTRO = {
   image: workspaceTabletDrawing,
   badge: 'Publishing School',
@@ -36,8 +36,8 @@ const INTRO = {
   cta: { label: CTA_LABELS.viewTeaching, href: ABOUT_PATH },
 }
 
-// Figma: Section / Media split (media=right, content=list-2col, bez przycisku). Plakietka „Default” to tekst
-// zastępczy, więc jest „Kursy roczne” jak nad kursami rocznymi na stronie głównej. Treść z makiety.
+// Figma: Section / Media split (media=right, content=list-2col, no button). The "Default" badge is placeholder text,
+// so it reads "Kursy roczne" like above the annual courses on the home page. Copy from the mockup.
 const ANNUAL = {
   image: websiteGalleryMonitor,
   mediaSide: 'right',
@@ -49,10 +49,10 @@ const ANNUAL = {
   itemsColumns: 2,
 }
 
-// Wzór: CtaFinal ze strony głównej (węzeł Figmy z tą sekcją był niepoprawny, więc tytuł i opis są napisane tu,
-// pod listę kursów krótkich; etykiety przycisków z makiety). Opis powtarza ofertę z FAQ Rekrutacji (lista
-// rezerwowa, sekretariat). „Zapytaj o termin” przewija do formularza Contact na końcu tej strony, a ta strona
-// nie ma kursów rocznych, więc drugi przycisk prowadzi na stronę główną.
+// Modelled on CtaFinal from the home page (the Figma node with this section was broken, so the title and description
+// are written here for the short course list; button labels from the mockup). The description repeats the offer from
+// the Rekrutacja FAQ (waiting list, office). "Zapytaj o termin" scrolls to the Contact form at the end of this page,
+// and this page has no annual courses, so the second button leads to the home page.
 const CTA = {
   title: 'Nie ma terminu, który Ci pasuje?',
   description:
@@ -62,28 +62,31 @@ const CTA = {
 }
 
 /**
- * Podstrona Lista kursów krótkich (Figma: Section / Hero): okruszki, Hero, lista kursów z filtrami,
- * MediaSplit, CtaFinal, CtaBanner (oferta dla firm, domyślna treść) i MediaSplit o kursach rocznych
- * (zdjęcie po prawej, lista w 2 kolumnach) oraz Contact z formularzem (z `?kurs=<slug>` nagłówek i wiadomość dotyczą kursu). Tytuł karty (WCAG 2.4.2 A) ustawia useSeo (teksty w page-meta.js).
+ * The short course list page (Figma: Section / Hero): breadcrumbs, Hero, the course list with filters, CtaFinal,
+ * MediaSplit, a second MediaSplit about the annual courses (image on the right, list in 2 columns), CtaBanner
+ * (company offer, default copy) and Contact with a form (with `?kurs=<slug>` the heading and message refer to the
+ * course). The tab title (WCAG 2.4.2 A) is set by useSeo (copy in page-meta.js).
  */
 export default function CourseList() {
   useSeo(SHORT_COURSES_PATH)
 
-  // Karta kursu bez podstrony prowadzi tu z `?kurs=<slug>#contact`: formularz dostaje nazwę kursu w nagłówku
-  // i w wiadomości. Nieznany slug jest ignorowany.
+  // A course card without its own page leads here with `?kurs=<slug>#contact`: the form gets the course name in the
+  // heading and in the message. An unknown slug is ignored.
   const inquiry = SHORT_COURSES.find(({ slug }) => slug === new URLSearchParams(window.location.search).get('kurs'))
 
   return (
     <>
       <CourseListHero breadcrumb={BREADCRUMB} />
       <CourseListSection />
-      {/* Figma: padding góra 48 px, dół 96 px (padding/section/y); domyślne py-12 MediaSplit daje 48 na dole. */}
+      {/* Figma: 48 px top and 96 px bottom padding (padding/section/y) on the MediaSplit below; its default py-12
+          gives only 48 at the bottom. */}
       <CtaFinal {...CTA} />
       <MediaSplit {...INTRO} className="lg:pb-24" />
-      {/* Figma: pod banerem padding góra 96 px (padding/section/y), dół 48 px (domyślny py-12). */}
+      {/* Figma: 96 px top padding (padding/section/y) and 48 px bottom (the default py-12). */}
       <MediaSplit {...ANNUAL} className="lg:pt-24" />
       <CtaBanner />
-      {/* Globalna sekcja Contact (Figma: type=general, z oceną Google pod leadem), ostatnia przed stopką. */}
+      {/* Global Contact section (Figma: type=general, with the Google rating under the lead), last before the
+          footer. */}
       <Contact
         showRating
         title={inquiry && `Zapytaj o kurs: ${inquiry.title}`}

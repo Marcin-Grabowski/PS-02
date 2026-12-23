@@ -13,8 +13,8 @@ const BREADCRUMB = [
   { label: 'Kontakt', href: CONTACT_PATH },
 ]
 
-// Section / CTA final (6026:26433) z tekstem dla Kontaktu; przyciski: kursy roczne (sekcja na stronie głównej)
-// i kursy krótkie.
+// Section / CTA final (6026:26433) with copy for Kontakt; buttons: annual courses (a section on the home page) and
+// short courses.
 const CTA = {
   title: 'Nie wiesz, który kurs wybrać?',
   description: `Porównaj kursy roczne i krótkie. Nabór na kursy roczne ${ENROLLMENT_SEASON} trwa do ${ENROLLMENT_DEADLINE}.`,
@@ -29,14 +29,15 @@ const PLACE_ITEMS = [
 ]
 
 /**
- * Podstrona Kontakt (Figma: Page / Kontakt / Desktop 1440, 6023:35282), od góry:
- * - okruszki i hero z danymi kontaktowymi i formularzem;
- * - Section / Media split, „Miejsce nauki” (8460:70799): MediaSplit z mapą po prawej. Mapa to
- *   statyczny obraz z linkiem do Map Google, bez osadzonego iframe: nie ładuje skryptów ani
- *   ciasteczek Google i nie przechwytuje przewijania ani klawiatury.
+ * The Kontakt page (Figma: Page / Kontakt / Desktop 1440, 6023:35282), top to bottom:
+ * - breadcrumbs and a hero with contact details and a form;
+ * - Section / Media split, "Miejsce nauki" (8460:70799): MediaSplit with a map on the right. The map is a static
+ *   image linking to Google Maps, with no embedded iframe: it loads no Google scripts or cookies and does not
+ *   capture scrolling or the keyboard.
  * - Section / School details (8526:98): SchoolDetails;
- * - Section / CTA final (6026:26433): CtaFinal z tekstem z makiety, `lg:pb-24` bo to ostatnia sekcja przed stopką.
- * Tytuł karty (WCAG 2.4.2 A) ustawia useSeo (teksty w page-meta.js).
+ * - Section / CTA final (6026:26433): CtaFinal with the mockup copy, `lg:pb-24` because it is the last section
+ *   before the footer.
+ * The tab title (WCAG 2.4.2 A) is set by useSeo (copy in page-meta.js).
  */
 export default function ContactPage() {
   useSeo(CONTACT_PATH)

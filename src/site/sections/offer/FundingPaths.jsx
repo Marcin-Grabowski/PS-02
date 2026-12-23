@@ -8,9 +8,9 @@ import meetingImage from '@/assets/admissions/people-reviewing-study-materials.j
 import designerImage from '@/assets/long-course/hero-media.jpg'
 import projectImage from '@/assets/short-course/learn-media.jpg'
 
-// Kolejność zakładek odpowiada makiecie Funding / Paths panel.
-// Zdjęcie przy „Urząd pracy” jest z Figmy. Pozostałe zakładki mają w makiecie to samo zdjęcie sali, więc zamiast
-// niego każda dostaje inne zdjęcie, które już jest na stronie; do podmiany, gdy będą docelowe.
+// The tab order matches the Funding / Paths panel mockup. The "Urząd pracy" image is from Figma. The other tabs have
+// the same classroom photo in the mockup, so each gets a different image already on the page instead; to be replaced
+// once the final ones exist.
 const PATHS = [
   {
     value: 'urzad',
@@ -105,8 +105,8 @@ const PATHS = [
 ]
 
 /**
- * Figma: Section / Funding paths. Układ jest w EnrollmentMethods, tu treść sześciu ścieżek i nowe Tabs
- * (wspólna powierzchnia magenta/100, aktywna zakładka magenta) na ciemnym gradiencie.
+ * Figma: Section / Funding paths. The layout is in EnrollmentMethods; here are the content of the six paths and
+ * the new Tabs (shared magenta/100 surface, active tab magenta) on a dark gradient.
  */
 export default function FundingPaths() {
   return (

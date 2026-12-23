@@ -4,10 +4,10 @@ import printAddIcon from '@/assets/icons/print-add.svg'
 import screenshotMonitorIcon from '@/assets/icons/screenshot-monitor.svg'
 import { longCoursePath, normalizePath } from '@/site/routes.js'
 
-// Kursy roczne: jedno źródło tytułów, adresów i opisów dla kart (LongCourses, AnnualCourses), stopki
-// i routingu w App.jsx, żeby link nigdy nie wskazywał adresu, którego App nie rozpoznaje.
-// - `lead`: wprowadzenie na podstronie kursu (CourseHero);
-// - `cardDescription`, `category`, `icon`: karta kursu (CardCourse).
+// Annual courses: a single source of titles, URLs and descriptions for cards (LongCourses, AnnualCourses), the footer,
+// the menu and the course page, so that a link never points to a URL the page does not recognise.
+// - `lead`: intro on the course page (CourseHero);
+// - `cardDescription`, `category`, `icon`: course card (CardCourse).
 export const LONG_COURSE_PAGES = [
   {
     slug: 'grafika-3d',
@@ -49,7 +49,7 @@ export const LONG_COURSE_PAGES = [
 
 export const getLongCourse = (slug) => LONG_COURSE_PAGES.find((course) => course.slug === slug)
 
-/** Kurs, którego podstroną jest `pathname` (z ukośnikiem na końcu lub bez), albo undefined. */
+/** The course whose page is `pathname` (with or without a trailing slash), or undefined. */
 export function findLongCourse(pathname) {
   const path = normalizePath(pathname)
   return LONG_COURSE_PAGES.find(({ slug }) => path === longCoursePath(slug))

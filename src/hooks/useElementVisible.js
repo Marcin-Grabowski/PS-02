@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-/** Czy element o podanym `id` jest choć częściowo widoczny w oknie (IntersectionObserver). */
+/** Whether the element with the given `id` is at least partly visible in the window (IntersectionObserver). */
 export function useElementVisible(id) {
   const [visible, setVisible] = useState(false)
 

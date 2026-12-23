@@ -5,16 +5,16 @@ import { ENROLLMENT_SEASON } from '@/site/enrollment.js'
 import { LONG_COURSE_PAGES } from '@/site/long-courses.js'
 import { longCoursePath } from '@/site/routes.js'
 
-// Treść z Figmy (Section / Annual courses na stronie O szkole). Opisy kart są te same co w LongCourses na
-// stronie głównej, z jednym wyjątkiem: Grafika 3D ma dodatkowe zdanie „Kończysz z portfolio.”.
+// Copy from Figma (Section / Annual courses on the O szkole page). Card descriptions are the same as in LongCourses on
+// the home page, with one exception: 3D graphics has an extra sentence "Kończysz z portfolio.".
 const DESCRIPTION_SUFFIX = { 'grafika-3d': ' Kończysz z portfolio.' }
 
 /**
- * Figma: Section / Annual courses (Section / Cards: cards=course, columns=4): plakietka, nagłówek, lead
- * i cztery karty Card / Course (CardCourse) bez wierszy z terminem, czasem i formą, każda jako link do
- * programu kursu. Padding z Figmy: góra 96 px, dół 48 px (od lg). Wersji mobile w Figmie nie ma, więc
- * cztery kolumny są od `xl` (na 1024 px karty miałyby ok. 200 px, jak w FundingOptions), niżej dwie,
- * a na wąskim ekranie jedna. Nazwa sekcji dla czytnika to `useId`, więc nie ogranicza liczby instancji.
+ * Figma: Section / Annual courses (Section / Cards: cards=course, columns=4): badge, heading, lead and four Card /
+ * Course cards (CardCourse) without the date, duration and format rows, each a link to the course program. Padding
+ * from Figma: 96 px top, 48 px bottom (from lg). There is no mobile version in Figma, so four columns start at
+ * `xl` (at 1024 px the cards would be about 200 px, as in FundingOptions), two below, and one on a narrow screen.
+ * The section's accessible name uses `useId`, so it does not limit the number of instances.
  */
 export default function AnnualCourses() {
   const titleId = useId()

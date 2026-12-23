@@ -9,8 +9,8 @@ import arrowDown from '@/assets/icons/keyboard-arrow-down.svg'
 import arrowUp from '@/assets/icons/keyboard-arrow-up.svg'
 
 /**
- * Lista z ptaszkami pod tytułem (w Figmie ikona 20/check, wiersze body/md, odstęp 4 px). Na mobile
- * (Figma 8250:12157, includes-toggle) tytuł z linią nad nim zwija i rozwija listę; domyślnie rozwinięta.
+ * Checklist under a title (in Figma a 20/check icon, body/md rows, 4 px gap). On mobile (Figma 8250:12157,
+ * includes-toggle) the title with a line above it collapses and expands the list; expanded by default.
  */
 function CheckList({ title, items }) {
   const titleId = useId()
@@ -42,10 +42,10 @@ function CheckList({ title, items }) {
 }
 
 /**
- * „price-card” z Figmy: biała karta (radius 3xl, shadow/sm), treść i lista u góry, a u dołu przycisk z
- * podpisem. Na mobile przycisk stoi przed listą (Figma 8250:12157).
- * Dół karty przylega do krawędzi (mt-auto), więc przyciski obu kart są na jednej wysokości, a odstęp
- * od treści nigdy nie spada poniżej 48 px (w Figmie wyższa karta ma tam 48, niższa 64 px).
+ * "price-card" from Figma: a white card (radius 3xl, shadow/sm), content and list at the top, button with a
+ * caption at the bottom. On mobile the button comes before the list (Figma 8250:12157). The bottom of the card
+ * sticks to the edge (mt-auto), so the buttons of both cards are level, and the gap from the content never drops
+ * below 48 px (in Figma the taller card has 48 there, the shorter one 64 px).
  */
 function PricingCard({ action, note, list, children }) {
   return (
@@ -61,16 +61,16 @@ function PricingCard({ action, note, list, children }) {
 }
 
 /**
- * Figma: Pricing / Annual payment (payment=raty | calosc). Zakładki przełączają kartę z ceną, a karta
- * z dofinansowaniem jest taka sama w obu stanach. Układ dwukolumnowy od md, na mobile karty jedna
- * pod drugą. Tytuły kart to h3, więc komponent wchodzi do sekcji z nagłówkiem h2.
- * - `payments`: lista { value, tab, title, price, unit, note }; `unit` (np. „/ miesiąc”) jest opcjonalny.
- *   Przy jednej płatności (kurs krótki) zakładek nie ma;
- * - `includes`: { title, items }, lista „Cena obejmuje” wspólna dla obu stanów;
- * - `enroll`: { label, href, note }, przycisk primary pod kartą z ceną;
- * - `funding`: { title, description, listTitle, items, label, href, note }, karta z dofinansowaniem
- *   i przyciskiem secondary (bez `href` wyłączonym);
- * - `note` (podpis pod przyciskiem) to tekst albo element, np. z ContactLink do telefonu.
+ * Figma: Pricing / Annual payment (payment=raty | calosc). Tabs switch the price card, and the funding card is the
+ * same in both states. Two columns from md, on mobile the cards stack. Card titles are h3, so the component
+ * belongs in a section with an h2 heading.
+ * - `payments`: a list of { value, tab, title, price, unit, note }; `unit` (e.g. "/ miesiąc") is optional. With a
+ *   single payment (short course) there are no tabs;
+ * - `includes`: { title, items }, the "Cena obejmuje" list shared by both states;
+ * - `enroll`: { label, href, note }, the primary button under the price card;
+ * - `funding`: { title, description, listTitle, items, label, href, note }, the funding card with a secondary
+ *   button (disabled without `href`);
+ * - `note` (caption under the button) is text or an element, e.g. with a ContactLink to a phone number.
  */
 export function PricingAnnualPayment({
   payments,

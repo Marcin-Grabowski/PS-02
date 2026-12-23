@@ -4,7 +4,7 @@ import lime from '@/assets/images/logo-lime.svg'
 import magenta from '@/assets/images/logo-magenta.svg'
 import text from '@/assets/images/logo-text.svg'
 
-/** Elementy logo z Figmy: plik SVG i jego położenie w ramce (marginesy w % góra, prawo, dół, lewo). */
+/** Logo parts from Figma: SVG file and its position in the box (insets in %: top, right, bottom, left). */
 const PARTS = [
   { src: magenta, inset: 'inset-[1.67%_84.42%_46.91%_0.45%]' },
   { src: lime, inset: 'inset-[29.82%_69.28%_26.97%_17.33%]' },
@@ -13,8 +13,8 @@ const PARTS = [
 ]
 
 /**
- * Logo Publishing School z Figmy (komponent logo): cztery pliki SVG ułożone w ramce o proporcji 10:3.
- * Rozmiar ustawia rodzic, np. `h-12 w-40` (stopka mobile) albo `h-16 w-[214.4px]` (stopka desktop).
+ * Publishing School logo from Figma (logo component): four SVG files arranged in a box with a 10:3 ratio.
+ * The parent sets the size, e.g. `h-12 w-40` (mobile footer) or `h-16 w-[214.4px]` (desktop footer).
  */
 export function Logo({ className, ...props }) {
   return (

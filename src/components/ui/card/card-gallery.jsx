@@ -1,18 +1,18 @@
 import { cn } from '@/lib/utils'
 
 /**
- * Card/gallery z Figmy (Section / Cards: cards=gallery): praca absolwenta (obraz 256 px na całą
- * szerokość, rogi 24 px) i podpis w jednym wierszu: autor po lewej, kierunek po prawej (caption).
- * - `image` to adres pliku, a `alt` opisuje pracę (to treść, nie ozdoba, więc nie jest pusty);
- * - `author` (np. „Natalia S.”) i `course` to podpis; `courseFirst` stawia kierunek po lewej, a autora po
- *   prawej (galeria na podstronie Prace absolwentów). Figma ucina je wielokropkiem, tutaj podpis zawija się
- *   do drugiego wiersza, żeby nic nie znikało przy wąskim ekranie.
- * Figma ma dwa warianty (Property 1=Course i Variant2, bez nazw stanów): w Course karta ma cień
- * shadow/sm i 4 px odstępu u góry (`mt-1`), w Variant2 cień shadow/md (w kodzie shadow/lg) i jest o 4 px wyżej (`pt-0`,
- * `pb-1`). Czytam to jako stan hover (`hover:shadow-lg hover:-translate-y-1`), jak w CardCourse
- * i CardReview; nazwy stanu w Figmie brak, więc do potwierdzenia z projektantem. Cień podpisu
- * z Figmy obcina overflow karty, więc w kodzie go nie ma. Karta to `figure` z `figcaption`; z `onOpen`
- * cała jest klikalna (przycisk rozciągnięty na kartę) i otwiera podgląd.
+ * Card/gallery from Figma (Section / Cards: cards=gallery): a graduate's work (256 px image at full width, 24 px
+ * corners) and a one-line caption: author on the left, major on the right (caption).
+ * - `image` is the file URL, and `alt` describes the work (it is content, not decoration, so it is not empty);
+ * - `author` (e.g. "Natalia S.") and `course` form the caption; `courseFirst` puts the major on the left and the
+ *   author on the right (gallery on the Prace absolwentów page). Figma truncates them with an ellipsis, here the
+ *   caption wraps to a second line so nothing disappears on a narrow screen.
+ * Figma has two variants (Property 1=Course and Variant2, without state names): in Course the card has shadow/sm
+ * and a 4 px top offset (`mt-1`), in Variant2 shadow/md (shadow/lg in code) and sits 4 px higher (`pt-0`, `pb-1`).
+ * I read this as the hover state (`hover:shadow-lg hover:-translate-y-1`), as in CardCourse and CardReview; Figma
+ * has no state name, so this needs confirming with the designer. The card's overflow clips the caption shadow from
+ * Figma, so the code does not have it. The card is a `figure` with `figcaption`; with `onOpen` the whole card is
+ * clickable (a button stretched over it) and opens the preview.
  */
 export function CardGallery({ image, alt, author, course, courseFirst, onOpen, className, ...props }) {
   return (

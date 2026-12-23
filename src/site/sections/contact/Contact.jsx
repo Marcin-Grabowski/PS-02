@@ -7,15 +7,17 @@ const DESCRIPTION =
   'Masz pytanie o termin, program, raty lub dofinansowanie? Napisz albo zadzwoń. Telefon odbieramy codziennie od 9:00 do 20:00.'
 
 /**
- * Figma: Section / Contact (nadtytuł, nagłówek, lead i karta Contact form type=general).
- * Karta nie ma własnego nagłówka ani notki o godzinach telefonu, bo podaje je lead sekcji.
- * `initialMessage` (opcjonalny) wstępnie wypełnia pole wiadomości, np. pytaniem o termin wybranego kursu.
- * `showRating` (domyślnie wyłączone) dodaje pod leadem ocenę Google („Reviews / Google rating”).
- * Figma ma tu też przycisk z numerem telefonu; na życzenie usunięty.
- * Domyślne teksty i typ formularza to zapytanie o kurs; „Dla firm” podaje własne (`badge`, `title`,
- * `description`, `formType="business"`) i włącza notkę pod przyciskiem (`showNote`).
- * Mobile (Figma 8084:12037): nagłówek do lewej, h2 30/36, odstęp od formularza 32 px.
- * id „contact” to cel przycisków „Zapytaj o kurs” i „Zapytaj o termin”; miejsce pod nagłówkiem strony zostawia scroll-padding z index.css.
+ * Figma: Section / Contact (eyebrow, heading, lead and the Contact form card type=general). The card has no header
+ * of its own or note about phone hours, because the section lead gives them.
+ * `initialMessage` (optional) prefills the message field, e.g. with a question about the date of the chosen
+ * course.
+ * `showRating` (off by default) adds the Google rating under the lead ("Reviews / Google rating"). Figma also has
+ * a phone number button here; removed on request.
+ * The default copy and form type are a course inquiry; "Dla firm" passes its own (`badge`, `title`, `description`,
+ * `formType="business"`) and turns on the note under the button (`showNote`).
+ * Mobile (Figma 8084:12037): heading left aligned, h2 30/36, 32 px gap to the form.
+ * The id "contact" is the target of the "Zapytaj o kurs" and "Zapytaj o termin" buttons; scroll-padding from
+ * index.css leaves room below the page header.
  */
 export default function Contact({
   badge = 'Kontakt',

@@ -1,11 +1,11 @@
 import Faq from '@/site/sections/content/Faq.jsx'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
-// Pytanie 1 z odpowiedzią, nagłówek i lead są z Figmy (tekst z uwagi audytu R02 jest już poprawiony:
-// odpowiedź dotyczy nauki online). Lead o dofinansowaniu zostaje taki jak w makiecie. Odpowiedzi 2–4
-// makieta zostawia puste, więc są złożone z tekstów, które strona już ma (kroki zapisu, „Dla kogo”,
-// cena i dofinansowanie); zastąpić treścią z copy-decku. Kwoty mają niełamliwe spacje (U+00A0).
-// Treść jest wspólna dla wszystkich czterech kursów rocznych (jak reszta CoursePage).
+// Question 1 with its answer, the heading and lead are from Figma (the text from audit note R02 is already fixed: the
+// answer is about online learning). The funding lead stays as in the mockup. The mockup leaves answers 2–4 empty, so
+// they are assembled from copy the site already has (sign-up steps, "Dla kogo", price and funding); replace with copy
+// from the copy deck. Amounts use non-breaking spaces (U+00A0). The content is shared by all four annual courses,
+// except answer 3, which a course can replace (`beginnerAnswer`).
 const FAQ = {
   title: 'Najczęstsze pytania o kurs roczny',
   description:
@@ -39,9 +39,9 @@ const FAQ = {
 }
 
 /**
- * Sekcja FAQ strony kursu rocznego: globalny wzór Faq (Figma: Section / Text + accordion) z treścią
- * kursu. id „faq” to cel szóstego linku w CourseAnchorNav; padding 48 px, więc anchor-top (112 px)
- * ustawia nagłówek ok. 160 px pod górą okna (pod nagłówkiem strony i paskiem menu).
+ * FAQ section of the annual course page: the global Faq pattern (Figma: Section / Text + accordion) with the
+ * course content. The id "faq" is the target of the sixth link in CourseAnchorNav; padding 48 px, so anchor-top
+ * (112 px) puts the heading about 160 px below the top of the window (below the page header and menu bar).
  */
 export default function CourseFaq({ beginnerAnswer }) {
   const items = beginnerAnswer

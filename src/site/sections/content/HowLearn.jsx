@@ -25,10 +25,10 @@ const FEATURES = [
 ]
 
 /**
- * Figma: Section / Teaching approach (Section / Cards: cards=feature, 3 kolumny): plakietka, nagłówek,
- * lead i trzy karty Card / Feature (w kodzie CardFeature). Padding z Figmy: góra 96 px, dół 48 px
- * (od lg), niżej jak w innych sekcjach. Wersji mobile w Figmie nie ma, więc karty od lg stoją w trzech
- * kolumnach, a niżej jedna pod drugą.
+ * Figma: Section / Teaching approach (Section / Cards: cards=feature, 3 columns): badge, heading, lead and three
+ * Card / Feature cards (CardFeature in code). Padding from Figma: 96 px top, 48 px bottom (from lg), below that as
+ * in other sections. There is no mobile version in Figma, so from lg the cards are in three columns, stacked
+ * below.
  */
 export default function HowLearn() {
   return (

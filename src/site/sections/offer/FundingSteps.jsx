@@ -1,8 +1,8 @@
 import ProcessSteps from '@/site/sections/offer/ProcessSteps.jsx'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
-// Treść pochodzi z Figmy (Section / Enrollment steps). Numer kroku to osobna wartość (`number`), a nie część
-// tytułu: karta pokazuje go w ramce i ukrywa przed czytnikiem, bo kolejność niesie lista uporządkowana.
+// Copy from Figma (Section / Enrollment steps). The step number is a separate value (`number`), not part of the title:
+// the card shows it in a box and hides it from screen readers, because the ordered list carries the order.
 const STEPS = [
   {
     number: 1,
@@ -27,11 +27,11 @@ const STEPS = [
 ]
 
 /**
- * Figma: Section / Enrollment steps (4 kroki z numerem, układ w ProcessSteps). Padding z Figmy: góra 96 px
- * (padding/section/y), dół 48 px. Na mobile odstępy to py-12; układ tekstów z mobilnej
- * makiety Dofinansowania włącza `mobileStart`.
- * Propsy `title` i `description` są dla podstrony Dofinansowanie (Figma: Section / Funding steps), gdzie
- * kroki są te same, a nagłówek inny. Wartości domyślne to teksty z Rekrutacji.
+ * Figma: Section / Enrollment steps (4 numbered steps, layout in ProcessSteps). Padding from Figma: 96 px top
+ * (padding/section/y), 48 px bottom. On mobile the spacing is py-12; `mobileStart` turns on the text layout from
+ * the mobile Dofinansowanie mockup.
+ * The `title` and `description` props are for the Dofinansowanie page (Figma: Section / Funding steps), where the
+ * steps are the same and the heading differs. The defaults are the Rekrutacja copy.
  */
 export default function FundingSteps({
   title = 'Zapis z dofinansowaniem',

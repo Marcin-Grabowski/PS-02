@@ -5,16 +5,16 @@ import arrowUp from '@/assets/icons/keyboard-arrow-up.svg'
 import { cn } from '@/lib/utils'
 
 /**
- * Figma: Accordion (4383:7387) z elementami Accordion / Item (6516:68391), theme=light. Każdy element
- * to karta: radius/2xl 16, tło color/bg/card, odstępy component/accordion/padding-x i padding-y
- * (desktop 24 / 32, mobile 16 / 24), tytuł body/md/semibold, odpowiedź body/md/regular, 16 px między
- * nimi po otwarciu. Elementy dzieli 16 px. Strzałka keyboard_arrow_down (zamknięty) i keyboard_arrow_up
- * (otwarty), 24 px. Wariant light ma cień shadow/sm (default) i shadow/md po najechaniu, jak Card.
- * Domyślnie otwarty jest jeden element naraz (jak prototyp w Figmie); `defaultValue` wskazuje, który.
- * Enter, spacja i strzałki obsługuje Base UI.
- * `theme` (light | dark) ustawia się raz na całym akordeonie, tak jak w Figmie. Dark jest na gradient
- * marki: tło color/bg/on-gradient (po najechaniu on-gradient-hover), biały tekst i strzałka, obwódka
- * focusu ring-inverse; bez cienia w żadnym stanie.
+ * Figma: Accordion (4383:7387) with Accordion / Item elements (6516:68391), theme=light. Each item is a card:
+ * radius/2xl 16, background color/bg/card, padding component/accordion/padding-x and padding-y (desktop 24 / 32,
+ * mobile 16 / 24), title body/md/semibold, answer body/md/regular, 16 px between them when open. Items are 16 px
+ * apart. Arrow keyboard_arrow_down (closed) and keyboard_arrow_up (open), 24 px. The light variant has shadow/sm
+ * (default) and shadow/md on hover, like Card.
+ * One item is open at a time by default (like the Figma prototype); `defaultValue` says which one. Enter, space
+ * and arrows are handled by Base UI.
+ * `theme` (light | dark) is set once on the whole accordion, as in Figma. Dark is for the brand gradient:
+ * background color/bg/on-gradient (on-gradient-hover on hover), white text and arrow, ring-inverse focus outline;
+ * no shadow in any state.
  */
 function Accordion({ theme = 'light', className, ...props }) {
   return (
@@ -60,7 +60,7 @@ function AccordionTrigger({ className, children, ...props }) {
   )
 }
 
-// Panel animuje wysokość, dlatego `className` stylizuje wewnętrzny kontener (odstęp 16 px od tytułu).
+// The panel animates its height, so `className` styles the inner container (16 px below the title).
 function AccordionContent({ className, children, ...props }) {
   return (
     <AccordionPrimitive.Panel

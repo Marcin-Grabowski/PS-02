@@ -3,9 +3,10 @@ import { Icon } from '@/components/ui/icon.jsx'
 import { Wrapper } from '@/components/ui/wrapper.jsx'
 
 /**
- * Card / Feature z Figmy: ikona w Wrapperze (soft, brand, md), tytuł (subtitle/semibold) i opis
- * (body/md/regular), wszystko do lewej, w ramce 1 px bez tła i cienia (Figma 8476:17969). `icon` to adres pliku SVG. Tytuł to h3, więc karta wchodzi do sekcji z nagłówkiem h2.
- * Szerokość wyznacza rodzic.
+ * Card / Feature from Figma: icon in a Wrapper (soft, brand, md), title (subtitle/semibold) and description
+ * (body/md/regular), all left aligned, in a 1 px border with no background or shadow (Figma 8476:17969). `icon` is
+ * an SVG file URL. The title is an h3, so the card belongs in a section with an h2 heading. The parent sets the
+ * width.
  */
 export function CardFeature({ icon, title, description, className, ...props }) {
   return (

@@ -12,9 +12,9 @@ import { GoogleRating } from '@/components/ui/google-rating.jsx'
 import { GOOGLE_RATING } from '@/lib/google-rating.js'
 
 /**
- * Tymczasowe opinie z Figmy (osiem kart: sześć różnych i dwie powtórzone, tak jak w tracku), dopóki nie ma pobierania z Google Maps. Kształt wpisu (`id`, `name`,
- * `meta` opcjonalne, `rating`, `text`) to to, czego potrzebuje <CardReview />, więc dane z Google
- * wystarczy zmapować do tej postaci i podać w propsie `reviews`.
+ * Temporary reviews from Figma (eight cards: six different and two repeated, as in the track) until they are
+ * fetched from Google Maps. The entry shape (`id`, `name`, optional `meta`, `rating`, `text`) is what <CardReview
+ * /> needs, so Google data only has to be mapped to it and passed in the `reviews` prop.
  */
 const PLACEHOLDER_REVIEWS = [
   {
@@ -76,14 +76,14 @@ const PLACEHOLDER_REVIEWS = [
 ]
 
 /**
- * Figma: Carousel / Reviews (nadtytuł, nagłówek, lead, Reviews / Google rating i Carousel / Review
- * track z kartami Card / Review). Tło strony jest globalne, więc sekcja nie ma własnego.
- * - `reviews` to opinie z Google (domyślnie tymczasowe z Figmy);
- * - `rating` i `reviewCount` to ocena średnia i liczba opinii w nagłówku (też z Google).
- * Lead („Tak o zajęciach piszą…”) jest w Figmie oznaczony jako tekst roboczy do zatwierdzenia.
- * Tor kart wychodzi poza kontener do obu krawędzi ekranu (`bleed`): w Figmie widać część poprzedniej
- * i następnej karty. Figma pokazuje trzy pełne karty w widoku; na węższych ekranach są dwie (md), a na mobile
- * jedna karta 280 px z fragmentem następnej (Figma 7017:92521); nagłówek jest wtedy do lewej.
+ * Figma: Carousel / Reviews (eyebrow, heading, lead, Reviews / Google rating and Carousel / Review track with Card
+ * / Review cards). The page background is global, so the section has none of its own.
+ * - `reviews` are Google reviews (temporary ones from Figma by default);
+ * - `rating` and `reviewCount` are the average rating and review count in the header (also from Google).
+ * The lead ("Tak o zajęciach piszą…") is marked in Figma as working copy pending approval. The card track extends
+ * beyond the container to both screen edges (`bleed`): Figma shows part of the previous and next card. Figma shows
+ * three full cards in view; narrower screens have two (md), and mobile one 280 px card with a piece of the next
+ * (Figma 7017:92521); the header is then left aligned.
  */
 export default function Reviews({
   reviews = PLACEHOLDER_REVIEWS,

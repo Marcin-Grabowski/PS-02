@@ -11,8 +11,8 @@ const ITEMS = [
 
 /**
  * Figma: Section / School introduction (Section / Media split, media=left, content=list).
- * Przycisk „Zobacz, jak uczymy” prowadzi na podstronę O szkole (ABOUT_PATH).
- * Mobile (Figma 8084:11756): przycisk na całą szerokość.
+ * The "Zobacz, jak uczymy" button leads to the O szkole page (ABOUT_PATH).
+ * Mobile (Figma 8084:11756): full-width button.
  */
 export default function SchoolIntro() {
   return (

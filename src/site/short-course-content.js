@@ -31,18 +31,21 @@ import barwaOutcomes from '@/assets/short-course/barwa-outcomes.jpg'
 import instructorMedia from '@/assets/short-course/instructor-media.jpg'
 import { getShortCoursePage } from '@/site/short-course-pages.js'
 
-// Treść podstron kursów krótkich, jak long-course-content.js dla rocznych. Klucz to `slug` (ten sam co w short-courses.js).
-// Kwoty, terminy, godziny i termin zgłoszeń są zapisane raz, w polach niżej; teksty składają się z nich szablonami,
-// więc zmiana w polu zmienia całą stronę. Kwoty mają spację niełamliwą (U+00A0), jak w enrollment.js.
+// Content of the short course pages, like long-course-content.js for annual ones. The key is the `slug` (the same as
+// in short-courses.js). Amounts, dates, hours and the application deadline are written once, in the fields below;
+// texts are built from them with templates, so changing a field changes the whole page. Amounts have a non-breaking
+// space (U+00A0), as in enrollment.js.
 //
-// Pola kursu (`slug`, `title` i `date` pochodzą z short-course-pages.js):
-// - `lead`, `cardDescription` (opis karty na stronie głównej), `hours` (godziny dydaktyczne), `place` ('online');
-// - `date` (RRRR-MM-DD pierwszych zajęć, do wyboru najbliższego kursu), `dates` (do plakietki), `datesShort` (RR.MM, do formularza),
-//   `terms` (opcje pola „Termin” w formularzu), `deadline` (zgłoszenia i wpłaty do);
-// - `price` { total, unit }, `scheduleLead` (opis zajęć w sekcji ceny), `certificate` { title, note }, `proof` (4 karty pod Hero);
+// Course fields (`slug`, `title` and `date` come from short-course-pages.js):
+// - `lead`, `cardDescription` (card description on the home page), `hours` (teaching hours), `place` ('online');
+// - `date` (YYYY-MM-DD of the first class, for picking the nearest course), `dates` (for the badge), `datesShort`
+//   (days and date, e.g. '9, 10 i 16.01.2027', for the form), `terms` (options of the "Termin" form field), `deadline` (applications and payments by);
+// - `price` { total, unit }, `scheduleLead` (description of classes in the price section), `certificate` { title, note
+//   }, `proof` (4 cards under the Hero);
 // - `audience` { lead, items×4 }, `outcomes` { description, items }, `program` { heading, lead, modules },
-//   `instructor` { label, name, description, items }, `includes`, `faq` (4 pytania);
-// - `images` { hero, outcomes, instructor }; `images.instructor: null` oznacza sekcję z prowadzącym bez zdjęcia; `faq[].note` to dopisek z linkiem do oferty dla firm.
+//   `instructor` { label, name, description, items }, `includes`, `faq` (4 questions);
+// - `images` { hero, outcomes, instructor }; `images.instructor: null` means a teacher section without a photo;
+//   `faq[].note` is a line with a link to the company offer.
 
 const blender = {
   ...getShortCoursePage('blender-3d-od-podstaw'),
@@ -185,10 +188,11 @@ const BLENDER = {
   images: { hero: blenderHero, heroAvif: avifSrcSet(blenderHero800, blenderHero1200, blenderHeroFull, 1600), outcomes: blenderOutcomes, instructor: instructorMedia },
 }
 
-// Trzy kolejne kursy. Teksty napisane na podstawie ogłoszeń szkoły (terminy, godziny, ceny, tematy, prowadzący);
-// to, czego ogłoszenia nie podają, jest oznaczone „do potwierdzenia ze szkołą”. Kursy nie mają zdjęcia prowadzącego
-// (`images.instructor: null`), więc sekcja z prowadzącym jest bez zdjęcia. Zdjęcia Hero i „Czego się nauczysz” każdego kursu to osobne zdjęcia z Unsplash
-// (źródła: blender = egWTpKFu8rU, LpbyDENbQQg; druk = Tzm3Oyu_6sk, EgB66PkGZbQ; indesign = V9zInThgKa4, RJhFuru-0uw; barwa = PtabTe6iJ_8, fxv5qihaqGE).
+// Three more courses. Texts written from the school's announcements (dates, hours, prices, topics, teachers); what the
+// announcements do not give is marked "to be confirmed with the school". The courses have no teacher photo
+// (`images.instructor: null`), so the teacher section has none. The Hero and "Czego się nauczysz" images of each
+// course are separate Unsplash photos (sources: blender = egWTpKFu8rU, LpbyDENbQQg; druk = Tzm3Oyu_6sk, EgB66PkGZbQ;
+// indesign = V9zInThgKa4, RJhFuru-0uw; barwa = PtabTe6iJ_8, fxv5qihaqGE).
 
 const FIRMS_NOTE = 'Kurs dla firmy lub zespołu zorganizujemy osobno.'
 
@@ -308,7 +312,7 @@ const DRUK = {
       answer: 'Dostajesz skrypt, prezentację filmową i test do samodzielnego sprawdzenia wiedzy.',
     },
     {
-      // do potwierdzenia ze szkołą: czy potrzebna jest kamera i mikrofon
+      // to be confirmed with the school: whether a camera and microphone are needed
       question: 'Co trzeba przygotować do zajęć online?',
       answer:
         'Potrzebujesz komputera z dostępem do internetu. Zajęcia odbywają się na żywo przez Jitsi, a link do spotkania dostajesz przed kursem. Nie musisz zakładać konta.',
@@ -350,7 +354,7 @@ const INDESIGN = {
     { title: indesign.certificate.title, description: indesign.certificate.note },
   ],
   audience: {
-    // do potwierdzenia ze szkołą: poziom wiedzy wymagany na wejściu
+    // to be confirmed with the school: the level of knowledge required at entry
     title: 'InDesign zaawansowany',
     lead: 'Dla osób, które znają InDesigna i chcą sprawniej składać większe publikacje oraz przygotowywać je do druku i do sieci.',
     items: [
@@ -432,7 +436,7 @@ const INDESIGN = {
   instructor: {
     label: 'Prowadząca',
     name: 'mgr Ludmiła Mikołajczyk',
-    // do potwierdzenia ze szkołą: platforma zajęć (ogłoszenie podaje tylko „online”)
+    // to be confirmed with the school: the class platform (the announcement only says "online")
     description:
       'Graficzka DTP, specjalizuje się w publikacjach wielostronicowych. Prowadzi zajęcia online i przed kursem przesyła uczestnikom link do spotkania.',
     items: [
@@ -476,7 +480,7 @@ const barwa = {
   place: 'online',
   dates: '16 i 17 stycznia 2027',
   datesShort: '16 i 17.01.2027',
-  // do potwierdzenia ze szkołą: ogłoszenie ma „poniedziałek 10.01.2027”, a 10.01.2027 to niedziela
+  // to be confirmed with the school: the announcement says "Monday 10.01.2027", but 10.01.2027 is a Sunday
   deadline: '10.01.2027',
   price: { total: '580 zł', unit: 'brutto' },
   certificate: { title: 'Certyfikat ukończenia', note: 'Z logo Publishing School' },

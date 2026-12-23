@@ -10,13 +10,13 @@ import listCaseStudy from '@/assets/blog/list-case-study.jpg'
 import { BLOG_ARTICLES } from '@/site/blog-articles.js'
 import { blogPostPath } from '@/site/routes.js'
 
-// Zdjęcia zajawek: Unsplash (licencja Unsplash), każdy wpis ma inne.
-// TYMCZASOWE wpisy do czasu podpięcia bloga (obecny blog działa na publishingschool.pl/blog, 414 wpisów).
-// Tytuły, zajawki i zdjęcia są zastępcze; kształt wpisu to to, czego potrzebuje CardArticle, więc dane z bloga
-// wystarczy zmapować do tej postaci.
-// - `category`: dział jak przy kursach krótkich (SHORT_COURSE_CATEGORIES), z niego kolor plakietki;
-// - `date`: RRRR-MM-DD, lista sortuje od najnowszego; `readMinutes`: czas czytania;
-// - `href`: tylko wpis, który ma stronę; karta bez niego nie jest linkiem.
+// Excerpt images: Unsplash (Unsplash license), each entry has a different one.
+// TEMPORARY entries until the blog is connected (the current blog runs at publishingschool.pl/blog, 414 posts).
+// Titles, excerpts and images are placeholders; the entry shape is what CardArticle needs, so blog data only has to be
+// mapped to it.
+// - `category`: department as for short courses (SHORT_COURSE_CATEGORIES), sets the badge color;
+// - `date`: YYYY-MM-DD, the list sorts newest first; `readMinutes`: reading time;
+// - `href`: only an entry that has a page; a card without it is not a link.
 export const BLOG_POSTS = [
   {
     title: 'Jak zbudować pierwsze portfolio UX bez doświadczenia',
@@ -90,7 +90,7 @@ export const BLOG_POSTS = [
     readMinutes: 6,
     image: listCaseStudy,
   },
-  // Prawdziwe artykuły (blog-articles.js): karta prowadzi na stronę wpisu.
+  // Real articles (blog-articles.js): the card leads to the post page.
   ...BLOG_ARTICLES.map(({ slug, title, description, category, date, readMinutes, image }) => ({
     title,
     excerpt: description,
@@ -102,6 +102,6 @@ export const BLOG_POSTS = [
   })),
 ]
 
-// Data w zapisie „8 grudnia 2026” (dopełniacz miesiąca, jak po polsku w tekście ciągłym).
+// Date as "8 grudnia 2026" (genitive month, as in Polish running text).
 const dateFormat = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
 export const formatPostDate = (date) => dateFormat.format(new Date(date))

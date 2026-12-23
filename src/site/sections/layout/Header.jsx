@@ -28,9 +28,9 @@ import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 import closeIcon from '@/assets/icons/close.svg'
 import dehazeIcon from '@/assets/icons/dehaze.svg'
 
-// Na desktopie Kursy otwierają mega menu (`mega`), a Rekrutacja dropdown z linkami (`items`), jak Header / Menu panel
-// kind=megas i kind=kind4 w Figmie. W menu mobilnym te pozycje są przyciskami ze strzałką, które otwierają widok
-// podmenu (mobile menu=mega i menu=group).
+// On desktop, Kursy opens a mega menu (`mega`) and Rekrutacja a dropdown with links (`items`), like Header / Menu
+// panel kind=megas and kind=kind4 in Figma. In the mobile menu these items are buttons with an arrow that open a
+// submenu view (mobile menu=mega and menu=group).
 const NAV_LINKS = [
   { label: 'Kursy', href: '/#long-courses', mega: true },
   {
@@ -47,9 +47,9 @@ const NAV_LINKS = [
   { label: 'Kontakt', href: CONTACT_PATH },
 ]
 
-// Zawartość menu „Kursy” (dane kursów, ikony) leży w osobnym pliku JS, żeby nie powiększać głównego. Pobiera się
-// w tle, gdy przeglądarka jest bezczynna, i od razu na hover lub fokus przycisku „Kursy”, więc przy otwarciu menu
-// jest już na miejscu.
+// The content of the "Kursy" menu (course data, icons) is in a separate JS file so as not to grow the main one. It is
+// fetched in the background when the browser is idle, and immediately on hover or focus of the "Kursy" button, so it
+// is already there when the menu opens.
 const loadCoursesMenu = () => import('@/site/sections/layout/CoursesMenu.jsx')
 const CoursesMenu = lazy(() => loadCoursesMenu().then((module) => ({ default: module.CoursesMenu })))
 const MobileCoursesNav = lazy(() => loadCoursesMenu().then((module) => ({ default: module.MobileCoursesNav })))
@@ -58,38 +58,40 @@ const MENU_ID = 'site-menu'
 
 
 
-// Figma: Header / Navigation link (default → hover w kolorze color/text/link-hover, focus: obwódka 2 px color/ring).
+// Figma: Header / Navigation link (default → hover in color/text/link-hover, focus: 2 px color/ring outline).
 const NAV_LINK_CLASS = cn(
   'flex items-center rounded-sm py-3 text-body-md transition-colors hover:text-link-hover aria-disabled:pointer-events-none aria-disabled:text-disabled',
   FOCUS_CLASS,
 )
 
-// Figma: CTA w nagłówku to Button primary z cieniem shadow/sm (sam komponent Button jest bez cienia).
-// Figma ma wszędzie „Zapytaj o kurs”. Celowe odstępstwo: tekst i cel przycisku w pasku i w menu mobilnym zależą od
-// podstrony (header-cta.js). CTA_HREF (podstrona Kontakt) zostaje dla przycisku w banerze mega menu „Kursy”.
+// Figma: the header CTA is Button primary with shadow/sm (the Button component itself has no shadow). Figma has
+// "Zapytaj o kurs" everywhere. Deliberate departure: the text and target of the button in the bar and the mobile menu
+// depend on the page (header-cta.js). The button in the "Kursy" mega menu banner (CoursesMenu.jsx) always leads to the
+// Kontakt page.
 
-// Położenie panelu (Figma: oba 8 px pod nagłówkiem): mega menu od lewej krawędzi kontenera, dropdown 10 px w lewo
-// od przycisku Rekrutacja.
+// Panel position (Figma: both 8 px below the header): the mega menu from the container's left edge, the dropdown 10 px
+// left of the Rekrutacja button.
 const panelPosition = (containerRef) => (value) =>
   value === 'Kursy' ? { anchor: containerRef } : { alignOffset: -10 }
 
 /**
- * Figma: Header (viewport=desktop 1480 i mobile 360, menu=closed oraz mobile menu=list).
- * Od `lg` pasek z linkami i przyciskiem „Zapytaj o kurs”, poniżej logo i przycisk menu, który otwiera listę linków
- * na całym ekranie. Na desktopie Kursy i Rekrutacja otwierają panele (menu=megamenu i menu=dropdown, NavigationMenu).
- * W menu mobilnym (menu=list) Kursy i Rekrutacja otwierają widoki podmenu (menu=mega i menu=group) z przyciskiem
- * „Wstecz” (wraca do listy) i tytułem w pasku; zaproszenie z przyciskiem „Zapytaj o kurs” jest przypięte do dołu
- * ekranu, a przewija się tylko lista nad nim.
- * Nagłówek jest przypięty do góry (fixed), bo sekcje mają już zarezerwowane 80 px pod nim
- * (np. pt-20 w PageBreadcrumb, pt-40 w Hero). Tło jak strony: color/bg/background.
- * Otwarte menu zasłania cały ekran, więc reszta strony (rodzeństwo nagłówka: <main> i <footer>) jest wtedy
- * nieaktywna (`inert`) i się nie przewija, żeby fokus nie uciekał za menu (WCAG 2.4.3 A). Escape zamyka menu
- * i oddaje fokus przyciskowi; menu zamyka się też po poszerzeniu okna do `lg`, gdzie jest pasek linków.
+ * Figma: Header (viewport=desktop 1480 and mobile 360, menu=closed and mobile menu=list).
+ * From `lg` a bar with links and the "Zapytaj o kurs" button, below that the logo and a menu button that opens a
+ * full-screen list of links. On desktop Kursy and Rekrutacja open panels (menu=megamenu and menu=dropdown,
+ * NavigationMenu). In the mobile menu (menu=list) Kursy and Rekrutacja open submenu views (menu=mega and
+ * menu=group) with a "Wstecz" button (back to the list) and a title in the bar; the invitation with the "Zapytaj o
+ * kurs" button is pinned to the bottom of the screen, and only the list above it scrolls.
+ * The header is pinned to the top (fixed), because sections already reserve 80 px below it (e.g. pt-20 in
+ * PageBreadcrumb, pt-40 in Hero). Background as the page: color/bg/background.
+ * An open menu covers the whole screen, so the rest of the page (the header's siblings: <main> and <footer>) is
+ * then inactive (`inert`) and does not scroll, so focus cannot escape behind the menu (WCAG 2.4.3 A). Escape
+ * closes the menu and returns focus to the button; the menu also closes when the window widens to `lg`, where the
+ * link bar is.
  */
 export default function Header() {
   const cta = getHeaderCta(window.location.pathname)
   const [open, setOpen] = useState(false)
-  // Otwarty widok podmenu w menu mobilnym: etykieta pozycji z NAV_LINKS albo null (lista).
+  // The open submenu view in the mobile menu: the label of a NAV_LINKS item, or null (the list).
   const [submenu, setSubmenu] = useState(null)
   const headerRef = useRef(null)
   const toggleRef = useRef(null)
@@ -97,7 +99,8 @@ export default function Header() {
   const containerRef = useRef(null)
   const returnFocusTo = useRef(null)
 
-  // Menu „Kursy” pobiera się w tle, gdy przeglądarka jest bezczynna (Safari nie ma requestIdleCallback, stąd timeout).
+  // The "Kursy" menu is fetched in the background when the browser is idle (Safari has no requestIdleCallback, hence
+  // the timeout).
   useEffect(() => {
     if ('requestIdleCallback' in window) {
       const id = requestIdleCallback(loadCoursesMenu)
@@ -117,7 +120,7 @@ export default function Header() {
   }
   const submenuLink = NAV_LINKS.find(({ label }) => label === submenu)
 
-  // Fokus idzie za widokiem: po wejściu w podmenu na „Wstecz”, po powrocie na pozycję, która je otworzyła.
+  // Focus follows the view: to "Wstecz" on entering a submenu, back to the item that opened it on return.
   useEffect(() => {
     if (submenu) backRef.current?.focus()
     else if (returnFocusTo.current) {
@@ -163,7 +166,8 @@ export default function Header() {
     >
       <div className="section-gutter flex shrink-0 flex-col items-center py-4">
         <div ref={containerRef} className="section-container flex items-center justify-between lg:gap-12">
-          {/* Figma: mobile menu=mega i menu=group: w pasku zamiast logo „Wstecz” (chevron_left) i tytuł podmenu. */}
+          {/* Figma: mobile menu=mega and menu=group: in the bar, "Wstecz" (chevron_left) and the submenu title
+              replace the logo. */}
           {submenu && (
             <>
               <button
@@ -185,7 +189,8 @@ export default function Header() {
             positioner={panelPosition(containerRef)}
             className="hidden flex-1 items-center justify-between lg:flex"
           >
-            {/* Od lg do xl odstęp 16 px zamiast 24, żeby linki i najdłuższy przycisk („Zapisz się na kurs”) mieściły się w wierszu. */}
+            {/* From lg to xl a 16 px gap instead of 24, so the links and the longest button ("Zapisz się na kurs")
+                fit on one line. */}
             <NavigationMenuList className="flex items-center gap-4 xl:gap-6">
               {NAV_LINKS.map(({ label, href, items, mega }) => (
                 <NavigationMenuItem key={label} value={label}>
@@ -201,7 +206,8 @@ export default function Header() {
                   ) : items ? (
                     <>
                       <NavigationMenuTrigger className={NAV_LINK_CLASS}>{label}</NavigationMenuTrigger>
-                      {/* Figma: Header / Menu panel kind=group (9006:273938): padding 12 góra i dół, 24 z lewej, 64 z prawej. */}
+                      {/* Figma: Header / Menu panel kind=group (9006:273938): padding 12 top and bottom, 24 left,
+                          64 right. */}
                       <NavigationMenuContent className="py-3 pr-16 pl-6">
                         <ul>
                           {items.map((item) => (
@@ -227,7 +233,8 @@ export default function Header() {
             </a>
           </NavigationMenu>
 
-          {/* Figma: Header / Menu toggle (48 px, ikona dehaze, po otwarciu close). Nazwa jest stała, stan niesie aria-expanded. */}
+          {/* Figma: Header / Menu toggle (48 px, dehaze icon, close when open). The name is constant,
+              aria-expanded carries the state. */}
           <button
             ref={toggleRef}
             type="button"
@@ -247,7 +254,7 @@ export default function Header() {
           <Separator />
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
             {submenuLink?.mega ? (
-              // Figma: mobile menu=mega: grupy Kursy roczne i Kursy krótkie, pozycje jak w mega menu desktop.
+              // Figma: mobile menu=mega: annual course and short course groups, items as in the desktop mega menu.
               <>
                 <Suspense fallback={null}>
                   <MobileCoursesNav label={submenu} onNavigate={closeMenu} />
@@ -255,7 +262,7 @@ export default function Header() {
                 <Separator />
               </>
             ) : submenuLink ? (
-              // Figma: mobile menu=group: linki podmenu (body/md/semibold, wiersz 48 px).
+              // Figma: mobile menu=group: submenu links (body/md/semibold, 48 px row).
               <>
                 <nav aria-label={submenu} className="px-5 py-4">
                   <ul>
@@ -275,8 +282,8 @@ export default function Header() {
                 <ul>
                   {NAV_LINKS.map(({ label, href, items, mega }) => (
                     <li key={label}>
-                      {/* Figma: Header / Navigation link mobile (body/md/semibold, wiersz 48 px). Pozycja z podmenu
-                          jest przyciskiem ze strzałką chevron_right, który otwiera widok podmenu. */}
+                      {/* Figma: Header / Navigation link mobile (body/md/semibold, 48 px row). An item with a
+                          submenu is a button with a chevron_right arrow that opens the submenu view. */}
                       {items || mega ? (
                         <button
                           type="button"
@@ -298,9 +305,9 @@ export default function Header() {
               </nav>
             )}
           </div>
-          {/* Figma: Header / Menu item button=true, viewport=mobile, bez ikony (zaproszenie z przyciskiem), przypięte
-              do dołu. Tytuł subtitle/semibold i podpis caption/medium na środku; w makiecie teksty to szablon
-              („Title”, „<termin>”), termin jak w nagłówku strony Rekrutacja. */}
+          {/* Figma: Header / Menu item button=true, viewport=mobile, without an icon (invitation with a button),
+              pinned to the bottom. Title subtitle/semibold and caption/medium caption, centered; the mockup texts
+              are a template ("Title", "<termin>"), the date as in the header of the Rekrutacja page. */}
           <div className="flex shrink-0 flex-col gap-4 px-5 py-4">
             {cta.recruitment && (
               <div className="flex flex-col items-center gap-1 text-center">

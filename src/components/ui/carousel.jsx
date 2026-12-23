@@ -14,16 +14,15 @@ function useCarousel() {
 }
 
 /**
- * Carousel z Figmy (Carousel / Review track): shadcn Carousel na embla-carousel-react, tylko poziomy.
- * Jedno przesunięcie to jeden element (Figma: 6 kart po 3 w widoku = 4 pozycje, licznik „1/4”),
- * a liczba pozycji zmienia się razem z `basis-*` elementów na kolejnych breakpointach.
- * Składanie: <Carousel><CarouselContent><CarouselItem /></CarouselContent> oraz
- * <CarouselPrevious /> <CarouselCounter /> <CarouselNext /> (kontrolki układa rodzic).
- * Strzałki z klawiatury działają, gdy fokus jest wewnątrz karuzeli.
- * Przewijanie kończy się, gdy ostatnia karta dojdzie do prawej krawędzi kontenera, więc liczba pozycji
- * to liczba kart minus karty widoczne naraz plus jeden (8 kart po 3 w widoku = „6/6”).
- * `bleed` (Figma: track wychodzi poza kontener): karty poza kontenerem widać aż do krawędzi ekranu.
- * Rodzic (sekcja) musi mieć `overflow-x-clip`, inaczej strona przewinie się w poziomie.
+ * Carousel from Figma (Carousel / Review track): shadcn Carousel on embla-carousel-react, horizontal only. One
+ * step moves one item (Figma: 6 cards, 3 in view = 4 positions, counter "1/4"), and the number of positions
+ * changes with the items' `basis-*` at successive breakpoints. Composition:
+ * <Carousel><CarouselContent><CarouselItem /></CarouselContent> plus <CarouselPrevious /> <CarouselCounter />
+ * <CarouselNext /> (the parent lays out the controls). Keyboard arrows work when focus is inside the carousel.
+ * Scrolling ends when the last card reaches the right edge of the container, so the number of positions is the
+ * number of cards minus the cards in view plus one (8 cards, 3 in view = "6/6").
+ * `bleed` (Figma: the track extends beyond the container): cards outside the container stay visible up to the
+ * screen edge. The parent (section) must have `overflow-x-clip`, otherwise the page scrolls horizontally.
  */
 export function Carousel({ opts, bleed = false, className, children, ...props }) {
   const [viewportRef, api] = useEmblaCarousel({ align: 'start', containScroll: 'trimSnaps', ...opts })
@@ -77,8 +76,8 @@ export function Carousel({ opts, bleed = false, className, children, ...props })
 }
 
 /**
- * Viewport (overflow hidden) z torem elementów. Pionowy margines i padding o tej samej wartości
- * nie zmieniają układu, a pozwalają pokazać cień kart (shadow/md sięga ok. 10 px w dół).
+ * Viewport (overflow hidden) with the item track. Equal vertical margin and padding do not change the layout but
+ * let the card shadows show (shadow/md reaches about 10 px down).
  */
 export function CarouselContent({ className, ...props }) {
   const { viewportRef, bleed } = useCarousel()
@@ -89,7 +88,7 @@ export function CarouselContent({ className, ...props }) {
   )
 }
 
-/** Element toru: odstęp 24 px (gap/6) to lewy padding, szerokość ustawia rodzic przez `basis-*`. */
+/** Track item: the 24 px gap (gap/6) is left padding, the parent sets the width with `basis-*`. */
 export function CarouselItem({ className, ...props }) {
   return (
     <div
@@ -103,8 +102,8 @@ export function CarouselItem({ className, ...props }) {
 }
 
 /**
- * Figma: Button Icon (primary, 48 × 48 px, ikona 24 px, bez cienia); disabled to opacity/40.
- * Przycisk to Button z DS (size default, 48 px, pełne zaokrąglenie) bez poziomego paddingu.
+ * Figma: Button Icon (primary, 48 × 48 px, 24 px icon, no shadow); disabled is opacity/40. The button is the DS
+ * Button (size default, 48 px, fully rounded) without horizontal padding.
  */
 const CONTROL_CLASS = 'w-12 px-0 disabled:opacity-40'
 
@@ -140,7 +139,7 @@ export function CarouselNext({ className, ...props }) {
   )
 }
 
-/** Licznik pozycji „1/4” (body/md/regular); czytnik ekranu dostaje zmianę przez aria-live. */
+/** Position counter "1/4" (body/md/regular); screen readers get the change through aria-live. */
 export function CarouselCounter({ className, ...props }) {
   const { selected, count } = useCarousel()
   return (

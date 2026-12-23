@@ -3,9 +3,9 @@ import { CardInfo } from '@/components/ui/card/card-info.jsx'
 import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { SEKRETARIAT_EMAIL } from '@/lib/contact.js'
 
-// Kroki są wspólne dla wszystkich czterech kursów rocznych. Adres e-mail jest linkiem (zasada z
-// lib/contact.js), choć w Figmie to zwykły tekst; może się łamać w środku, bo w wąskiej karcie
-// (od lg, 4 kolumny) nie mieści się w jednym wierszu.
+// The steps are shared by all four annual courses. The e-mail address is a link (rule from lib/contact.js), although
+// in Figma it is plain text; it may break in the middle, because in the narrow card (from lg, 4 columns) it does not
+// fit on one line.
 const STEPS = [
   { number: 1, title: 'Formularz', description: 'Wypełniasz formularz zgłoszeniowy poniżej.' },
   {
@@ -34,11 +34,11 @@ const STEPS = [
 ]
 
 /**
- * Figma: Section / Enrollment steps (wariant Section / Cards: basic, 4 kolumny, jak CourseAudience;
- * Card w kodzie to CardInfo z numerem zamiast ikony). Padding góra i dół 48 px. Mobile (Figma 8511:3609):
- * tekst do lewej, h2 30/36, 1 kolumna z odstępem 16 px (od sm 2 kolumny). id „jak-sie-zapisac” to cel
- * siódmego linku w CourseAnchorNav; anchor-top zostawia po przewinięciu miejsce pod nagłówkiem
- * strony i paskiem menu (112 + 48 px paddingu).
+ * Figma: Section / Enrollment steps (the Section / Cards: basic variant, 4 columns, like CourseAudience; Card in
+ * code is CardInfo with a number instead of an icon). 48 px top and bottom padding. Mobile (Figma 8511:3609): text
+ * left aligned, h2 30/36, 1 column with a 16 px gap (2 columns from sm). The id "enrollment" is the target of the
+ * seventh link in CourseAnchorNav; anchor-top leaves room below the page header and menu bar after scrolling (112
+ * + 48 px padding).
  */
 export default function CourseEnrollment({ category }) {
   return (

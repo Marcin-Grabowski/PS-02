@@ -1,5 +1,5 @@
-// Adresy podstron w jednym miejscu: strony, nagłówek, stopka i okruszki importują stąd, a nie z siebie nawzajem.
-// Nowa podstrona to stała *_PATH tutaj i wpis w App.jsx; vercel.json powstaje z tych stałych (npm run sync:routes).
+// Page URLs in one place: pages, header, footer and breadcrumbs import from here, not from each other. A new page is a
+// *_PATH constant here and an entry in App.jsx; vercel.json is generated from these constants (npm run sync:routes).
 export const HOME_PATH = '/'
 export const ABOUT_PATH = '/o-szkole'
 export const ADMISSIONS_PATH = '/rekrutacja'
@@ -13,16 +13,16 @@ export const PRIVACY_PATH = '/polityka-prywatnosci'
 export const COMPLAINTS_PATH = '/procedura-reklamacyjna'
 export const SHORT_COURSES_PATH = '/kursy-krotkie'
 export const ARTICLE_PENDING_PATH = `${BLOG_PATH}/w-budowie`
-// Podstrona kursu krótkiego: /kursy-krotkie/<slug>.
+// Short course page: /kursy-krotkie/<slug>.
 export const shortCoursePath = (slug) => `${SHORT_COURSES_PATH}/${slug}`
-// Artykuł bloga: /blog/<slug>.
+// Blog article: /blog/<slug>.
 export const blogPostPath = (slug) => `${BLOG_PATH}/${slug}`
-// Katalog kursów rocznych (bez własnej strony, stąd nazwa bez końcówki _PATH: sync-vercel dopisuje reguły tylko dla *_PATH).
+// The annual courses directory (no page of its own, hence no _PATH suffix: sync-vercel adds rules only for *_PATH).
 export const LONG_COURSES_ROOT = '/kursy-roczne'
 export const longCoursePath = (slug) => `${LONG_COURSES_ROOT}/${slug}`
 
-/** Adres bez ukośnika na końcu, żeby `/rekrutacja` i `/rekrutacja/` były tą samą stroną. */
+/** The URL without a trailing slash, so that `/rekrutacja` and `/rekrutacja/` are the same page. */
 export const normalizePath = (pathname) => pathname.replace(/\/$/, '')
 
-/** Czy `pathname` leży pod katalogiem `root` (np. /blog/abc pod /blog); sam `root` nie. */
+/** Whether `pathname` is under the `root` directory (e.g. /blog/abc under /blog); `root` itself is not. */
 export const isUnder = (pathname, root) => normalizePath(pathname).startsWith(`${root}/`)

@@ -7,11 +7,12 @@ import { cn } from '@/lib/utils'
 import { SHORT_COURSES_PATH } from '@/site/routes.js'
 
 /**
- * Figma: Section / Training topics (8476:16325), karty jak kroki współpracy (CardInfo, tło white), z ikoną
- * 32 px w kolorze kategorii (wygląd ikony z Card / Course bez zmian), przycisk „Zobacz pełną listę kursów”. Padding góra i dół 48 px. Nagłówek ma styl text-4xl/semibold (36/40), jak w CourseAudience, bo tak
- * jest w Figmie; poniżej `sm` (mobilna
- * makieta) 30/36, wyrównany do lewej, a między kartami 16 px. W Figmie karty są oznaczone jako linki, ale nie mają jeszcze strony docelowej, a karta
- * bez celu nie jest linkiem (decyzje z 25.11 i 4.12), więc po najechaniu nie zmienia też cienia.
+ * Figma: Section / Training topics (8476:16325), cards like the cooperation steps (CardInfo, white background),
+ * with a 32 px icon in the category color (the Card / Course icon look unchanged), button "Zobacz pełną listę
+ * kursów". 48 px top and bottom padding. The heading has the text-4xl/semibold style (36/40), as in
+ * CourseAudience, because that is how Figma has it; below `sm` (mobile mockup) 30/36, left aligned, with 16 px
+ * between cards. In Figma the cards are marked as links but have no target page yet, and a card without a target
+ * is not a link (decisions of 25.11 and 4.12), so its shadow does not change on hover either.
  */
 export default function TrainingTopics() {
   const titleId = useId()

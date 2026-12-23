@@ -6,9 +6,9 @@ import { linkProps } from '@/lib/link-props.js'
 import { cn } from '@/lib/utils'
 import { FACULTY_PATH } from '@/site/routes.js'
 
-// UWAGA: treść zastępcza z Figmy. To fikcyjne osoby i jeden portret stockowy (opis komponentu w Figmie:
-// „Fikcyjne nazwiska i portrety stockowe nie przedstawiają kadry szkoły”). Przed publikacją podmienić
-// na prawdziwą kadrę: imię, rolę, przedmioty, kierunek (`tag`) i zdjęcie każdej osoby.
+// NOTE: placeholder content from Figma. These are fictional people and one stock portrait (component description in
+// Figma: "Fikcyjne nazwiska i portrety stockowe nie przedstawiają kadry szkoły"). Before publishing replace with the
+// real staff: each person's name, role, subjects, major (`tag`) and photo.
 const TEACHERS = [
   {
     photo: teacherPlaceholder,
@@ -34,10 +34,10 @@ const TEACHERS = [
 ]
 
 /**
- * Figma: Section / Teachers (Section / Cards: cards=teacher, 3 kolumny): plakietka, nagłówek, lead,
- * trzy karty Card / Teacher (w kodzie CardTeacher) i przycisk secondary pod spodem. Padding z Figmy:
- * 48 px góra i dół. Wersji mobile w Figmie nie ma, więc karty od lg stoją w trzech kolumnach, a niżej
- * jedna pod drugą. Przycisk prowadzi na podstronę Kadra.
+ * Figma: Section / Teachers (Section / Cards: cards=teacher, 3 columns): badge, heading, lead, three Card /
+ * Teacher cards (CardTeacher in code) and a secondary button below. Padding from Figma: 48 px top and bottom.
+ * There is no mobile version in Figma, so from lg the cards are in three columns, stacked below. The button leads
+ * to the Kadra page.
  */
 export default function Teachers() {
   return (

@@ -7,12 +7,12 @@ import { hasConsent, saveConsent } from '@/lib/consent.js'
 import { linkProps } from '@/lib/link-props.js'
 import { PRIVACY_PATH } from '@/site/routes.js'
 
-// Węższe przyciski z zawijaniem, żeby „Akceptuj” i „Odrzuć” mieściły się obok siebie także przy 320 px.
+// Narrower buttons that wrap, so that "Akceptuj" and "Odrzuć" fit side by side even at 320 px.
 const CHOICE_CLASS = 'h-auto min-h-12 px-3 py-2 text-center leading-5 whitespace-normal'
 
 /**
- * Baner przy pierwszej wizycie. Nie blokuje strony. Rezerwuje pod sobą miejsce, żeby nie zasłaniał stopki ani
- * elementu z fokusem (WCAG 2.4.11); pasek zapisu chowa index.css.
+ * First-visit banner. Does not block the page. Reserves space below itself so it does not cover the footer or the
+ * focused element (WCAG 2.4.11); index.css hides the sign-up bar.
  */
 function CookieBanner({ onDecide }) {
   const ref = useRef(null)
@@ -66,12 +66,12 @@ function CookieBanner({ onDecide }) {
   )
 }
 
-/** Baner i okno ustawień, raz dla całej strony. */
+/** Banner and settings dialog, once for the whole site. */
 export default function CookieConsent() {
   const [bannerOpen, setBannerOpen] = useState(() => !hasConsent())
   const decidedOnBanner = useRef(false)
 
-  // Baner znika razem z przyciskiem, który miał fokus, więc fokus trafia na treść (bez przewijania).
+  // The banner disappears together with the button that had focus, so focus moves to the content (without scrolling).
   const focusMain = () => document.getElementById('main')
 
   function decide(decision) {
@@ -91,14 +91,14 @@ export default function CookieConsent() {
       )}
       <CookiePreferences
         onSave={(decision) => {
-          // Zapis z okna otwartego z banera: przycisk, który je otworzył, zniknie razem z banerem.
+          // Saving from a dialog opened from the banner: the button that opened it disappears with the banner.
           decidedOnBanner.current = bannerOpen
           decide(decision)
         }}
         finalFocus={() => {
           if (!decidedOnBanner.current) return true
           decidedOnBanner.current = false
-          // Zwrócony element Base UI zamieniłby na pierwszy link w środku, więc fokus ustawiamy sami.
+          // Base UI would swap a returned element for the first link inside it, so we set focus ourselves.
           focusMain()?.focus({ preventScroll: true })
           return false
         }}

@@ -7,16 +7,15 @@ import calendarMonthIcon from '@/assets/icons/calendar-month.svg'
 import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 import locationOnIcon from '@/assets/icons/location-on.svg'
 
-// Figma: wersj=important to `row` (wiersze meta obok siebie, z zawijaniem), a wersj=dwa to `stacked` (jeden pod
-// drugim). Klasy tekstu są wpisane w całości, bo `cn` traktuje `text-body-sm` i `text-foreground` jak jedną grupę
-// i usunąłby rozmiar. Link na kartach ma zawsze 400, także gdy makieta nadpisuje go na medium.
+// Figma: wersj=important is `row` (meta rows side by side, wrapping), and wersj=dwa is `stacked` (one under the
+// other). Links on cards are always weight 400, even when the mockup overrides them to medium.
 const META_CLASS = {
-  // Mobile (Figma 8513:6417): wiersze jeden pod drugim; od `sm` w rzędzie z zawijaniem.
+  // Mobile (Figma 8513:6417): rows one under another; from `sm` in a wrapping row.
   row: 'flex flex-col items-start gap-2 text-body-sm text-foreground sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4',
   stacked: 'flex flex-col items-start gap-2 text-body-sm text-foreground',
 }
 
-/** Wiersz z ikoną 20 px w ramce 24 px (Figma: marker + body/sm/regular; termin ma body/md). */
+/** A row with a 20 px icon in a 24 px box (Figma: marker + body/sm/regular; the date uses body/md). */
 function MetaItem({ icon, className, children }) {
   return (
     <li className={cn('flex items-center gap-1', className)}>
@@ -29,18 +28,18 @@ function MetaItem({ icon, className, children }) {
 }
 
 /**
- * Card / Course z Figmy, stany default (cień shadow/sm) i hover (karta 4 px wyżej, cień shadow/lg; tylko gdy podano `href`). Każdy element
- * poza tytułem jest opcjonalny (show icon, badge, description, meta, link w Figmie):
- * - `icon` (adres pliku SVG, 32 px) w Wrapperze; `category` to jego kolor (grafika-3d, dtp-i-druk,
- *   web-i-ux, grafika-i-marketing), bez niego ikona jest w kolorze marki;
- * - `badge` to gotowy element w prawym górnym rogu, np.
- *   <Badge variant="default" size="sm" color="dtp-i-druk">Kurs roczny</Badge>;
- * - `date` (termin, body/md), `duration` i `location` (body/sm) to wiersze meta;
- * - `variant` to układ meta: `row` (domyślnie) albo `stacked` (lista kursów krótkich);
- * - Gdy podano `href`, cała karta jest linkiem z nazwą zawierającą tytuł kursu, a napis „Zobacz program”
- *   ma styl Link z Figmy (variant link): magenta, a po najechaniu na sam napis linia 2 px pod tekstem
- *   (najechanie na resztę karty zmienia tylko cień).
- * Poziom nagłówka (h3) zakłada umieszczenie karty w sekcji z nagłówkiem h2.
+ * Card / Course from Figma, states default (shadow/sm) and hover (card 4 px higher, shadow/lg; only when `href` is
+ * given). Every element except the title is optional (show icon, badge, description, meta, link in Figma):
+ * - `icon` (SVG file URL, 32 px) in a Wrapper; `category` is its color (grafika-3d, dtp-i-druk, web-i-ux,
+ *   grafika-i-marketing), without it the icon uses the brand color;
+ * - `badge` is a ready element in the top right corner, e.g. <Badge variant="default" size="sm"
+ *   color="dtp-i-druk">Kurs roczny</Badge>;
+ * - `date` (body/md), `duration` and `location` (body/sm) are the meta rows;
+ * - `variant` is the meta layout: `row` (default) or `stacked` (short course list);
+ * - When `href` is given, the whole card is a link whose name contains the course title, and the "Zobacz program"
+ *   label has the Figma Link style (variant link): magenta, with a 2 px underline when the label itself is hovered
+ *   (hovering the rest of the card only changes the shadow).
+ * The heading level (h3) assumes the card sits in a section with an h2 heading.
  */
 export function CardCourse({
   category,
@@ -65,7 +64,7 @@ export function CardCourse({
       data-slot="card-course"
       className={cn(
         'group relative flex flex-col gap-8 rounded-2xl bg-card p-6 shadow-sm',
-        // Figma: state=hover to karta 4 px wyżej (y 4 → 0) z cieniem shadow/lg; tylko karta-link.
+        // Figma: state=hover is the card 4 px higher (y 4 → 0) with shadow/lg; link cards only.
         href && 'transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring',
         className,

@@ -3,26 +3,25 @@ import { Tabs as TabsPrimitive } from '@base-ui/react/tabs'
 import { buttonVariants } from '@/components/ui/button.jsx'
 import { cn } from '@/lib/utils'
 
-// Figma: Tabs, surface=light | dark. Na ciemnym tle wybrana zakładka to Button inverse (primary
-// surface=dark), a pozostałe to outline-inverse (secondary surface=dark).
+// Figma: Tabs, surface=light | dark. On a dark background the selected tab is Button inverse (primary surface=dark)
+// and the others outline-inverse (secondary surface=dark).
 const TRIGGER_VARIANTS = {
   light: { active: 'default', idle: 'outline' },
   dark: { active: 'inverse', idle: 'outline-inverse' },
 }
-// Figma: Tabs type=desktop (5299:117849), Tabs / Item type=tab (9130:324754). Na jasnym tle zakładki leżą na
-// wspólnej powierzchni magenta/100, nieaktywna jest bez konturu (tekst magenta/800, hover rgba(150,54,123,.1)).
+// Figma: Tabs type=desktop (5299:117849), Tabs / Item type=tab (9130:324754). On a light background the tabs sit on a
+// shared magenta/100 surface, the inactive one has no outline (magenta/800 text, hover rgba(150,54,123,.1)).
 const LIGHT_LIST = 'rounded-3xl bg-icon-brand-bg'
 const LIGHT_IDLE =
   'border-transparent bg-transparent text-badge-important-foreground hover:border-transparent hover:bg-[#96367b1a] hover:text-badge-important-foreground active:bg-[#96367b1a] active:text-badge-important-foreground'
 const TabsSurfaceContext = createContext('light')
 
 /**
- * Figma: Tabs (przyciski 48 px na wspólnej, zaokrąglonej powierzchni magenta/100 na jasnym tle). Wybrana
- * zakładka to Button primary, pozostałe są bez konturu (Tabs / Item type=tab). Role tablist, tab
- * i tabpanel, roving tabindex i strzałki daje Base UI; zakładkę aktywuje Enter albo spacja.
- * TabsList wymaga `aria-label`. Zakładki zawijają się do drugiego wiersza na wąskim ekranie
- * (WCAG 1.4.10 reflow, 320 px). `surface="dark"` (domyślnie „light”) zmienia zakładki na warianty
- * z ciemnego tła, np. w sekcjach na gradiencie.
+ * Figma: Tabs (48 px buttons on a shared, rounded magenta/100 surface on a light background). The selected tab is
+ * Button primary, the others have no outline (Tabs / Item type=tab). Base UI provides the tablist, tab and
+ * tabpanel roles, roving tabindex and arrows; Enter or space activates a tab. TabsList requires `aria-label`. Tabs
+ * wrap to a second line on a narrow screen (WCAG 1.4.10 reflow, 320 px). `surface="dark"` (default "light")
+ * switches the tabs to the dark-background variants, e.g. in gradient sections.
  */
 function Tabs({ surface = 'light', className, ...props }) {
   return (

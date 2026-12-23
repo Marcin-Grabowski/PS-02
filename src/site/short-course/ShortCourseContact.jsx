@@ -6,11 +6,11 @@ import { submitForm } from '@/lib/submit-form.js'
 const STEPS = ['Wyślij zgłoszenie', 'Opłać kurs przed startem', 'Odbierz harmonogram e-mailem']
 
 /**
- * Figma: Section / Contact, type=course, z włączonym „show steps” (nadtytuł, nagłówek z nazwą kursu,
- * lead, Reviews / Google rating, trzy kroki zapisu i karta Contact form
- * type=course-short bez własnego nagłówka). `terms` to terminy do wyboru w polu „Termin”.
- * id „enrollment-form” to cel linków „Formularz” i „Zapisz się”; anchor-top zostawia miejsce pod
- * nagłówkiem strony i paskiem menu.
+ * Figma: Section / Contact, type=course, with "show steps" on (eyebrow, heading with the course name, lead,
+ * Reviews / Google rating, three sign-up steps and the Contact form card type=course-short without its own
+ * header). `terms` are the dates to choose from in the "Termin" field.
+ * The id "enrollment-form" is the target of the "Formularz" and "Zapisz się" links; anchor-top leaves room below
+ * the page header and menu bar.
  */
 export default function ShortCourseContact({ title, terms }) {
   return (

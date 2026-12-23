@@ -7,16 +7,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Figma: button / variant=primary (bez cienia)
+        // Figma: button / variant=primary (no shadow)
         default:
           "border-0 bg-btn-primary text-btn-primary-text hover:bg-btn-primary-hover active:bg-btn-primary-active",
-        // Figma: button / variant=secondary (kontur → wypełnienie, bez cienia; w default bez tła)
+        // Figma: button / variant=secondary (outline → fill, no shadow; no background by default)
         outline:
           "border-btn-secondary bg-transparent text-btn-secondary hover:bg-btn-secondary hover:text-white active:border-btn-secondary-active active:bg-btn-secondary-active active:text-white",
-        // Figma: button / variant=primary, surface=dark (tylko na ciemnym tle, focus w kolorze ring-inverse)
+        // Figma: button / variant=primary, surface=dark (dark backgrounds only, focus in ring-inverse)
         inverse:
           "border-0 bg-btn-primary-inverse text-btn-primary-inverse-text hover:bg-btn-primary-inverse-hover active:bg-btn-primary-inverse-active focus-visible:outline-ring-inverse",
-        // Figma: button / variant=secondary, surface=dark (kontur → wypełnienie, tekst zmienia kolor razem z tłem)
+        // Figma: button / variant=secondary, surface=dark (outline → fill, text color changes with the background)
         "outline-inverse":
           "border-btn-secondary-inverse bg-transparent text-btn-secondary-inverse hover:border-btn-secondary-inverse-hover hover:bg-btn-secondary-inverse-hover hover:text-btn-primary-inverse-text active:border-btn-secondary-inverse-active active:bg-btn-secondary-inverse-active active:text-btn-primary-inverse-text focus-visible:outline-ring-inverse",
         secondary:
@@ -25,17 +25,18 @@ const buttonVariants = cva(
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        // Figma: link / variant=primary (magenta, akcja w treści)
+        // Figma: link / variant=primary (magenta, in-content action)
         link: "border-0 text-link underline-offset-4 hover:underline",
-        // Figma: link / variant=tertiary (kolor tekstu; hover i active: kolor link-hover z linią 2 px pod tekstem;
-        // disabled: kolor disabled, linia zostaje). Strzałka zmienia się na hover razem z kolorem, patrz stopka.
+        // Figma: link / variant=tertiary (text color; hover and active: link-hover color with a 2 px line under the
+        // text; disabled: disabled color, the line stays). The arrow changes on hover together with the color, see the
+        // footer.
         tertiary:
           "border-0 pb-0.5 text-foreground decoration-2 underline-offset-[6px] hover:text-link-hover hover:underline active:text-link-hover active:underline disabled:text-disabled disabled:underline disabled:opacity-100 aria-disabled:pointer-events-none aria-disabled:text-disabled aria-disabled:underline aria-disabled:opacity-100",
       },
       size: {
-        // Figma: 48 px, pełne zaokrąglenie, body/md/regular (16/24)
+        // Figma: 48 px, fully rounded, body/md/regular (16/24)
         default: "h-12 gap-3 rounded-full px-5 text-base font-normal",
-        // Figma: link — 26 px (wiersz 24 px + linia pod tekstem), body/md/regular, bez paddingu poziomego
+        // Figma: link — 26 px (24 px line + the underline), body/md/regular, no horizontal padding
         link: "h-6.5 gap-2 rounded-sm px-0 text-base font-normal",
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),8px)] px-2 text-xs in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-8 gap-1 rounded-[min(var(--radius-md),10px)] px-2.5 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5",

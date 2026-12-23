@@ -8,10 +8,10 @@ import { FilteredList } from '@/components/ui/filtered-list.jsx'
 import { CATEGORY_FILTERS, SHORT_COURSE_CATEGORIES } from '@/site/short-courses.js'
 import { CTA_LABELS } from '@/site/cta-labels.js'
 
-// UWAGA: treść zastępcza. To fikcyjne osoby i jeden portret stockowy (opis Card/Default w Figmie:
-// „Fikcyjne nazwiska i portrety stockowe nie przedstawiają kadry szkoły”). Przed publikacją podmienić
-// na prawdziwą kadrę: imię, rolę, wiersze (`subjects`, `software`, `experience`), kierunek i zdjęcie.
-// `category` to klucz kierunku z SHORT_COURSE_CATEGORIES (kolor i napis plakietki, filtr listy).
+// NOTE: placeholder content. These are fictional people and one stock portrait (Card/Default description in Figma:
+// "Fikcyjne nazwiska i portrety stockowe nie przedstawiają kadry szkoły"). Before publishing replace with the real
+// staff: name, role, rows (`subjects`, `software`, `experience`), major and photo.
+// `category` is the major key from SHORT_COURSE_CATEGORIES (badge color and label, list filter).
 const TEACHERS = [
   { name: 'Ewa Kowalczyk', role: 'Projektantka UX', category: 'web-i-ux', subjects: 'Projektowanie UX i UI', software: 'Figma, Webflow', experience: '12 lat w zawodzie' },
   { name: 'Anna Zielińska', role: 'Projektantka grafiki 3D', category: 'grafika-3d', subjects: 'Modelowanie i wizualizacje', software: 'Blender, 3ds Max', experience: '9 lat w zawodzie' },
@@ -25,7 +25,7 @@ const TEACHERS = [
 
 const FILTERS = [{ label: 'Wszyscy' }, ...CATEGORY_FILTERS]
 
-// Ikony dobrane do treści wierszy (Material Symbols, jak w Figmie): przedmioty, programy, doświadczenie.
+// Icons chosen to match the row content (Material Symbols, as in Figma): subjects, software, experience.
 function renderTeacher({ name, role, category, subjects, software, experience }) {
   return (
     <CardTeacher
@@ -45,11 +45,11 @@ function renderTeacher({ name, role, category, subjects, software, experience })
 }
 
 /**
- * Figma: Section / List / Teachers (6747:47760) na podstronie Kadra: lista prowadzących z filtrami po
- * kierunku, po 6 kart Card/Default (7433:59419, w kodzie CardTeacher z wierszami `items`). Układ jak
- * CourseListSection (FilteredList), ale z widocznym nagłówkiem i opisem (wyjątek od wzorca Hero + lista kart,
- * bo hero to prezentacja dyrektora). Padding sekcji 48 px góra i dół (`py-12`, jak w makiecie).
- * `id` pozwala linkować do sekcji.
+ * Figma: Section / List / Teachers (6747:47760) on the Kadra page: the list of teachers filtered by major, 6
+ * Card/Default cards at a time (7433:59419, in code CardTeacher with `items` rows). Laid out like
+ * CourseListSection (FilteredList), but with a visible heading and description (an exception to the Hero + card
+ * list pattern, because the hero introduces the director). Section padding 48 px top and bottom (`py-12`, as in
+ * the mockup). `id` allows linking to the section.
  */
 export default function FacultySection() {
   const titleId = useId()
@@ -60,8 +60,8 @@ export default function FacultySection() {
       aria-labelledby={titleId}
       className="section-gutter flex flex-col items-center bg-page py-12"
     >
-      {/* Figma: nagłówek i opis (842 / 624 px, wyśrodkowane), 48 px nad listą. Ta lista ma własny nagłówek,
-          bo prezentacja dyrektora w hero to odrębny blok treści. */}
+      {/* Figma: heading and description (842 / 624 px, centered), 48 px above the list. This list has its own
+          heading, because the director's introduction in the hero is a separate block of content. */}
       <div className="section-container flex flex-col items-center gap-12">
         <div className="flex w-full max-w-210.5 flex-col items-center gap-4 text-center text-foreground">
           <h2 id={titleId} className="text-h2 text-balance">

@@ -1,17 +1,18 @@
 /**
- * Domyślne dane SEO serwisu w jednym miejscu (używa ich usePageMeta). Statyczny odpowiednik dla strony głównej
- * i robotów bez JavaScriptu jest w index.html: przy zmianie zmień oba.
+ * The site's default SEO data in one place (used by usePageMeta). The static counterpart for the home page and
+ * bots without JavaScript is in index.html: when changing one, change both.
  */
 
 /**
- * Stały adres serwisu (bez ukośnika na końcu): canonical, Open Graph, dane strukturalne, sitemap.xml i robots.txt.
- * Domeny produkcyjnej jeszcze nie ma, więc to adres bety. Po zmianie: `npm run sync:routes` i adresy w index.html
- * (build to sprawdza). Plik nie ma importów, bo czyta go też Node (scripts/sync-vercel.mjs).
+ * The site's permanent address (no trailing slash): canonical, Open Graph, structured data, sitemap.xml and
+ * robots.txt. There is no production domain yet, so this is the beta address. After changing it: `npm run
+ * sync:routes` and the URLs in index.html (the build checks this). The file has no imports, because Node reads it
+ * too (scripts/sync-vercel.mjs).
  */
 export const SITE_URL = 'https://psone-mocha.vercel.app'
 
-/** Obraz podglądu linku (Open Graph, Twitter): 1200×630 px, JPG lub PNG, plik w public/. */
+/** Link preview image (Open Graph, Twitter): 1200×630 px, JPG or PNG, a file in public/. */
 export const DEFAULT_OG_IMAGE = '/og-image.jpg'
 
-/** Tekst alternatywny obrazu podglądu (og:image:alt). */
+/** Alternative text of the preview image (og:image:alt). */
 export const DEFAULT_OG_IMAGE_ALT = 'Publishing School — szkoła grafiki komputerowej'

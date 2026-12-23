@@ -3,11 +3,11 @@ import { GOOGLE_RATING, formatRating, formatReviewCount } from '@/lib/google-rat
 import { cn } from '@/lib/utils'
 
 /**
- * Figma: google (I8084:11226;9216:139144), nowa wersja: pigułka z obramowaniem (neutral/300) i tłem
- * strony, w niej logo Google, ocena średnia, gwiazdki i liczba opinii w nawiasie. `rating` i
- * `reviewCount` pochodzą z Google; liczba opinii odmienia się po polsku („109 opinii”). Pigułka ma
- * własne tło, więc kolor tekstu nie zależy od rodzica. Kolor gwiazdek (#ffb200) jest w Figmie
- * wpisany ręcznie, bez tokena. Na bardzo wąskim ekranie ocena schodzi pod logo.
+ * Figma: google (I8084:11226;9216:139144), new version: a pill with a border (neutral/300) and the page
+ * background, holding the Google logo, average rating, stars and the number of reviews in brackets. `rating` and
+ * `reviewCount` come from Google; the review count is declined in Polish ("109 opinii"). The pill has its own
+ * background, so the text color does not depend on the parent. The star color (#ffb200) is typed by hand in Figma,
+ * without a token. On a very narrow screen the rating wraps below the logo.
  */
 export function GoogleRating({ rating = GOOGLE_RATING.rating, reviewCount = GOOGLE_RATING.reviewCount, className }) {
   const ratingLabel = formatRating(rating)
@@ -20,7 +20,7 @@ export function GoogleRating({ rating = GOOGLE_RATING.rating, reviewCount = GOOG
         className,
       )}
     >
-      {/* Ramka 90 × 24 z Figmy; ogonek „g” w pliku wystaje pod nią, jak w makiecie. */}
+      {/* 90 × 24 box from Figma; the tail of the "g" in the file sticks out below it, as in the mockup. */}
       <span className="relative h-6 w-22.5 shrink-0">
         <img
           src={googleRatingLogo}

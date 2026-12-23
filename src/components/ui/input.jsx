@@ -3,10 +3,10 @@ import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cn } from "@/lib/utils"
 
 /**
- * Figma: Input (state=default | filled | invalid | disabled). 44 px wysokości (min-h-11; w Figmie 42 px),
- * tło color/bg/background, ramka component/input/border. „Filled” to pole bez placeholdera
- * (`not-placeholder-shown`), więc pole musi mieć placeholder. Focus (ring teal) jak w przycisku
- * i checkboxie, bo Figma nie ma wariantu focus. Stan invalid włącza się przez `aria-invalid`.
+ * Figma: Input (state=default | filled | invalid | disabled). 44 px high (min-h-11; 42 px in Figma), background
+ * color/bg/background, border component/input/border. "Filled" is a field without its placeholder showing
+ * (`not-placeholder-shown`), so the field must have a placeholder. Focus (teal ring) as on the button and
+ * checkbox, because Figma has no focus variant. `aria-invalid` turns on the invalid state.
  */
 function Input({
   className,

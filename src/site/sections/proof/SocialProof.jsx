@@ -16,9 +16,9 @@ const STATS = [
 ]
 
 /**
- * Figma: Section / Social proof (ciemny gradient, cztery karty Card / Highlight, w kodzie CardStat).
- * Mobile (Figma 7017:91949): jedna kolumna, padding sekcji 32 px i odstęp między kartami 12 px; od `sm` jak desktop.
- * `items` to lista { icon, title, description }; bez niej sekcja pokazuje treść ze strony głównej.
+ * Figma: Section / Social proof (dark gradient, four Card / Highlight cards, CardStat in code).
+ * Mobile (Figma 7017:91949): one column, 32 px section padding and 12 px between cards; from `sm` as desktop.
+ * `items` is a list of { icon, title, description }; without it the section shows the home page content.
  */
 export default function SocialProof({ items = STATS }) {
   return (

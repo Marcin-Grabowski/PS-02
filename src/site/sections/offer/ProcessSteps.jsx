@@ -4,22 +4,24 @@ import { buttonVariants } from '@/components/ui/button.jsx'
 import { CardInfo } from '@/components/ui/card/card-info.jsx'
 import { cn } from '@/lib/utils'
 
-// Liczba kroków → kolumny. Cztery są dopiero od `xl` (jak w FundingOptions), bo na 1024 px karty miałyby
-// tylko 192 px.
+// Number of steps → columns. Four only from `xl` (as in FundingOptions), because at 1024 px the cards would be only
+// 192 px.
 const COLUMNS = {
   3: 'lg:grid-cols-3',
   4: 'sm:grid-cols-2 xl:grid-cols-4',
 }
 
 /**
- * Figma: Section / Cards (basic) z krokami: nadtytuł, nagłówek h2 (40/48), lead, karty CardInfo z tłem
- * white i opcjonalny przycisk primary. Używają go kroki zapisu z dofinansowaniem (Section / Enrollment
- * steps, FundingSteps) i kroki współpracy dla firm (Section / Cooperation steps, 8476:17192).
- * - `steps` to propsy CardInfo (`number` albo `icon`, `title`, `description`), 3 lub 4 kroki;
- * - `cta` to opcjonalne `{ label, href }`;
- * - `mobileStart` (Figma 8269:21363, Dofinansowanie): poniżej `sm` nagłówek do lewej, mniejszy (30/36), numery „01” i 16 px między kartami;
- * - padding bazowy to 48 px góra i dół; większy (zależy od sąsiada w Figmie) podaje `className`.
- * Nazwę sekcji dla czytnika (`aria-labelledby`) daje `useId`, więc instancji może być dowolnie wiele.
+ * Figma: Section / Cards (basic) with steps: eyebrow, h2 heading (40/48), lead, CardInfo cards with a white
+ * background and an optional primary button. Used by the funded sign-up steps (Section / Enrollment steps,
+ * FundingSteps) and the company cooperation steps (Section / Cooperation steps, 8476:17192).
+ * - `steps` are CardInfo props (`number` or `icon`, `title`, `description`), 3 or 4 steps;
+ * - `cta` is an optional `{ label, href }`;
+ * - `mobileStart` (Figma 8269:21363, Dofinansowanie): below `sm` the heading is left aligned and smaller (30/36),
+ *   numbers "01" and 16 px between cards;
+ * - the base padding is 48 px top and bottom; a larger one (depends on the neighbor in Figma) comes through
+ *   `className`.
+ * The section's accessible name (`aria-labelledby`) comes from `useId`, so there can be any number of instances.
  */
 export default function ProcessSteps({ badge, title, description, steps, cta, mobileStart, className }) {
   const titleId = useId()
@@ -39,8 +41,8 @@ export default function ProcessSteps({ badge, title, description, steps, cta, mo
           <Badge variant="ghost" color="neutral">
             {badge}
           </Badge>
-          {/* hyphens-auto + wrap-break-word: przy 320 px długi wyraz (np. „dofinansowaniem”, 40 px) jest szerszy
-              niż kolumna, więc się dzieli (WCAG 1.4.10). */}
+          {/* hyphens-auto + wrap-break-word: at 320 px a long word (e.g. "dofinansowaniem", 40 px) is wider than
+              the column, so it is hyphenated (WCAG 1.4.10). */}
           <h2
             id={titleId}
             className={cn('max-w-210.5 text-h2 text-balance hyphens-auto wrap-break-word', mobileStart && 'max-sm:hyphens-manual max-sm:text-wrap max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:tracking-(--text-h2-mobile--letter-spacing)')}

@@ -1,33 +1,34 @@
 /*
- * Tokeny z Figmy (plik PS-Hi-Fi). Nazwy odpowiadają zmiennym z Figmy,
- * np. typography/h1/* → --text-h1 (typografia w rem: px z Figmy / 16), component/button/primary/bg/hover → --color-btn-primary-hover.
- * Skala odstępów (gap/*, padding/*, spacing/*) pokrywa się ze skalą Tailwinda (1 = 4 px),
- * a radius/full z rounded-full. Wartości, które shadcn liczy po swojemu (ring, radius/3xl),
- * są nadpisane na końcu pliku.
+ * Tokens from Figma (PS-Hi-Fi file). Names match the Figma variables, e.g. typography/h1/* → --text-h1 (typography
+ * in rem: Figma px / 16), component/button/primary/bg/hover → --color-btn-primary-hover.
+ * The spacing scale (gap/*, padding/*, spacing/*) matches the Tailwind scale (1 = 4 px), and radius/full is
+ * rounded-full. Values that shadcn computes its own way (ring, radius/3xl) are overridden at the end of the file.
  */
 @theme {
   --font-sans: 'Inter Variable', system-ui, sans-serif;
-  /* Ikony: Material Symbols Outlined (w Figmie: komponent Icon, domyślnie 24 px). Użycie: class="font-icon". */
+  /* Icons: Material Symbols Outlined (in Figma: the Icon component, 24 px by default). Usage: class="font-icon". */
   --font-icon: 'Material Symbols Outlined';
 
-  /* Gwiazdki oceny Google (próba: złoty o kontraście 3,1:1 na tle strony, WCAG 1.4.11; było #ffb200, 1,7:1) */
+  /* A darker gold tried for the Google rating stars (3.1:1 on the page background, WCAG 1.4.11). Not used:
+     google-rating.jsx still has #ffb200 (1.7:1). */
   --color-rating: #b8860b;
-  /* Gwiazdki w kartach opinii (Rating): component/rating/fill */
+  /* Stars on review cards (Rating): component/rating/fill */
   --color-rating-fill: #b85f02;
 
-  /* color/text/brand: nadtytuł sekcji (tekst w kolorze marki) */
+  /* color/text/brand: section eyebrow (text in the brand color) */
   --color-brand: #b04090;
 
   --color-badge-important: #e8d4e2;
   --color-badge-important-foreground: #612350;
-  /* Badge default + important (pełne tło): badge/important/accent i accent-foreground */
+  /* Badge default + important (solid background): badge/important/accent and accent-foreground */
   --color-badge-important-accent: #b04090;
   --color-badge-important-accent-foreground: #ffffff;
   --color-badge-info: #c2edf2;
   --color-badge-info-foreground: #044d55;
   --color-badge-info-accent: #00afcb;
   --color-badge-info-accent-foreground: #053339;
-  /* Badge color=neutral (bg, foreground, accent, accent-foreground, border) i variant=destructive (bg, foreground) */
+  /* Badge color=neutral (bg, foreground, accent, accent-foreground, border) and variant=destructive (bg,
+     foreground) */
   --color-badge-neutral: #e5e5e5;
   --color-badge-neutral-foreground: #404040;
   --color-badge-neutral-accent: #737373;
@@ -35,7 +36,7 @@
   --color-badge-neutral-border: #737373;
   --color-badge-destructive: #f9dfdf;
   --color-badge-destructive-foreground: #811b1d;
-  /* Badge color=white: tylko na ciemnym tle */
+  /* Badge color=white: dark backgrounds only */
   --color-badge-white: #e5e5e5;
   --color-badge-white-foreground: #ffffff;
   --color-badge-white-accent: #ffffff;
@@ -48,47 +49,49 @@
   --color-btn-secondary: #b04090;
   --color-btn-secondary-active: #7c2d65;
 
-  /* Przycisk na ciemnym tle (surface=dark): component/button/primary-inverse/*, ring-inverse */
+  /* Button on a dark background (surface=dark): component/button/primary-inverse/*, ring-inverse */
   --color-btn-primary-inverse: #f9f6f8;
   --color-btn-primary-inverse-hover: #e8d4e2;
   --color-btn-primary-inverse-active: #e8d4e2;
   --color-btn-primary-inverse-text: #451c39;
-  /* secondary-inverse: content/default (kontur i tekst), bg/hover, bg/active; tekst na hover to btn-primary-inverse-text */
+  /* secondary-inverse: content/default (outline and text), bg/hover, bg/active; hover text is
+     btn-primary-inverse-text */
   --color-btn-secondary-inverse: #e8d4e2;
   --color-btn-secondary-inverse-hover: #f9f6f8;
   --color-btn-secondary-inverse-active: #e8d4e2;
   --color-ring-inverse: #a1ddec;
 
-  /* Ikony (Wrapper): color/icon/brand, color/icon/bg-brand */
+  /* Icons (Wrapper): color/icon/brand, color/icon/bg-brand */
   --color-icon-brand: #b04090;
   --color-icon-brand-bg: #e8d4e2;
 
-  /* Karty na ciemnym tle: color/bg/on-gradient i on-gradient-hover (najechany Accordion / Item theme=dark) */
+  /* Cards on a dark background: color/bg/on-gradient and on-gradient-hover (hovered Accordion / Item theme=dark) */
   --color-on-gradient: #ffffff26;
   --color-on-gradient-hover: #ffffff40;
 
-  /* Sekcje z gradientem: color/gradient/*, component/decoration/primary */
+  /* Gradient sections: color/gradient/*, component/decoration/primary */
   --color-gradient-start: #7c2d65;
   --color-gradient-middle: #451c39;
   --color-gradient-end: #2b1224;
   --color-decoration-primary: #b04090;
 
-  /* Tło strony w Figmie: color/bg/background (shadcn --background to czysta biel, wyrównanie osobno). */
+  /* Page background in Figma: color/bg/background (shadcn --background is pure white, aligned separately). */
   --color-page: #fafafa;
 
   /* color/text/link */
   --color-link: #b04090;
-  /* color/text/link-hover: najechany link (Breadcrumb / Item) */
+  /* color/text/link-hover: hovered link (Breadcrumb / Item) */
   --color-link-hover: #96367b;
-  /* color/text/disabled: wyłączony element (Breadcrumb / Item) */
+  /* color/text/disabled: disabled element (Breadcrumb / Item) */
   --color-disabled: #a3a3a3;
 
-  /* Formularze: component/input/border-hover, color/border/error, component/alert/error/border (obwódka pola z błędem) */
+  /* Forms: component/input/border-hover, color/border/error, component/alert/error/border (ring of a field with an
+     error) */
   --color-input-hover: #404040;
   --color-error-border: #ae2222;
   --color-error-ring: #f1b4b3;
 
-  /* Kategorie kursów: jasne tło + kolor ikony (Wrapper soft), akcent + tekst na akcencie (Badge default) */
+  /* Course categories: light background + icon color (Wrapper soft), accent + text on accent (Badge default) */
   --color-cat-3d: #fed6b8;
   --color-cat-3d-foreground: #4d3119;
   --color-cat-3d-accent: #f69d50;
@@ -129,8 +132,8 @@
   --text-body-sm: 0.875rem;
   --text-body-sm--line-height: 1.25rem;
 
-  /* Typografia mobile (Figma: tryb Semantic=Mobile). Używane jako text-(length:--text-h1-mobile), bo cn()
-     bierze własne nazwy w rodzaju text-h1-mobile za kolor i je usuwa. */
+  /* Mobile typography (Figma: Semantic=Mobile mode). Used as text-(length:--text-h1-mobile), because cn() takes
+     custom names like text-h1-mobile for a color and drops them. */
   --text-h1-mobile: 2.25rem;
   --text-h1-mobile--line-height: 2.75rem;
   --text-h1-mobile--letter-spacing: -0.05rem;
@@ -254,11 +257,11 @@
 }
 
 /*
- * Nadpisania shadcn wartościami z Figmy (muszą być na końcu pliku).
- * ring = teal z focusu przycisków; radius/lg, xl, 2xl, 3xl = 8, 12, 16, 24 px
- * (shadcn liczy je z --radius: 10, 14, 18 i 22 px).
- * Formularze: input = component/input/border (ramka pól i checkboxa), destructive = tekst błędu,
- * muted-foreground = tekst pomocniczy i placeholder.
+ * shadcn overrides with Figma values (must be at the end of the file).
+ * ring = the teal of the button focus; radius/lg, xl, 2xl, 3xl = 8, 12, 16, 24 px (shadcn computes them from
+ * --radius: 10, 14, 18 and 22 px).
+ * Forms: input = component/input/border (field and checkbox border), destructive = error text, muted-foreground =
+ * helper text and placeholder.
  */
 :root {
   --ring: #008493;
@@ -274,8 +277,8 @@
 }
 
 /*
- * Figma: bg/gradient (sekcje na ciemnym tle). Elipsa o środku w prawym górnym rogu,
- * promienie 121% szerokości i 211% wysokości pola; środkowy punkt Figmy (12%) to zwykła interpolacja.
+ * Figma: bg/gradient (dark background sections). An ellipse centered in the top right corner, radii 121% of the
+ * box width and 211% of its height; Figma's middle stop (12%) is plain interpolation.
  */
 @utility bg-brand-gradient {
   background-image: radial-gradient(
@@ -287,8 +290,8 @@
 }
 
 /*
- * Figma: siatka strony. Boczne marginesy sekcji 20 / 40 / 80 px (mobile / md / lg)
- * i kontener o szerokości 1280 px; wspólne dla wszystkich sekcji.
+ * Figma: page grid. Section side margins 20 / 40 / 80 px (mobile / md / lg) and a 1280 px container; shared by all
+ * sections.
  */
 @utility section-gutter {
   @apply px-5 md:px-10 lg:px-20;

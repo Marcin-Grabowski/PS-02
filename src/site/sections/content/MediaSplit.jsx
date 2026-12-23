@@ -7,27 +7,27 @@ import { CardStat } from '@/components/ui/card/card-stat.jsx'
 import { cn } from '@/lib/utils'
 
 /**
- * Figma: Section / Media split (zastępuje Section / School intro, Section / Career paths i stary
- * Media split), media = left | right, content = list | cards. Zdjęcie ma 468 px wysokości na
- * desktopie, a na mobile proporcje 4:3 pod tekstem (Figma 7017:91955), z nagłówkiem 30/36 px. Kolumna z tekstem ma padding 24 px od strony
- * zdjęcia.
- * - `image` to adres pliku; `imageAlt` zostaje pusty, bo zdjęcie jest ozdobne. Bez `image` sekcja ma jedną kolumnę
- *   z tym samym tekstem, plakietką i listą (np. prowadzący bez zdjęcia);
- * - `mediaHref` (opcjonalny) robi z obrazka link otwierany w nowej karcie, np. mapę do Map Google;
- *   wtedy `imageAlt` jest nazwą linku i musi mówić, dokąd prowadzi (WCAG 2.4.4);
- * - `badge`, `description`, `items` (punkty z ptaszkiem), `cards` i `cta` ({ label, href }) są
- *   opcjonalne; punkt to tekst albo element JSX z `key` (np. z linkiem tel:);
- * - `ctaClassName` dokłada klasy przyciskowi;
- * - `itemsColumns` = 2 to wersja content = list-2col: punkty w dwóch kolumnach (odstęp 32 px, kolejność
- *   wierszami) od `sm`, na wąskim ekranie nadal w jednej;
- * - `cards` to lista { icon, iconSize, title, description } (Card / Highlight w kodzie CardStat,
- *   bez ramki, tła i cienia, w 2 kolumnach, na mobile w jednej); `cardsCategory` to
- *   kolor ikon (kategoria kursu), `cardsBackground` = plain (bez ramki, domyślnie) albo outline (z ramką);
- * - `id` i `className` pozwalają zrobić z sekcji cel kotwicy i nadpisać odstępy (Figma: padding
- *   sekcji zależy od sąsiada, domyślnie 48 px góra i dół);
- * - `mediaClassName`, `imageClassName` i `contentClassName` (opcjonalne) nadpisują ramkę zdjęcia, samo
- *   zdjęcie i kolumnę z tekstem, gdy instancja w Figmie odbiega od domyślnej (np. Awards: logo
- *   na ciemnym tle zamiast zdjęcia, tekst odsunięty o 32 px zamiast 24).
+ * Figma: Section / Media split (replaces Section / School intro, Section / Career paths and the old Media split),
+ * media = left | right, content = list | cards. The photo is at least 468 px high on desktop and stretches with
+ * the text column; on mobile it is 4:3 below the text (Figma 7017:91955), with a 30/36 px heading. The text column
+ * has 24 px padding on the photo side.
+ * - `image` is the file URL; `imageAlt` stays empty, because the photo is decorative. Without `image` the section
+ *   has one column with the same text, badge and list (e.g. a teacher without a photo);
+ * - `mediaHref` (optional) makes the image a link opening in a new tab, e.g. a map to Google Maps; `imageAlt` is
+ *   then the link name and must say where it leads (WCAG 2.4.4);
+ * - `badge`, `description`, `items` (bullets with a tick), `cards` and `cta` ({ label, href }) are optional; a
+ *   bullet is a string or a JSX element with a `key` (e.g. with a tel: link);
+ * - `ctaClassName` adds classes to the button;
+ * - `itemsColumns` = 2 is the content = list-2col version: bullets in two columns (32 px gap, row order) from
+ *   `sm`, still one on a narrow screen;
+ * - `cards` is a list of { icon, iconSize, title, description } (Card / Highlight, in code CardStat, no border,
+ *   background or shadow, in 2 columns, one on mobile); `cardsCategory` is the icon color (course category),
+ *   `cardsBackground` = plain (no border, default) or outline (with a border);
+ * - `id` and `className` turn the section into an anchor target and override the spacing (Figma: section padding
+ *   depends on the neighbor, 48 px top and bottom by default);
+ * - `mediaClassName`, `imageClassName` and `contentClassName` (optional) override the photo box, the photo itself
+ *   and the text column when an instance in Figma differs from the default (e.g. Awards: a logo on a dark
+ *   background instead of a photo, text offset 32 px instead of 24).
  */
 export default function MediaSplit({
   id,
@@ -74,7 +74,7 @@ export default function MediaSplit({
           <div
             className={cn(
               'relative aspect-4/3 overflow-hidden rounded-3xl lg:aspect-auto lg:min-h-117 lg:self-stretch',
-              // Ramka z overflow-hidden ucięłaby obrys linku, więc fokus (WCAG 2.4.7) rysuje ramka.
+              // A box with overflow-hidden would clip the link outline, so the box draws the focus ring (WCAG 2.4.7).
               mediaHref &&
                 'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-focus-visible:outline-solid',
               !mediaLeft && 'lg:order-last',

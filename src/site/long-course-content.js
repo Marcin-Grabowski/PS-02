@@ -37,15 +37,15 @@ import webHeroFull from '@/assets/long-course/web-designer-ui-ux/hero-1486.avif'
 import webLearn from '@/assets/long-course/web-designer-ui-ux/learn.jpg'
 import webCareer from '@/assets/long-course/web-designer-ui-ux/career.jpg'
 
-// Treść podstron kursów rocznych (plan nauczania 2025/26 z publishingschool.pl, język dopasowany do UX).
-// Klucz to slug z long-courses.js. Każdy wpis zastępuje domyślną treść komponentów sekcji:
+// Content of the annual course pages (2025/26 curriculum from publishingschool.pl, wording adjusted for UX). The key
+// is the slug from long-courses.js. Each entry replaces the default content of the section components:
 // - `audience`  → CourseAudience ({ lead, items });
 // - `learn`     → CourseLearn ({ title, description, cards });
-// - `program`   → CourseProgram ({ lead, modules }); moduł: { title, description, listTitle, items };
+// - `program`   → CourseProgram ({ lead, modules }); module: { title, description, listTitle, items };
 // - `careerPaths` → CourseCareerPaths ({ description, cards }).
-// Gdy wpisu lub pola brakuje, komponent pokazuje swoją domyślną treść (kurs Web Designer UI/UX).
-// `images`: zdjęcia z Figmy (PS-Hi-Fi, sekcja Media): hero, learn (CourseLearn) i career (CourseCareerPaths).
-// Mają proporcje 4:3 (1486 × 1120 px); hero jest ozdobne (alt pusty), jak reszta zdjęć stron kursów.
+// When an entry or field is missing, the component shows its default content (the Web Designer UI/UX course).
+// `images`: images from Figma (PS-Hi-Fi, Media section): hero, learn (CourseLearn) and career (CourseCareerPaths).
+// They are 4:3 (1486 × 1120 px); the hero is decorative (empty alt), like the other course page images.
 
 const SCHEDULE =
   'Zajęcia w soboty i niedziele, dwa razy w miesiącu. Wybierasz formę nauki: online na żywo z grupą albo stacjonarnie w Krakowie.'

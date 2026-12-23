@@ -1,6 +1,6 @@
 import checkIcon from '@/assets/icons/check.svg'
-// Uwaga: to podgląd z Unsplash+ (znak wodny „Unsplash+”, źródło unsplash:MWdcDtDTq9E z makiety). Przed
-// publikacją podmienić plik na licencjonowany oryginał o tych samych proporcjach (987 × 1439).
+// Note: this is an Unsplash+ preview ("Unsplash+" watermark, source unsplash:MWdcDtDTq9E from the mockup). Before
+// publishing replace the file with a licensed original of the same proportions (987 × 1439).
 import studentsMedia from '@/assets/about/students-group-laptop.jpg'
 import { Icon } from '@/components/ui/icon.jsx'
 
@@ -14,11 +14,12 @@ const FEATURES = [
 ]
 
 /**
- * Figma: Section / Hero — Kim jesteśmy (Section / Hero, wariant split bez badge, przycisków i ceny):
- * nagłówek, lead i trzy punkty z ptaszkiem po lewej, zdjęcie po prawej. Okruszki ma osobna sekcja
- * PageBreadcrumb (jej odstęp 56 px pod paskiem odpowiada przerwie w makiecie), dlatego sekcja nie ma pt.
- * Układ jak CourseHero; kolumna ma w Figmie 468 px wysokości, tu min-h, żeby treść się nie ucinała.
- * Zdjęcie jest ozdobne (alt pusty), kadr z makiety: dolna część kadru z uczniami i laptopem.
+ * Figma: Section / Hero — Kim jesteśmy (Section / Hero, split variant without badge, buttons or price): heading,
+ * lead and three bullets with a tick on the left, image on the right. Breadcrumbs are a separate PageBreadcrumb
+ * section (its 56 px gap under the bar matches the gap in the mockup), so the section has no pt.
+ * Layout as in CourseHero; in Figma the column is 468 px high, here min-h, so the content is not clipped.
+ * The image is decorative (empty alt), crop from the mockup: the lower part of the frame with students and a
+ * laptop.
  */
 export default function AboutHero() {
   return (
@@ -29,9 +30,9 @@ export default function AboutHero() {
       <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div className="flex flex-col items-start justify-center gap-6 py-8 max-sm:pt-0 lg:min-h-117 lg:pr-8">
           <div className="flex w-full flex-col gap-6 text-foreground">
-            {/* Figma: prawy padding 80 px ma tylko nagłówek z leadem, lista punktów jest szersza. */}
+            {/* Figma: only the heading and lead have 80 px right padding, the bullet list is wider. */}
             <div className="flex flex-col gap-4 lg:pr-20">
-              {/* Mobile: h1 36/44, -0.8 px (jak na stronach kursów); przy 320 px wyrazy mieszczą się w całości. */}
+              {/* Mobile: h1 36/44, -0.8 px (as on course pages); at 320 px words fit whole. */}
               <h1 id="about-hero-title" className="text-h1 wrap-break-word max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)">
                 {TITLE}
               </h1>

@@ -1,6 +1,6 @@
-// Co pyta formularz kontaktowy i kiedy odpowiedź jest poprawna (Figma: opis komponentu Contact form).
-// Jak to wygląda i działa, jest w contact-form.jsx. Nowy typ formularza to nowy wpis w COPY (i ewentualnie
-// nowe pole w FIELDS), bez warunków w JSX.
+// What the contact form asks and when an answer is valid (Figma: description of the Contact form component). How it
+// looks and behaves is in contact-form.jsx. A new form type is a new entry in COPY (plus a new field in FIELDS if
+// needed), with no conditions in JSX.
 import { ContactLink } from '@/components/ui/contact-link.jsx'
 import { Select } from '@/components/ui/select.jsx'
 import { Textarea } from '@/components/ui/textarea.jsx'
@@ -13,9 +13,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const PHONE_PATTERN = /^\+?[\d\s()-]+$/
 
 /**
- * Pola formularza. `props` trafiają do pola (etykieta, podpowiedź, kontrolka i atrybuty), a `check`
- * (opcjonalne) dostaje wartość bez spacji na końcach, propsy pola i teksty typu, i zwraca komunikat
- * błędu albo null.
+ * Form fields. `props` go to the field (label, hint, control and attributes), and `check` (optional) receives the
+ * trimmed value, the field props and the type's copy, and returns an error message or null.
  */
 const FIELDS = {
   name: {
@@ -34,7 +33,7 @@ const FIELDS = {
     props: { label: 'E-mail', type: 'email', placeholder: 'np. anna@przyklad.pl', autoComplete: 'email', required: true },
     check: (value) => (EMAIL_PATTERN.test(value) ? null : 'Wpisz adres e-mail w formacie nazwa@domena.pl.'),
   },
-  // `label`, `hint` i `required` telefonu zależą od typu formularza.
+  // The phone's `label`, `hint` and `required` depend on the form type.
   phone: {
     props: { type: 'tel', placeholder: 'np. 600 100 200', autoComplete: 'tel' },
     check: (value, { required }) => {
@@ -42,17 +41,17 @@ const FIELDS = {
       return invalid || (required && !value) ? 'Wpisz numer telefonu, np. 600 100 200.' : null
     },
   },
-  // `label`, `placeholder` i `required` wiadomości też.
+  // So do the message's `label`, `placeholder` and `required`.
   message: {
     props: { control: Textarea },
     check: (value, { required }, copy) => (required && !value ? copy.messageMissing : null),
   },
-  // Termin kursu krótkiego; listę terminów podaje strona (prop `terms` formularza).
+  // Short course date; the page provides the list of dates (the form's `terms` prop).
   term: {
     props: { label: 'Termin', placeholder: 'Wybierz termin', control: Select, options: [], required: true },
     check: (value) => (value ? null : 'Wybierz termin kursu.'),
   },
-  // Te same tematy co karty na /dla-firm, i „Inny”.
+  // The same topics as the cards on /dla-firm, plus "Inny".
   topic: {
     props: {
       label: 'Temat szkolenia',
@@ -69,16 +68,16 @@ const FIELDS = {
   },
 }
 
-// Tymczasowo: `submitForm` niczego nie wysyła (zob. src/lib/submit-form.js), więc komunikat nie obiecuje potwierdzenia.
-// Po podłączeniu wysyłki wrócić do „Dziękujemy…” i opisać następny krok.
+// Temporary: `submitForm` sends nothing (see src/lib/submit-form.js), so the message does not promise a confirmation.
+// Once sending is connected, go back to "Dziękujemy…" and describe the next step.
 const BETA_NOTICE = 'To wersja testowa: zgłoszenie nie zostało wysłane i nie dostaniesz potwierdzenia e-mailem.'
 
 /**
- * Treści i reguły zależne od typu formularza (Figma: Contact form, `type`). Na razie `general`,
- * `course-annual`, `course-short` (kurs + termin, telefon opcjonalny) i `business` (wycena dla firm).
- * - `fields`: pola w kolejności na ekranie; checkbox zgody jest zawsze na końcu;
- * - `phone`, `message`, `email` i inne klucze o nazwie pola nadpisują propsy z FIELDS;
- * - `hasCourse`: pole „Kurs” tylko do odczytu na górze (kurs roczny i krótki).
+ * Copy and rules that depend on the form type (Figma: Contact form, `type`). For now `general`, `course-annual`,
+ * `course-short` (course + date, phone optional) and `business` (quote for companies).
+ * - `fields`: fields in on-screen order; the consent checkbox is always last;
+ * - `phone`, `message`, `email` and other keys named after a field override the props from FIELDS;
+ * - `hasCourse`: read-only "Kurs" field at the top (annual and short course).
  */
 export const COPY = {
   general: {
@@ -161,10 +160,10 @@ export const INITIAL_VALUES = {
   consent: false,
 }
 
-/** Propsy pola dla danego typu formularza: wspólne z FIELDS, nadpisane tym, co podaje typ. */
+/** Field props for a given form type: the shared ones from FIELDS, overridden by what the type provides. */
 export const fieldProps = (name, copy) => ({ ...FIELDS[name].props, ...copy[name] })
 
-/** Zwraca komunikaty błędów pod kluczami nieprawidłowych pól, w kolejności pól na ekranie. */
+/** Returns error messages keyed by the invalid fields, in on-screen field order. */
 export function validate(values, copy) {
   const errors = {}
   for (const name of copy.fields) {

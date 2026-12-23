@@ -7,18 +7,19 @@ import SplitHero from '@/site/sections/hero/SplitHero.jsx'
 import { cn } from '@/lib/utils'
 import { ENROLLMENT_DEADLINE, ENROLLMENT_SEASON } from '@/site/enrollment.js'
 
-// Krótsza plakietka niż ENROLLMENT_BADGE: hero kursu ma też plakietkę z grupą.
+// Shorter badge than ENROLLMENT_BADGE: the course hero also has a group badge.
 const ENROLLMENT_BADGE = `Nabór ${ENROLLMENT_SEASON} · do ${ENROLLMENT_DEADLINE}`
 const GROUP_BADGE = 'Grupy od 10 do 12 osób'
 
-// Spacje niełamliwe, żeby „zł” nie zostawało samo w osobnym wierszu.
+// Non-breaking spaces, so that "zł" is not left alone on a line.
 const PRICE = '739 zł'
 const INSTALMENTS = '11 rat 0% · razem 8 129 zł'
 
 const IMAGE = { src: heroMedia, width: '2500', height: '1875' }
 const IMAGE_SIZE = { width: '1486', height: '1120' }
 
-/** Figma: Section / Hero (wariant kursu): treść (badge, nagłówek, lead, cena, przyciski) i zdjęcie. Układ jest w SplitHero. */
+/** Figma: Section / Hero (course variant): content (badge, heading, lead, price, buttons) and image. The layout is
+   in SplitHero. */
 export default function CourseHero({ title, lead, image, imageAvif }) {
   return (
     <SplitHero
@@ -29,7 +30,7 @@ export default function CourseHero({ title, lead, image, imageAvif }) {
       image={image ? { src: image, avif: imageAvif, ...IMAGE_SIZE } : IMAGE}
       badges={
         <>
-          {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
+          {/* whitespace-normal: at 320 px the long badge wraps its text instead of pushing the page (WCAG 1.4.10). */}
           <Badge variant="ghost"
             color="neutral"
            
@@ -44,7 +45,7 @@ export default function CourseHero({ title, lead, image, imageAvif }) {
       }
     >
       <div className="flex flex-col items-start">
-        {/* text-[0px] zeruje „strut” akapitu: wysokość wiersza wynika tylko z rozmiarów span-ów (jak w Hero). */}
+        {/* text-[0px] zeroes the paragraph's "strut": line height comes only from the span sizes (as in Hero). */}
         <p className="text-[0px] text-foreground">
           <span className="text-h3 text-brand">{PRICE}</span>
           <span className="text-body-md"> / miesiąc</span>
@@ -54,7 +55,7 @@ export default function CourseHero({ title, lead, image, imageAvif }) {
 
       <div className="flex w-full flex-col items-start gap-2">
         <div className="flex flex-wrap items-center gap-3 max-sm:w-full max-sm:flex-col max-sm:items-stretch sm:gap-2">
-          {/* Poniżej lg zapis jest w przypiętym pasku (EnrollmentBar), więc tu ukryty, żeby był jeden przycisk. */}
+          {/* Below lg sign-up is in the pinned bar (EnrollmentBar), so it is hidden here to keep a single button. */}
           <a href="#enrollment-form" className={cn(buttonVariants(), 'max-lg:hidden')}>
             Zapisz się na kurs
           </a>

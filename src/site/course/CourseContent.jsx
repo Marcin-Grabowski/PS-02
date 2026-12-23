@@ -6,8 +6,8 @@ import { getLongCourse } from '@/site/long-courses.js'
 import { getLongCourseContent } from '@/site/long-course-content.js'
 
 /**
- * Blok „Treść kursu”: dla kogo, czego się nauczysz, program i ścieżki zawodowe. Zwraca fragment
- * (bez własnego elementu), a kolejność sekcji jest ta sama co linków w CourseAnchorNav.
+ * The "course content" block: audience, what you will learn, program and career paths. Returns a fragment (no
+ * element of its own), and the section order matches the links in CourseAnchorNav.
  */
 export default function CourseContent({ title, slug }) {
   const { audience, learn, program, careerPaths, images } = getLongCourseContent(slug)

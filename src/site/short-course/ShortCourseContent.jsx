@@ -4,8 +4,8 @@ import ShortCourseProgram from '@/site/short-course/ShortCourseProgram.jsx'
 import ShortCourseInstructor from '@/site/short-course/ShortCourseInstructor.jsx'
 
 /**
- * Blok „Treść kursu”: dla kogo, czego się nauczysz, program i prowadzący. Zwraca fragment (bez własnego
- * elementu), a kolejność sekcji jest ta sama co linków w ShortCourseAnchorNav.
+ * The "course content" block: audience, what you will learn, program and teacher. Returns a fragment (no element
+ * of its own), and the section order matches the links in ShortCourseAnchorNav.
  */
 export default function ShortCourseContent({ course }) {
   return (

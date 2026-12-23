@@ -9,22 +9,23 @@
 @layer base {
   html {
     color: var(--color-foreground);
-    /* Tło strony (Figma: color/bg/background) jest globalne: sekcje nie ustawiają własnego tła.
-       Wyjątki to elementy z gradientem i karty. */
+    /* The page background (Figma: color/bg/background) is global: sections do not set their own. The exceptions
+       are gradient elements and cards. */
     background: var(--color-page);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     @apply font-sans;
-    /* Przypięty nagłówek (80 px) zasłania górę okna, więc przewijanie do elementu z fokusem (Tab, Shift+Tab)
-       i do kotwic zostawia pod nim tyle miejsca (WCAG 2.4.11). Strona z paskiem kotwic zasłania dodatkowe 56 px. */
+    /* The pinned header (80 px) covers the top of the window, so scrolling to a focused element (Tab, Shift+Tab)
+       and to anchors leaves that much room below it (WCAG 2.4.11). A page with an anchor bar covers an extra 56
+       px. */
     --chrome-top: 5rem;
     scroll-padding-top: var(--chrome-top);
   }
   html:has([data-slot='anchor-nav']) {
     --chrome-top: 8.5rem;
   }
-  /* Pasek zapisu (StickyCta) zasłania dół okna poniżej lg: miejsce na niego pod stopką i przy przewijaniu
-     do elementu z fokusem (WCAG 2.4.11). 6rem mieści pasek także wtedy, gdy tekst łamie się na trzy wiersze. */
+  /* The sign-up bar (StickyCta) covers the bottom of the window below lg: room for it under the footer and when
+     scrolling to a focused element (WCAG 2.4.11). 6rem fits the bar even when its text wraps to three lines. */
   @media (width < 64rem) {
     html:has([data-slot='sticky-cta']) {
       scroll-padding-bottom: 6rem;
@@ -33,7 +34,7 @@
       padding-bottom: 6rem;
     }
   }
-  /* Baner cookies leży nad paskiem zapisu, więc pasek znika, żeby nie łapał fokusu pod spodem. */
+  /* The cookie banner lies over the sign-up bar, so the bar is hidden to keep it from catching focus underneath. */
   html:has([data-slot='cookie-banner']) [data-slot='sticky-cta'] {
     visibility: hidden;
   }
@@ -43,7 +44,7 @@
   body {
     @apply bg-page text-foreground;
   }
-  /* Łamanie tekstu: nagłówki równo, akapity bez jednowyrazowego ostatniego wiersza. */
+  /* Text wrapping: balanced headings, no single-word last line in paragraphs. */
   h1,
   h2,
   h3,
@@ -58,14 +59,14 @@
   }
 }
 
-/* Miejsce sekcji w oknie po skoku do kotwicy, liczone od górnej krawędzi okna: `anchor-top-28` to 112 px.
-   Odejmuje scroll-padding z html, więc sekcje lądują tam, gdzie je zaprojektowano (treść tuż pod paskiem). */
+/* Where a section lands after jumping to an anchor, measured from the top edge of the window: `anchor-top-28` is
+   112 px. Subtracts the html scroll-padding, so sections land where designed (content right below the bar). */
 @utility anchor-top-* {
   scroll-margin-top: calc(var(--spacing) * --value(integer) - var(--chrome-top));
 }
 
-/* Ruch ograniczony na życzenie użytkownika (WCAG 2.3.3, dobra praktyka dla 2.2.2): bez animacji i płynnego
-   przewijania, zmiany stanu zostają, tylko natychmiastowe. */
+/* Reduced motion on user request (WCAG 2.3.3, good practice for 2.2.2): no animations or smooth scrolling, state
+   changes remain, just instant. */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -77,9 +78,9 @@
   }
 }
 
-/* Powiększony tekst na wąskim ekranie (WCAG 1.4.4, 1.4.10). Próg w em liczy się od czcionki przeglądarki,
-   więc przy domyślnych 16 px reguła działa dopiero poniżej 320 px, a przy 32 px już na telefonie:
-   wtedy długie słowa się łamią, przyciski zawijają tekst, a elementy flex i grid mogą się zwęzić. */
+/* Enlarged text on a narrow screen (WCAG 1.4.4, 1.4.10). The em breakpoint is based on the browser font size, so
+   at the default 16 px the rule applies only below 320 px, and at 32 px already on a phone: then long words break,
+   buttons wrap their text, and flex and grid items can shrink. */
 @media (width < 20em) {
   body {
     overflow-wrap: anywhere;
@@ -88,11 +89,11 @@
   body * {
     min-width: 0;
   }
-  /* break-word z klas nie zwęża kolumn flex i grid, anywhere tak. */
+  /* break-word from the classes does not shrink flex and grid columns, anywhere does. */
   .wrap-break-word {
     overflow-wrap: anywhere;
   }
-  /* Zwężone logo zachowuje proporcje. */
+  /* A shrunken logo keeps its proportions. */
   [data-slot='logo'] {
     height: auto;
     aspect-ratio: 10 / 3;

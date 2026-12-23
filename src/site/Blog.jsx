@@ -5,11 +5,11 @@ import BlogListSection from '@/site/sections/content/BlogListSection.jsx'
 import { useSeo } from '@/hooks/useSeo.js'
 import { BLOG_PATH } from '@/site/routes.js'
 
-// Okruszki: „Strona główna › Blog” (mapa strony); „Strona główna” dokłada PageBreadcrumb.
+// Breadcrumbs: "Strona główna › Blog" (site map); PageBreadcrumb adds "Strona główna".
 const BREADCRUMB = [{ label: 'Blog', href: BLOG_PATH }]
 
-// Hero jak na liście kursów krótkich (CourseListHero): ten sam CenteredHero z kafelkami programów.
-// Brak makiety Hero dla bloga (w Figmie jest tylko stary szkic listy), więc tytuł i lead są napisane tu.
+// Hero as on the short course list (CourseListHero): the same CenteredHero with program tiles. There is no Hero mockup
+// for the blog (Figma only has an old list sketch), so the title and lead are written here.
 const HERO = {
   id: 'blog-hero-title',
   title: 'Blog',
@@ -17,9 +17,9 @@ const HERO = {
 }
 
 /**
- * Podstrona Blog (lista artykułów), od góry: okruszki i hero (jak na liście kursów, bez wysokości ekranu i oceny
- * Google), sekcja „od artykułu do kursu” (BlogCoursePaths) i, na samym dole, lista artykułów z filtrami
- * (BlogListSection). Tytuł karty (WCAG 2.4.2 A) ustawia useSeo (teksty w page-meta.js).
+ * The Blog page (article list), top to bottom: breadcrumbs and hero (as on the course list, without screen height
+ * or Google rating), the article list with filters (BlogListSection) and, at the very bottom, the "from article to
+ * course" section (BlogCoursePaths). The tab title (WCAG 2.4.2 A) is set by useSeo (copy in page-meta.js).
  */
 export default function Blog() {
   useSeo(BLOG_PATH)

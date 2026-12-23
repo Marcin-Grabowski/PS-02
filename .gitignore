@@ -20,5 +20,5 @@ npm-debug.log*
 .idea/
 .DS_Store
 
-# Playwright MCP (zrzuty i snapshoty z testów w przeglądarce)
+# Playwright MCP (screenshots and snapshots from browser tests)
 .playwright-mcp/

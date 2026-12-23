@@ -1,7 +1,7 @@
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cn } from "@/lib/utils"
 
-/** Figma: Switch. Tor: input (wył.) / primary (wł.), focus: obwódka ring 2 px z odstępem, disabled: 50% krycia. */
+/** Figma: Switch. Track: input (off) / primary (on), focus: 2 px offset ring, disabled: 50% opacity. */
 function Switch({ className, ...props }) {
   return (
     <SwitchPrimitive.Root

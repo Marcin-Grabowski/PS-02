@@ -2,8 +2,9 @@ import { buttonVariants } from '@/components/ui/button.jsx'
 import { cn } from '@/lib/utils'
 
 /**
- * Figma: Sticky CTA / Mobile (7055:36704). Pasek zapisu: cena (i opcjonalnie `note` pod nią) po lewej, „Zapisz się” po prawej.
- * Sam pasek nie jest przypięty do ekranu; o pozycji decyduje miejsce użycia (`className`).
+ * Figma: Sticky CTA / Mobile (7055:36704). Sign-up bar: price (and optionally `note` under it) on the left,
+ * "Zapisz się" on the right. The bar does not pin itself to the screen; the place of use decides its position
+ * (`className`).
  */
 function StickyCta({ price, note, href, className }) {
   return (

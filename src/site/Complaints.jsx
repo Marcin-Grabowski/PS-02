@@ -35,8 +35,8 @@ const CTA = {
 }
 
 /**
- * Podstrona Procedura reklamacyjna. Figma nie ma tej ramki, więc jest złożona z istniejących sekcji:
- * nagłówek z trzema krokami (CardInfo), pełne zasady (ComplaintRules) i CTA final.
+ * The Procedura reklamacyjna page. Figma has no such frame, so it is composed from existing sections: a header
+ * with three steps (CardInfo), the full rules (ComplaintRules) and CTA final.
  */
 export default function Complaints() {
   useSeo(COMPLAINTS_PATH)
@@ -61,7 +61,7 @@ export default function Complaints() {
             </p>
           </div>
 
-          {/* Bez widocznego drugiego tytułu; h2 dla czytnika zachowuje kolejność nagłówków (h1 → h2 → h3). */}
+          {/* No visible second title; the screen reader h2 keeps the heading order (h1 → h2 → h3). */}
           <h2 className="sr-only">Reklamacja w 3 krokach</h2>
           <ol className="grid w-full grid-cols-1 gap-8 lg:grid-cols-3">
             {STEPS.map((step) => (

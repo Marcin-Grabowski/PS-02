@@ -5,16 +5,16 @@ import arrowDownIcon from '@/assets/icons/keyboard-arrow-down.svg'
 import arrowUpIcon from '@/assets/icons/keyboard-arrow-up.svg'
 import { cn } from '@/lib/utils'
 
-// `pill` to Figma: Tabs type=mobile (7045:134548 zamknięta, 7045:134547 otwarta): pigułka 48 px w kolorach
-// magenta/100 (pole) i magenta/50 (lista), strzałka 24 px, lista przypięta do dołu ekranu z promieniem 24 px u góry, cieniem i pozycjami
-// 48 px (hover: tekst i ikona w kolorze primary, Tabs / Item type=option). `field` to pole formularza.
+// `pill` is Figma: Tabs type=mobile (7045:134548 closed, 7045:134547 open): a 48 px pill in magenta/100 (field) and
+// magenta/50 (list), 24 px arrow, the list pinned to the bottom of the screen with a 24 px top radius, a shadow and 48
+// px items (hover: text and icon in primary, Tabs / Item type=option). `field` is a form field.
 const VARIANTS = {
   field: { trigger: '', backdrop: '', positioner: '', popup: '', item: '', iconSize: 16 },
   pill: {
     trigger:
       'h-12 rounded-full border-transparent bg-icon-brand-bg px-5 py-3 text-btn-primary-inverse-text hover:border-transparent hover:bg-icon-brand-bg data-popup-open:border-transparent data-popup-open:ring-0',
-    // Lista jest przypięta do dołu ekranu (nie do pola): `!` nadpisuje pozycję, którą Base UI wpisuje w style.
-    // Przyciemnienie strony pod otwartą listą: czerń 20%.
+    // The list is pinned to the bottom of the screen (not to the field): `!` overrides the position Base UI writes
+    // into style. Page dimming under the open list: 20% black.
     backdrop: 'fixed inset-0 z-55 bg-black/20',
     positioner: 'fixed! inset-x-0! top-auto! bottom-0! transform-none!',
     popup:
@@ -26,14 +26,14 @@ const VARIANTS = {
 
 /**
  * Figma: Select (6274:42782; state=default | hover | focus | open | invalid | disabled), Select / Content
- * (6274:42804) i Select / Item (6274:42803). Wymiary, tło i stany pola są jak w Input (44 px), żeby pola
- * formularza były równe (w Figmie lista jest niższa). Strzałka 16 px, przy otwartej liście w górę.
- * Klawiaturę i role (combobox, listbox, option) obsługuje Base UI.
- * - `options` to lista napisów; wartością jest wybrany napis;
- * - `value` '' oznacza brak wyboru (widać `placeholder`);
- * - `onChange` dostaje `{ target: { value } }`, jak przy Input, więc formularz traktuje listę tak samo;
- * - `id`, `className` i `aria-*` trafiają na przycisk otwierający listę;
- * - `variant` to `field` (domyślnie) albo `pill` (filtr listy na wąskim ekranie).
+ * (6274:42804) and Select / Item (6274:42803). Field size, background and states are as in Input (44 px), so that
+ * form fields are equal (the select is shorter in Figma). 16 px arrow, pointing up when the list is open. Base UI
+ * handles the keyboard and roles (combobox, listbox, option).
+ * - `options` is a list of strings; the value is the selected string;
+ * - `value` '' means nothing selected (`placeholder` shows);
+ * - `onChange` receives `{ target: { value } }`, as with Input, so the form treats the select the same way;
+ * - `id`, `className` and `aria-*` go to the button that opens the list;
+ * - `variant` is `field` (default) or `pill` (list filter on a narrow screen).
  */
 function Select({
   options,
@@ -74,8 +74,8 @@ function Select({
 
       <SelectPrimitive.Portal>
         {styles.backdrop && <SelectPrimitive.Backdrop className={styles.backdrop} />}
-        {/* Lista otwiera się pod polem (bez `alignItemWithTrigger`, które nakłada ją na pole); z-60: nad
-            przypiętym nagłówkiem strony (z-50). */}
+        {/* The list opens below the field (without `alignItemWithTrigger`, which puts it over the field); z-60:
+            above the pinned page header (z-50). */}
         <SelectPrimitive.Positioner
           alignItemWithTrigger={false}
           side="bottom"

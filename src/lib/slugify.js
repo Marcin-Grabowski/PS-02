@@ -1,4 +1,4 @@
-// Adres kotwicy z polskiego tytułu: „Czy warto uczyć się?” → „czy-warto-uczyc-sie”.
+// Anchor id from a Polish title: "Czy warto uczyć się?" → "czy-warto-uczyc-sie".
 export const slugify = (text) =>
   text
     .toLowerCase()

@@ -3,8 +3,8 @@ import accountBalanceIcon from '@/assets/icons/account-balance.svg'
 import businessCenterIcon from '@/assets/icons/business-center.svg'
 import handshakeIcon from '@/assets/icons/handshake.svg'
 import savingsIcon from '@/assets/icons/savings.svg'
-// Zdjęcie tymczasowe: w Figmie (media/team-color-wheel-desk) ma znak wodny „Unsplash+”, więc na razie jest
-// czyste zdjęcie z kursów krótkich. Po wyborze właściwego podmień ten import (plan, „Do decyzji” 1).
+// Temporary image: the one in Figma (media/team-color-wheel-desk) has an "Unsplash+" watermark, so for now it is a
+// clean image from the short courses. Once the right one is chosen, replace this import (plan, "Do decyzji" 1).
 import matchingImage from '@/assets/short-courses/workspace-tablet-drawing.png'
 import Faq from '@/site/sections/content/Faq.jsx'
 import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
@@ -20,7 +20,7 @@ const BREADCRUMB = [
   { label: 'Dla firm', href: FOR_COMPANIES_PATH },
 ]
 
-// Cel obu przycisków „Zamów wycenę” (hero i kroki): formularz na dole tej strony.
+// Target of both "Zamów wycenę" buttons (hero and steps): the form at the bottom of this page.
 const QUOTE_HREF = '#contact'
 
 const MATCHING_ITEMS = [
@@ -70,8 +70,8 @@ const FUNDING_SOURCES = [
   },
 ]
 
-// Odpowiedź 1 jest z Figmy. Pozostałe w Figmie są zwinięte i nie dało się ich odczytać, więc pochodzą
-// z dokumentów PS-redesign: do potwierdzenia przez szkołę (plan, „Do decyzji” 9).
+// Answer 1 is from Figma. The others are collapsed in Figma and could not be read, so they come from the PS-redesign
+// documents: to be confirmed by the school (plan, "Do decyzji" 9).
 const QUESTIONS = [
   {
     question: 'Ile kosztuje szkolenie dla firmy?',
@@ -94,8 +94,8 @@ const QUESTIONS = [
 ]
 
 /**
- * Podstrona Dla firm (Figma: Page / Dla firm, 6903:39539). Sekcje i ich stan opisuje plan:
- * docs/superpowers/plans/2026-12-10-podstrona-dla-firm.md. Tytuł karty jest roboczy, do zatwierdzenia.
+ * The Dla firm page (Figma: Page / Dla firm, 6903:39539). The plan describes the sections and their status:
+ * docs/superpowers/plans/2026-12-10-podstrona-dla-firm.md. The tab title is a working one, pending approval.
  */
 export default function ForCompanies() {
   useSeo(FOR_COMPANIES_PATH)
@@ -133,7 +133,7 @@ export default function ForCompanies() {
         description="Koszt, program, organizacja i formalności."
         items={QUESTIONS}
       />
-      {/* Nagłówek sekcji ma te same teksty co formularz business, więc biorę je stamtąd. */}
+      {/* The section heading has the same copy as the business form, so I take it from there. */}
       <Contact
         badge="Wycena"
         title={COPY.business.title}

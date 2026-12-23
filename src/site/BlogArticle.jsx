@@ -14,10 +14,10 @@ import { BLOG_PATH, blogPostPath, longCoursePath } from '@/site/routes.js'
 import { getLongCourseContent } from '@/site/long-course-content.js'
 
 /**
- * Szablon artykułu bloga, jeden dla wszystkich wpisów (dane: site/blog-articles.js): okruszki, nagłówek
- * (ArticleHeader), treść w układzie bloku „Blog content” Creative Tim (ArticleContent: obraz, wstęp, tekst, tagi
- * i udostępnianie) i zakończenie w układzie sekcji „O szkole” (MediaSplit) z linkiem do powiązanego kursu rocznego. Tytuł karty (WCAG 2.4.2 A) i metadane SEO ustawiają usePageTitle i usePageMeta.
- * TYMCZASOWE: zdjęcie przy zakończeniu to ciemne pole zastępcze (jak okładka) do czasu zdjęć z banku.
+ * Blog article template, one for all posts (data: site/blog-articles.js): breadcrumbs, header (ArticleHeader),
+ * body laid out like the Creative Tim "Blog content" block (ArticleContent: image, intro, text, tags and sharing)
+ * and an ending laid out like the "O szkole" section (MediaSplit) with a link to the related annual course. The
+ * tab title (WCAG 2.4.2 A) and SEO metadata are set by usePageTitle and usePageMeta.
  */
 function ArticleView({ article }) {
   const { slug, title, description, category, author, date, readMinutes, intro, sections, tags, image, imageAlt, course, cta } = article
@@ -72,7 +72,7 @@ function ArticleView({ article }) {
   )
 }
 
-/** Artykuł bloga dla adresu `pathname`; nieznany slug to 404. */
+/** Blog article for `pathname`; an unknown slug is a 404. */
 export default function BlogArticle({ pathname }) {
   const article = findBlogArticle(pathname)
   return article ? <ArticleView article={article} /> : <NotFound />

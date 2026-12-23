@@ -4,17 +4,18 @@ import { Select } from '@/components/ui/select.jsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs.jsx'
 
 /**
- * Figma: List / Courses (5299:118675): filtry, siatka kart (min. 320 px) i przycisk, który odsłania kolejną
- * porcję. Od `lg` filtry są zakładkami (Tabs type=desktop), niżej listą wyboru (Tabs type=mobile, czyli
- * Select variant="pill"). Lista nie zna budowy karty, więc służy różnym kartom.
- * - `label` to nazwa filtrów dla czytnika ekranu;
- * - `filters` to [{ label, pick }]: `pick(items)` zwraca pozycje filtra w kolejności wyświetlania, a bez
- *   `pick` filtr pokazuje wszystkie;
- * - `items`, `getKey(item)` i `renderItem(item)`: dane i karta;
- * - `moreLabel(n)` to napis przycisku, gdzie n to liczba pozycji, które dojdą po kliknięciu;
- * - z `lessLabel` przycisk odsłania od razu wszystkie pozycje, a potem (z tym napisem) zwija do pierwszej porcji.
- * Zmiana filtra wraca do pierwszej porcji. Po „Pokaż kolejne” fokus trafia na pierwszą nową kartę
- * (WCAG 2.4.3 A), a liczbę widocznych pozycji ogłasza `role="status"` (WCAG 4.1.3 AA).
+ * Figma: List / Courses (5299:118675): filters, a card grid (min. 320 px) and a button that reveals the next
+ * batch. From `lg` the filters are tabs (Tabs type=desktop), below that a select (Tabs type=mobile, i.e. Select
+ * variant="pill"). The list knows nothing about the card's structure, so it serves different cards.
+ * - `label` is the name of the filters for screen readers;
+ * - `filters` is [{ label, pick }]: `pick(items)` returns the filter's items in display order, and without `pick`
+ *   the filter shows everything;
+ * - `items`, `getKey(item)` and `renderItem(item)`: the data and the card;
+ * - `moreLabel(n)` is the button label, where n is the number of items the click will add;
+ * - with `lessLabel` the button reveals all items at once, and then (with this label) collapses back to the first
+ *   batch.
+ * Changing the filter returns to the first batch. After "Pokaż kolejne" focus moves to the first new card (WCAG
+ * 2.4.3 A), and `role="status"` announces the number of visible items (WCAG 4.1.3 AA).
  */
 export function FilteredList({ label, filters, items, getKey, renderItem, pageSize = 6, moreLabel, lessLabel }) {
   const [active, setActive] = useState(filters[0].label)
@@ -47,7 +48,7 @@ export function FilteredList({ label, filters, items, getKey, renderItem, pageSi
     setCount(lessLabel ? results.length : count + pageSize)
   }
 
-  // Po zwinięciu lista się skraca: przycisk (z fokusem) zostaje w widoku.
+  // Collapsing shortens the list: the button (which has focus) stays in view.
   function showLess(event) {
     const button = event.currentTarget
     setCount(pageSize)

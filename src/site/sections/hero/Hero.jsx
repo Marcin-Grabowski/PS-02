@@ -21,14 +21,16 @@ export default function Hero() {
         <div className="flex flex-col items-start justify-center gap-8 lg:gap-6 lg:py-8">
           <div className="flex w-full flex-col gap-6 lg:pr-20">
             <div className="flex flex-col items-start">
-              {/* whitespace-normal: przy 320 px długi badge zawija tekst zamiast wypychać stronę (WCAG 1.4.10). */}
+              {/* whitespace-normal: at 320 px the long badge wraps its text instead of pushing the page (WCAG
+                  1.4.10). */}
               <Badge variant="ghost" color="neutral" className="whitespace-normal">
                 {ENROLLMENT_BADGE}
               </Badge>
             </div>
 
-            {/* Bez dzielenia wyrazów: „komputerowej” (36 px) mieści się w kolumnie 280 px. Twarde spacje po „i” i „w” nie zostawiają spójnika na końcu wiersza. */}
-            {/* Mobile: 36/44, -0.8 px (Figma Semantic=Mobile); od sm token h1 z DS. */}
+            {/* No hyphenation: "komputerowej" (36 px) fits in a 280 px column. Non-breaking spaces after "i" and
+                "w" keep the conjunction off the end of a line. */}
+            {/* Mobile: 36/44, -0.8 px (Figma Semantic=Mobile); from sm the DS h1 token. */}
             <h1 className="text-(length:--text-h1-mobile) leading-(--text-h1-mobile--line-height) font-semibold tracking-(--text-h1-mobile--letter-spacing) text-foreground wrap-break-word sm:text-h1 sm:leading-(--text-h1--line-height) sm:tracking-(--text-h1--letter-spacing)">
               <span className="block">Kursy grafiki komputerowej</span>
               <span className="block">online i w Krakowie</span>

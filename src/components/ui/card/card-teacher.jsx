@@ -3,15 +3,15 @@ import { Badge } from '@/components/ui/badge.jsx'
 import { Icon } from '@/components/ui/icon.jsx'
 
 /**
- * Card / Teacher z Figmy (Card/Default w Section / Cards: cards=teacher): zdjęcie 222 px na całą
- * szerokość, imię (h3, subtitle/semibold), rola (body/md), przedmioty (body/sm) i plakietka kierunku.
- * Poza imieniem każdy element jest opcjonalny (show-photo, show-role, show-subjects, show-tag w Figmie).
- * - `photo` to adres pliku; ma `alt=""`, bo osobę nazywa tekst obok;
- * - `items` to [{ icon, label }]: wiersze z ikoną 20 px w ramce 24 px (Figma: List z markerami, body/sm),
- *   jak meta w CardCourse; ikona jest ozdobna (aria-hidden), treść niesie tekst;
- * - `tag` to plakietka kierunku (Badge ghost neutral).
- * Karta nie jest linkiem (Figma nie definiuje akcji), więc to `article`. Poziom h3 zakłada sekcję
- * z nagłówkiem h2. Szerokość i wysokość (równa w rzędzie) wyznacza rodzic.
+ * Card / Teacher from Figma (Card/Default in Section / Cards: cards=teacher): 222 px photo at full width, name
+ * (h3, subtitle/semibold), role (body/md), subjects (body/sm) and a major badge. Everything except the name is
+ * optional (show-photo, show-role, show-subjects, show-tag in Figma).
+ * - `photo` is the file URL; it has `alt=""`, because the text next to it names the person;
+ * - `items` is [{ icon, label }]: rows with a 20 px icon in a 24 px box (Figma: List with markers, body/sm), like
+ *   the meta in CardCourse; the icon is decorative (aria-hidden), the text carries the content;
+ * - `tag` is the major badge (Badge ghost neutral).
+ * The card is not a link (Figma defines no action), so it is an `article`. The h3 level assumes a section with an
+ * h2 heading. The parent sets the width and height (equal within a row).
  */
 export function CardTeacher({ photo, name, role, subjects, items, tag, className, ...props }) {
   return (
