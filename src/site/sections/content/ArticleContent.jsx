@@ -3,10 +3,10 @@ import ArticleShare from '@/site/sections/content/ArticleShare.jsx'
 import ArticleToc from '@/site/sections/content/ArticleToc.jsx'
 
 /**
- * Article body laid out like the "Blog content" block (Creative Tim): the image (up to 992 px), and below it a
- * text column with the intro, h2 subheadings with paragraphs, and a tags and sharing bar (ArticleShare); from `lg` a
- * table of contents next to the text (ArticleToc), its right edge aligned with the image. Styled with local tokens:
- * the text column is 60ch (about 72 characters per line), text body/md, subheadings h4 (h3 from `sm`).
+ * Article body laid out like the "Blog content" block (Creative Tim): the image across the whole container, and
+ * below it a text column with the intro, h2 subheadings with paragraphs, and a tags and sharing bar (ArticleShare);
+ * from `lg` a table of contents next to the text (ArticleToc). Styled with local tokens: the text column is 60ch
+ * (about 72 characters per line), text body/md, subheadings h4 (h3 from `sm`).
  * - `image` and `imageAlt` (empty when the image is decorative); `intro`: paragraphs without a heading;
  * - `sections`: a list of { title, paragraphs }; `relatedLinks`: a list of { label, href } under "Czytaj także";
  *   `tags`: optional list of strings.
@@ -21,7 +21,7 @@ export default function ArticleContent({ path, image, imageAlt, intro, sections,
           width="1600"
           height="900"
           fetchPriority="high"
-          className="aspect-video w-full max-w-248 rounded-3xl object-cover"
+          className="aspect-video w-full rounded-3xl object-cover"
         />
         <div className="grid w-full max-w-248 grid-cols-1 gap-12 lg:grid-cols-[minmax(0,60ch)_13rem] lg:justify-between">
           <div className="flex w-full max-w-[60ch] flex-col gap-8">
