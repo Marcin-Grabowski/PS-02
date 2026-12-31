@@ -3,9 +3,9 @@ import ArticleShare from '@/site/sections/content/ArticleShare.jsx'
 import ArticleToc from '@/site/sections/content/ArticleToc.jsx'
 
 /**
- * Article body laid out like the "Blog content" block (Creative Tim): the image across the whole container, and
- * below it a text column with the intro, h2 subheadings with paragraphs, and a tags and sharing bar (ArticleShare);
- * from `lg` a table of contents next to the text (ArticleToc). The text and the contents together are as wide as the
+ * Article body laid out like the "Blog content" block (Creative Tim): the image across the whole container (at most
+ * 16rem high, cropped), and below it a text column with the intro, h2 subheadings with paragraphs, and a tags and
+ * sharing bar (ArticleShare); from `lg` a table of contents next to the text (ArticleToc). The text and the contents together are as wide as the
  * image, 12rem apart (3rem at `lg`, where 12rem would squeeze the text). Styled with local tokens: the text column is
  * up to 880 px, as in ArticleHeader, text body/md, subheadings h4 (h3 from `sm`).
  * - `image` and `imageAlt` (empty when the image is decorative); `intro`: paragraphs without a heading;
@@ -22,7 +22,7 @@ export default function ArticleContent({ path, image, imageAlt, intro, sections,
           width="1600"
           height="900"
           fetchPriority="high"
-          className="aspect-video w-full rounded-3xl object-cover"
+          className="aspect-video max-h-64 w-full rounded-3xl object-cover"
         />
         <div className="grid w-full grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_13rem] xl:gap-x-48">
           <div className="flex w-full max-w-220 flex-col gap-8">
