@@ -56,7 +56,7 @@ export default function Complaints() {
             >
               Procedura reklamacyjna
             </h1>
-            <p className="max-w-131 text-body-md text-muted-foreground">
+            <p className="max-w-148 text-body-md text-muted-foreground">
               Kurs nie przebiegł zgodnie z ofertą? Zobacz w 3 krokach, jak złożyć reklamację i kiedy dostaniesz odpowiedź.
             </p>
           </div>

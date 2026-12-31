@@ -68,7 +68,7 @@ export default function CenteredHero({
               <h1 id={id} className="text-h1 text-foreground hyphens-auto wrap-break-word max-sm:hyphens-manual sm:text-balance max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)">
                 {title}
               </h1>
-              <p className="max-w-131 text-body-md text-muted-foreground">{lead}</p>
+              <p className="max-w-148 text-body-md text-muted-foreground">{lead}</p>
             </div>
           </div>
 
