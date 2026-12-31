@@ -86,6 +86,8 @@ export function ContactForm({
   const summaryLabel = (field) =>
     field === 'consent' ? 'Zgoda' : fieldProps(field, copy).label.replace(' (opcjonalnie)', '')
   const uid = useId()
+  const [hydrated, setHydrated] = useState(false)
+  useEffect(() => setHydrated(true), [])
   const [values, setValues] = useState({ ...INITIAL_VALUES, message: initialMessage })
   const [submitted, setSubmitted] = useState(false)
   const [summary, setSummary] = useState([])
@@ -220,8 +222,10 @@ export function ContactForm({
           <div className="flex flex-col gap-3">
             <Button
               type="submit"
-              disabled={sending}
-              focusableWhenDisabled
+              // Until React starts, the button is natively disabled: a plain submit of this form would put the
+              // personal data into the URL. Later `focusableWhenDisabled` keeps focus on it while sending.
+              disabled={!hydrated || sending}
+              focusableWhenDisabled={hydrated}
               className="w-full data-disabled:pointer-events-none data-disabled:opacity-50"
             >
               {sending ? 'Wysyłanie…' : status === 'failed' ? 'Wyślij ponownie' : copy.submit}

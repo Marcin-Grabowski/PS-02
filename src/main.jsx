@@ -10,6 +10,7 @@ const app = (
   </StrictMode>
 )
 
-// Server-rendered pages arrive with HTML in #root; the others (and `npm run dev`) with an empty one.
+// Server-rendered pages arrive with HTML in #root; `npm run dev` (and the fallback after a render error) with an
+// empty one.
 if (root.firstElementChild) hydrateRoot(root, app)
 else createRoot(root).render(app)

@@ -1,14 +1,14 @@
-// Local check of the built site with server rendering (`vite preview` does not run Vercel functions):
+// Local preview of the built site (`vite preview` does not run Vercel functions):
 //   npm run build && npm run serve
-// It mimics Vercel: static files first, then the SSR paths, then the other rewrites, else 404.html with status 404.
-// Redirects from vercel.json are not handled; check them on a Preview deployment.
+// It mimics Vercel with the rules from vercel.json: redirects and the trailing slash, then static files, then the
+// rewrites to the function, else 404.html with status 404.
 import { createReadStream, readFileSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createGzip, gzipSync } from 'node:zlib'
 import handler from '../api/ssr.js'
-import { SSR_PATHS, normalizePath } from '../src/site/routes.js'
+import { normalizePath } from '../src/site/routes.js'
 
 const DIST = fileURLToPath(new URL('../dist', import.meta.url))
 const PORT = Number(process.env.PORT ?? 4173)
@@ -19,8 +19,8 @@ const TYPES = {
 }
 
 // The rewrite sources are paths, some ending in ":slug(a|b)".
-const { rewrites } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))
-const spaRoutes = rewrites.map(({ source }) => new RegExp(`^${source.replace(':slug', '')}$`))
+const { rewrites, redirects } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))
+const routes = rewrites.map(({ source }) => new RegExp(`^${source.replace(':slug', '')}$`))
 
 const isFile = (path) => {
   try {
@@ -54,10 +54,13 @@ function compressed(res) {
 }
 
 createServer((req, res) => {
-  const { pathname } = new URL(req.url, 'http://localhost')
-  const file = join(DIST, normalize(pathname === '/' ? '/index.html' : pathname))
+  const { pathname, search } = new URL(req.url, 'http://localhost')
+  const path = normalizePath(pathname) || '/'
+  // "trailingSlash": false and the redirects.
+  const target = path !== pathname ? path : redirects.find(({ source }) => source === pathname)?.destination
+  if (target) return res.writeHead(308, { Location: `${target}${search}` }).end()
+  const file = join(DIST, normalize(pathname))
   if (isFile(file)) return sendFile(res, 200, file)
-  if (SSR_PATHS.includes(normalizePath(pathname))) return handler(req, compressed(res))
-  if (spaRoutes.some((route) => route.test(pathname))) return sendFile(res, 200, join(DIST, 'index.html'))
+  if (routes.some((route) => route.test(pathname))) return handler(req, compressed(res))
   sendFile(res, 404, join(DIST, '404.html'))
 }).listen(PORT, () => console.log(`http://localhost:${PORT}`))

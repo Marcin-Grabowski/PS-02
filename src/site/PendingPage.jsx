@@ -1,4 +1,5 @@
 import { buttonVariants } from '@/components/ui/button.jsx'
+import { usePageMeta } from '@/hooks/usePageMeta.js'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import { ARTICLE_PENDING_PATH, BLOG_PATH } from '@/site/routes.js'
@@ -6,6 +7,7 @@ import { ARTICLE_PENDING_PATH, BLOG_PATH } from '@/site/routes.js'
 function PendingPage({ section, listPath, pagePath, listAnchor, description, backLabel }) {
   const title = 'Strona w budowie'
   usePageTitle(`${title} – ${section}`)
+  usePageMeta({ title: `${title} – ${section}`, description })
 
   return (
     <>

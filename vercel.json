@@ -1,22 +1,28 @@
 {
   "rewrites": [
     { "source": "/o-szkole", "destination": "/api/ssr?ssrPath=/o-szkole" },
-    { "source": "/rekrutacja", "destination": "/index.html" },
-    { "source": "/blog/w-budowie", "destination": "/index.html" },
-    { "source": "/blog", "destination": "/index.html" },
-    { "source": "/procedura-reklamacyjna", "destination": "/index.html" },
-    { "source": "/kontakt", "destination": "/index.html" },
-    { "source": "/kadra", "destination": "/index.html" },
-    { "source": "/dla-firm", "destination": "/index.html" },
-    { "source": "/dofinansowanie", "destination": "/index.html" },
-    { "source": "/prace-absolwentow", "destination": "/index.html" },
-    { "source": "/polityka-prywatnosci", "destination": "/index.html" },
-    { "source": "/kursy-krotkie", "destination": "/index.html" },
-    { "source": "/kursy-roczne/:slug(grafika-3d|grafika-dtp|web-designer-ui-ux|graphic-designer)", "destination": "/index.html" },
-    { "source": "/kursy-krotkie/:slug(blender-3d-od-podstaw|techniki-drukowania|indesign-zaawansowany|zarzadzanie-barwa)", "destination": "/index.html" },
-    { "source": "/blog/:slug(projektowanie-opakowan-dlaczego-wyglad-produktu-ma-znaczenie|dlaczego-ai-czasami-rysuje-nam-szesc-palcow|grafika-2d-3d-i-projektowanie-stron-www-to-nadal-umiejetnosci-z-przyszloscia|male-nawyki-ktore-realnie-poprawiaja-jakosc-projektow-graficznych|przyszlosc-grafiki-3d-dokad-zmierzamy|jak-zbudowac-swoje-pierwsze-portfolio-graficzne)", "destination": "/index.html" }
+    { "source": "/rekrutacja", "destination": "/api/ssr?ssrPath=/rekrutacja" },
+    { "source": "/blog/w-budowie", "destination": "/api/ssr?ssrPath=/blog/w-budowie" },
+    { "source": "/blog", "destination": "/api/ssr?ssrPath=/blog" },
+    { "source": "/procedura-reklamacyjna", "destination": "/api/ssr?ssrPath=/procedura-reklamacyjna" },
+    { "source": "/kontakt", "destination": "/api/ssr?ssrPath=/kontakt" },
+    { "source": "/kadra", "destination": "/api/ssr?ssrPath=/kadra" },
+    { "source": "/dla-firm", "destination": "/api/ssr?ssrPath=/dla-firm" },
+    { "source": "/dofinansowanie", "destination": "/api/ssr?ssrPath=/dofinansowanie" },
+    { "source": "/prace-absolwentow", "destination": "/api/ssr?ssrPath=/prace-absolwentow" },
+    { "source": "/", "destination": "/api/ssr?ssrPath=/" },
+    { "source": "/polityka-prywatnosci", "destination": "/api/ssr?ssrPath=/polityka-prywatnosci" },
+    { "source": "/kursy-krotkie", "destination": "/api/ssr?ssrPath=/kursy-krotkie" },
+    { "source": "/kursy-roczne/:slug(grafika-3d|grafika-dtp|web-designer-ui-ux|graphic-designer)", "destination": "/api/ssr?ssrPath=/kursy-roczne/:slug" },
+    { "source": "/kursy-krotkie/:slug(blender-3d-od-podstaw|techniki-drukowania|indesign-zaawansowany|zarzadzanie-barwa)", "destination": "/api/ssr?ssrPath=/kursy-krotkie/:slug" },
+    { "source": "/blog/:slug(projektowanie-opakowan-dlaczego-wyglad-produktu-ma-znaczenie|dlaczego-ai-czasami-rysuje-nam-szesc-palcow|grafika-2d-3d-i-projektowanie-stron-www-to-nadal-umiejetnosci-z-przyszloscia|male-nawyki-ktore-realnie-poprawiaja-jakosc-projektow-graficznych|przyszlosc-grafiki-3d-dokad-zmierzamy|jak-zbudowac-swoje-pierwsze-portfolio-graficzne)", "destination": "/api/ssr?ssrPath=/blog/:slug" }
   ],
   "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
     {
       "source": "/strona-glowna",
       "destination": "/",

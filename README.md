@@ -16,7 +16,7 @@ Bez routera: adres z `window.location` wybiera stronę w `src/App.jsx`.
 npm install
 npm run dev      # serwer deweloperski
 npm run build    # build produkcyjny do dist/
-npm run preview  # podgląd buildu
+npm run serve    # podgląd buildu z SSR (po npm run build)
 npm run lint     # oxlint
 npm run sync:routes  # vercel.json z adresów w routes.js
 ```
