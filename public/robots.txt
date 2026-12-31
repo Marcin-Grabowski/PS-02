@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://psone-mocha.vercel.app/sitemap.xml
+Sitemap: https://psone-seo.vercel.app/sitemap.xml

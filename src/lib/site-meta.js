@@ -9,7 +9,7 @@
  * sync:routes` and the URLs in index.html (the build checks this). The file has no imports, because Node reads it
  * too (scripts/sync-vercel.mjs).
  */
-export const SITE_URL = 'https://psone-mocha.vercel.app'
+export const SITE_URL = 'https://psone-seo.vercel.app'
 
 /** Link preview image (Open Graph, Twitter): 1200×630 px, JPG or PNG, a file in public/. */
 export const DEFAULT_OG_IMAGE = '/og-image.jpg'
