@@ -24,7 +24,7 @@ import { ENROLLMENT_BADGE } from '@/site/enrollment.js'
  * `actions` (show-buttons) are the buttons, `proof` (show-proof) is the block above the registers, e.g. program
  * tiles. `badge` (above the heading) is the enrollment badge by default; a page can pass a shorter one when the
  * heading says the same.
- * `proofClassName` and `ratingClassName` override what makes a given page different from the
+ * `leadClassName`, `proofClassName` and `ratingClassName` override what makes a given page different from the
  * others.
  */
 export default function CenteredHero({
@@ -36,6 +36,7 @@ export default function CenteredHero({
   proof,
   certificateLabel = 'Dyplom z hologramem',
   badge = ENROLLMENT_BADGE,
+  leadClassName,
   proofClassName,
   ratingClassName,
   fitContent = false,
@@ -68,7 +69,7 @@ export default function CenteredHero({
               <h1 id={id} className="text-h1 text-foreground hyphens-auto wrap-break-word max-sm:hyphens-manual sm:text-balance max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)">
                 {title}
               </h1>
-              <p className="max-w-148 text-body-md text-muted-foreground">{lead}</p>
+              <p className={cn('max-w-148 text-body-md text-muted-foreground', leadClassName)}>{lead}</p>
             </div>
           </div>
 

@@ -14,6 +14,8 @@ const HERO = {
   id: 'blog-hero-title',
   title: 'Blog o grafice, druku i 3D',
   lead: 'Praktyczne artykuły o grafice, web designie, druku i grafice 3D, pisane przez ludzi, którzy uczą w Publishing School.',
+  // As wide as the program tiles below (AppLogoGrid).
+  leadClassName: 'max-w-210.5',
 }
 
 /**
