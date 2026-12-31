@@ -77,6 +77,7 @@ const FOOTER_LINK_CLASS = cn(buttonVariants({ variant: 'tertiary', size: 'link' 
 // LinkedIn profile by organization id (from search), without tracking parameters.
 const LINKEDIN_URL = 'https://www.linkedin.com/company/9482298'
 const FACEBOOK_URL = 'https://www.facebook.com/publishingschoolpl'
+const DESIGNER_URL = 'https://www.linkedin.com/feed/'
 const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' }
 
 /** LinkedIn and Facebook (Figma: soclal icon). On desktop below the school description, on mobile in the navigation
@@ -162,7 +163,7 @@ function AboutContact() {
 /**
  * Figma: Section / Footer (breakpoint=desktop 1440 and mobile 360, the only state: expanded).
  * From `lg` the desktop layout from mockup 6655:56266 (school description with contact and social media, three
- * link columns next to it, a separator and the legal note on one line; between `lg` and `xl` the link columns sit
+ * link columns next to it, a separator, the author with the links centered, and the legal note on one line; between `lg` and `xl` the link columns sit
  * below the school description), below that the mobile layout (the same blocks stacked: description, icons,
  * contact with address, three link columns, legal note).
  * Desktop has a 1 px line in color/border/default across the full width at the top (mobile does not).
@@ -240,14 +241,19 @@ export default function Footer() {
 
         <div className="flex flex-col gap-4">
           <Separator className="hidden lg:block" />
-          <div className="flex flex-col items-start gap-4 text-xs lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:py-2">
-            {/* The first line is 32.4em wide: on phones the font shrinks with the screen, so REGON does not wrap. */}
-            <p className="text-[clamp(0.6rem,calc((100vw-2.5rem)/32.6),0.75rem)]">
-              © 2026 Publishing School · NIP 675-178-63-00 · REGON 388971036
-              <br />
-              Rejestr Szkół i Placówek Oświatowych nr 277460
+          <div className="grid grid-cols-1 gap-4 text-xs lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-x-6 lg:py-2">
+            <p>
+              Design by{' '}
+              <a
+                href={DESIGNER_URL}
+                {...EXTERNAL}
+                aria-label="Marcin Grabowski na LinkedIn (nowa karta)"
+                className={cn(TEXT_LINK_CLASS, 'underline')}
+              >
+                Marcin Grabowski
+              </a>
             </p>
-            <ul className="flex w-full flex-wrap justify-between gap-x-6 gap-y-4 lg:w-auto lg:shrink-0 lg:justify-center">
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-0">
               <li>
                 <a {...linkProps(PRIVACY_PATH)} className={TEXT_LINK_CLASS}>
                   Polityka prywatności
@@ -264,6 +270,14 @@ export default function Footer() {
                 </Dialog.Trigger>
               </li>
             </ul>
+            {/* One row from `md`. On phones two rows: the first is 32.4em wide, so the font shrinks with the screen and
+                REGON does not wrap. */}
+            <p className="text-center text-[clamp(0.6rem,calc((100vw-2.5rem)/32.6),0.75rem)] lg:col-span-full">
+              © 2026 Publishing School · NIP 675-178-63-00 · REGON 388971036
+              <span className="max-md:hidden"> · </span>
+              <br className="md:hidden" />
+              Rejestr Szkół i Placówek Oświatowych nr 277460
+            </p>
           </div>
         </div>
       </div>
