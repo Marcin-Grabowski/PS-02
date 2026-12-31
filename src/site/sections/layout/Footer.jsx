@@ -241,7 +241,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-4">
           <Separator className="hidden lg:block" />
-          <div className="grid grid-cols-1 gap-4 text-center text-xs lg:py-2 xl:grid-cols-[1fr_auto_1fr] xl:items-center xl:gap-x-6">
+          <div className="grid grid-cols-1 gap-4 text-center text-xs lg:py-2 xl:grid-cols-[1fr_auto_auto] xl:items-center xl:gap-x-6">
             {/* One row from `md`; two on phones and in the left column from `xl`. The first is 32.4em wide, so on phones the
                 font shrinks with the screen and REGON does not wrap. */}
             <p className="text-[clamp(0.6rem,calc((100vw-2.5rem)/32.6),0.75rem)] xl:text-left xl:whitespace-nowrap">
@@ -267,7 +267,7 @@ export default function Footer() {
                 </Dialog.Trigger>
               </li>
             </ul>
-            <p className="xl:text-right">
+            <p>
               Design by{' '}
               <a
                 href={DESIGNER_URL}
