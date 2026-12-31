@@ -8,7 +8,7 @@ import MediaSplit from '@/site/sections/content/MediaSplit.jsx'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import NotFound from '@/site/NotFound.jsx'
 import { PAGE_META } from '@/site/page-meta.js'
-import { findBlogArticle } from '@/site/blog-articles.js'
+import { findBlogArticle, getRelatedLinks } from '@/site/blog-articles.js'
 import { getLongCourse } from '@/site/long-courses.js'
 import { BLOG_PATH, blogPostPath, longCoursePath } from '@/site/routes.js'
 import { getLongCourseContent } from '@/site/long-course-content.js'
@@ -63,6 +63,7 @@ function ArticleView({ article }) {
         imageAlt={imageAlt}
         intro={intro}
         sections={sections}
+        relatedLinks={getRelatedLinks(article)}
         tags={tags}
       />
       <MediaSplit

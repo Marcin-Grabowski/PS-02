@@ -8,9 +8,10 @@ import ArticleToc from '@/site/sections/content/ArticleToc.jsx'
  * contents on the right (ArticleToc). Styled with local tokens: the text column takes the whole width next to the
  * contents (80 px gap), text body/md, subheadings h4 (h3 from `sm`).
  * - `image` and `imageAlt` (empty when the image is decorative); `intro`: paragraphs without a heading;
- * - `sections`: a list of { title, paragraphs }; `tags`: optional list of strings.
+ * - `sections`: a list of { title, paragraphs }; `relatedLinks`: a list of { label, href } under "Czytaj także";
+ *   `tags`: optional list of strings.
  */
-export default function ArticleContent({ path, image, imageAlt, intro, sections, tags }) {
+export default function ArticleContent({ path, image, imageAlt, intro, sections, relatedLinks, tags }) {
   return (
     <div className="section-gutter flex flex-col items-center pb-8 lg:pb-12">
       <div className="section-container grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-x-20">
@@ -46,6 +47,21 @@ export default function ArticleContent({ path, image, imageAlt, intro, sections,
               )}
             </section>
           ))}
+          <section aria-labelledby="related-title" className="flex max-w-[60ch] flex-col gap-4">
+            <h2 id="related-title" className="text-h4 text-balance sm:text-h3">Czytaj także</h2>
+            <ul className="ml-5 flex list-disc flex-col gap-2 text-body-md">
+              {relatedLinks.map(({ label, href }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    className="rounded-sm underline outline-none hover:text-link-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
           <ArticleShare path={path} tags={tags} />
         </div>
         <ArticleToc sections={sections} />

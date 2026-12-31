@@ -4,7 +4,8 @@ import coverWeb2d3d from '@/assets/blog/cover-web-2d-3d.jpg'
 import coverHabits from '@/assets/blog/cover-habits-wireframe.jpg'
 import coverFuture3d from '@/assets/blog/cover-future-3d.jpg'
 import coverPortfolio from '@/assets/blog/cover-portfolio.jpg'
-import { normalizePath } from '@/site/routes.js'
+import { getShortCoursePage } from '@/site/short-course-pages.js'
+import { blogPostPath, normalizePath, shortCoursePath } from '@/site/routes.js'
 
 // Blog articles: content moved verbatim from the old site (publishingschool.pl), without soft hyphens left from
 // copying and with subheadings as h2 (h3 in the source). The first subheading repeating the post title is skipped. A
@@ -16,7 +17,9 @@ import { normalizePath } from '@/site/routes.js'
 //   paragraph (string) or a bullet list { list: [strings] }; `tags` (optional): strings in the bar below the text;
 //   `course`: slug of the annual course the ending links to, optional `cta` is the heading and the rest of the
 //   sentence "Poznaj nasz kurs <name> i …"; without `cta` the ending shows the course name and description from the
-//   course data (long-courses.js).
+//   course data (long-courses.js);
+// - `related`: slugs of other articles and optional `shortCourses`: slugs from short-course-pages.js, both listed
+//   under "Czytaj także" below the text.
 // Covers: photos from Unsplash (Unsplash license), sources: packaging = unsplash:xudcDDtjY2c, ai-hands =
 // unsplash:FHgWFzDDAOs, web-2d-3d = unsplash:xihqiK6rD9k, habits-wireframe = unsplash:v9FQR4tbIq8, future-3d =
 // unsplash:d2w-_1LJioQ, portfolio = unsplash:g-pKprPg5yw.
@@ -24,6 +27,11 @@ import { normalizePath } from '@/site/routes.js'
 export const BLOG_ARTICLES = [
   {
     slug: 'projektowanie-opakowan-dlaczego-wyglad-produktu-ma-znaczenie',
+    related: [
+      'jak-zbudowac-swoje-pierwsze-portfolio-graficzne',
+      'male-nawyki-ktore-realnie-poprawiaja-jakosc-projektow-graficznych',
+    ],
+    shortCourses: ['techniki-drukowania', 'zarzadzanie-barwa'],
     title: 'Projektowanie opakowań – dlaczego wygląd produktu ma znaczenie?',
     description: 'Dlaczego wygląd opakowania ma znaczenie? Poznaj podstawy projektowania opakowań, rolę grafiki, kolorów i typografii w budowaniu marki.',
     category: 'dtp-i-druk',
@@ -76,6 +84,10 @@ export const BLOG_ARTICLES = [
   },
   {
     slug: 'dlaczego-ai-czasami-rysuje-nam-szesc-palcow',
+    related: [
+      'grafika-2d-3d-i-projektowanie-stron-www-to-nadal-umiejetnosci-z-przyszloscia',
+      'male-nawyki-ktore-realnie-poprawiaja-jakosc-projektow-graficznych',
+    ],
     title: 'Dlaczego AI czasami rysuje nam sześć palców?',
     description: 'Sztuczna inteligencja potrafi dziś tworzyć naprawdę imponujące obrazy.',
     category: 'grafika-i-marketing',
@@ -130,6 +142,11 @@ export const BLOG_ARTICLES = [
   },
   {
     slug: 'grafika-2d-3d-i-projektowanie-stron-www-to-nadal-umiejetnosci-z-przyszloscia',
+    related: [
+      'przyszlosc-grafiki-3d-dokad-zmierzamy',
+      'dlaczego-ai-czasami-rysuje-nam-szesc-palcow',
+    ],
+    shortCourses: ['blender-3d-od-podstaw'],
     title: 'Grafika 2D, 3D i projektowanie stron www to nadal umiejętności z przyszłością',
     description: 'Czy rozwój AI oznacza koniec pracy grafików i web designerów? Sprawdź, dlaczego warto uczyć się grafiki 2D, 3D i projektowania stron WWW',
     category: 'web-i-ux',
@@ -178,6 +195,10 @@ export const BLOG_ARTICLES = [
   },
   {
     slug: 'male-nawyki-ktore-realnie-poprawiaja-jakosc-projektow-graficznych',
+    related: [
+      'jak-zbudowac-swoje-pierwsze-portfolio-graficzne',
+      'dlaczego-ai-czasami-rysuje-nam-szesc-palcow',
+    ],
     title: 'Małe nawyki, które realnie poprawiają jakość projektów graficznych',
     description: 'W pracy nad projektami graficznymi bardzo łatwo uwierzyć, że kluczem do lepszych efektów są kolejne narzędzia, nowe funkcje albo „ten jeden” tutorial, który wszystko odmieni.',
     category: 'grafika-i-marketing',
@@ -305,6 +326,11 @@ export const BLOG_ARTICLES = [
   },
   {
     slug: 'przyszlosc-grafiki-3d-dokad-zmierzamy',
+    related: [
+      'grafika-2d-3d-i-projektowanie-stron-www-to-nadal-umiejetnosci-z-przyszloscia',
+      'dlaczego-ai-czasami-rysuje-nam-szesc-palcow',
+    ],
+    shortCourses: ['blender-3d-od-podstaw'],
     title: 'Przyszłość grafiki 3D – dokąd zmierzamy?',
     description: 'Przyszłość grafiki 3D nie tylko zmienia to, jak postrzegamy świat wirtualny, ale również to, jak funkcjonujemy w świecie rzeczywistym',
     category: 'grafika-3d',
@@ -371,6 +397,10 @@ export const BLOG_ARTICLES = [
   },
   {
     slug: 'jak-zbudowac-swoje-pierwsze-portfolio-graficzne',
+    related: [
+      'male-nawyki-ktore-realnie-poprawiaja-jakosc-projektow-graficznych',
+      'projektowanie-opakowan-dlaczego-wyglad-produktu-ma-znaczenie',
+    ],
     title: 'Jak zbudować swoje pierwsze portfolio graficzne?',
     description: 'Uczysz się grafiki komputerowej i chcesz zdobyć pierwsze zlecenia lub aplikować na staż czy pracę?',
     category: 'grafika-i-marketing',
@@ -486,6 +516,12 @@ export const BLOG_ARTICLES = [
 ]
 
 const getBlogArticle = (slug) => BLOG_ARTICLES.find((article) => article.slug === slug)
+
+/** "Czytaj także" links of an article ({ label, href }); a mistyped slug throws, so it shows at once. */
+export const getRelatedLinks = ({ related, shortCourses = [] }) => [
+  ...related.map((slug) => ({ label: getBlogArticle(slug).title, href: blogPostPath(slug) })),
+  ...shortCourses.map((slug) => ({ label: `Kurs krótki: ${getShortCoursePage(slug).title}`, href: shortCoursePath(slug) })),
+]
 
 /** Article for the URL /blog/<slug> or undefined (the blog list and the "w budowie" placeholder are other pages). */
 export function findBlogArticle(pathname) {
