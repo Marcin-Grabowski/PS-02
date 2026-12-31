@@ -9,12 +9,14 @@ import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 
 /**
  * Article header (the page's only h1): back to the blog, department badge, title, author, date and reading time.
- * Sits in the same column (up to 880 px, at the left edge of the container) as the body (ArticleContent).
+ * As wide as the text column in ArticleContent (up to 880 px, at the left edge of the container): the right padding
+ * from `lg` equals the table of contents (13rem) plus the gap next to it (3rem, 12rem from `xl`).
+ * The title fills that width from `sm`, without the balanced lines other headings have.
  */
 export default function ArticleHeader({ title, category, author, date, readMinutes }) {
   return (
     <section aria-labelledby="article-title" className="section-gutter flex flex-col items-center pb-8 lg:pb-12">
-      <div className="section-container flex flex-col gap-8">
+      <div className="section-container flex flex-col gap-8 lg:pr-64 xl:pr-100">
         <div className="flex w-full max-w-220 flex-col items-start gap-6">
           <a href={BLOG_PATH} className={cn(buttonVariants({ variant: 'link', size: 'link' }), 'max-lg:min-h-11')}>
             <Icon src={chevronRightIcon} className="rotate-180" />
@@ -26,7 +28,7 @@ export default function ArticleHeader({ title, category, author, date, readMinut
             </Badge>
             <h1
               id="article-title"
-              className="text-h1 wrap-break-word text-balance max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)"
+              className="text-h1 wrap-break-word sm:text-wrap max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)"
             >
               {title}
             </h1>
