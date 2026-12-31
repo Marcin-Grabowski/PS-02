@@ -4,7 +4,7 @@ import checkIcon from '@/assets/icons/check.svg'
 import studentsMediaAvif from '@/assets/about/students-group-laptop.avif'
 import studentsMedia from '@/assets/about/students-group-laptop.jpg'
 import { Icon } from '@/components/ui/icon.jsx'
-import HeroImage from '@/site/sections/hero/HeroImage.jsx'
+import SplitHero from '@/site/sections/hero/SplitHero.jsx'
 
 const TITLE = 'Uczymy grafiki komputerowej od 1998 roku'
 const LEAD =
@@ -15,51 +15,30 @@ const FEATURES = [
   'Wpis do RSPO (nr 277460) i Rejestru Instytucji Szkoleniowych WUP',
 ]
 
+// Crop from the mockup: the lower part of the frame with students and a laptop.
+const IMAGE = {
+  src: studentsMedia,
+  avif: `${studentsMediaAvif} 987w`,
+  width: '987',
+  height: '1439',
+  imgClassName: 'object-[50%_73%]',
+}
+
 /**
- * Figma: Section / Hero — Kim jesteśmy (Section / Hero, split variant without badge, buttons or price): heading,
- * lead and three bullets with a tick on the left, image on the right. Breadcrumbs are a separate PageBreadcrumb
- * section (its 56 px gap under the bar matches the gap in the mockup), so the section has no pt.
- * Layout as in CourseHero.
- * The image is decorative (empty alt), crop from the mockup: the lower part of the frame with students and a
- * laptop.
+ * Figma: Section / Hero — Kim jesteśmy: heading, lead and three bullets with a tick, without badge, buttons or
+ * price. The layout is in SplitHero.
  */
 export default function AboutHero() {
   return (
-    <section
-      aria-labelledby="about-hero-title"
-      className="section-gutter flex flex-col items-center pb-12 lg:pb-24"
-    >
-      <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <div className="flex flex-col items-start justify-center gap-6 lg:py-8 lg:pr-8">
-          <div className="flex w-full flex-col gap-6 text-foreground">
-            {/* Figma: only the heading and lead have 80 px right padding, the bullet list is wider. */}
-            <div className="flex flex-col gap-4 lg:pr-20">
-              {/* Mobile: h1 36/44, -0.8 px (as on course pages); at 320 px words fit whole. */}
-              <h1 id="about-hero-title" className="text-h1 wrap-break-word max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)">
-                {TITLE}
-              </h1>
-              <p className="text-body-md">{LEAD}</p>
-            </div>
-
-            <ul className="flex flex-col">
-              {FEATURES.map((feature) => (
-                <li key={feature} className="flex items-start gap-1 py-1">
-                  <Icon src={checkIcon} className="text-icon-brand" />
-                  <span className="min-w-0 flex-1 text-body-md">{feature}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <HeroImage
-          src={studentsMedia}
-          avif={`${studentsMediaAvif} 987w`}
-          width="987"
-          height="1439"
-          imgClassName="object-[50%_73%]"
-        />
-      </div>
-    </section>
+    <SplitHero id="about-hero-title" className="pb-12" title={TITLE} lead={LEAD} image={IMAGE}>
+      <ul className="flex flex-col text-foreground">
+        {FEATURES.map((feature) => (
+          <li key={feature} className="flex items-start gap-1 py-1">
+            <Icon src={checkIcon} className="text-icon-brand" />
+            <span className="min-w-0 flex-1 text-body-md">{feature}</span>
+          </li>
+        ))}
+      </ul>
+    </SplitHero>
   )
 }

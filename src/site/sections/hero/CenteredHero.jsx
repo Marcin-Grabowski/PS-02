@@ -11,7 +11,8 @@ import { ENROLLMENT_BADGE } from '@/site/enrollment.js'
 /**
  * Figma: Section / Hero (Centered logos / Centered trust), one section for the Rekrutacja, Kursy krótkie,
  * Dofinansowanie, Galeria and Blog pages: breadcrumbs, badge, heading, lead, buttons, proof block, registers and
- * Google rating. Like the Viewport frame in the mockup, from `sm` it fills the whole screen.
+ * Google rating. Like the Viewport frame in the mockup, from `sm` it fills the screen.
+ * From 1920 px (120rem) wide it does not: large monitors keep only the 4rem bottom padding below the content.
  *
  * `fitContent` (course list, Galeria, Blog) does not fill the screen and has no Google rating from `sm`. From `lg`
  * the hero is just tall enough for the list tabs (48 px + 2 × 32 px section padding = 112 px) to sit at the bottom
@@ -47,12 +48,12 @@ export default function CenteredHero({
   ]
 
   return (
-    <div className={cn('flex flex-col', fitContent ? 'lg:min-h-[calc(100svh-7rem)]' : 'sm:min-h-svh')}>
+    <div className={cn('flex flex-col', fitContent ? 'lg:min-h-[calc(100svh-7rem)] min-[120rem]:min-h-0' : 'sm:min-h-svh min-[120rem]:min-h-0')}>
       {/* Top spacing as on the home page: with lg:pt-8 below, the badge starts 192 px from the top. */}
       <PageBreadcrumb items={breadcrumb} hero />
       <section
         aria-labelledby={id}
-        className={cn('section-gutter flex flex-1 flex-col items-center pb-16 max-sm:pb-12 lg:pt-8', !fitContent && 'lg:pb-24')}
+        className={cn('section-gutter flex flex-1 flex-col items-center pb-16 max-sm:pb-12 lg:pt-8', !fitContent && 'lg:pb-24 min-[120rem]:pb-16')}
       >
         <div className="section-container flex flex-col items-center gap-8">
           {/* No extra space above the badge: the top spacing is shared and comes from PageBreadcrumb. */}

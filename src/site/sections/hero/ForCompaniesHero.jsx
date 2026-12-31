@@ -6,73 +6,56 @@ import { PHONES } from '@/lib/contact.js'
 import { cn } from '@/lib/utils'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import { CTA_LABELS } from '@/site/cta-labels.js'
-import HeroImage from '@/site/sections/hero/HeroImage.jsx'
+import SplitHero from '@/site/sections/hero/SplitHero.jsx'
 
 // Copy from Figma.
 const LEAD =
   'Zespół nauczy się grafiki, DTP, projektowania stron, 3D lub animacji. Dopasujemy temat, poziom, formę i termin do zadań, które wykonuje w firmie.'
 
+const IMAGE = { src: teamImage, width: '1437', height: '958', className: 'max-sm:rounded-none' }
+
 /**
- * Figma: Section / Hero on the Dla firm page (6903:39540): breadcrumbs, badge, heading, lead, buttons and image.
- * The hero fills the whole screen (min-h, so it grows with a short window and zoom, WCAG 1.4.10); from `lg` the
- * text is vertically centered.
+ * Figma: Section / Hero on the Dla firm page (6903:39540): breadcrumbs, badges, heading, lead, buttons and image.
+ * The layout is in SplitHero.
  * `quoteHref` is the target of the "Zamów wycenę" button (the same as in the steps section).
  */
 export default function ForCompaniesHero({ breadcrumb, quoteHref }) {
   return (
     <>
       <PageBreadcrumb items={breadcrumb} hero />
-      <section
-        aria-labelledby="for-companies-hero-title"
-        className="section-gutter flex flex-col items-center pb-12"
+      <SplitHero
+        id="for-companies-hero-title"
+        className="pb-12"
+        title="Szkolenia na miarę Twojego zespołu"
+        lead={LEAD}
+        image={IMAGE}
+        badges={
+          <>
+            {/* whitespace-normal: at 320 px the long badge wraps its text instead of pushing the page (WCAG
+                1.4.10). */}
+            <Badge variant="ghost" color="neutral" className="whitespace-normal">
+              Szkolenia zamknięte dla firm
+            </Badge>
+            <Badge variant="ghost" color="neutral">
+              Online lub w Krakowie
+            </Badge>
+          </>
+        }
       >
-        <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
-          <div className="flex flex-col items-start justify-center gap-6 lg:py-8 lg:pr-8">
-            {/* Figma: 80 px right padding from the 1440 px frame; from xl, because at 1024 px it left the column
-                296 px. */}
-            <div className="flex w-full flex-col gap-6 xl:pr-20">
-              <div className="flex flex-wrap items-start gap-2 max-sm:flex-col">
-                {/* whitespace-normal: at 320 px the long badge wraps its text instead of pushing the page (WCAG
-                    1.4.10). */}
-                <Badge variant="ghost"
-                  color="neutral"
-                 
-                  className="whitespace-normal"
-                >
-                  Szkolenia zamknięte dla firm
-                </Badge>
-                <Badge variant="ghost" color="neutral">
-                  Online lub w Krakowie
-                </Badge>
-              </div>
-
-              <div className="flex flex-col gap-4 text-foreground">
-                {/* Mobile: h1 36/44, -0.8 px (as on course pages); at 320 px words fit whole. */}
-                <h1 id="for-companies-hero-title" className="text-h1 wrap-break-word max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)">
-                  Szkolenia na miarę Twojego zespołu
-                </h1>
-                <p className="text-body-md">{LEAD}</p>
-              </div>
-            </div>
-
-            {/* Figma (mobile): full-width buttons, stacked (12 px gap). */}
-            <div className="flex w-full flex-col items-start gap-2">
-              <div className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:flex-col max-sm:items-stretch max-sm:gap-3">
-                {/* Figma: in this hero the primary button has shadow/sm, like the header CTA. */}
-                <a href={quoteHref} className={cn(buttonVariants(), 'shadow-sm')}>
-                  {CTA_LABELS.quote}
-                </a>
-                <a href={PHONES[0].href} className={cn(buttonVariants({ variant: 'outline' }))}>
-                  {CTA_LABELS.call}
-                </a>
-              </div>
-              <p className="text-body-md text-foreground max-sm:text-xs">Wycena jest bezpłatna i niezobowiązująca.</p>
-            </div>
+        {/* Figma (mobile): full-width buttons, stacked (12 px gap). */}
+        <div className="flex w-full flex-col items-start gap-2">
+          <div className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:flex-col max-sm:items-stretch max-sm:gap-3">
+            {/* Figma: in this hero the primary button has shadow/sm, like the header CTA. */}
+            <a href={quoteHref} className={cn(buttonVariants(), 'shadow-sm')}>
+              {CTA_LABELS.quote}
+            </a>
+            <a href={PHONES[0].href} className={cn(buttonVariants({ variant: 'outline' }))}>
+              {CTA_LABELS.call}
+            </a>
           </div>
-
-          <HeroImage src={teamImage} width="1437" height="958" className="max-sm:rounded-none" />
+          <p className="text-body-md text-foreground max-sm:text-xs">Wycena jest bezpłatna i niezobowiązująca.</p>
         </div>
-      </section>
+      </SplitHero>
     </>
   )
 }
