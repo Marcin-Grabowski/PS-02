@@ -11,7 +11,8 @@ import chevronRightIcon from '@/assets/icons/chevron-right.svg'
  * Article header (the page's only h1): back to the blog, department badge, title, author, date and reading time.
  * As wide as the text column in ArticleContent (up to 880 px, at the left edge of the container): the right padding
  * from `lg` equals the table of contents (13rem) plus the gap next to it (3rem, 12rem from `xl`).
- * The title fills that width from `sm`, without the balanced lines other headings have.
+ * The title has balanced lines like other headings (no single word left on the last line), and a dash stays with the
+ * word before it instead of starting a line.
  */
 export default function ArticleHeader({ title, category, author, date, readMinutes }) {
   return (
@@ -28,9 +29,9 @@ export default function ArticleHeader({ title, category, author, date, readMinut
             </Badge>
             <h1
               id="article-title"
-              className="text-h1 wrap-break-word sm:text-wrap max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)"
+              className="text-h1 wrap-break-word max-sm:text-(length:--text-h1-mobile) max-sm:leading-(--text-h1-mobile--line-height) max-sm:tracking-(--text-h1-mobile--letter-spacing)"
             >
-              {title}
+              {title.replaceAll(' – ', '\u00a0– ')}
             </h1>
             <p className="text-body-sm text-muted-foreground">
               {author} · <time dateTime={date}>{formatPostDate(date)}</time> · {readMinutes} min czytania
