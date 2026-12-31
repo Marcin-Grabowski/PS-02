@@ -9,13 +9,13 @@ import chevronRightIcon from '@/assets/icons/chevron-right.svg'
 
 /**
  * Article header (the page's only h1): back to the blog, department badge, title, author, date and reading time.
- * Sits in the same column (up to 768 px, at the left edge of the container) as the body (ArticleContent).
+ * Sits in the same column (up to 880 px, at the left edge of the container) as the body (ArticleContent).
  */
 export default function ArticleHeader({ title, category, author, date, readMinutes }) {
   return (
     <section aria-labelledby="article-title" className="section-gutter flex flex-col items-center pb-8 lg:pb-12">
       <div className="section-container flex flex-col gap-8">
-        <div className="flex w-full max-w-3xl flex-col items-start gap-6">
+        <div className="flex w-full max-w-220 flex-col items-start gap-6">
           <a href={BLOG_PATH} className={cn(buttonVariants({ variant: 'link', size: 'link' }), 'max-lg:min-h-11')}>
             <Icon src={chevronRightIcon} className="rotate-180" />
             Wszystkie artykuły
