@@ -14,20 +14,21 @@ const BREADCRUMB = [
   { label: 'Kadra', href: FACULTY_PATH },
 ]
 
-// Copy from Figma (Page / Kadra, Section / Hero 8489:1634). The mockup heading is an unfilled "mgr Imię nazwisko"; for
-// SEO the H1 names the page (same words as the tab title) and the director's name opens the lead. The image is from the mockup (a 1440 × 960 stock portrait): replace it with a real photo
-// of the director before publishing.
+// The hero introduces the director: name and role in the H1, then experience and subjects (facts from the bio on
+// publishingschool.pl/kadra; in Figma, Section / Hero 8489:1634, the heading is an unfilled "mgr Imię nazwisko"). The
+// tab title (page-meta.js) names the whole faculty. The image is from the mockup (a 1440 × 960 stock portrait):
+// replace it with a real photo of the director before publishing.
 const HERO = {
   id: 'faculty-hero-title',
-  title: 'Kadra: praktycy grafiki i DTP',
-  lead: 'mgr Krystyna Nowak-Wawszczak, dyrektor Publishing School od początku istnienia szkoły. Poligraf i ekonomistka. Uczy redakcji technicznej, materiałoznawstwa poligraficznego, marketingu małej firmy oraz copywritingu i korekty publikacji.',
+  title: 'mgr Krystyna Nowak-Wawszczak, dyrektor szkoły',
+  lead: 'Poligraf i ekonomistka. Prowadzi Publishing School od początku, czyli od 1998 roku. Wcześniej przez wiele lat uczyła w Technikum Poligraficznym w Krakowie. U nas uczy redakcji technicznej, materiałoznawstwa poligraficznego, marketingu małej firmy oraz copywritingu i korekty publikacji.',
   image: { src: directorPhoto, width: '1440', height: '960' },
 }
 
 // Figma: Feature list, two Card / Highlight (no background, border or padding, soft brand sm icon, body/sm text).
 const HIGHLIGHTS = [
-  { icon: schoolIcon, title: 'Dyrektor szkoły', description: 'Publishing School' },
-  { icon: editDocumentIcon, title: 'Poligraf i ekonomistka', description: 'copywriting i redakcja' },
+  { icon: schoolIcon, title: 'Nauczyciel dyplomowany', description: 'poligrafia i ekonomia' },
+  { icon: editDocumentIcon, title: 'Doradca metodyczny', description: '11 lat wsparcia dla nauczycieli' },
 ]
 
 // Figma: Section / CTA final (6673:94153), copy from the mockup. This page has no Contact section, so "Zapytaj o kurs"
