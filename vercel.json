@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/o-szkole", "destination": "/index.html" },
+    { "source": "/o-szkole", "destination": "/api/ssr?ssrPath=/o-szkole" },
     { "source": "/rekrutacja", "destination": "/index.html" },
     { "source": "/blog/w-budowie", "destination": "/index.html" },
     { "source": "/blog", "destination": "/index.html" },

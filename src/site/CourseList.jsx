@@ -67,12 +67,12 @@ const CTA = {
  * (company offer, default copy) and Contact with a form (with `?kurs=<slug>` the heading and message refer to the
  * course). The tab title (WCAG 2.4.2 A) is set by useSeo (copy in page-meta.js).
  */
-export default function CourseList() {
+export default function CourseList({ search }) {
   useSeo(SHORT_COURSES_PATH)
 
   // A course card without its own page leads here with `?kurs=<slug>#contact`: the form gets the course name in the
   // heading and in the message. An unknown slug is ignored.
-  const inquiry = SHORT_COURSES.find(({ slug }) => slug === new URLSearchParams(window.location.search).get('kurs'))
+  const inquiry = SHORT_COURSES.find(({ slug }) => slug === new URLSearchParams(search).get('kurs'))
 
   return (
     <>

@@ -21,6 +21,9 @@ export const blogPostPath = (slug) => `${BLOG_PATH}/${slug}`
 export const LONG_COURSES_ROOT = '/kursy-roczne'
 export const longCoursePath = (slug) => `${LONG_COURSES_ROOT}/${slug}`
 
+// Pages rendered on the server (api/ssr.js); vercel.json sends them there (npm run sync:routes).
+export const SSR_PATHS = [ABOUT_PATH]
+
 /** The URL without a trailing slash, so that `/rekrutacja` and `/rekrutacja/` are the same page. */
 export const normalizePath = (pathname) => pathname.replace(/\/$/, '')
 

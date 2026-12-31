@@ -57,7 +57,14 @@ function ArticleView({ article }) {
         date={date}
         readMinutes={readMinutes}
       />
-      <ArticleContent image={image} imageAlt={imageAlt} intro={intro} sections={sections} tags={tags} />
+      <ArticleContent
+        path={blogPostPath(slug)}
+        image={image}
+        imageAlt={imageAlt}
+        intro={intro}
+        sections={sections}
+        tags={tags}
+      />
       <MediaSplit
         id="article-course"
         mediaSide="right"

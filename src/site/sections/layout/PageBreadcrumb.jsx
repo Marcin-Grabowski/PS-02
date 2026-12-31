@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb.jsx'
+import { addJsonLd, useServerHead } from '@/lib/head.js'
 import { SITE_URL } from '@/lib/site-meta.js'
 import { cn } from '@/lib/utils'
 import { HOME_PATH } from '@/site/routes.js'
@@ -45,14 +46,10 @@ export default function PageBreadcrumb({ items, visible = false, className }) {
   // A string, not an object: `items` is a new array on every render, so the effect runs only when the content changes.
   const jsonLd = visible ? breadcrumbJsonLd(crumbs) : null
 
-  useEffect(() => {
-    if (!jsonLd) return
-    const script = document.createElement('script')
-    script.type = 'application/ld+json'
-    script.textContent = jsonLd
-    document.head.append(script)
-    return () => script.remove()
-  }, [jsonLd])
+  const serverHead = useServerHead()
+  if (serverHead && jsonLd) serverHead.jsonLd.set('breadcrumb', jsonLd)
+
+  useEffect(() => (jsonLd ? addJsonLd('breadcrumb', jsonLd) : undefined), [jsonLd])
   return (
     <div
       className={cn(

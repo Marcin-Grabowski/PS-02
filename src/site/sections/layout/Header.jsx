@@ -88,8 +88,8 @@ const panelPosition = (containerRef) => (value) =>
  * closes the menu and returns focus to the button; the menu also closes when the window widens to `lg`, where the
  * link bar is.
  */
-export default function Header() {
-  const cta = getHeaderCta(window.location.pathname)
+export default function Header({ pathname }) {
+  const cta = getHeaderCta(pathname)
   const [open, setOpen] = useState(false)
   // The open submenu view in the mobile menu: the label of a NAV_LINKS item, or null (the list).
   const [submenu, setSubmenu] = useState(null)

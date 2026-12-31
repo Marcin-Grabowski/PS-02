@@ -5,6 +5,7 @@ import { Icon } from '@/components/ui/icon.jsx'
 import contentCopyIcon from '@/assets/icons/content-copy.svg'
 import facebookIcon from '@/assets/images/facebook.svg'
 import linkedinGlyph from '@/assets/images/linkedin-glyph.svg'
+import { SITE_URL } from '@/lib/site-meta.js'
 
 // Link to the service's share window: a plain link, without that service's scripts or cookies on our page.
 const FACEBOOK_SHARE = 'https://www.facebook.com/sharer/sharer.php?u='
@@ -17,9 +18,13 @@ const LINK_CLASS =
  * LinkedIn sharing on the right (icons as in the footer, 44 px touch target). After copying, the button label
  * changes to "Skopiowano" and screen readers get a message (role="status").
  */
-export default function ArticleShare({ tags = [] }) {
+export default function ArticleShare({ path, tags = [] }) {
   const [copied, setCopied] = useState(false)
-  const url = encodeURIComponent(window.location.href)
+  // The server does not know the browser's address, so it sends the permanent one; the browser swaps it after start.
+  const [address, setAddress] = useState(`${SITE_URL}${path}`)
+  const url = encodeURIComponent(address)
+
+  useEffect(() => setAddress(window.location.href), [])
 
   useEffect(() => {
     if (!copied) return

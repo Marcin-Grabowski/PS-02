@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite",
     "sync:routes": "node scripts/sync-vercel.mjs",
-    "build": "node scripts/sync-vercel.mjs --check && vite build && cp dist/index.html dist/404.html",
+    "build": "node scripts/sync-vercel.mjs --check && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prepare-ssr.mjs && cp dist/index.html dist/404.html",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "serve": "NODE_ENV=production node scripts/serve.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -102,6 +102,7 @@ export const BLOG_POSTS = [
   })),
 ]
 
-// Date as "8 grudnia 2026" (genitive month, as in Polish running text).
-const dateFormat = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
+// Date as "8 grudnia 2026" (genitive month, as in Polish running text). `date` has no time, so it is read as UTC
+// midnight; formatting in UTC gives the same day on the server and in every visitor's time zone.
+const dateFormat = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 export const formatPostDate = (date) => dateFormat.format(new Date(date))

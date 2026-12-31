@@ -1,10 +1,15 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App url={new URL(window.location.href)} />
+  </StrictMode>
 )
+
+// Server-rendered pages arrive with HTML in #root; the others (and `npm run dev`) with an empty one.
+if (root.firstElementChild) hydrateRoot(root, app)
+else createRoot(root).render(app)

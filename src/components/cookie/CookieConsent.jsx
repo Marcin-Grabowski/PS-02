@@ -68,8 +68,11 @@ function CookieBanner({ onDecide }) {
 
 /** Banner and settings dialog, once for the whole site. */
 export default function CookieConsent() {
-  const [bannerOpen, setBannerOpen] = useState(() => !hasConsent())
+  // The stored choice is in localStorage, which the server does not have: the banner appears only in the browser.
+  const [bannerOpen, setBannerOpen] = useState(false)
   const decidedOnBanner = useRef(false)
+
+  useEffect(() => setBannerOpen(!hasConsent()), [])
 
   // The banner disappears together with the button that had focus, so focus moves to the content (without scrolling).
   const focusMain = () => document.getElementById('main')

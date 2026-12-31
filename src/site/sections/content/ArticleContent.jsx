@@ -10,7 +10,7 @@ import ArticleToc from '@/site/sections/content/ArticleToc.jsx'
  * - `image` and `imageAlt` (empty when the image is decorative); `intro`: paragraphs without a heading;
  * - `sections`: a list of { title, paragraphs }; `tags`: optional list of strings.
  */
-export default function ArticleContent({ image, imageAlt, intro, sections, tags }) {
+export default function ArticleContent({ path, image, imageAlt, intro, sections, tags }) {
   return (
     <div className="section-gutter flex flex-col items-center pb-8 lg:pb-12">
       <div className="section-container grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-x-20">
@@ -46,7 +46,7 @@ export default function ArticleContent({ image, imageAlt, intro, sections, tags 
               )}
             </section>
           ))}
-          <ArticleShare tags={tags} />
+          <ArticleShare path={path} tags={tags} />
         </div>
         <ArticleToc sections={sections} />
       </div>

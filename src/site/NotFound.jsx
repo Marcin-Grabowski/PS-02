@@ -1,6 +1,7 @@
 import { House } from 'lucide-react'
 import { Error1 } from '@/components/beste/block/error1.jsx'
 import { usePageTitle } from '@/hooks/usePageTitle.js'
+import { useServerHead } from '@/lib/head.js'
 import { Logo } from '@/components/ui/logo.jsx'
 import {
   ADMISSIONS_PATH,
@@ -15,6 +16,8 @@ const TITLE = 'Nie znaleziono strony'
 /** 404 page: shown at every URL the router does not handle (App.jsx). */
 export default function NotFound() {
   usePageTitle(`404 – ${TITLE}`)
+  const serverHead = useServerHead()
+  if (serverHead) serverHead.status = 404
 
   return (
     <Error1

@@ -73,13 +73,22 @@ function JumpToHash() {
 }
 
 /**
+ * Non-breaking spaces change text in the DOM, so they must wait until the lazy page is hydrated; this component
+ * shares the page Suspense, as JumpToHash does.
+ */
+function Nbsp() {
+  useNbsp()
+  return null
+}
+
+/**
  * Router and the only page shell: <header> and <footer> sit next to <main>, not inside it, so they get the banner
  * and contentinfo roles (WCAG 1.3.1 A, 2.4.1 A). A page (site/ folder) returns bare sections that are direct
- * children of <main>, which the sticky anchor menu (AnchorNav) requires.
+ * children of <main>, which the sticky anchor menu (AnchorNav) requires. `url` comes from outside (main.jsx or
+ * entry-server.jsx), because there is no window on the server.
  */
-function App() {
-  useNbsp()
-  const { pathname } = window.location
+function App({ url }) {
+  const { pathname, search } = url
   // Slug URLs (course, article) are matched by prefix; the page itself checks the slug (and shows 404),
   // which keeps course and blog data out of the main JS bundle.
   const StaticPage = STATIC_PAGES[normalizePath(pathname)]
@@ -101,11 +110,12 @@ function App() {
       </a>
       {/* Before the header, so keyboard and screen reader users reach the banner first. */}
       <CookieConsent />
-      <Header />
+      <Header pathname={pathname} />
       <main id="main" tabIndex={-1}>
         <Suspense fallback={<div className="min-h-svh" aria-hidden="true" />}>
-          {StaticPage ? <StaticPage /> : DynamicPage ? <DynamicPage pathname={pathname} /> : isHome ? <Home /> : <NotFound />}
+          {StaticPage ? <StaticPage search={search} /> : DynamicPage ? <DynamicPage pathname={pathname} /> : isHome ? <Home /> : <NotFound />}
           <JumpToHash />
+          <Nbsp />
         </Suspense>
       </main>
       <Footer />

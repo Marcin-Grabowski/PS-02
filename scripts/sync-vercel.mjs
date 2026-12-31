@@ -4,6 +4,7 @@
 //   node scripts/sync-vercel.mjs --check  fails when any of them is out of date or the URLs in index.html
 //                                         do not start with SITE_URL (used by `npm run build`)
 // URLs with a slug (course, article) get a rule only for existing slugs, which the script reads from the data files.
+// Paths in SSR_PATHS go to the server rendering function (api/ssr.js) instead of index.html.
 // So a non-existent URL (e.g. /blog/nie-ma) is not rewritten to index.html but gets a real HTTP 404 (dist/404.html),
 // not "200 with a 404 screen". A new course or article needs `npm run sync:routes`; the build checks that vercel.json
 // is up to date.
@@ -54,7 +55,8 @@ const file = new URL('../vercel.json', import.meta.url)
 const sitemapFile = new URL('../public/sitemap.xml', import.meta.url)
 const robotsFile = new URL('../public/robots.txt', import.meta.url)
 const config = JSON.parse(readFileSync(file, 'utf8'))
-const rules = [...STATIC, ...DYNAMIC].map((source) => `    { "source": "${source}", "destination": "/index.html" }`)
+const destinationOf = (source) => (routes.SSR_PATHS.includes(source) ? `/api/ssr?ssrPath=${source}` : '/index.html')
+const rules = [...STATIC, ...DYNAMIC].map((source) => `    { "source": "${source}", "destination": "${destinationOf(source)}" }`)
 // One rule per line, as in a hand-written file; the rest of the config (everything but rewrites) stays unchanged.
 const { rewrites: _previous, ...rest } = config
 const next = `${JSON.stringify({ rewrites: '__REWRITES__', ...rest }, null, 2).replace('"__REWRITES__"', `[\n${rules.join(',\n')}\n  ]`)}\n`
