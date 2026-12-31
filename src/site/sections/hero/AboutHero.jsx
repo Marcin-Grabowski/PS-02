@@ -4,6 +4,7 @@ import checkIcon from '@/assets/icons/check.svg'
 import studentsMediaAvif from '@/assets/about/students-group-laptop.avif'
 import studentsMedia from '@/assets/about/students-group-laptop.jpg'
 import { Icon } from '@/components/ui/icon.jsx'
+import HeroImage from '@/site/sections/hero/HeroImage.jsx'
 
 const TITLE = 'Uczymy grafiki komputerowej od 1998 roku'
 const LEAD =
@@ -18,7 +19,7 @@ const FEATURES = [
  * Figma: Section / Hero — Kim jesteśmy (Section / Hero, split variant without badge, buttons or price): heading,
  * lead and three bullets with a tick on the left, image on the right. Breadcrumbs are a separate PageBreadcrumb
  * section (its 56 px gap under the bar matches the gap in the mockup), so the section has no pt.
- * Layout as in CourseHero; in Figma the column is 468 px high, here min-h, so the content is not clipped.
+ * Layout as in CourseHero.
  * The image is decorative (empty alt), crop from the mockup: the lower part of the frame with students and a
  * laptop.
  */
@@ -29,7 +30,7 @@ export default function AboutHero() {
       className="section-gutter flex flex-col items-center pb-12 lg:pb-24"
     >
       <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <div className="flex flex-col items-start justify-center gap-6 py-8 max-sm:pt-0 lg:min-h-117 lg:pr-8">
+        <div className="flex flex-col items-start justify-center gap-6 py-8 max-sm:pt-0 lg:pr-8">
           <div className="flex w-full flex-col gap-6 text-foreground">
             {/* Figma: only the heading and lead have 80 px right padding, the bullet list is wider. */}
             <div className="flex flex-col gap-4 lg:pr-20">
@@ -51,19 +52,13 @@ export default function AboutHero() {
           </div>
         </div>
 
-        <div className="relative aspect-4/3 self-center overflow-hidden lg:aspect-auto lg:min-h-117 lg:self-stretch rounded-3xl shadow-md">
-          <picture>
-            <source srcSet={studentsMediaAvif} type="image/avif" />
-            <img
-              src={studentsMedia}
-              alt=""
-              width="987"
-              height="1439"
-              fetchPriority="high"
-              className="absolute inset-0 size-full object-cover object-[50%_73%]"
-            />
-          </picture>
-        </div>
+        <HeroImage
+          src={studentsMedia}
+          avif={`${studentsMediaAvif} 987w`}
+          width="987"
+          height="1439"
+          imgClassName="object-[50%_73%]"
+        />
       </div>
     </section>
   )

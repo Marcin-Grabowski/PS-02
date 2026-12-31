@@ -6,6 +6,7 @@ import { PHONES } from '@/lib/contact.js'
 import { cn } from '@/lib/utils'
 import PageBreadcrumb from '@/site/sections/layout/PageBreadcrumb.jsx'
 import { CTA_LABELS } from '@/site/cta-labels.js'
+import HeroImage from '@/site/sections/hero/HeroImage.jsx'
 
 // Copy from Figma.
 const LEAD =
@@ -14,7 +15,7 @@ const LEAD =
 /**
  * Figma: Section / Hero on the Dla firm page (6903:39540): breadcrumbs, badge, heading, lead, buttons and image.
  * The hero fills the whole screen (min-h, so it grows with a short window and zoom, WCAG 1.4.10); from `lg` the
- * image takes the extra height and the text is vertically centered.
+ * text is vertically centered.
  * `quoteHref` is the target of the "Zamów wycenę" button (the same as in the steps section).
  */
 export default function ForCompaniesHero({ breadcrumb, quoteHref }) {
@@ -26,7 +27,7 @@ export default function ForCompaniesHero({ breadcrumb, quoteHref }) {
         className="section-gutter flex flex-col items-center pb-12"
       >
         <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
-          <div className="flex flex-col items-start justify-center gap-6 py-8 max-sm:pt-0 lg:min-h-117 lg:pr-8">
+          <div className="flex flex-col items-start justify-center gap-6 py-8 max-sm:pt-0 lg:pr-8">
             {/* Figma: 80 px right padding from the 1440 px frame; from xl, because at 1024 px it left the column
                 296 px. */}
             <div className="flex w-full flex-col gap-6 xl:pr-20">
@@ -69,16 +70,7 @@ export default function ForCompaniesHero({ breadcrumb, quoteHref }) {
             </div>
           </div>
 
-          <div className="relative aspect-4/3 self-center overflow-hidden lg:aspect-auto lg:min-h-117 lg:self-stretch rounded-3xl shadow-md max-sm:rounded-none max-sm:shadow-none">
-            <img
-              src={teamImage}
-              alt=""
-              width="1437"
-              height="958"
-              fetchPriority="high"
-              className="absolute inset-0 size-full object-cover"
-            />
-          </div>
+          <HeroImage src={teamImage} width="1437" height="958" className="max-sm:rounded-none" />
         </div>
       </section>
     </>

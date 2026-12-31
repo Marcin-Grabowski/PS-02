@@ -23,7 +23,6 @@ const IMAGE_SIZE = { width: '1486', height: '1120' }
 export default function CourseHero({ title, lead, image, imageAvif }) {
   return (
     <SplitHero
-      contentClassName="lg:min-h-122"
       id="course-hero-title"
       title={title}
       lead={lead}
