@@ -50,7 +50,7 @@ export default function Teachers() {
           <Badge variant="ghost" color="neutral">
             Kadra
           </Badge>
-          <h2 id="teachers-title" className="max-w-210.5 text-h2">
+          <h2 id="teachers-title" className="max-w-210.5 text-h2 max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:tracking-(--text-h2-mobile--letter-spacing)">
             Poznaj osoby, od których będziesz się uczyć
           </h2>
           <p className="max-w-156 text-body-md">

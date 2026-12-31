@@ -12,13 +12,13 @@ const COLUMNS = {
 }
 
 /**
- * Figma: Section / Cards (basic) with steps: eyebrow, h2 heading (40/48), lead, CardInfo cards with a white
- * background and an optional primary button. Used by the funded sign-up steps (Section / Enrollment steps,
+ * Figma: Section / Cards (basic) with steps: eyebrow, h2 heading (40/48, 30/36 below `sm`), lead, CardInfo cards
+ * with a white background and an optional primary button. Used by the funded sign-up steps (Section / Enrollment steps,
  * FundingSteps) and the company cooperation steps (Section / Cooperation steps, 8476:17192).
  * - `steps` are CardInfo props (`number` or `icon`, `title`, `description`), 3 or 4 steps;
  * - `cta` is an optional `{ label, href }`;
- * - `mobileStart` (Figma 8269:21363, Dofinansowanie): below `sm` the heading is left aligned and smaller (30/36),
- *   numbers "01" and 16 px between cards;
+ * - `mobileStart` (Figma 8269:21363, Dofinansowanie): below `sm` the heading is left aligned, numbers
+ *   "01" and 16 px between cards;
  * - the base padding is 48 px top and bottom; a larger one (depends on the neighbor in Figma) comes through
  *   `className`.
  * The section's accessible name (`aria-labelledby`) comes from `useId`, so there can be any number of instances.
@@ -41,11 +41,11 @@ export default function ProcessSteps({ badge, title, description, steps, cta, mo
           <Badge variant="ghost" color="neutral">
             {badge}
           </Badge>
-          {/* hyphens-auto + wrap-break-word: at 320 px a long word (e.g. "dofinansowaniem", 40 px) is wider than
-              the column, so it is hyphenated (WCAG 1.4.10). */}
+          {/* Below `sm` even "dofinansowaniem" fits a 320 px screen at 30 px, so words are not hyphenated;
+              wrap-break-word still breaks a longer one (WCAG 1.4.10). */}
           <h2
             id={titleId}
-            className={cn('max-w-210.5 text-h2 text-balance hyphens-auto wrap-break-word', mobileStart && 'max-sm:hyphens-manual max-sm:text-wrap max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:tracking-(--text-h2-mobile--letter-spacing)')}
+            className={cn('max-w-210.5 text-h2 text-balance hyphens-auto wrap-break-word max-sm:hyphens-manual max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:tracking-(--text-h2-mobile--letter-spacing)', mobileStart && 'max-sm:text-wrap')}
           >
             {title}
           </h2>

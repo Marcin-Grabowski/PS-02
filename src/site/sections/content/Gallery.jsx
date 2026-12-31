@@ -50,7 +50,7 @@ export default function Gallery() {
           <Badge variant="ghost" color="neutral">
             Prace absolwentów
           </Badge>
-          <h2 id="gallery-title" className="max-w-210.5 text-h2">
+          <h2 id="gallery-title" className="max-w-210.5 text-h2 max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:tracking-(--text-h2-mobile--letter-spacing)">
             Zobacz prace absolwentów
           </h2>
           <p className="max-w-156 text-body-md">

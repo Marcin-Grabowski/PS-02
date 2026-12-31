@@ -29,7 +29,7 @@ export default function AnnualCourses() {
           <Badge variant="ghost" color="neutral">
             Kursy roczne
           </Badge>
-          <h2 id={titleId} className="max-w-210.5 text-h2">
+          <h2 id={titleId} className="max-w-210.5 text-h2 max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:tracking-(--text-h2-mobile--letter-spacing)">
             Programy kierunków rocznych
           </h2>
           <p className="max-w-156 text-body-md">

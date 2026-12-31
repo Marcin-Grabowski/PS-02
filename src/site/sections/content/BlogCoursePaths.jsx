@@ -51,7 +51,7 @@ export default function BlogCoursePaths() {
           <Badge variant="ghost" color="neutral">
             Od czytania do praktyki
           </Badge>
-          <h2 id={titleId} className="text-h2">
+          <h2 id={titleId} className="text-h2 max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:tracking-(--text-h2-mobile--letter-spacing)">
             Zacznij od kursu, który pasuje do Twojego celu
           </h2>
           <p className="max-w-156 text-body-md text-muted-foreground">

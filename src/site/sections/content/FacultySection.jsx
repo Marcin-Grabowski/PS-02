@@ -64,7 +64,7 @@ export default function FacultySection() {
           heading, because the director's introduction in the hero is a separate block of content. */}
       <div className="section-container flex flex-col items-center gap-12">
         <div className="flex w-full max-w-210.5 flex-col items-center gap-4 text-center text-foreground">
-          <h2 id={titleId} className="text-h2 text-balance">
+          <h2 id={titleId} className="text-h2 text-balance max-sm:text-(length:--text-h2-mobile) max-sm:leading-(--text-h2-mobile--line-height) max-sm:tracking-(--text-h2-mobile--letter-spacing)">
             Nasi wykładowcy
           </h2>
           <p className="max-w-156 text-body-md">Poznaj osoby prowadzące zajęcia w wybranym obszarze.</p>
