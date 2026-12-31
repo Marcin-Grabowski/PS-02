@@ -12,7 +12,7 @@ const BREADCRUMB = [{ label: 'Blog', href: BLOG_PATH }]
 // for the blog (Figma only has an old list sketch), so the title and lead are written here.
 const HERO = {
   id: 'blog-hero-title',
-  title: 'Blog',
+  title: 'Blog o grafice, druku i 3D',
   lead: 'Praktyczne artykuły o grafice, web designie, druku i grafice 3D, pisane przez ludzi, którzy uczą w Publishing School.',
 }
 

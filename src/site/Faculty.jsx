@@ -14,13 +14,13 @@ const BREADCRUMB = [
   { label: 'Kadra', href: FACULTY_PATH },
 ]
 
-// Copy from Figma (Page / Kadra, Section / Hero 8489:1634). The mockup heading is an unfilled "mgr Imię nazwisko", so
-// the director's name stays. The image is from the mockup (a 1440 × 960 stock portrait): replace it with a real photo
+// Copy from Figma (Page / Kadra, Section / Hero 8489:1634). The mockup heading is an unfilled "mgr Imię nazwisko"; for
+// SEO the H1 names the page (same words as the tab title) and the director's name opens the lead. The image is from the mockup (a 1440 × 960 stock portrait): replace it with a real photo
 // of the director before publishing.
 const HERO = {
   id: 'faculty-hero-title',
-  title: 'mgr Krystyna Nowak-Wawszczak',
-  lead: 'Dyrektor Publishing School od początku istnienia szkoły. Poligraf i ekonomistka. Uczy redakcji technicznej, materiałoznawstwa poligraficznego, marketingu małej firmy oraz copywritingu i korekty publikacji.',
+  title: 'Kadra: praktycy grafiki i DTP',
+  lead: 'mgr Krystyna Nowak-Wawszczak, dyrektor Publishing School od początku istnienia szkoły. Poligraf i ekonomistka. Uczy redakcji technicznej, materiałoznawstwa poligraficznego, marketingu małej firmy oraz copywritingu i korekty publikacji.',
   image: { src: directorPhoto, width: '1440', height: '960' },
 }
 

@@ -60,11 +60,13 @@ function AccordionTrigger({ className, children, ...props }) {
   )
 }
 
-// The panel animates its height, so `className` styles the inner container (16 px below the title).
+// The panel animates its height, so `className` styles the inner container (16 px below the title). `keepMounted`
+// keeps closed answers in the HTML (hidden), so search engines get them from the server-rendered page.
 function AccordionContent({ className, children, ...props }) {
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
+      keepMounted
       className="h-(--accordion-panel-height) overflow-hidden text-body-md transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none"
       {...props}
     >
