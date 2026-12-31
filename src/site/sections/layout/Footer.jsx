@@ -241,10 +241,10 @@ export default function Footer() {
         <div className="flex flex-col gap-4">
           <Separator className="hidden lg:block" />
           <div className="flex flex-col items-start gap-4 text-xs lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:py-2">
-            <p>
+            {/* The first line is 32.4em wide: on phones the font shrinks with the screen, so REGON does not wrap. */}
+            <p className="text-[clamp(0.6rem,calc((100vw-2.5rem)/32.6),0.75rem)]">
               © 2026 Publishing School · NIP 675-178-63-00 · REGON 388971036
-              <span className="lg:hidden"> · </span>
-              <br className="max-lg:hidden" />
+              <br />
               Rejestr Szkół i Placówek Oświatowych nr 277460
             </p>
             <ul className="flex w-full flex-wrap justify-between gap-x-6 gap-y-4 lg:w-auto lg:shrink-0 lg:justify-center">
