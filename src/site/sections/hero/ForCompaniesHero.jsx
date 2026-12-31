@@ -21,13 +21,13 @@ const LEAD =
 export default function ForCompaniesHero({ breadcrumb, quoteHref }) {
   return (
     <>
-      <PageBreadcrumb items={breadcrumb} />
+      <PageBreadcrumb items={breadcrumb} hero />
       <section
         aria-labelledby="for-companies-hero-title"
         className="section-gutter flex flex-col items-center pb-12"
       >
         <div className="section-container grid grid-cols-1 gap-8 lg:grid-cols-2">
-          <div className="flex flex-col items-start justify-center gap-6 py-8 max-sm:pt-0 lg:pr-8">
+          <div className="flex flex-col items-start justify-center gap-6 lg:py-8 lg:pr-8">
             {/* Figma: 80 px right padding from the 1440 px frame; from xl, because at 1024 px it left the column
                 296 px. */}
             <div className="flex w-full flex-col gap-6 xl:pr-20">

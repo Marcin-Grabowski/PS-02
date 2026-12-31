@@ -107,9 +107,9 @@ export default function ContactHero() {
   return (
     <section aria-labelledby="contact-hero-title" className="section-gutter flex flex-col items-center pb-12">
       <div className="section-container grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
-        {/* Figma (contact-info): 16 px top and bottom padding, 32 px from the form card when the columns are side
+        {/* Figma (contact-info): 32 px top and bottom padding (as on the home page), 32 px from the form card when the columns are side
             by side. */}
-        <div className="flex min-w-0 flex-col gap-8 lg:py-4 lg:pr-8">
+        <div className="flex min-w-0 flex-col gap-8 lg:py-8 lg:pr-8">
           <div className="flex flex-col items-start gap-4">
             {/* whitespace-normal: at 320 px the long badge wraps its text instead of pushing the page (WCAG
                 1.4.10). */}

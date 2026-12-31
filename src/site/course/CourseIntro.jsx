@@ -10,7 +10,7 @@ import CourseSocialProof from '@/site/course/CourseSocialProof.jsx'
 export default function CourseIntro({ title, lead, breadcrumb, image, imageAvif, focus }) {
   return (
     <>
-      <PageBreadcrumb items={breadcrumb} />
+      <PageBreadcrumb items={breadcrumb} hero />
       <CourseHero title={title} lead={lead} image={image} imageAvif={imageAvif} />
       <CourseSocialProof focus={focus} />
     </>

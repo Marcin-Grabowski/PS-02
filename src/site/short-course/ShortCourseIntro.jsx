@@ -6,7 +6,7 @@ import ShortCourseSocialProof from '@/site/short-course/ShortCourseSocialProof.j
 export default function ShortCourseIntro({ course, breadcrumb }) {
   return (
     <>
-      <PageBreadcrumb items={breadcrumb} />
+      <PageBreadcrumb items={breadcrumb} hero />
       <ShortCourseHero course={course} />
       <ShortCourseSocialProof course={course} />
     </>

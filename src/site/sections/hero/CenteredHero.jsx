@@ -48,12 +48,11 @@ export default function CenteredHero({
 
   return (
     <div className={cn('flex flex-col', fitContent ? 'lg:min-h-[calc(100svh-7rem)]' : 'sm:min-h-svh')}>
-      {/* Figma: 96 px above the breadcrumbs, 56 px below them (the PageBreadcrumb default): the badge starts 152
-          px from the top on every page with this hero. */}
-      <PageBreadcrumb items={breadcrumb} className="lg:pt-24" />
+      {/* Top spacing as on the home page: with lg:pt-8 below, the badge starts 192 px from the top. */}
+      <PageBreadcrumb items={breadcrumb} hero />
       <section
         aria-labelledby={id}
-        className={cn('section-gutter flex flex-1 flex-col items-center pb-16 max-sm:pb-12', !fitContent && 'lg:pb-24')}
+        className={cn('section-gutter flex flex-1 flex-col items-center pb-16 max-sm:pb-12 lg:pt-8', !fitContent && 'lg:pb-24')}
       >
         <div className="section-container flex flex-col items-center gap-8">
           {/* No extra space above the badge: the top spacing is shared and comes from PageBreadcrumb. */}

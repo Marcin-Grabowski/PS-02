@@ -17,7 +17,7 @@ export default function SplitHero({ id, title, lead, image, badges, children, cl
   return (
     <section aria-labelledby={id} className={cn('section-gutter flex flex-col items-center pb-8 sm:pb-12 lg:pb-24', className)}>
       <div className="section-container grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2">
-        <div className="flex flex-col items-start justify-center gap-8 sm:gap-6 max-sm:py-0 py-8 lg:pr-8">
+        <div className="flex flex-col items-start justify-center gap-8 sm:gap-6 lg:py-8 lg:pr-8">
           <div className="flex w-full flex-col gap-6 lg:pr-20">
             {badges && <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap">{badges}</div>}
 

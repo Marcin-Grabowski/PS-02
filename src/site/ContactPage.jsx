@@ -44,7 +44,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageBreadcrumb items={BREADCRUMB} />
+      <PageBreadcrumb items={BREADCRUMB} hero />
       <ContactHero />
       <MediaSplit
         mediaSide="right"

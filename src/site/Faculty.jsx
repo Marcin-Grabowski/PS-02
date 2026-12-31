@@ -50,7 +50,7 @@ export default function Faculty() {
 
   return (
     <>
-      <PageBreadcrumb items={BREADCRUMB} />
+      <PageBreadcrumb items={BREADCRUMB} hero />
       {/* Figma: Section / Hero on Kadra has 48 px bottom padding (spacing/12), not 96 px like the course hero. */}
       <SplitHero {...HERO} className="lg:pb-12">
         <ul className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">

@@ -87,7 +87,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageBreadcrumb items={BREADCRUMB} />
+      <PageBreadcrumb items={BREADCRUMB} hero />
       <AboutHero />
       <SocialProof items={FACTS} />
       <HowLearn />
