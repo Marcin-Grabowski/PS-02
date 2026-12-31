@@ -1,6 +1,7 @@
 import checkIcon from '@/assets/icons/check.svg'
 // Note: this is an Unsplash+ preview ("Unsplash+" watermark, source unsplash:MWdcDtDTq9E from the mockup). Before
-// publishing replace the file with a licensed original of the same proportions (987 × 1439).
+// publishing replace both files (.jpg and .avif) with a licensed original of the same proportions (987 × 1439).
+import studentsMediaAvif from '@/assets/about/students-group-laptop.avif'
 import studentsMedia from '@/assets/about/students-group-laptop.jpg'
 import { Icon } from '@/components/ui/icon.jsx'
 
@@ -51,14 +52,17 @@ export default function AboutHero() {
         </div>
 
         <div className="relative aspect-4/3 self-center overflow-hidden lg:aspect-auto lg:min-h-117 lg:self-stretch rounded-3xl shadow-md">
-          <img
-            src={studentsMedia}
-            alt=""
-            width="987"
-            height="1439"
-            fetchPriority="high"
-            className="absolute inset-0 size-full object-cover object-[50%_73%]"
-          />
+          <picture>
+            <source srcSet={studentsMediaAvif} type="image/avif" />
+            <img
+              src={studentsMedia}
+              alt=""
+              width="987"
+              height="1439"
+              fetchPriority="high"
+              className="absolute inset-0 size-full object-cover object-[50%_73%]"
+            />
+          </picture>
         </div>
       </div>
     </section>
