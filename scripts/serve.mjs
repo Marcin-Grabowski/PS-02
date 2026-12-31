@@ -58,7 +58,11 @@ createServer((req, res) => {
   const path = normalizePath(pathname) || '/'
   // "trailingSlash": false and the redirects.
   const target = path !== pathname ? path : redirects.find(({ source }) => source === pathname)?.destination
-  if (target) return res.writeHead(308, { Location: `${target}${search}` }).end()
+  if (target) {
+    // The query goes before the "#section" of the target.
+    const [base, hash] = target.split('#')
+    return res.writeHead(308, { Location: `${base}${search}${hash ? `#${hash}` : ''}` }).end()
+  }
   const file = join(DIST, normalize(pathname))
   if (isFile(file)) return sendFile(res, 200, file)
   if (routes.some((route) => route.test(pathname))) return handler(req, compressed(res))

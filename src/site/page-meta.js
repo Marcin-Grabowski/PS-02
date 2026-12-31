@@ -71,20 +71,20 @@ export const PAGE_META = {
   },
 
   [longCoursePath('grafika-3d')]: {
-    title: 'Kurs grafiki 3D – roczny',
+    title: 'Kurs grafiki 3D, Kraków i online',
     description: 'Roczny kurs grafiki 3D od podstaw: Blender, Maya i Cinema 4D, modelowanie i animacja. Zajęcia na żywo online lub w Krakowie.',
   },
   [longCoursePath('grafika-dtp')]: {
-    title: 'Kurs DTP – roczny, od podstaw',
-    description: 'Roczny kurs grafiki DTP: złożysz katalog w InDesignie, opracujesz zdjęcia i ilustracje i przygotujesz publikację do druku.',
+    title: 'Kurs grafiki DTP, Kraków i online',
+    description: 'Roczny kurs grafiki DTP: złożysz katalog w InDesignie, opracujesz zdjęcia i ilustracje i przygotujesz publikację do druku. Online lub w Krakowie.',
   },
   [longCoursePath('web-designer-ui-ux')]: {
-    title: 'Kurs web designu i UI/UX – roczny',
+    title: 'Kurs Web Designer UI/UX, Kraków i online',
     description: 'Roczny kurs web designu: badanie użytkowników, projektowanie interfejsów w Figmie, Webflow, WordPress, HTML i CSS. Online lub w Krakowie.',
   },
   [longCoursePath('graphic-designer')]: {
-    title: 'Kurs Graphic Designer – roczny',
-    description: 'Roczny kurs grafiki reklamowej: kampanie do internetu i druku w Photoshopie i Illustratorze, teksty reklamowe i animacja w After Effects.',
+    title: 'Kurs Graphic Designer, Kraków i online',
+    description: 'Roczny kurs grafiki reklamowej: kampanie do internetu i druku w Photoshopie i Illustratorze, teksty i animacja w After Effects. Online lub w Krakowie.',
   },
 
   [shortCoursePath('blender-3d-od-podstaw')]: {

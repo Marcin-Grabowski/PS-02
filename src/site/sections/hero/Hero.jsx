@@ -32,7 +32,7 @@ export default function Hero() {
                 "w" keep the conjunction off the end of a line. */}
             {/* Mobile: 36/44, -0.8 px (Figma Semantic=Mobile); from sm the DS h1 token. */}
             <h1 className="text-(length:--text-h1-mobile) leading-(--text-h1-mobile--line-height) font-semibold tracking-(--text-h1-mobile--letter-spacing) text-foreground wrap-break-word sm:text-h1 sm:leading-(--text-h1--line-height) sm:tracking-(--text-h1--letter-spacing)">
-              <span className="block">Kursy grafiki komputerowej</span>
+              <span className="block">Kursy grafiki komputerowej</span>{' '}
               <span className="block">online i w Krakowie</span>
             </h1>
 

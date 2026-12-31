@@ -19,6 +19,11 @@
   ],
   "redirects": [
     {
+      "source": "/kursy-roczne",
+      "destination": "/#long-courses",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
