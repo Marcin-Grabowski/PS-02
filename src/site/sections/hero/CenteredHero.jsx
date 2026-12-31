@@ -24,8 +24,8 @@ import { ENROLLMENT_BADGE } from '@/site/enrollment.js'
  * `actions` (show-buttons) are the buttons, `proof` (show-proof) is the block above the registers, e.g. program
  * tiles. `badge` (above the heading) is the enrollment badge by default; a page can pass a shorter one when the
  * heading says the same.
- * `contentClassName` (badge with text), `proofClassName` and `ratingClassName` override what makes a given page
- * different from the others.
+ * `proofClassName` and `ratingClassName` override what makes a given page different from the
+ * others.
  */
 export default function CenteredHero({
   id,
@@ -36,7 +36,6 @@ export default function CenteredHero({
   proof,
   certificateLabel = 'Dyplom z hologramem',
   badge = ENROLLMENT_BADGE,
-  contentClassName,
   proofClassName,
   ratingClassName,
   fitContent = false,
@@ -57,12 +56,7 @@ export default function CenteredHero({
       >
         <div className="section-container flex flex-col items-center gap-8">
           {/* No extra space above the badge: the top spacing is shared and comes from PageBreadcrumb. */}
-          <div
-            className={cn(
-              'flex w-full max-w-210.5 flex-col items-center gap-6 text-center max-sm:items-start max-sm:text-left',
-              contentClassName,
-            )}
-          >
+          <div className="flex w-full max-w-210.5 flex-col items-center gap-6 text-center max-sm:items-start max-sm:text-left">
             {/* whitespace-normal: at 320 px the long badge wraps its text instead of pushing the page (WCAG
                 1.4.10). */}
             <Badge variant="ghost" color="neutral" className="whitespace-normal">

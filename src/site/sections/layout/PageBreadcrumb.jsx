@@ -38,11 +38,10 @@ const breadcrumbJsonLd = (crumbs) => {
  * element is the current page (no link), and `disabled` (without `href`) marks a page that does not exist yet. The
  * spacing (pt-20 above the bar, pt-24 on mobile, i.e. 96 px from the top and 16 px below the page header; 32 / 56
  * px below it, 0 on mobile while the breadcrumbs are hidden) comes from here, so the first section below has no
- * top padding (pt-0). `visible` shows the breadcrumbs (hidden by default). `className` overrides the spacing when
- * needed. `hero` is for the bar above a hero: the
- * top spacing of the home hero (96 px, 160 px from `lg`) and nothing below.
+ * top padding (pt-0). `visible` shows the breadcrumbs (hidden by default). `hero` is for the bar above a
+ * hero: the top spacing of the home hero (96 px, 160 px from `lg`) and nothing below.
  */
-export default function PageBreadcrumb({ items, visible = false, hero = false, className }) {
+export default function PageBreadcrumb({ items, visible = false, hero = false }) {
   const crumbs = [HOME_CRUMB, ...items]
   // A string, not an object: `items` is a new array on every render, so the effect runs only when the content changes.
   const jsonLd = visible ? breadcrumbJsonLd(crumbs) : null
@@ -58,7 +57,6 @@ export default function PageBreadcrumb({ items, visible = false, hero = false, c
         // Visible breadcrumbs have 16 px spacing below the page header (80 px) from `sm` too, as on mobile.
         visible ? 'sm:pt-24' : 'max-sm:pb-0',
         hero && 'pt-24 pb-0 sm:pt-24 sm:pb-0 lg:pt-40 lg:pb-0',
-        className,
       )}
     >
       {/* Breadcrumbs are hidden by default on all pages (decision of 17.12); `visible` shows them on a chosen one
