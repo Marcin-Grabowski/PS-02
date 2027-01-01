@@ -27,7 +27,7 @@ const BREADCRUMB = [
 
 // Figma: Section / Social proof — facts about the school (four different facts than on the home page).
 const FACTS = [
-  { icon: historyIcon, title: '28 lat', description: 'doświadczenia w nauczaniu grafiki' },
+  { icon: historyIcon, title: '29 lat', description: 'doświadczenia w nauczaniu grafiki' },
   { icon: workspacePremiumIcon, title: 'Orły Edukacji', description: '7 lat z rzędu, od 2019 roku' },
   { icon: locationOn24Icon, title: 'Kraków i online', description: 'forma zależy od kursu' },
   { icon: verifiedIcon, title: 'RSPO 277460', description: 'wpis do Rejestru Szkół i Placówek' },

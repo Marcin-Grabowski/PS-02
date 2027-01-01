@@ -5,7 +5,7 @@ import computerIcon from '@/assets/icons/computer.svg'
 import { CardStat } from '@/components/ui/card/card-stat.jsx'
 
 const STATS = [
-  { icon: historyIcon, title: '28 lat', description: 'Uczymy grafiki od 1998 roku' },
+  { icon: historyIcon, title: '29 lat', description: 'Uczymy grafiki od 1998 roku' },
   { icon: topicIcon, title: 'Orły Edukacji', description: '7 lat z rzędu, od 2019 roku' },
   {
     icon: workspacePremiumIcon,

@@ -29,7 +29,7 @@ const cardStatVariants = cva('flex items-center gap-3 rounded-2xl p-3', {
 })
 
 /**
- * A card with one fact about the school (e.g. "28 lat" + "Uczymy grafiki od 1998 roku"). In Figma this component
+ * A card with one fact about the school (e.g. "29 lat" + "Uczymy grafiki od 1998 roku"). In Figma this component
  * is called Card / Highlight: an icon in a Wrapper (soft, brand, md) and two lines of text (body/md/semibold +
  * caption/regular). `icon` is an SVG file URL (`iconSize` in px, default 24, e.g. 32 for icons drawn at 32 px,
  * like globe); without it the card has no icon. `category` is the Wrapper color: brand (default) or a course
