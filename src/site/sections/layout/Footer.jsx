@@ -245,7 +245,7 @@ export default function Footer() {
             {/* One row from `md`; two on phones and in the left column from `xl`. The first is 32.4em wide, so on phones the
                 font shrinks with the screen and REGON does not wrap. */}
             <p className="text-[clamp(0.6rem,calc((100vw-2.5rem)/32.6),0.75rem)] xl:text-left xl:whitespace-nowrap">
-              © 2026 Publishing School · NIP 675-178-63-00 · REGON 388971036
+              © 2027 Publishing School · NIP 675-178-63-00 · REGON 388971036
               <span className="max-md:hidden xl:hidden"> · </span>
               <br className="md:max-xl:hidden" />
               Rejestr Szkół i Placówek Oświatowych nr 277460
